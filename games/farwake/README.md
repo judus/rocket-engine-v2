@@ -142,7 +142,7 @@ subjective mixing acceptance remain pending.
 
 HOTAS setup is under Settings → Controls → HOTAS / Gamepad. Press a button on each
 device if it is not listed. Enable HOTAS, Learn or select axes/buttons, check
-inversion, capture stick centres and throttle idle/full, then Apply HOTAS. Choose
+inversion, capture stick centres and throttle idle/full, then Apply controls. Choose
 Keyboard steering and apply controls to avoid mouse capture while using a stick.
 HOTAS bindings save separately from keyboard/mouse settings. Default deadzone is
 6%. After menu/focus loss or reconnect, release the trigger and return throttle to

@@ -1,5 +1,6 @@
 import { HotasInput } from './input/HotasInput.js';
 import { readHotas } from './input/HotasSettings.js';
+import { saveFlightControls } from './input/FlightControlSettings.js';
 import { HotasPanel } from './presentation/HotasPanel.js';
 import { FarwakeSession, sessionMode } from './application/FarwakeSession.js';
 import { loadSessionWorld } from './application/loadSessionWorld.js';
@@ -450,7 +451,13 @@ async function start(): Promise<void> {
     settingsRoot,
     () => preferences,
     (settings) => {
-      preferences = settings;
+      const saved = saveFlightControls(
+        localStorage,
+        settings,
+        hotasPanel.readDraft(),
+      );
+      preferences = saved.controls;
+      hotasPanel.accept(saved.hotas);
       configure();
       controlPreferenceError = '';
       loading.textContent =

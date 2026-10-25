@@ -2,7 +2,7 @@ import {
   defaultHotas,
   hotasAxes,
   hotasButtons,
-  saveHotas,
+  validateHotas,
 } from '../input/HotasSettings.js';
 import type {
   HotasSettings,
@@ -178,27 +178,7 @@ export class HotasPanel {
         b.invert = this.#idle > raw;
         this.#idle = null;
         this.render();
-        this.notice('Throttle endpoints captured. Apply HOTAS to save.');
-      },
-      { signal },
-    );
-    this.node('#hotas-apply').addEventListener(
-      'click',
-      () => {
-        this.cancel();
-        this.#draft.enabled =
-          this.node<HTMLInputElement>('#hotas-enabled').checked;
-        this.#draft.deadzone =
-          this.node<HTMLInputElement>('#hotas-deadzone').valueAsNumber;
-        try {
-          const saved = saveHotas(localStorage, this.#draft);
-          input.settings = saved;
-          input.stop();
-          this.warning = '';
-          this.notice('HOTAS saved. Return throttle to idle before flight.');
-        } catch (error) {
-          this.notice(error instanceof Error ? error.message : String(error));
-        }
+        this.notice('Throttle endpoints captured. Apply controls to save.');
       },
       { signal },
     );
@@ -262,6 +242,20 @@ export class HotasPanel {
     if (this.#learning) this.#learning.row.learn.textContent = 'Learn';
     this.#learning = null;
   }
+  readDraft(): HotasSettings {
+    this.cancel();
+    this.#draft.enabled = this.node<HTMLInputElement>('#hotas-enabled').checked;
+    this.#draft.deadzone =
+      this.node<HTMLInputElement>('#hotas-deadzone').valueAsNumber;
+    return validateHotas(this.#draft);
+  }
+  accept(settings: HotasSettings): void {
+    this.input.settings = settings;
+    this.input.stop();
+    this.#draft = structuredClone(settings);
+    this.warning = '';
+    this.notice('HOTAS saved. Return throttle to idle before flight.');
+  }
   open(): void {
     this.cancel();
     this.#draft = structuredClone(this.input.settings);
@@ -270,7 +264,7 @@ export class HotasPanel {
     this.render();
     this.notice(
       this.warning ||
-        'Press a button on each device if it is not yet listed. Bind, calibrate, then Apply HOTAS.',
+        'Press a button on each device if it is not yet listed. Bind, calibrate, then Apply controls.',
     );
   }
   private render() {
@@ -342,7 +336,7 @@ export class HotasPanel {
       updates.push({ b, raw });
     }
     for (const u of updates) u.b.centre = u.raw;
-    this.notice('Stick centres captured. Apply HOTAS to save.');
+    this.notice('Stick centres captured. Apply controls to save.');
   }
   sample(pads: readonly (ControllerState | null)[], time: number): void {
     this.#time = time;
@@ -430,7 +424,7 @@ export class HotasPanel {
         b.centre = before.axes[index]!;
       this.cancel();
       this.notice(
-        'Control learned. Check inversion, calibrate and Apply HOTAS.',
+        'Control learned. Check inversion, calibrate and Apply controls.',
       );
       return;
     }

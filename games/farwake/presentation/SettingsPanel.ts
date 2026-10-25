@@ -2,7 +2,7 @@ import {
   controls,
   bindingLabel,
   defaultControls,
-  saveControls,
+  validateControls,
 } from '../input/ControlSettings.js';
 import type { ControlSettings } from '../input/ControlSettings.js';
 import { normalizeInputBinding } from '../../../src/Input.js';
@@ -134,7 +134,7 @@ export class SettingsPanel {
         this.#draft.virtual = this.node<HTMLSelectElement>('#virtual-controls')
           .value as ControlSettings['virtual'];
         try {
-          const settings = saveControls(localStorage, this.#draft);
+          const settings = validateControls(this.#draft);
           this.apply(settings);
           this.#status.textContent =
             'Controls applied and saved in this browser.';

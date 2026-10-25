@@ -1,3 +1,4 @@
+import { saveFlightControls } from '../games/farwake/input/FlightControlSettings.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Rocket, Scene2D, Input } from '../src/index.js';
@@ -274,3 +275,31 @@ void test('HOTAS drives actual ship rotation and thrust through the fixed flight
     await app.dispose();
     ship.dispose();
   }));
+
+void test('one Apply saves HOTAS enablement and keyboard settings; invalid drafts write neither', () => {
+  const entries = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => entries.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      entries.set(key, value);
+    },
+  };
+  const hotas = defaultHotas();
+  hotas.enabled = true;
+  hotas.axes.yaw = axis;
+  const controls = defaultControls();
+  controls.steering = 'keyboard';
+  saveFlightControls(storage, controls, hotas);
+  assert.equal(readHotas(storage).enabled, true);
+  assert.deepEqual(readHotas(storage).axes.yaw, axis);
+  assert.equal(readControls(storage).steering, 'keyboard');
+  const before = [...entries];
+  assert.throws(() =>
+    saveFlightControls(storage, controls, { ...hotas, deadzone: NaN }),
+  );
+  assert.deepEqual([...entries], before);
+  assert.throws(() =>
+    saveFlightControls(storage, { ...controls, sensitivity: NaN }, hotas),
+  );
+  assert.deepEqual([...entries], before);
+});
