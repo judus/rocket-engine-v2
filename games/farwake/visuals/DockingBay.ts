@@ -1,3 +1,4 @@
+import { stationBoxGeometry as boxGeometry } from './StationPrimitives.js';
 import {
   Mesh3D,
   MeshGeometry,
@@ -95,27 +96,6 @@ function tube(
     },
   );
 }
-const boxGeometry = new MeshGeometry(
-  [
-    { x: -1, y: -1, z: -1 },
-    { x: 1, y: -1, z: -1 },
-    { x: 1, y: 1, z: -1 },
-    { x: -1, y: 1, z: -1 },
-    { x: -1, y: -1, z: 1 },
-    { x: 1, y: -1, z: 1 },
-    { x: 1, y: 1, z: 1 },
-    { x: -1, y: 1, z: 1 },
-  ],
-  [
-    [0, 3, 2, 1],
-    [4, 5, 6, 7],
-    [0, 4, 7, 3],
-    [1, 2, 6, 5],
-    [0, 1, 5, 4],
-    [3, 7, 6, 2],
-  ].map((indices, i) => ({ id: String(i), indices, material: 0 })),
-);
-
 /** Asset-specific mounting plus cheap baked-lit chamber scenery. No navigation,
  * playable interior, artificial gravity, collision or docking simulation. */
 export function dockingBay(

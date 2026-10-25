@@ -66,3 +66,40 @@ void test('real portal and rock cut-out reveal the chamber while frame and rock 
   assert.equal(hit(210, 0)?.node.name, 'PortHousing');
   assert.equal(hit(400, 0)?.node, station.rock);
 });
+
+void test('second station has an open vertical shaft and a reversible ship lift', () => {
+  const station = asteroidStation(stationEntrance());
+  const lift = station.lift;
+  assert.ok(
+    Math.hypot(
+      lift.port.x - station.port.x,
+      lift.port.y - station.port.y,
+      lift.port.z - station.port.z,
+    ) > 3000,
+  );
+  lift.reference.visible = false;
+  const camera = new PerspectiveCamera();
+  camera.near = 1;
+  camera.far = 30000;
+  camera.x = lift.port.x;
+  camera.y = lift.port.y + 500;
+  camera.z = lift.port.z;
+  camera.pitch = -Math.PI / 2;
+  const hit = () => pickMesh3D(station.root, camera, 800, 600, 400, 300);
+  assert.equal(hit()?.node.name, 'Marked landing pad');
+  lift.setLowered(true);
+  lift.update(4);
+  assert.equal(lift.progress, 0.5);
+  assert.equal(lift.platform.transform.position.y, -80);
+  assert.equal(hit()?.node.name, 'Marked landing pad');
+  assert.throws(() => lift.update(NaN), /Lift delta/);
+  assert.equal(lift.progress, 0.5);
+  lift.update(4);
+  assert.equal(lift.platform.transform.position.y, -160);
+  assert.match(hit()!.node.name, /armoured hatch/);
+  lift.setLowered(false);
+  lift.update(8);
+  assert.equal(lift.progress, 0);
+  assert.ok(lift.platform.transform.position.y === 0);
+  assert.equal(hit()?.node.name, 'Marked landing pad');
+});

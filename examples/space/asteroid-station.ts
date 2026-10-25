@@ -30,7 +30,14 @@ function fail(error: unknown) {
   app.stop();
   status.value = error instanceof Error ? error.message : String(error);
 }
-const scene = app.scene(new Scene2D());
+const scene = app.scene(
+  new Scene2D({
+    update(dt): undefined {
+      station.lift.update(dt);
+      return undefined;
+    },
+  }),
+);
 const surface = new WebGLSurface({
   target: element('station-view'),
   scene,
@@ -122,8 +129,11 @@ const presets = {
   overview: [40000, 22, 10],
   approach: [12000, 8, 3],
   port: [stationTrial.standOffM, 5, 9],
+  pad: [500, -30, 45],
 } as const;
 let preset: string = 'overview';
+let focus: 'dock' | 'pad' = 'dock';
+const targetPort = () => (focus === 'pad' ? station.lift.port : station.port);
 for (const [id, values] of Object.entries(presets))
   element(id).addEventListener(
     'click',
@@ -134,6 +144,7 @@ for (const [id, values] of Object.entries(presets))
         string,
       ];
       preset = id;
+      focus = id === 'pad' ? 'pad' : 'dock';
       updateCamera();
     },
     { signal },
@@ -142,12 +153,13 @@ function updateCamera() {
   const d = distance.valueAsNumber,
     yaw = (orbit.valueAsNumber * Math.PI) / 180,
     pitch = (elevation.valueAsNumber * Math.PI) / 180;
-  camera.x = station.port.x + Math.sin(yaw) * Math.cos(pitch) * d;
-  camera.y = station.port.y + Math.sin(pitch) * d;
-  camera.z = station.port.z - Math.cos(yaw) * Math.cos(pitch) * d;
-  const dx = station.port.x - camera.x,
-    dy = station.port.y - camera.y,
-    dz = station.port.z - camera.z;
+  const target = targetPort();
+  camera.x = target.x + Math.sin(yaw) * Math.cos(pitch) * d;
+  camera.y = target.y + Math.sin(pitch) * d;
+  camera.z = target.z - Math.cos(yaw) * Math.cos(pitch) * d;
+  const dx = target.x - camera.x,
+    dy = target.y - camera.y,
+    dz = target.z - camera.z;
   camera.yaw = Math.atan2(dx, dz);
   camera.pitch = Math.atan2(dy, Math.hypot(dx, dz));
   element<HTMLOutputElement>('distance-value').value =
@@ -155,10 +167,24 @@ function updateCamera() {
   element<HTMLOutputElement>('orbit-value').value = `${orbit.value}°`;
   element<HTMLOutputElement>('elevation-value').value = `${elevation.value}°`;
   element('range-readout').textContent =
-    `DOCK RANGE / ${(d / 1000).toFixed(1)} km`;
+    `${focus === 'pad' ? 'PAD 02' : 'DOCK 01'} RANGE / ${(d / 1000).toFixed(1)} km`;
+  element('port-name').textContent =
+    focus === 'pad' ? 'PAD 02 / SHIP LIFT' : 'DOCK 01';
+  element('port-dimensions').textContent =
+    focus === 'pad' ? '140 × 180 m shaft' : '388 × 96 m entrance';
   for (const id of Object.keys(presets))
     element(id).setAttribute('aria-pressed', String(preset === id));
 }
+element<HTMLButtonElement>('cycle-lift').addEventListener(
+  'click',
+  () => {
+    station.lift.setLowered(!station.lift.lowered);
+    element('cycle-lift').textContent = station.lift.lowered
+      ? 'Raise pad'
+      : 'Lower pad';
+  },
+  { signal },
+);
 for (const input of [distance, orbit, elevation])
   input.addEventListener(
     'input',
@@ -186,7 +212,7 @@ surface.canvas.addEventListener(
       clamp(orbit.valueAsNumber + (e.clientX - drag.x) * 0.15, -50, 50),
     );
     elevation.value = String(
-      clamp(elevation.valueAsNumber + (e.clientY - drag.y) * 0.12, -15, 25),
+      clamp(elevation.valueAsNumber + (e.clientY - drag.y) * 0.12, -15, 75),
     );
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     preset = 'custom';
@@ -316,8 +342,8 @@ app.presentation({
     );
     const label = element('port-label'),
       point = camera.segment(
-        station.port,
-        station.port,
+        targetPort(),
+        targetPort(),
         surface.width,
         surface.height,
       )?.[0];

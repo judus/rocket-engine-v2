@@ -69,3 +69,18 @@ work. Flight input and weapon audio are disabled outside flight.
 Hub conversations, trade and production buttons are explicitly unavailable.
 The station illustration and name are placeholders. The asteroid still has no
 flight collision or enforced manual stand-off; clearance validates docking only.
+
+## Second exterior port trial
+
+The original entrance and cylindrical chamber remain. A separate terrace on the
+same asteroid tests external landing followed by a ship lift: a 140 × 180 m shaft,
+160 m travel, a marked platform and sliding surface hatches. These dimensions and
+the eight-second cycle are visual trial values. The study page has a Pad station
+camera preset and reversible Lower pad / Raise pad control, with an 18 m scale
+block carried by the lift. Geometry has a real opening, not an opaque floor
+covering the shaft.
+
+Farwake shares the visual model, but only Haven / Dock 01 has a navigation contact
+and working docking transition. Pad capture, landing clearance, collision and
+a second station service are not implemented. Neither port authorizes free flight
+or shooting within inhabited docks.

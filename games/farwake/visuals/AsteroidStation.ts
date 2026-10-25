@@ -1,3 +1,4 @@
+import { liftPort, liftPortSite, liftAperture } from './LiftPort.js';
 import { dockingBay, dockingTrial } from './DockingBay.js';
 import { stationOpening } from './StationOpening.js';
 import {
@@ -194,6 +195,44 @@ export function asteroidStation(
       z: p.z * r * 10000 * (1 - blend) + portZ * blend,
     };
   });
+  // A separate excavated terrace high on the front hemisphere, well away from
+  // the existing entrance. Flatten its local rock and cut a genuine vertical shaft.
+  const nearestTop = points
+    .filter((p) => p.y > 0)
+    .reduce((best, p) =>
+      Math.hypot(p.x - liftPortSite.x, p.z - liftPortSite.z) <
+      Math.hypot(best.x - liftPortSite.x, best.z - liftPortSite.z)
+        ? p
+        : best,
+    );
+  const liftSurfaceY = nearestTop.y + 20;
+  points = points.map((p) => {
+    if (p.y <= 0) return p;
+    const d = Math.max(
+      Math.abs(p.x - liftPortSite.x) / 700,
+      Math.abs(p.z - liftPortSite.z) / 800,
+    );
+    const t = Math.max(0, Math.min(1, 2 - d)),
+      weight = t * t * (3 - 2 * t);
+    return { ...p, y: p.y + (liftSurfaceY - p.y) * weight };
+  });
+  const topOpening = stationOpening(
+    points.map((p) => ({
+      x: p.x - liftPortSite.x,
+      y: p.z - liftPortSite.z,
+      z: -p.y,
+    })),
+    vertices.map((p) => ({ x: p.x, y: p.z, z: -p.y })),
+    faces,
+    liftAperture,
+  );
+  points = topOpening.points.map((p) => ({
+    x: p.x + liftPortSite.x,
+    y: -p.z,
+    z: p.y + liftPortSite.z,
+  }));
+  vertices = topOpening.directions.map((p) => ({ x: p.x, y: -p.z, z: p.y }));
+  faces = topOpening.faces;
   const opening = stationOpening(points, vertices, faces);
   points = opening.points;
   vertices = opening.directions.map(unit);
@@ -308,6 +347,8 @@ export function asteroidStation(
   );
   const bay = dockingBay(facade, portZ, chamberStartZ);
   root.add(bay.root);
+  const lift = liftPort(liftSurfaceY);
+  root.add(lift.root);
   return {
     root,
     port: bay.port,
@@ -315,6 +356,7 @@ export function asteroidStation(
     reference: bay.reference,
     triangleCount: faces.length,
     bay,
+    lift,
   };
 }
 

@@ -7,7 +7,12 @@ export function stationOpening(
   points: readonly Vec3[],
   directions: readonly Vec3[],
   faces: readonly (readonly number[])[],
+  aperture: readonly (readonly [number, number])[] = dockingAperture,
 ) {
+  const minX = Math.min(...aperture.map((v) => v[0])),
+    maxX = Math.max(...aperture.map((v) => v[0]));
+  const minY = Math.min(...aperture.map((v) => v[1])),
+    maxY = Math.max(...aperture.map((v) => v[1]));
   const p = [...points],
     d = [...directions],
     output: number[][] = [];
@@ -73,10 +78,10 @@ export function stationOpening(
     const vs = face.map((i) => p[i]!);
     if (
       vs.some((v) => v.z >= 0) ||
-      Math.min(...vs.map((v) => v.x)) > 194 ||
-      Math.max(...vs.map((v) => v.x)) < -194 ||
-      Math.min(...vs.map((v) => v.y)) > 48 ||
-      Math.max(...vs.map((v) => v.y)) < -48
+      Math.min(...vs.map((v) => v.x)) > maxX ||
+      Math.max(...vs.map((v) => v.x)) < minX ||
+      Math.min(...vs.map((v) => v.y)) > maxY ||
+      Math.max(...vs.map((v) => v.y)) < minY
     ) {
       output.push([...face]);
       continue;
@@ -84,11 +89,11 @@ export function stationOpening(
     let remainder = [...face];
     for (
       let edge = 0;
-      edge < dockingAperture.length && remainder.length >= 3;
+      edge < aperture.length && remainder.length >= 3;
       edge++
     ) {
-      const a = dockingAperture[edge]!,
-        b = dockingAperture[(edge + 1) % dockingAperture.length]!;
+      const a = aperture[edge]!,
+        b = aperture[(edge + 1) % aperture.length]!;
       triangulate(cut(remainder, a, b, false));
       remainder = cut(remainder, a, b, true);
     }

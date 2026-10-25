@@ -139,6 +139,7 @@ export async function createCockpitView(
       stationMaterial.normalTexture!,
     );
     station.reference.visible = false;
+    station.lift.reference.visible = false;
     station.root.transform = {
       ...station.root.transform,
       position: {
