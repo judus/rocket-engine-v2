@@ -24,7 +24,8 @@ export type {
 export type { Service, ServiceType } from './Service.js';
 export type { Cleanup } from './ResourceScope.js';
 export { Assets } from './Assets.js';
-export type { ImageLease } from './Assets.js';
+export type { ImageLease, AudioLease, AudioDecoder } from './Assets.js';
+export { AudioPlayer } from './AudioPlayer.js';
 export { Cameras, CameraController } from './Cameras.js';
 export type { CameraOptions } from './Cameras.js';
 export { SpatialIndex, pickTop } from './SpatialIndex.js';

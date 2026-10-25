@@ -1,3 +1,5 @@
+import { Assets } from '../../src/index.js';
+import { GunfireAudio } from './GunfireAudio.js';
 import { ShipGunfire } from './ShipGunfire.js';
 import { MouseSteering } from './MouseSteering.js';
 import { Rocket, Input, createVirtualCornerPreset } from '../../src/index.js';
@@ -150,6 +152,29 @@ async function start(): Promise<void> {
     tags: ['ship', 'player'],
   });
   const gunfire = ship.attach(new ShipGunfire(ship));
+  const gunAudio = await GunfireAudio.load(engine.use(Assets), lifetime.signal);
+  element<HTMLInputElement>('#effects-volume').addEventListener(
+    'input',
+    () => {
+      const value = element<HTMLInputElement>('#effects-volume').valueAsNumber;
+      gunAudio.volume = value / 100;
+      element<HTMLOutputElement>('#effects-volume-value').value = `${value}%`;
+    },
+    { signal: lifetime.signal },
+  );
+  lifetime.signal.addEventListener(
+    'abort',
+    () => {
+      void gunAudio.dispose().catch(fail);
+    },
+    { once: true },
+  );
+  ship.attach({
+    update() {
+      gunAudio.update(gunfire.telemetry);
+      return undefined;
+    },
+  });
   for (const installation of setup.profile.mounts.loadout)
     if (
       setup.profile.mounts.equipment.find(
@@ -170,6 +195,10 @@ async function start(): Promise<void> {
         onChange() {
           engine.refreshScenes();
           const inFlight = navigator.current === 'flight';
+          gunAudio.setActive(
+            inFlight && document.visibilityState !== 'hidden',
+            gunfire.telemetry,
+          );
           const inRoom = interiors?.show(navigator.current) ?? false;
           actions.setEnabled(inFlight);
           element('#viewport').inert = !inFlight;
@@ -475,6 +504,10 @@ async function start(): Promise<void> {
     'visibilitychange',
     () => {
       if (document.visibilityState === 'hidden') clearMouse();
+      gunAudio.setActive(
+        document.visibilityState !== 'hidden' && navigator.current === 'flight',
+        gunfire.telemetry,
+      );
     },
     { signal: lifetime.signal },
   );
@@ -515,6 +548,9 @@ async function start(): Promise<void> {
   fly.addEventListener(
     'click',
     () => {
+      void gunAudio.player.unlock().catch((error: unknown) => {
+        feedback.textContent = `Audio unavailable: ${error instanceof Error ? error.message : String(error)}`;
+      });
       // Fullscreen must be requested within the original user gesture.
       if (touchFirst) {
         void enterMobileScreen(
@@ -568,6 +604,7 @@ window.addEventListener(
   { once: true },
 );
 void start().catch(async (error) => {
+  lifetime.abort(error);
   fail(error);
   await runtime?.dispose();
 });

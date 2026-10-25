@@ -11,7 +11,7 @@ interface Entry<T> {
   closed: boolean;
 }
 
-/** App-local image sharing. Stop/start retains assets; disposal is final. */
+/** App-local resource sharing. Stop/start retains assets; disposal is final. */
 export class AssetPool<T> {
   constructor(
     readonly load: (key: string, signal: AbortSignal) => Promise<T>,
@@ -80,7 +80,7 @@ export class AssetPool<T> {
         resolve({
           get value() {
             if (released || shared.closed)
-              throw new Error('Image lease is released');
+              throw new Error('Asset lease is released');
             return image;
           },
           dispose: (): undefined => {
@@ -100,7 +100,7 @@ export class AssetPool<T> {
   #close(
     key: string,
     entry: Entry<T>,
-    reason: unknown = new Error('Image load cancelled'),
+    reason: unknown = new Error('Asset load cancelled'),
   ) {
     if (entry.closed) return;
     entry.closed = true;

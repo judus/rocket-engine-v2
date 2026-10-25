@@ -110,6 +110,11 @@
       "coveredBranchPercent": 99.5,
       "coveredFunctionPercent": 99.5
     },
+    "AudioPlayer.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 85,
+      "coveredFunctionPercent": 99.5
+    },
     "Camera2D.js": {
       "coveredLinePercent": 92.14705882352942,
       "coveredBranchPercent": 84.5,

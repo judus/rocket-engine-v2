@@ -29,6 +29,7 @@ export const demoGroups: readonly {
         title: 'Fixed timing',
         href: './demos/fixed.html',
       },
+      { title: 'Audio assets & playback', href: './demos/audio.html' },
       { title: 'Particle emitters', href: './demos/particles.html' },
       {
         title: 'Swept projectiles & impacts',

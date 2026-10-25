@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rocket · Audio assets</title>
+    <link rel="stylesheet" href="../examples/style.css" />
+    <link rel="stylesheet" href="../examples/demo-navigation.css" />
+    <script type="module" src="../dist/examples/demo-navigation.js"></script>
+  </head>
+  <body class="demo-layout">
+    <aside id="demo-navigation" aria-label="Rocket demos"></aside>
+    <main>
+      <h1>Audio assets &amp; playback</h1>
+      <p>
+        Assets shares decoded buffers through leases. AudioPlayer owns bounded
+        overlapping voices. Loading does not autoplay; playback starts from a
+        user gesture.
+      </p>
+      <p>Temporary sounds reused from the earlier Space Runner demo.</p>
+      <button id="load">Load and unlock audio</button>
+      <button id="pulse" disabled>Pulse</button>
+      <button id="overlap" disabled>Overlapping pulses</button>
+      <button id="stop" disabled>Stop all</button>
+      <label
+        >Volume
+        <input
+          id="volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.25"
+      /></label>
+      <p id="status" role="status">Not loaded.</p>
+      <pre><code>const assets = new Assets();
+const player = new AudioPlayer();
+await player.unlock(); // within a user gesture
+const lease = await assets.acquireAudio(url, player.context);
+player.play(lease.buffer, { volume: 0.25 });
+player.stopAll();
+lease.dispose();
+await player.close();
+assets.dispose();</code></pre>
+    </main>
+    <script type="module" src="../dist/examples/audio.js"></script>
+  </body>
+</html>
