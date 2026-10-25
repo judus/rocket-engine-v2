@@ -1,3 +1,5 @@
+import type { Light3D } from '../../src/3d/index.js';
+import { loadPortKit } from '../../games/farwake/visuals/PortKit.js';
 import { Rocket, Scene2D } from '../../src/index.js';
 import {
   Mesh3D,
@@ -61,7 +63,10 @@ const facadeLease = surface.own(
       throw error;
     }),
 );
-const station = asteroidStation(facadeLease.value.instantiate().root);
+const station = asteroidStation(
+  facadeLease.value.instantiate().root,
+  surface.own(await loadPortKit(assets, signal)),
+);
 const detailResults = await Promise.allSettled(
   [
     assets.acquireTexture(
@@ -114,6 +119,15 @@ element<HTMLInputElement>('rock-detail').addEventListener(
   { signal },
 );
 
+const worldLights: readonly Light3D[] = [
+  { kind: 'ambient', color: [0.67, 0.74, 0.9], intensity: 0.12 },
+  {
+    kind: 'directional',
+    direction: { x: -0.75, y: 0.55, z: -0.8 },
+    color: [1, 0.9, 0.76],
+    intensity: 2.1,
+  },
+];
 const camera = new PerspectiveCamera();
 // This exterior-only camera stops 300 m from the dock; it needs no cabin-scale
 // near plane. Retain more depth precision for the distant entrance and ridges.
@@ -171,7 +185,7 @@ function updateCamera() {
   element('port-name').textContent =
     focus === 'pad' ? 'PAD 02 / SHIP LIFT' : 'DOCK 01';
   element('port-dimensions').textContent =
-    focus === 'pad' ? '140 × 180 m shaft' : '388 × 96 m entrance';
+    focus === 'pad' ? '104 × 128 m shaft' : '388 × 96 m entrance';
   for (const id of Object.keys(presets))
     element(id).setAttribute('aria-pressed', String(preset === id));
 }
@@ -327,15 +341,9 @@ app.presentation({
           {
             target,
             clearColor: [0.001, 0.002, 0.004],
-            lights: [
-              { kind: 'ambient', color: [0.67, 0.74, 0.9], intensity: 0.12 },
-              {
-                kind: 'directional',
-                direction: { x: -0.75, y: 0.55, z: -0.8 },
-                color: [1, 0.9, 0.76],
-                intensity: 2.1,
-              },
-            ],
+            lightsForNode: (node) =>
+              station.lift.lightsForNode(node, worldLights),
+            lights: worldLights,
           },
         ),
       { threshold: 0.8, strength: 0.16, radius: 1, midtoneLift: 0.12 },

@@ -1,0 +1,195 @@
+{
+  "layoutVersion": 5,
+  "prototype": "farwake-port-demo-2",
+  "units": "metres",
+  "up": "+Y",
+  "padLocalForward": [0, 0, -1],
+  "siteBounds": [-448, -448, 448, 448],
+  "modules": [
+    {
+      "id": "pad-m-01",
+      "asset": "assembled/farwake-pad-m.glb",
+      "root": "PadM",
+      "position": [-224, 0, -224],
+      "footprint": [448, 448],
+      "yaw": 3.141592653589793,
+      "forward": [0, 0, 1]
+    },
+    {
+      "id": "pad-m-02",
+      "asset": "assembled/farwake-pad-m.glb",
+      "root": "PadM",
+      "position": [224, 0, -224],
+      "footprint": [448, 448],
+      "yaw": 3.141592653589793,
+      "forward": [0, 0, 1]
+    },
+    {
+      "id": "pad-s-west-mid",
+      "asset": "assembled/farwake-pad-s.glb",
+      "root": "PadS",
+      "position": [-336, 0, 112],
+      "footprint": [224, 224],
+      "yaw": -1.5707963267948966,
+      "forward": [1, 0, 0]
+    },
+    {
+      "id": "pad-s-east-mid",
+      "asset": "assembled/farwake-pad-s.glb",
+      "root": "PadS",
+      "position": [336, 0, 112],
+      "footprint": [224, 224],
+      "yaw": 1.5707963267948966,
+      "forward": [-1, 0, 0]
+    },
+    {
+      "id": "pad-s-west-bottom",
+      "asset": "assembled/farwake-pad-s.glb",
+      "root": "PadS",
+      "position": [-336, 0, 336],
+      "footprint": [224, 224],
+      "yaw": -1.5707963267948966,
+      "forward": [1, 0, 0]
+    },
+    {
+      "id": "pad-s-south-left",
+      "asset": "assembled/farwake-pad-s.glb",
+      "root": "PadS",
+      "position": [-112, 0, 336],
+      "footprint": [224, 224],
+      "yaw": 0,
+      "forward": [0, 0, -1]
+    },
+    {
+      "id": "pad-s-south-right",
+      "asset": "assembled/farwake-pad-s.glb",
+      "root": "PadS",
+      "position": [112, 0, 336],
+      "footprint": [224, 224],
+      "yaw": 0,
+      "forward": [0, 0, -1]
+    },
+    {
+      "id": "pad-s-east-bottom",
+      "asset": "assembled/farwake-pad-s.glb",
+      "root": "PadS",
+      "position": [336, 0, 336],
+      "footprint": [224, 224],
+      "yaw": 1.5707963267948966,
+      "forward": [-1, 0, 0]
+    },
+    {
+      "id": "facilities",
+      "asset": "assembled/farwake-port-facilities.glb",
+      "root": "PortFacilities",
+      "position": [-56, 0, 56],
+      "footprint": [112, 112],
+      "yaw": 0
+    },
+    {
+      "id": "energy",
+      "asset": "assembled/farwake-port-energy.glb",
+      "root": "PortEnergy",
+      "position": [56, 0, 56],
+      "footprint": [112, 112],
+      "yaw": 0
+    },
+    {
+      "id": "intel",
+      "asset": "assembled/farwake-port-intel.glb",
+      "root": "PortIntel",
+      "position": [168, 0, 56],
+      "footprint": [112, 112],
+      "yaw": 0
+    },
+    {
+      "id": "defense-laser",
+      "asset": "assembled/defense-laser.glb",
+      "root": "DefenseLaser",
+      "position": [-196, 0, 140],
+      "footprint": [56, 56],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "defense-cannon",
+      "asset": "assembled/defense-cannon.glb",
+      "root": "DefenseCannon",
+      "position": [196, 0, 140],
+      "footprint": [56, 56],
+      "yaw": 0
+    },
+    {
+      "id": "defense-missiles",
+      "asset": "assembled/defense-missiles.glb",
+      "root": "DefenseMissiles",
+      "position": [-196, 0, 196],
+      "footprint": [56, 56],
+      "yaw": 3.141592653589793
+    },
+    {
+      "id": "defense-mixed",
+      "asset": "assembled/defense-mixed.glb",
+      "root": "DefenseMixed",
+      "position": [196, 0, 196],
+      "footprint": [56, 56],
+      "yaw": 4.71238898038469
+    },
+    {
+      "id": "dome-crops",
+      "asset": "assembled/dome-crops.glb",
+      "root": "DomeCrops",
+      "position": [-112, 0, 168],
+      "footprint": [112, 112],
+      "yaw": 0
+    },
+    {
+      "id": "dome-park",
+      "asset": "assembled/dome-park.glb",
+      "root": "DomePark",
+      "position": [0, 0, 168],
+      "footprint": [112, 112],
+      "yaw": 0
+    },
+    {
+      "id": "storage-warehouses",
+      "asset": "assembled/storage-warehouses.glb",
+      "root": "StorageWarehouses",
+      "position": [-196, 0, 28],
+      "footprint": [56, 56],
+      "yaw": 0
+    },
+    {
+      "id": "storage-bulk",
+      "asset": "assembled/storage-bulk.glb",
+      "root": "StorageBulk",
+      "position": [-140, 0, 28],
+      "footprint": [56, 56],
+      "yaw": 0
+    },
+    {
+      "id": "storage-containers",
+      "asset": "assembled/storage-containers.glb",
+      "root": "StorageContainers",
+      "position": [-196, 0, 84],
+      "footprint": [56, 56],
+      "yaw": 0
+    },
+    {
+      "id": "storage-cisterns",
+      "asset": "assembled/storage-cisterns.glb",
+      "root": "StorageCisterns",
+      "position": [-140, 0, 84],
+      "footprint": [56, 56],
+      "yaw": 0
+    },
+    {
+      "id": "dome-crops-second",
+      "asset": "assembled/dome-crops.glb",
+      "root": "DomeCropsSecond",
+      "position": [112, 0, 168],
+      "footprint": [112, 112],
+      "yaw": 0
+    }
+  ],
+  "reservedPlots": []
+}

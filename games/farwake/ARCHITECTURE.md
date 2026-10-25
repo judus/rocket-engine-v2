@@ -143,3 +143,18 @@ while settings pause the simulation. Calibration covers stick centres, inversion
 deadzone and throttle endpoints. The full gate covers normalization, persisted
 validation, source composition, reconnect and rearming; physical mapping and flight
 feel require Julien's hardware test.
+
+## Modular surface port
+
+`visuals/PortKit` acquires the runtime kit through session-owned WebGLAssets and
+assembles independent tile roots from the authored layout. The CPU importer owns
+standard GLB lights, emission, transparency and generated tangent frames; game
+code owns signal roles and moving named parts. The renderer accepts explicit
+bounded light groups. See `docs/GLB-PORT-ASSETS.md` for the supported subset.
+
+`stations/PortDefinition` supplies the assigned pad identity, placement and
+100 m travel used by both docking and scenery. `AsteroidStation` cuts all eight
+shaft apertures, including quarter-turned rectangular openings, into the rock.
+The old procedural LiftPort implementation is removed. The existing cinematic
+still owns one clock and retains ship resources. No station production, defenses,
+traffic or additional landing selection is implied by these render assets.

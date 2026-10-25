@@ -1,0 +1,141 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { portKit } from './helpers/portKit.js';
+import { stationEntrance } from './helpers/stationEntrance.js';
+import {
+  modularPort,
+  portShafts,
+  readPortLayout,
+} from '../games/farwake/visuals/PortKit.js';
+import { asteroidStation } from '../games/farwake/visuals/AsteroidStation.js';
+import { matrixPoint, PerspectiveCamera, pickMesh3D } from '../src/3d/index.js';
+
+void test('complete modular port uses 15 reusable assets for 22 placements, eight pads and all 36 authored lights', () => {
+  assert.equal(portKit.models.size, 15);
+  const port = modularPort(portKit, 100);
+  assert.equal(port.modules.length, 22);
+  assert.equal(portShafts(portKit.layout).length, 8);
+  assert.equal(
+    port.modules.reduce((sum, m) => sum + m.instance.lights.length, 0),
+    36,
+  );
+  assert.equal(
+    port.modules.reduce(
+      (sum, m) =>
+        sum +
+        m.instance.nodes.filter((n) => n.extras.signalRole === 'followMe')
+          .length,
+      0,
+    ),
+    48,
+  );
+  const base = [
+    { kind: 'ambient' as const, color: [1, 1, 1] as const, intensity: 0.1 },
+  ];
+  for (const m of port.modules) {
+    let ground = false;
+    m.instance.root.traverse((n) => {
+      if (n.mesh?.materials.some((x) => x.name === 'PortGround')) ground = true;
+    });
+    assert.ok(ground);
+    const node = m.instance.nodes.find((n) => n.mesh)!;
+    const group = port.lightsForNode(node, base)!;
+    assert.equal(group.length, 1 + m.instance.lights.length);
+    assert.equal(port.lightsForNode(node, base), group);
+    assert.ok(group.every((l) => l.intensity > 0));
+  }
+  const pads = port.modules.filter((m) => m.tile.root === 'PadS');
+  assert.notEqual(pads[0]!.instance.nodes[0], pads[1]!.instance.nodes[0]);
+  const a = pads[0]!.instance.nodes.find((n) => n.mesh),
+    b = pads[1]!.instance.nodes.find((n) => n.mesh);
+  assert.equal(a!.mesh, b!.mesh);
+  const module = port.modules.find((m) => m.instance.lights.length)!;
+  const node = module.instance.nodes.find((n) => n.mesh)!;
+  const old = port.lightsForNode(node, base)!.find((l) => l.kind === 'spot');
+  port.root.transform = {
+    ...port.root.transform,
+    position: { x: 40, y: 0, z: 0 },
+  };
+  port.refreshLights();
+  const next = port.lightsForNode(node, base)!.find((l) => l.kind === 'spot');
+  assert.ok(old?.kind === 'spot' && next?.kind === 'spot');
+  assert.ok(Math.abs(next.position.x - old.position.x - 40) < 1e-6);
+});
+void test('only the assigned pad travels 100 metres and its doors close after clearance; other instances retain matrices', () => {
+  const port = modularPort(portKit, 100);
+  const other = port.modules.find((m) => m.tile.id === 'pad-s-south-right')!;
+  const otherLift = other.instance.nodes.find(
+    (n) => n.name === 'LiftPlatform',
+  )!;
+  const baseline = otherLift.matrix;
+  const assigned = port.modules.find((m) => m.tile.id === 'pad-s-south-left')!;
+  const left = assigned.instance.nodes.find((n) => n.name === 'BlastDoorLeft')!;
+  port.setProgress(0.5);
+  assert.equal(port.platform.matrix![13], -50);
+  assert.equal(left.matrix![12], -80);
+  port.setProgress(1);
+  assert.equal(port.platform.matrix![13], -100);
+  assert.equal(left.matrix![12], -26);
+  assert.deepEqual(otherLift.matrix, baseline);
+  assert.equal(port.platformPosition().y, 0);
+  port.setAssigned(true);
+  port.setAssigned(true);
+  port.setAssigned(false);
+  port.setLowered(false);
+  port.update(8);
+  assert.equal(port.progress, 0);
+  assert.equal(port.platformPosition().y, 100);
+  const forward = matrixPoint(assigned.root.worldMatrix(), {
+    x: 0,
+    y: 0,
+    z: 1,
+  });
+  assert.ok(forward.z < port.port.z);
+});
+void test('all eight authored shaft holes pass through the asteroid surface', () => {
+  const station = asteroidStation(stationEntrance(), portKit);
+  const camera = new PerspectiveCamera();
+  camera.near = 1;
+  camera.far = 40000;
+  camera.pitch = -Math.PI / 2;
+  for (const shaft of portShafts(portKit.layout)) {
+    camera.x = shaft.x;
+    camera.z = shaft.z;
+    camera.y = station.lift.port.y + 500;
+    const hit = pickMesh3D(station.rock, camera, 800, 600, 400, 300);
+    assert.ok(!hit || hit.point.y < 0, `surface blocks ${shaft.x},${shaft.z}`);
+  }
+});
+void test('port layout rejects invalid tiles and missing assigned pad before instantiation', () => {
+  assert.throws(() => readPortLayout(null), /layout/);
+  assert.throws(
+    () =>
+      readPortLayout({
+        layoutVersion: 5,
+        units: 'metres',
+        up: '+Y',
+        modules: [],
+      }),
+    /assigned/,
+  );
+  const modules = portKit.layout.modules;
+  for (const bad of [
+    { ...modules[0], yaw: 0.2 },
+    { ...modules[0], asset: '../outside.glb' },
+    { ...modules[0], footprint: [57, 57] },
+  ])
+    assert.throws(
+      () =>
+        readPortLayout({
+          layoutVersion: 5,
+          units: 'metres',
+          up: '+Y',
+          modules: [bad, ...modules.slice(1)],
+        }),
+      /tile/,
+    );
+  assert.throws(
+    () => modularPort({ ...portKit, models: new Map() }, 0),
+    /Missing port asset/,
+  );
+});

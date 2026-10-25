@@ -1,3 +1,4 @@
+import { portKit } from './helpers/portKit.js';
 import { asteroidBodies } from './helpers/asteroidBodies.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -71,7 +72,7 @@ void test('station placement excludes interior and edge-overlapping rocks and th
   );
 });
 void test('seeded field retains outside rocks unchanged and leaves the actual hangar empty', () => {
-  const station = asteroidStation(stationEntrance());
+  const station = asteroidStation(stationEntrance(), portKit);
   station.root.transform = {
     ...station.root.transform,
     position: {

@@ -10,7 +10,7 @@ import {
   directionalShadowMatrix,
   pickMesh3D,
 } from '../../../src/3d/index.js';
-import type { Matrix4, TextureImage } from '../../../src/3d/index.js';
+import type { Light3D, Matrix4, TextureImage } from '../../../src/3d/index.js';
 import type {
   WebGLRenderTarget,
   WebGLMeshRenderer3D,
@@ -40,6 +40,10 @@ export function createCockpitScene(
   app: WindshieldApp | null,
   gunfire: ShipGunfire | null,
   aimReady: ((projection: ReturnType<typeof aimProjection>) => void) | null,
+  localLights?: (
+    node: Node3D,
+    base: readonly Light3D[],
+  ) => readonly Light3D[] | undefined,
 ) {
   const root = new Node3D('flight world'),
     rig = new Node3D('ship cockpit');
@@ -143,6 +147,15 @@ export function createCockpitScene(
   const sun = distantSun();
   root.add(sun.node);
   const sunDirection = { x: -0.6, y: 0.35, z: -0.72 };
+  const worldLights: readonly Light3D[] = [
+    { kind: 'ambient', color: [1, 1, 1], intensity: 0.025 },
+    {
+      kind: 'directional',
+      color: [1, 0.94, 0.82],
+      intensity: 1.1,
+      direction: sunDirection,
+    },
+  ];
   const cabinShadowFit = cockpitShadowFit(assembly);
   const fieldShadowFit = cockpitShadowFit(field);
   return {
@@ -252,15 +265,13 @@ export function createCockpitScene(
         },
         clearColor: [0, 0, 0],
         background: { image: sky, yaw: Math.PI / 2 },
+        ...(localLights
+          ? {
+              lightsForNode: (node: Node3D) => localLights(node, worldLights),
+            }
+          : {}),
         lights: [
-          // A small shadow lift; the sky and emissive displays are unaffected.
-          { kind: 'ambient', color: [1, 1, 1], intensity: 0.025 },
-          {
-            kind: 'directional',
-            color: [1, 0.94, 0.82],
-            intensity: 1.1,
-            direction: sunDirection,
-          },
+          ...worldLights,
           // Soft warm ceiling fill counters the darkest cabin faces without changing sunlight.
           {
             kind: 'point',

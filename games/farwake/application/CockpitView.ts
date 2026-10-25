@@ -133,6 +133,7 @@ export async function createCockpitView(
       app,
       gunfire,
       (projection) => session.setAimProjection(projection),
+      (node, base) => station.lift.lightsForNode(node, base),
     );
     document.addEventListener(
       'visibilitychange',

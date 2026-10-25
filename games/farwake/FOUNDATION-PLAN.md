@@ -40,3 +40,11 @@ game startup, docking/departure and room visits. No persistent saves or player-b
 3. Resume the survival loop: recipe selection, mining laser, tractor collection,
    refinery output and fabrication of parts/ammunition. Keep remote sites under
    the same session production authority.
+
+Port integration receipt: the temporary pad is replaced by Bart's complete modular
+surface port in the game and station study. Eight pads, all eight terrain shafts,
+32 floodlights plus four reactor lights, one assigned 100 m lift and its blast
+doors are integrated. Docking → hub → departure was browser-checked. Standard GLB
+light/emission, texture-alpha and tangent import paths belong to the engine; port
+layout, assignment and motion belong to Farwake. The full gate passes 915 tests.
+The next gameplay slice remains recipe selection and the mining/collection loop.

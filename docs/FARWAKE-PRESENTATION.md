@@ -62,7 +62,7 @@ Clearance requires a position within 4 km, at least 40 m above the pad, at least
 trial values for an automatic route, not a manual landing or collision system.
 The assigned pad lights turn amber. Control and weapon audio are suspended for
 the cinematic: six seconds to the overhead approach, four to settle level on the
-pad, eight riding the 160 m lift, then a 1.2-second fade into the illustrated hub.
+pad, eight riding the 100 m lift, then a 1.2-second fade into the illustrated hub.
 The cockpit eye stays 12 m above the raised pad datum and follows the platform.
 Hatches close only after the ship is below the surface. Shaft guide lights make
 the vertical travel visible. Timing, approach and ship clearance are provisional.
@@ -80,10 +80,13 @@ traffic management and multiple pad assignment are not implemented.
 
 ## Second exterior port trial
 
-The original entrance and cylindrical chamber remain. A separate terrace tests
-external landing followed by a ship lift: a 140 × 180 m shaft, 160 m travel,
-a marked platform and sliding surface hatches. The study page has a Pad station
-camera preset and reversible Lower pad / Raise pad control, with an 18 m scale
-block carried by the lift. Geometry has a real shaft opening. Farwake uses the
-same mechanism, with the scale block hidden and the cockpit carried instead.
-Neither port authorizes free flight or shooting within inhabited docks.
+The original entrance and cylindrical chamber remain. A separate 896 m modular
+surface port replaces the temporary pad: two medium pads, six small pads, service
+buildings, storage, defenses and three domes. Runtime assets and layout are stored
+under `games/farwake/assets/port-kit-v1/`; Blender sources remain in Bart's delivery.
+
+One assigned small pad uses its authored 104 × 128 m shaft, 100 m lift travel and
+sliding blast doors. The study page's Pad station preset and reversible Lower pad /
+Raise pad control inspect the same mechanism used by Farwake's cinematic. Only
+that pad moves; other facilities remain scenery. All eight shafts are cut into
+the asteroid. Neither port authorizes free flight or shooting within inhabited docks.

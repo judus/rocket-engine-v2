@@ -1,3 +1,4 @@
+import { portSite } from './PortDefinition.js';
 import type { BodyReading, BodyPose } from '../ship/ShipBody.js';
 import type { ShipQuaternion } from '../ship/ShipAttitude.js';
 import { numberIn } from '../ship/ShipProfiles.js';
@@ -135,7 +136,8 @@ export class StationDocking {
     this.#elapsed += dt;
     const t = this.#elapsed;
     if (this.#phase === 'departure') {
-      if (t < 9.2) return padPose(12 - 160 * smooth(this.liftProgress), 0);
+      if (t < 9.2)
+        return padPose(12 - portSite.travelM * smooth(this.liftProgress), 0);
       const pose = blend(
         padPose(12, 0),
         padPose(350, -900, away),
@@ -152,7 +154,7 @@ export class StationDocking {
         padPose(12, 0),
         (t - 6) / 4,
       );
-    const pose = padPose(12 - 160 * smooth(this.liftProgress), 0);
+    const pose = padPose(12 - portSite.travelM * smooth(this.liftProgress), 0);
     if (t >= 19.2) this.#phase = 'docked';
     return pose;
   }

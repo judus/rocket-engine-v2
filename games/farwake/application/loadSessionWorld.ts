@@ -1,3 +1,4 @@
+import { loadPortKit } from '../visuals/PortKit.js';
 import { WebGLAssets } from '../../../src/webgl/index.js';
 import { loadAsteroidFamily } from '../visuals/AsteroidFamily.js';
 import { originalAsteroidField } from '../visuals/OriginalAsteroidField.js';
@@ -20,7 +21,7 @@ export async function loadSessionWorld(
   const active = AbortSignal.any([signal, loading.signal]);
   const base = new URL('../../../../', import.meta.url);
   try {
-    const [family, entrance] = await Promise.all([
+    const [family, entrance, kit] = await Promise.all([
       loadAsteroidFamily(active),
       assets.acquireModel(
         new URL(
@@ -29,18 +30,18 @@ export async function loadSessionWorld(
         ),
         { signal: active },
       ),
+      loadPortKit(assets, active),
     ]);
     active.throwIfAborted();
     const material = family.materials.find((m) => m.name === 'Rock035');
     if (!material) throw new Error('Missing station rock material Rock035');
-    const station = asteroidStation(entrance.value.instantiate().root);
+    const station = asteroidStation(entrance.value.instantiate().root, kit);
     applyStationRockDetail(
       station.rock,
       material.baseColorTexture!,
       material.normalTexture!,
     );
     station.reference.visible = false;
-    station.lift.reference.visible = false;
     station.root.transform = {
       ...station.root.transform,
       position: {
@@ -64,6 +65,7 @@ export async function loadSessionWorld(
       station,
       dispose() {
         loading.abort();
+        kit.dispose();
         entrance.dispose();
         assets.dispose();
       },
