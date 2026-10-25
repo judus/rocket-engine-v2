@@ -108,5 +108,54 @@ export function materialProbe(
   )[0]!;
   pass &&= moved < facing / 2;
   samples.push(`view moved ${moved} < ${facing / 2}`);
+  // A tiny camera-adjacent point light must not poison an otherwise ambient-lit
+  // distant surface. This catches float32 cosine overshoot / undefined Fresnel
+  // pow(), including pixels that only fail after moving the camera.
+  const extent = 7000 * Math.max(1, width / height);
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      [
+        { x: -extent, y: -extent, z: 3500 },
+        { x: extent, y: -extent, z: 3500 },
+        { x: extent, y: extent, z: 3500 },
+        { x: -extent, y: extent, z: 3500 },
+      ],
+      [{ id: 'distant', indices: [0, 3, 2, 1], material: 0 }],
+    ),
+    [{ color: '#ffffff', metallicFactor: 0, roughnessFactor: 1 }],
+  );
+  camera.yaw = 0;
+  camera.near = 0.05;
+  camera.far = 100000;
+  let dark = 0,
+    checked = 0;
+  for (const x of [0, 10, 300]) {
+    camera.x = x;
+    renderer.render(root, camera, width, height, {
+      lights: [
+        { kind: 'ambient', color: [1, 1, 1], intensity: 0.1 },
+        {
+          kind: 'point',
+          position: { x, y: 0.35, z: -0.4 },
+          color: [1, 0.9, 0.76],
+          intensity: 0.7,
+          minimumDistance: 1.5,
+        },
+      ],
+    });
+    for (let row = 0; row < 12; row++)
+      for (let column = 0; column < 16; column++) {
+        const pixel = renderer.readPixel(
+          Math.floor((width * (column + 1)) / 17),
+          Math.floor((height * (row + 1)) / 13),
+        );
+        if (Math.min(pixel[0]!, pixel[1]!, pixel[2]!) < encode(0.1) - 2) dark++;
+        checked++;
+      }
+  }
+  pass &&= dark === 0;
+  samples.push(
+    `distant camera-light dark pixels ${dark}/${checked} (expected 0)`,
+  );
   return `${pass ? 'PASS' : 'FAIL'} · ${samples.join(' · ')} (actual/expected red, tolerance 2).`;
 }

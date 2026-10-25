@@ -56,10 +56,13 @@ out vec4 pixel;
 const float PI=3.141592653589793;
 vec3 safeUnit(vec3 v){float d=length(v);return d>0.0?v/d:vec3(0.0);}
 vec3 response(vec3 base,vec3 n,vec3 v,vec3 l,float metallic,float roughness){
-  float nl=max(dot(n,l),0.0), nv=max(dot(n,v),0.0);
+  float nl=clamp(dot(n,l),0.0,1.0), nv=clamp(dot(n,v),0.0,1.0);
   if(nl<=0.0 || nv<=0.0) return vec3(0.0);
   vec3 h=safeUnit(v+l);
-  float nh=max(dot(n,h),0.0), vh=max(dot(v,h),0.0);
+  // Float normalization can round dot products above one. In particular,
+  // camera-adjacent point lights make v and h almost identical at long range.
+  // pow(negative,5.0) is undefined in GLSL and can poison even a tiny light.
+  float nh=clamp(dot(n,h),0.0,1.0), vh=clamp(dot(v,h),0.0,1.0);
   float alpha=max(roughness,0.045); alpha*=alpha;
   float a2=alpha*alpha;
   // Stable algebraic form, including near-perfect alignment at minimum roughness.
@@ -120,7 +123,7 @@ void main(){
   ${
     environment
       ? `if(materialResponseEnabled && environmentIntensity>0.0){
-    float nv=max(dot(n,v),0.0), c=cos(environmentRotation), s=sin(environmentRotation);
+    float nv=clamp(dot(n,v),0.0,1.0), c=cos(environmentRotation), s=sin(environmentRotation);
     mat3 turn=mat3(c,0.0,-s,0.0,1.0,0.0,s,0.0,c);
     vec3 reflection=turn*reflect(-v,n), normal=turn*n;
     vec3 f0=mix(vec3(0.04),base,metallic);

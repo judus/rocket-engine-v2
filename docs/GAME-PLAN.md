@@ -246,3 +246,15 @@ bounds, not just its centre. Remaining rocks keep their seeded placement and
 materials. This prevents swallowed rocks and hangar/approach obstructions; it is
 static scene composition, not ship/station collision. Regression checks cover
 interior, boundary-overlap, corridor and real chamber cases. Full gate: 885 tests.
+
+## 25 October: moving dark bands on lit asteroid surfaces
+
+Fixed in Rocket's shared material shader, not the textures. Float32-normalized
+vectors can produce dot products slightly above one; the GGX Fresnel pow() then
+receives a negative base and can yield NaN even for a very weak distant point
+light. Bound BRDF cosines to their valid [0,1] interval, including the environment
+Fresnel path. Restored all normal Farwake camera/lighting settings after diagnostic
+isolation. Extended the neutral material demo's requested GPU pixel check with a
+3.5 km surface and camera-adjacent light across three camera positions: old shader
+fails 32/576 sampled pixels; corrected shader passes 0/576. Farwake browser image
+also confirms the moving bands are gone with lighting and normal maps enabled.

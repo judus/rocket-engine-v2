@@ -342,7 +342,9 @@
         Render CPU measures JavaScript submission time, not GPU execution. Pixel
         readback can stall the GPU; use the diagnostic separately from
         performance comparisons. This small scene verifies correctness; it is
-        not a stress benchmark.
+        not a stress benchmark. The material check also samples a distant
+        surface under a camera-adjacent point light from three camera positions
+        to catch numerical black-pixel artifacts.
       </p>
       <p>
         Context-loss testing releases the drawing context temporarily; restore
