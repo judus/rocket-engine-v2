@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Node3D, matrixPoint } from '../src/3d/index.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { CockpitResponse } from '../games/farwake/presentation/CockpitResponse.js';
 import { starterSetup } from './helpers/shipSetup.js';
 

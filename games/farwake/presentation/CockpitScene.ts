@@ -39,6 +39,7 @@ export function createCockpitScene(
   world: FlightWorld,
   app: WindshieldApp | null,
   gunfire: ShipGunfire | null,
+  aimReady: ((projection: ReturnType<typeof aimProjection>) => void) | null,
 ) {
   const root = new Node3D('flight world'),
     rig = new Node3D('ship cockpit');
@@ -129,11 +130,7 @@ export function createCockpitScene(
   const hud = new WindshieldHud();
   const windshield = new WindshieldSurface(modelRoot, hud, pilotEye);
   hud.stabilizeInnerReticle(rig);
-  if (gunfire && asteroidWorld)
-    gunfire.setWorld(
-      asteroidWorld,
-      aimProjection(hud.stableReticle.matrix!, pilotEye),
-    );
+  aimReady?.(aimProjection(hud.stableReticle.matrix!, pilotEye));
   const steeringCue = mouseSteeringCue();
   hud.stableReticle.add(steeringCue.root);
   if (app) windshield.setDisplayImage(app.image);
@@ -159,8 +156,8 @@ export function createCockpitScene(
       response.update(dt);
       if (gunfire && gunEffects && asteroidWorld) {
         gunEffects.update(gunfire.telemetry);
-        field.children.forEach((node, index) => {
-          node.visible = asteroidWorld.isAlive(`rock-${index + 1}`);
+        world.asteroids.forEach(({ node, id }) => {
+          node.visible = asteroidWorld.isAlive(id);
         });
       }
     },
@@ -222,7 +219,7 @@ export function createCockpitScene(
           ? {
               ...instruments.status,
               target: targeting.targetId
-                ? `Asteroid ${targeting.targetId.slice(5).padStart(2, '0')} · ${(targeting.distanceM / 1000).toFixed(2)} km · ${targeting.tracking ? 'TRACKING' : 'LOCKED'}`
+                ? `${world.label(targeting.targetId)} · ${(targeting.distanceM / 1000).toFixed(2)} km · ${targeting.tracking ? 'TRACKING' : 'LOCKED'}`
                 : 'NO TARGET',
             }
           : instruments.status,

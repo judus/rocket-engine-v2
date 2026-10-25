@@ -7,7 +7,7 @@ import {
   roomCrop,
   compartmentScene,
 } from '../games/farwake/presentation/ShipInteriors.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 void test('Seven installed internals have distinct inspection images, alongside the two core-system views', async () => {

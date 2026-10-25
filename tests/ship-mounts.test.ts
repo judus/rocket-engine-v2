@@ -4,7 +4,7 @@ import {
   ShipMounts,
   validateMountsProfile,
 } from '../games/farwake/ship/ShipMounts.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 const profile = starterSetup.profile.mounts;

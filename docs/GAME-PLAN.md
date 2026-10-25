@@ -333,3 +333,26 @@ production/ammunition/construction boundaries. Before asteroid production is
 implemented, move Workshop clock ownership to one world/session host and choose
 world-time behavior in production/room/station screens. Shared stock and item IDs
 must remain in one Workshop authority rather than separate ship/asteroid ledgers.
+
+## 25 October: session foundation
+
+Implemented session ownership of ship, retained world, combat and world assets.
+One ProductionRuntime advances Workshop after service gates; clock-free command
+ports keep adapters out of scheduling. Stable asteroid records connect collision,
+contacts and rendering independently of mesh order. Cockpit construction borrows
+the world and can rebind its aim projection without another combat-world install.
+
+Time now continues in rooms, docking and station screens. Menu/settings/hidden
+pages pause the session. Physical docking remains cinematic and preserves its
+pose while service/production time advances. No shore power or offline catch-up.
+
+Headless acceptance covers two remote facilities plus onboard work on one clock,
+power interruption, refused/successful stock transfer, view reparenting/rebinding,
+stable identity, duplicate-tick rejection and committed observer errors. The
+disposable session lab visualizes real two-site refining/fabricating plus onboard
+production without cockpit/GPU assets. These are seeded proof facilities, not yet
+a player-built settlement. See `games/farwake/FOUNDATION-PLAN.md`.
+
+Next connected gameplay: Workshop recipe selection, then mining laser → tractor
+collection → refinery → player-selected fabricator → parts/ammunition. Factory
+placement/construction, transport, full saves and HOTAS remain separate slices.

@@ -6,7 +6,7 @@ import { MountsPanel } from './mounts-panel.js';
 import type { HealthReading } from '../../games/farwake/ship/ModuleHealth.js';
 import { Rocket } from '../../src/index.js';
 import { Stage2D } from '../../src/experimental/index.js';
-import { Ship } from '../../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../../examples/ship/StandaloneShip.js';
 import { loadShipSetup } from '../../games/farwake/application/loadShipSetup.js';
 import type { ShipSetup } from '../../games/farwake/ship/ShipProfiles.js';
 import type { ShipTelemetry } from '../../games/farwake/ship/ShipSimulation.js';

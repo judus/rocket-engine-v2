@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { CockpitDashboard } from '../games/farwake/presentation/CockpitDashboard.js';
 import { loadShipSetup } from '../games/farwake/application/loadShipSetup.js';
 const setup = await loadShipSetup(

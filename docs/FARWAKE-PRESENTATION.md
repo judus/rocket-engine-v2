@@ -70,9 +70,9 @@ the vertical travel visible. Timing, approach and ship clearance are provisional
 Departure fades in underground, opens the hatch and raises the lift, then clears
 the pad upward and backward while turning away. Manual flight resumes stationary
 900 m in front and 350 m above the pad. Flight scene, Ship, resources, damage,
-cargo and production instances are retained. Simulation is paused during the
-cinematic and station visit, matching paused menus/rooms. Station time rules are
-future work. A single cinematic clock drives both ship pose and lift progress.
+cargo and production instances are retained. Session time continues during cinematics, room and station visits; power, heat
+and onboard production remain active. Cinematic/berthed poses are held. Explicit
+menus/settings and hidden pages pause the session, without offline catch-up. A single cinematic clock drives both ship pose and lift progress.
 
 Hub conversations, trade and production buttons remain unavailable. The station
 illustration and name are placeholders. Flight collision, manual pad capture,

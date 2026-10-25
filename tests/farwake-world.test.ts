@@ -1,3 +1,4 @@
+import { asteroidBodies } from './helpers/asteroidBodies.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Node3D, Mesh3D, MeshGeometry } from '../src/3d/index.js';
@@ -28,8 +29,13 @@ void test('world destruction updates contacts independently of cockpit creation,
     arrivalRadiusM: 10,
   };
   const notifications: (readonly NavigationContact[])[] = [];
-  const world = new FlightWorld(field, null, [station], (contacts) =>
-    notifications.push(contacts),
+  const world = new FlightWorld(
+    field,
+    null,
+    asteroidBodies(field),
+    [station],
+    ['rock-1', 'rock-2'],
+    (contacts) => notifications.push(contacts),
   );
   assert.deepEqual(
     world.contacts.map((c) => c.id),

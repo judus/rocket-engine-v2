@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Simulation } from 'production-workshop';
 import type { InventoryOptions } from 'production-workshop';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { ShipInternals } from '../games/farwake/ship/ShipInternals.js';
 import {
   validateInternalsProfile,
@@ -304,7 +304,7 @@ void test('Ordinary command refusals are atomic and visible; inspection/disposal
     i.inventory?.quantities,
   );
   ship.dispose();
-  ship.production.advance(10);
+  ship.productionRuntime.advance(10);
   close(
     ship.production.facilitySnapshot(facilityId).jobs[0]!.progress,
     progress,

@@ -186,6 +186,12 @@ export class ShipSimulation implements Behavior {
       worldForceN,
     });
   }
+  publishProduction(): void {
+    this.#telemetry = Object.freeze({
+      ...this.#telemetry,
+      internals: this.internals.telemetry,
+    });
+  }
   get telemetry(): Readonly<ShipTelemetry> {
     return this.#telemetry;
   }

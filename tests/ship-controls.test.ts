@@ -94,10 +94,11 @@ void test('Storage denial remains visible to the caller and defaults are indepen
   assert.doesNotThrow(() => validateControls(b));
 });
 
-void test('Retained flight pauses the entire ship in Settings and resumes the same entity', async () => {
+void test('A retained testbed stage pauses its entities in Settings and resumes the same entity', async () => {
   const { Stage2D, SceneNavigator } =
     await import('../src/experimental/index.js');
-  const { Ship } = await import('../games/farwake/ship/Ship.js');
+  const { StandaloneShip: Ship } =
+    await import('../examples/ship/StandaloneShip.js');
   const { starterSetup } = await import('./helpers/shipSetup.js');
   const flight = new Stage2D({ fixed: true });
   const ship = flight.entity(

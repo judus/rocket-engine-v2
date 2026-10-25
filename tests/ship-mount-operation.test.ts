@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { validateMountsProfile } from '../games/farwake/ship/ShipMounts.js';
 import { starterSetup } from './helpers/shipSetup.js';
 const equipment = starterSetup.profile.mounts.equipment.map((e) => ({

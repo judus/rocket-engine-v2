@@ -253,7 +253,8 @@ void test('Mesh fade reverses continuously and keeps glyph holes registered to t
   glass.update(1);
   hud.setOpacity(0.5);
   // Populate geometry using an existing committed reading.
-  const { Ship } = await import('../games/farwake/ship/Ship.js');
+  const { StandaloneShip: Ship } =
+    await import('../examples/ship/StandaloneShip.js');
   const { starterSetup } = await import('./helpers/shipSetup.js');
   const { cockpitReadings } =
     await import('../games/farwake/presentation/CockpitReadings.js');

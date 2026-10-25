@@ -4,7 +4,7 @@ import type {
   InternalInstallation,
   InternalDefinition,
 } from './InternalProfiles.js';
-import { Simulation } from 'production-workshop';
+import type { ProductionPort } from '../production/ProductionPort.js';
 import type { FacilitySnapshot, InventorySummary } from 'production-workshop';
 import type { Behavior } from '../../../src/index.js';
 import { PoweredModule } from './PoweredModule.js';
@@ -52,7 +52,7 @@ export class ShipInternals implements Behavior {
   constructor(
     profile: InternalsProfile,
     private readonly power: ShipPowerPlant,
-    readonly production: Simulation,
+    readonly production: ProductionPort,
   ) {
     this.profile = validateInternalsProfile(profile);
     this.requires = [power];
@@ -639,12 +639,12 @@ export class ShipInternals implements Behavior {
           productivityMultiplier: o.health.outputFraction,
         });
     }
-    // Conservative at Workshop's fractional-tick boundary: no recovered tick can
-    // run if any contributing ship interval lacked service. No second clock.
-    if (this.production.advance(dt) > 0) {
-      this.#blocked.clear();
-      this.#unstaffed.clear();
-    }
+  }
+  /** The session calls this only after Workshop crosses a tick boundary. Until
+   * then every contributing interval must retain its failed service gates. */
+  productionCommitted(): void {
+    this.#blocked.clear();
+    this.#unstaffed.clear();
   }
   get temperatureK(): number {
     return Math.max(

@@ -1,3 +1,4 @@
+import { asteroidBodies } from './helpers/asteroidBodies.js';
 import { cockpitModel } from './helpers/cockpitModel.js';
 import { ShipTargeting } from '../games/farwake/combat/ShipTargeting.js';
 import {
@@ -23,7 +24,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Stage2D } from '../src/experimental/index.js';
 import { Mesh3D, MeshGeometry, Node3D } from '../src/3d/index.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { loadShipSetup } from '../games/farwake/application/loadShipSetup.js';
 import {
   ShipGunfire,
@@ -84,7 +85,7 @@ function triangle(z: number, x = 0) {
 void test('swept asteroid hit uses the closest actual triangle, not a broad-phase box, in either direction', () => {
   const field = new Node3D();
   field.add(triangle(10)).add(triangle(5));
-  const query = asteroidCombatWorld(field, () => {}).trace,
+  const query = asteroidCombatWorld(asteroidBodies(field), () => {}).trace,
     from = { x: -0.5, y: -0.5, z: 0 },
     to = { ...from, z: 1000 };
   assert.equal(query(from, to)?.targetId, 'rock-2');
@@ -238,7 +239,7 @@ void test('a bolt crossing a thin target hits exactly once and does not continue
   );
   field.add(target);
   f.guns.setWorld(
-    asteroidCombatWorld(field, () => {}),
+    asteroidCombatWorld(asteroidBodies(field), () => {}),
     projection,
   );
   f.step(30);
@@ -307,7 +308,9 @@ void test('asteroid integrity accumulates hits, destroys once and exposes the ne
   const field = new Node3D();
   field.add(triangle(5)).add(triangle(10));
   const removed: string[] = [];
-  const world = asteroidCombatWorld(field, (id) => removed.push(id));
+  const world = asteroidCombatWorld(asteroidBodies(field), (id) =>
+    removed.push(id),
+  );
   const from = { x: -0.5, y: -0.5, z: 0 },
     to = { ...from, z: 20 };
   assert.equal(world.damage('rock-1', 24999999), null);
@@ -342,7 +345,9 @@ void test('funded bolts destroy a target once; breakup ages only on fixed steps 
   );
   field.add(target);
   const removed: string[] = [];
-  const world = asteroidCombatWorld(field, (id) => removed.push(id));
+  const world = asteroidCombatWorld(asteroidBodies(field), (id) =>
+    removed.push(id),
+  );
   f.guns.setWorld(world, projection);
   f.step(30);
   f.ship.mounts.requestFiring(true);
@@ -543,7 +548,7 @@ void test('funded auto-aim bolts hit an off-axis asteroid inside the acquisition
     [{ color: '#ffffff' }],
   );
   field.add(node);
-  const world = asteroidCombatWorld(field, () => {});
+  const world = asteroidCombatWorld(asteroidBodies(field), () => {});
   f.guns.setWorld(world, projection);
   f.step(30);
   assert.equal(f.guns.telemetry.targeting!.tracking, true);

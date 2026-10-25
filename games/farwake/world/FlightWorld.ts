@@ -2,7 +2,7 @@ import { matrixPoint } from '../../../src/3d/index.js';
 import type { Node3D } from '../../../src/3d/index.js';
 import type { NavigationContact } from '../ship/ShipNavigation.js';
 import { asteroidCombatWorld } from './AsteroidHits.js';
-import { clearStationField } from './StationClearance.js';
+import type { AsteroidBody } from './AsteroidHits.js';
 
 /** Retained world composition. Cockpit views borrow its geometry and read combat state.
  * Collision geometry is baked once; repainting never creates or resets gameplay. */
@@ -12,21 +12,34 @@ export class FlightWorld {
   constructor(
     readonly field: Node3D,
     readonly station: Node3D | null,
+    readonly asteroids: readonly AsteroidBody[],
     stationContacts: readonly NavigationContact[],
+    navigationIds: readonly string[],
     contactsChanged: (contacts: readonly NavigationContact[]) => void,
   ) {
-    if (station) clearStationField(field, station);
+    const byId = new Map(asteroids.map((a) => [a.id, a]));
+    if (byId.size !== asteroids.length)
+      throw new Error('Duplicate asteroid identity');
+    if (
+      asteroids.length !== field.children.length ||
+      asteroids.some((a) => a.node.parent !== field)
+    )
+      throw new Error('Asteroid records must cover the field');
     this.#contacts = Object.freeze([
       ...stationContacts,
-      ...field.children.slice(0, 12).map((node, index) => ({
-        id: `rock-${index + 1}`,
-        label: `Asteroid ${String(index + 1).padStart(2, '0')}`,
-        positionM: matrixPoint(node.worldMatrix(), { x: 0, y: 0, z: 0 }),
-        arrivalRadiusM: 100,
-      })),
+      ...navigationIds.map((id) => {
+        const body = byId.get(id);
+        if (!body) throw new Error(`Unknown navigation asteroid ${id}`);
+        return {
+          id,
+          label: body.label,
+          positionM: matrixPoint(body.node.worldMatrix(), { x: 0, y: 0, z: 0 }),
+          arrivalRadiusM: 100,
+        };
+      }),
     ]);
     const permanent = new Set(stationContacts.map((c) => c.id));
-    this.combat = asteroidCombatWorld(field, () => {
+    this.combat = asteroidCombatWorld(asteroids, () => {
       this.#contacts = Object.freeze(
         this.#contacts.filter(
           (contact) =>
@@ -36,6 +49,11 @@ export class FlightWorld {
       contactsChanged(this.#contacts);
     });
     contactsChanged(this.#contacts);
+  }
+  label(id: string): string {
+    const body = this.asteroids.find((a) => a.id === id);
+    if (!body) throw new Error(`Unknown asteroid ${id}`);
+    return body.label;
   }
   get contacts(): readonly NavigationContact[] {
     return this.#contacts;

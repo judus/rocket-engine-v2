@@ -1,4 +1,4 @@
-import { Simulation } from 'production-workshop';
+import type { ProductionPort } from '../production/ProductionPort.js';
 import { ShipInternals } from './ShipInternals.js';
 import { ShipMounts } from './ShipMounts.js';
 import { CargoLink } from './CargoLink.js';
@@ -30,7 +30,7 @@ export class Ship extends Node2D {
   readonly definitionId: string;
   readonly mounts: ShipMounts;
   readonly internals: ShipInternals;
-  readonly production: Simulation;
+  readonly production: ProductionPort;
   readonly cargoLink: CargoLink;
   readonly cargo: ShipCargo;
   readonly body: ShipBody;
@@ -47,6 +47,7 @@ export class Ship extends Node2D {
   constructor(
     profile: Readonly<ShipProfile>,
     initialState: Readonly<ShipInitialState>,
+    production: ProductionPort,
     contacts: readonly NavigationContact[] = [],
   ) {
     super();
@@ -100,7 +101,7 @@ export class Ship extends Node2D {
       validateThermalInstallation(profile.cooling, e.thermal);
     for (const d of profile.internals.definitions)
       validateThermalInstallation(profile.cooling, d.thermal);
-    this.production = new Simulation(profile.production);
+    this.production = production;
     this.cargoLink = new CargoLink(initial.cargoPocketId);
     try {
       this.body = this.attach(new ShipBody(profile.body, initial.velocityMps));
@@ -198,6 +199,11 @@ export class Ship extends Node2D {
       this.dispose();
       throw error;
     }
+  }
+  /** Publish committed economic readings without executing another ship step. */
+  publishProduction(): void {
+    this.simulation.publishProduction();
+    this.computer.fixedUpdate();
   }
   get telemetry() {
     return this.simulation.telemetry;

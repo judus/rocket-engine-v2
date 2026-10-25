@@ -7,3 +7,8 @@ export const starterSetup = await loadShipSetup(
   pathToFileURL(resolve('games/farwake/ships/science-ship.json')),
   async (url) => new Response(await readFile(url, 'utf8')),
 );
+
+export const gunshipSetup = await loadShipSetup(
+  pathToFileURL(resolve('games/farwake/ships/gunship.json')),
+  async (url) => new Response(await readFile(url, 'utf8')),
+);

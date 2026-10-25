@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DockingFlow } from '../games/farwake/application/DockingFlow.js';
 import { StationDocking } from '../games/farwake/stations/StationDocking.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 void test('docking coordinator transfers control once, retains ship state and has no hidden update loop', () => {

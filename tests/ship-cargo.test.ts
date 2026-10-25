@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CargoLink } from '../games/farwake/ship/CargoLink.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { ShipCargo } from '../games/farwake/ship/ShipCargo.js';
 import { validateCargoProfile } from '../games/farwake/ship/ShipProfiles.js';
 import { starterSetup } from './helpers/shipSetup.js';

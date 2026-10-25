@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { starterSetup } from './helpers/shipSetup.js';
 import type { ShipProfile } from '../games/farwake/ship/ShipProfiles.js';
 import { Stage2D } from '../src/experimental/index.js';

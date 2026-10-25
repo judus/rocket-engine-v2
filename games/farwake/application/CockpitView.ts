@@ -1,11 +1,5 @@
-import { FlightWorld } from '../world/FlightWorld.js';
-import { originalAsteroidField } from '../visuals/OriginalAsteroidField.js';
-import {
-  asteroidStation,
-  applyStationRockDetail,
-} from '../visuals/AsteroidStation.js';
-import { stationLocation } from '../stations/StationDocking.js';
-import type { ShipGunfire } from '../combat/ShipGunfire.js';
+import type { FarwakeSession } from './FarwakeSession.js';
+import type { loadSessionWorld } from './loadSessionWorld.js';
 import { CrewCallVideo } from '../presentation/CrewCallVideo.js';
 import {
   WebGLSurface,
@@ -22,7 +16,6 @@ import type {
   Stage2D,
   SceneNavigator,
 } from '../../../src/experimental/index.js';
-import { loadAsteroidFamily } from '../visuals/AsteroidFamily.js';
 import { createCockpitScene } from '../presentation/CockpitScene.js';
 import {
   surfaceVariants,
@@ -34,15 +27,14 @@ import type {
   VideoSettings,
   SurfaceDetail,
 } from '../settings/VideoSettings.js';
-import type { Ship } from '../ship/Ship.js';
 
 /** Game presentation: reads the ship, owns GPU/asset lifetime, never advances physics. */
 export async function createCockpitView(
   runtime: Rocket,
   navigator: SceneNavigator,
   scene: Stage2D,
-  ship: Ship,
-  gunfire: ShipGunfire,
+  session: FarwakeSession,
+  worldAssets: Awaited<ReturnType<typeof loadSessionWorld>>,
   host: HTMLElement,
   signal: AbortSignal,
   video: () => VideoSettings,
@@ -53,6 +45,8 @@ export async function createCockpitView(
   },
 ) {
   signal.throwIfAborted();
+  const { ship, gunfire, world } = session;
+  const { station } = worldAssets;
   const loading = new AbortController();
   const assetSignal = AbortSignal.any([signal, loading.signal]);
   const surface = new WebGLSurface({
@@ -114,7 +108,7 @@ export async function createCockpitView(
       if (result.status === 'rejected') throw result.reason;
       return result.value;
     });
-    const [model, sky, family, entrance] = await Promise.all([
+    const [model, sky] = await Promise.all([
       assets.acquireModel(
         new URL(
           'games/farwake/assets/cockpit-medium-dark-test/cockpit.glb',
@@ -129,53 +123,16 @@ export async function createCockpitView(
         ).href,
         { signal: assetSignal },
       ),
-      loadAsteroidFamily(assetSignal),
-      assets.acquireModel(
-        new URL(
-          'games/farwake/assets/asteroid-station-v1/docking-entrance.glb',
-          base,
-        ),
-        { signal: assetSignal },
-      ),
     ]);
     assetSignal.throwIfAborted();
     const app = new WindshieldApp(portraits, callVideo, docking);
-    const stationMaterial = family.materials.find((m) => m.name === 'Rock035');
-    if (!stationMaterial)
-      throw new Error('Missing station rock material Rock035');
-    const station = asteroidStation(entrance.value.instantiate().root);
-    applyStationRockDetail(
-      station.rock,
-      stationMaterial.baseColorTexture!,
-      stationMaterial.normalTexture!,
-    );
-    station.reference.visible = false;
-    station.lift.reference.visible = false;
-    station.root.transform = {
-      ...station.root.transform,
-      position: {
-        x: stationLocation.positionM.x - station.lift.port.x,
-        y: stationLocation.positionM.y - station.lift.port.y,
-        z: stationLocation.positionM.z - station.lift.port.z,
-      },
-    };
-    station.root.traverse((node) => {
-      node.castsShadow = false;
-      node.receivesShadow = false;
-    });
-    const world = new FlightWorld(
-      originalAsteroidField(2126, 72, family.variants, true),
-      station.root,
-      [stationLocation],
-      (contacts) => ship.navigation.setContacts(contacts),
-    );
-    ship.navigation.selectDestination(world.contacts[0]!.id);
     const cockpit = createCockpitScene(
       ship,
       model.value.instantiate().root,
       world,
       app,
       gunfire,
+      (projection) => session.setAimProjection(projection),
     );
     document.addEventListener(
       'visibilitychange',
@@ -293,7 +250,6 @@ export async function createCockpitView(
         surface.dispose();
         imageLeases.forEach((lease) => lease.dispose());
         model.dispose();
-        entrance.dispose();
         sky.dispose();
         assets.dispose();
       },

@@ -1,4 +1,4 @@
-import { FlightWorld } from '../../games/farwake/world/FlightWorld.js';
+import { createFlightWorld } from '../../games/farwake/application/createFlightWorld.js';
 import { originalAsteroidField } from '../../games/farwake/visuals/OriginalAsteroidField.js';
 import { Rocket } from '../../src/index.js';
 import { Stage2D } from '../../src/experimental/index.js';
@@ -15,7 +15,7 @@ import {
   surfaceVariantSwitcher,
 } from '../../games/farwake/presentation/SurfaceVariants.js';
 import type { SurfaceVariant } from '../../games/farwake/presentation/SurfaceVariants.js';
-import { Ship } from '../../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../../examples/ship/StandaloneShip.js';
 import { loadShipSetup } from '../../games/farwake/application/loadShipSetup.js';
 
 function node<T extends HTMLElement>(id: string): T {
@@ -83,8 +83,9 @@ async function start(): Promise<void> {
   ship.dampers.requestEnabled(true);
   ship.cooling.requestEnabled(true);
   ship.cargo.requestEnabled(true);
-  const world = new FlightWorld(
+  const world = createFlightWorld(
     originalAsteroidField(2126, 72, family.variants, true),
+    2126,
     null,
     [],
     (contacts) => ship.navigation.setContacts(contacts),
@@ -94,6 +95,7 @@ async function start(): Promise<void> {
     ship,
     model.value.instantiate().root,
     world,
+    null,
     null,
     null,
   );

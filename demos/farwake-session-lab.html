@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Farwake · Session production lab</title>
+    <link rel="stylesheet" href="../examples/style.css" />
+    <style>
+      main {
+        max-width: 1050px;
+        margin: 3rem auto;
+        padding: 1rem;
+      }
+      .lab-controls {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: 1.5rem 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 1rem;
+        border-bottom: 1px solid #30404d;
+      }
+      output {
+        color: #80d4c2;
+      }
+      #lab-error {
+        color: #ffb57a;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "production-workshop": "../dist/vendor/production-workshop-2.4.0/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <p><a href="../games/farwake/">Farwake</a> · Session inspection</p>
+      <h1>One clock. Three production locations.</h1>
+      <p>
+        Real Workshop jobs, finite seeded materials and the actual ship systems.
+        No cockpit or GPU is needed. The remote chains use shared local storage
+        in this lab; mining, construction and transport are not simulated here.
+      </p>
+      <div class="lab-controls">
+        <button id="pause" disabled>Pause session</button>
+        <button id="site-power" disabled>Cut Site A power</button>
+        <label for="route">Current screen</label>
+        <select id="route">
+          <option value="aboard:refinery">Ship refinery</option>
+          <option value="station">Station</option>
+          <option value="flight">Flight</option>
+        </select>
+      </div>
+      <p>
+        Workshop tick <output id="tick">0</output> · elapsed
+        <output id="elapsed">0.0 s</output> ·
+        <output id="state">Loading…</output>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Ore</th>
+            <th>Metal</th>
+            <th>Parts</th>
+            <th>Jobs</th>
+          </tr>
+        </thead>
+        <tbody id="sites"></tbody>
+      </table>
+      <p>
+        Switch screens: economic time continues. Pause: every location stops.
+        Cut Site A power: its batches wait while the other locations continue.
+        Reload resets this disposable test session.
+      </p>
+      <p id="lab-error" role="alert"></p>
+    </main>
+    <script
+      type="module"
+      src="../dist/examples/space/farwake-session-lab.js"
+    ></script>
+  </body>
+</html>

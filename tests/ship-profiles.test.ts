@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadShipSetup } from '../games/farwake/application/loadShipSetup.js';
 import type { ProfileFetch } from '../games/farwake/application/loadShipSetup.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import {
   validateBodyProfile,
   validateEngineProfile,

@@ -5,7 +5,7 @@ import {
   stationLocation,
 } from '../games/farwake/stations/StationDocking.js';
 import { ShipBody } from '../games/farwake/ship/ShipBody.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { starterSetup } from './helpers/shipSetup.js';
 const body = () => new ShipBody(starterSetup.profile.body);
 const identity = { x: 0, y: 0, z: 0, w: 1 };

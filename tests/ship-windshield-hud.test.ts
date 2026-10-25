@@ -7,7 +7,7 @@ import {
 } from '../games/farwake/presentation/WindshieldHud.js';
 import { cockpitReadings } from '../games/farwake/presentation/CockpitReadings.js';
 import { surfaceVariantSwitcher } from '../games/farwake/presentation/SurfaceVariants.js';
-import { Ship } from '../games/farwake/ship/Ship.js';
+import { StandaloneShip as Ship } from '../examples/ship/StandaloneShip.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 void test('HUD raster emits only glyph coverage with empty background and rejects broken rasters', () => {

@@ -27,11 +27,22 @@ const cross = (a: Readonly<Vec3>, b: Readonly<Vec3>) => ({
 /** Static scene-owned collision cache. Bake once, outside the render loop.
  * Broad-phase bounds select candidates; actual triangles decide the first hit.
  * No ship/cockpit collision or moving-target prediction is implied. */
+export interface AsteroidBody {
+  readonly id: string;
+  readonly label: string;
+  readonly node: Node3D;
+}
 export function asteroidCombatWorld(
-  field: Node3D,
+  bodies: readonly AsteroidBody[],
   onDestroyed: (targetId: string) => void,
 ) {
-  const targets = field.children.map((node, index) => {
+  const ids = new Set<string>();
+  for (const body of bodies) {
+    if (!body.id || ids.has(body.id))
+      throw new Error('Duplicate or empty asteroid identity');
+    ids.add(body.id);
+  }
+  const targets = bodies.map(({ node, id }) => {
     if (!node.mesh) throw new Error('Asteroid collision requires a mesh');
     const world = node.worldMatrix();
     const points = node.mesh.geometry.vertices.map((p) =>
@@ -62,7 +73,7 @@ export function asteroidCombatWorld(
       z: (min.z + max.z) / 2,
     });
     return {
-      id: `rock-${index + 1}`,
+      id,
       min,
       max,
       triangles,

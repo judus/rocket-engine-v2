@@ -1,3 +1,4 @@
+import { asteroidBodies } from './helpers/asteroidBodies.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Mesh3D, MeshGeometry, Node3D } from '../src/3d/index.js';
@@ -63,7 +64,7 @@ void test('station placement excludes interior and edge-overlapping rocks and th
     assert.equal(removed.parent, null);
   assert.equal(clearStationField(field, station), 0);
   assert.deepEqual(
-    asteroidCombatWorld(field, () => {})
+    asteroidCombatWorld(asteroidBodies(field), () => {})
       .targets()
       .map((t) => t.id),
     ['rock-1'],

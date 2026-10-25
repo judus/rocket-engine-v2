@@ -1,14 +1,14 @@
+import { FarwakeSession, sessionMode } from './application/FarwakeSession.js';
+import { loadSessionWorld } from './application/loadSessionWorld.js';
 import { DockingFlow } from './application/DockingFlow.js';
 import { StationDocking, stationLocation } from './stations/StationDocking.js';
 import { Assets } from '../../src/index.js';
 import { GunfireAudio } from './presentation/GunfireAudio.js';
-import { ShipGunfire } from './combat/ShipGunfire.js';
 import { FlightInput } from './input/FlightInput.js';
 import { Rocket, Input, createVirtualCornerPreset } from '../../src/index.js';
 import type { ActionContext } from '../../src/index.js';
 import { Stage2D, SceneNavigator } from '../../src/experimental/index.js';
 import { createShipInteriors } from './presentation/ShipInteriors.js';
-import { Ship } from './ship/Ship.js';
 import { enterMobileScreen } from './presentation/MobileScreen.js';
 import { loadShipSetup } from './application/loadShipSetup.js';
 import { createCockpitView } from './application/CockpitView.js';
@@ -94,20 +94,9 @@ async function start(): Promise<void> {
   let dockingFlow: DockingFlow;
   const stage = new Stage2D({
     fixed: true,
-    fixedUpdate(): undefined {
-      const canvas = view!.surface.canvas;
-      flightInput.step(
-        actions,
-        preferences,
-        mouseReleased,
-        binding.capture?.active === true,
-        canvas.clientWidth,
-        canvas.clientHeight,
-      );
-      return undefined;
-    },
     update(dt): undefined {
       view?.update(dt);
+      gunAudio.update(gunfire.telemetry);
       feedback.textContent = mouseReleased
         ? 'Mouse free · keyboard flight active · C / right mouse resumes steering · I toggles displays'
         : (
@@ -125,16 +114,21 @@ async function start(): Promise<void> {
     },
   });
   let interiors: ReturnType<typeof createShipInteriors> | undefined;
-  const ship = stage.entity(() => new Ship(setup.profile, setup.initialState), {
-    id: 'player-ship',
-    tags: ['ship', 'player'],
+  const session = new FarwakeSession(
+    setup.profile,
+    setup.initialState,
+    setup.profile.production,
+  );
+  const { ship, gunfire } = session;
+  lifetime.signal.addEventListener('abort', () => session.dispose(), {
+    once: true,
   });
+  const worldAssets = await loadSessionWorld(session, lifetime.signal);
   flightInput = new FlightInput(
     ship.control,
     ship.mounts,
     (yaw, pitch, active) => view?.setMouseSteering(yaw, pitch, active),
   );
-  const gunfire = ship.attach(new ShipGunfire(ship));
   const gunAudio = await GunfireAudio.load(engine.use(Assets), lifetime.signal);
   element<HTMLInputElement>('#effects-volume').addEventListener(
     'input',
@@ -152,12 +146,6 @@ async function start(): Promise<void> {
     },
     { once: true },
   );
-  ship.attach({
-    update() {
-      gunAudio.update(gunfire.telemetry);
-      return undefined;
-    },
-  });
   for (const installation of setup.profile.mounts.loadout)
     if (
       setup.profile.mounts.equipment.find(
@@ -171,6 +159,12 @@ async function start(): Promise<void> {
   const input = engine.use(Input);
   let usingSystems = false;
   let mouseReleased = false;
+  const updateStationStatus = () => {
+    const t = ship.telemetry;
+    const text = `Ship secured · hull ${Math.round((t.hull.remainingJ / t.hull.capacityJ) * 100)}% · reserves ${Math.round((t.power.energyJ / setup.profile.power.capacityJ) * 100)}%`;
+    const label = element('#station-ship-status');
+    if (label.textContent !== text) label.textContent = text;
+  };
   const navigator = engine
     .scene(
       new SceneNavigator({
@@ -182,10 +176,7 @@ async function start(): Promise<void> {
           const inStation = navigator.current === 'station';
           element('#station-scene').hidden = !inStation;
           element('#docking-transition').hidden = !inDocking;
-          if (inStation) {
-            element('#station-ship-status').textContent =
-              `Ship secured · hull ${Math.round((ship.telemetry.hull.remainingJ / ship.telemetry.hull.capacityJ) * 100)}% · reserves ${Math.round((ship.telemetry.power.energyJ / setup.profile.power.capacityJ) * 100)}%`;
-          }
+          if (inStation) updateStationStatus();
           gunAudio.setActive(
             inFlight && document.visibilityState !== 'hidden',
             gunfire.telemetry,
@@ -223,15 +214,20 @@ async function start(): Promise<void> {
     .add('flight', { create: () => stage, retain: true })
     .add('menu', { create: () => new Stage2D(), retain: true })
     .add('settings', { create: () => new Stage2D(), retain: true })
-    .add('station', { create: () => new Stage2D(), retain: true })
+    .add('station', {
+      create: () =>
+        new Stage2D({
+          update(): undefined {
+            updateStationStatus();
+            return undefined;
+          },
+        }),
+      retain: true,
+    })
     .add('docking', {
       create: () =>
         new Stage2D({
           fixed: true,
-          fixedUpdate(dt): undefined {
-            dockingFlow.step(dt);
-            return undefined;
-          },
           update(dt): undefined {
             view!.update(dt);
             return undefined;
@@ -243,8 +239,8 @@ async function start(): Promise<void> {
     engine,
     navigator,
     stage,
-    ship,
-    gunfire,
+    session,
+    worldAssets,
     element('#viewport'),
     lifetime.signal,
     () => videoPreferences,
@@ -501,7 +497,6 @@ async function start(): Promise<void> {
     mouseReleased = !mouseReleased;
     configure();
     ship.control.clear();
-    view!.setLandingState(0, true);
     ship.mounts.requestFiring(false);
     actions.activate();
   };
@@ -658,6 +653,32 @@ async function start(): Promise<void> {
       navigate('menu');
     },
     { signal: lifetime.signal },
+  );
+  engine.scene(
+    new Stage2D({
+      fixed: true,
+      fixedUpdate(dt, frame): undefined {
+        const mode =
+          document.visibilityState === 'hidden'
+            ? 'paused'
+            : sessionMode(navigator.current);
+        if (mode === 'piloted') {
+          const canvas = view!.surface.canvas;
+          flightInput.step(
+            actions,
+            preferences,
+            mouseReleased,
+            binding.capture?.active === true,
+            canvas.clientWidth,
+            canvas.clientHeight,
+          );
+        }
+        session.step(dt, frame, mode);
+        if (mode === 'cinematic') dockingFlow.step(dt);
+        return undefined;
+      },
+    }),
+    { keepAlive: true },
   );
   await navigator.run('flight');
   await navigator.run('menu');

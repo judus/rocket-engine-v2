@@ -10,8 +10,9 @@ The diagnostic ship page is `/demos/tools/flight-foundry/ship.html`.
 
 ## Runtime and ownership
 
-`main.ts` assembles one Rocket runtime, retained scene navigation and a fixed-step
-ship scene. `ship/Ship.ts` attaches intrinsic typed capabilities; `ship/ShipSimulation.ts` coordinates
+`main.ts` wires one Rocket runtime and retained presentation scenes.
+`application/FarwakeSession.ts` owns the ship, world, combat and production lifetime;
+one persistent fixed-step host advances it independently of the displayed screen. `ship/Ship.ts` attaches intrinsic typed capabilities; `ship/ShipSimulation.ts` coordinates
 one committed simulation step. `ship/ShipBody.ts` owns 3D pose and motion. Cockpit sway
 is presentation only, independent of the pilot camera and physical ship state.
 
@@ -26,6 +27,10 @@ is presentation only, independent of the pilot camera and physical ship state.
 - `ShipInternals`: replaceable onboard installations using Production Workshop,
   local inventories and worker/specialist assignments.
 - `ShipNavigation`, `ShipComputer`: navigation contacts and committed system state.
+
+Workshop clock authority belongs to `production/ProductionRuntime.ts`; ship/site
+adapters borrow the clock-free command port. See the
+[session production lab](../../demos/farwake-session-lab.html).
 
 Profiles and initial state are JSON under `profiles/`, `ships/` and `characters/`.
 They are the authority for current values. Cleanup does not retune them.
