@@ -1,3 +1,5 @@
+import { dockingBay, dockingTrial } from './DockingBay.js';
+import { stationOpening } from './StationOpening.js';
 import {
   Mesh3D,
   MeshGeometry,
@@ -6,13 +8,12 @@ import {
 } from '../../../src/3d/index.js';
 import type { Vec3 } from '../../../src/3d/index.js';
 
-/** Exterior-only content trial. Metres throughout; the dark entrance is a facade,
- * not a tunnel, hollow interior, landing surface or collision representation. */
+/** Exterior and bounded interior scenery, not a playable landing surface. */
 export const stationTrial = Object.freeze({
   diameterM: 24000,
-  entranceWidthM: 360,
-  entranceHeightM: 120,
-  standOffM: 2500,
+  entranceWidthM: dockingTrial.entranceWidthM,
+  entranceHeightM: dockingTrial.entranceHeightM,
+  standOffM: 300,
 });
 function random(seed: number) {
   let state = seed >>> 0;
@@ -89,28 +90,7 @@ function rockTextures() {
     normal: new TextureImage(size, size, bumps, { colorSpace: 'linear' }),
   };
 }
-const boxGeometry = new MeshGeometry(
-  [
-    { x: -1, y: -1, z: -1 },
-    { x: 1, y: -1, z: -1 },
-    { x: 1, y: 1, z: -1 },
-    { x: -1, y: 1, z: -1 },
-    { x: -1, y: -1, z: 1 },
-    { x: 1, y: -1, z: 1 },
-    { x: 1, y: 1, z: 1 },
-    { x: -1, y: 1, z: 1 },
-  ],
-  [
-    [0, 3, 2, 1],
-    [4, 5, 6, 7],
-    [0, 4, 7, 3],
-    [1, 2, 6, 5],
-    [0, 1, 5, 4],
-    [3, 7, 6, 2],
-  ].map((indices, i) => ({ id: String(i), indices, material: 0 })),
-);
-
-export function asteroidStation(seed = 2126) {
+export function asteroidStation(facade: Node3D, seed = 2126) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff)
     throw new RangeError('Station seed must be an unsigned 32-bit integer');
   const rng = random(seed);
@@ -141,7 +121,7 @@ export function asteroidStation(seed = 2126) {
     return r;
   };
   const portZ = -10000 * radius({ x: 0, y: 0, z: -1 });
-  const vertices: Vec3[] = [
+  let vertices: Vec3[] = [
     { x: 1, y: 0, z: 0 },
     { x: -1, y: 0, z: 0 },
     { x: 0, y: 1, z: 0 },
@@ -184,7 +164,7 @@ export function asteroidStation(seed = 2126) {
       ];
     });
   }
-  const points = vertices.map((p) => {
+  let points = vertices.map((p) => {
     const r = radius(p),
       distance = Math.hypot(p.x, p.y);
     const flatten =
@@ -196,6 +176,10 @@ export function asteroidStation(seed = 2126) {
       z: p.z * r * 10000 * (1 - blend) + portZ * blend,
     };
   });
+  const opening = stationOpening(points, vertices, faces);
+  points = opening.points;
+  vertices = opening.directions.map(unit);
+  faces = opening.faces;
   const normals = points.map(() => ({ x: 0, y: 0, z: 0 }));
   for (const [a, b, c] of faces) {
     const p = points[a!]!,
@@ -289,73 +273,25 @@ export function asteroidStation(seed = 2126) {
     ],
   );
   root.add(rock);
-  const steel = new Mesh3D(boxGeometry, [
-    { color: '#51575a', metallicFactor: 0.65, roughnessFactor: 0.6 },
-  ]);
-  const dark = new Mesh3D(boxGeometry, [{ color: '#010203', unlit: true }]);
-  const warm = new Mesh3D(boxGeometry, [{ color: '#ffe1a1', unlit: true }]);
-  const cool = new Mesh3D(boxGeometry, [{ color: '#86cbd7', unlit: true }]);
-  const box = (
-    name: string,
-    mesh: Mesh3D,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-  ) => {
-    const n = new Node3D(name);
-    n.mesh = mesh;
-    n.castsShadow = n.receivesShadow = false;
-    n.transform = {
-      position: { x, y, z },
-      rotation: { x: 0, y: 0, z: 0 },
-      scale: { x: w / 2, y: h / 2, z: d / 2 },
-    };
-    root.add(n);
-    return n;
-  };
-  box('Excavated docking collar', steel, 0, 0, portZ - 10, 540, 240, 20);
-  box(
-    'Black entrance facade — no interior',
-    dark,
-    0,
-    0,
-    portZ - 24,
-    360,
-    120,
-    10,
+  // Bury the entire chamber behind the local irregular rock surface, not just
+  // behind the centre of the flattened entrance patch.
+  const chamberStartZ = Math.max(
+    portZ + dockingTrial.passageLengthM,
+    ...points
+      .filter(
+        (p) =>
+          p.z < 0 && Math.hypot(p.x, p.y) < dockingTrial.chamberRadiusM + 400,
+      )
+      .map((p) => p.z + 150),
   );
-  for (const y of [-73, 73])
-    box('Entrance lintel', steel, 0, y, portZ - 34, 410, 18, 28);
-  for (const x of [-195, 195])
-    box('Entrance jamb', steel, x, 0, portZ - 34, 20, 160, 28);
-  for (let i = 0; i < 9; i++)
-    for (const y of [-88, 88])
-      box('Amber docking light', warm, -160 + i * 40, y, portZ - 51, 14, 5, 4);
-  for (const x of [-178, 178])
-    box('Inner guidance strip', cool, x, 0, portZ - 31, 3, 108, 4);
-  for (const x of [-250, 250])
-    box('Dock support', steel, x, -110, portZ - 55, 28, 90, 80);
-  // Sparse lights imply habitation without modelling the inhabited volume.
-  for (let i = 0; i < 16; i++)
-    box('Collar service light', cool, -240 + i * 32, -105, portZ - 23, 4, 3, 3);
-  const reference = box(
-    '18 metre ship scale reference',
-    new Mesh3D(boxGeometry, [{ color: '#dad7c8', unlit: true }]),
-    0,
-    -145,
-    portZ - 650,
-    18,
-    5,
-    26,
-  );
+  const bay = dockingBay(facade, portZ, chamberStartZ);
+  root.add(bay.root);
   return {
     root,
-    port: Object.freeze({ x: 0, y: 0, z: portZ - 40 }),
+    port: bay.port,
     rock,
-    reference,
+    reference: bay.reference,
     triangleCount: faces.length,
+    bay,
   };
 }

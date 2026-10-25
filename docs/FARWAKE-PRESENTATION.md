@@ -7,10 +7,10 @@ terrain/landing exercises are separate experiments, not prerequisites for Farwak
 
 Spaceflight remains 3D. Inhabited asteroids are enormous exterior bodies with
 small representative docking entrances. A station can be a hollow asteroid in the
-fiction without a modelled interior: visually, a big potato with a dock painted
-on it. Use silhouette, rock material, a shallow entrance frame and lights to
-communicate the destination and its scale. No approach requires expensive close-up
-station assets.
+fiction without a playable interior. Use silhouette, rock material, a framed
+entrance and lights to communicate its scale. A real opening, entrance passage
+and simple cylindrical chamber provide depth for closer exterior approaches;
+painted wall detail carries the appearance rather than a fully modelled station.
 
 The intended interaction is: request docking → clearance/short cutscene → switch
 to a separate station scene. Departure returns to exterior flight at a supported
@@ -40,7 +40,11 @@ Exact map size, placement constraints and resource/connection rules are still op
 ## First exterior experiment
 
 `demos/farwake-asteroid-station.html` examines a procedural asteroid, a small
-shallow docking facade and scale references. Approximately 24 km body and a
-360 × 120 m entrance are trial dimensions, not story canon or an approved asset.
-Camera presets stop outside the port. This preview implements no flight collision,
+imported docking facade, rock cut-out and textured cylindrical chamber.
+Approximately 24 km body, 388 × 96 m rear entrance and 1.8 km diameter by 3 km
+chamber are trial dimensions, not story canon or approved assets. Bart’s frame is
+uniformly scaled without distortion. A passage reaches a chamber buried behind
+the local rock surface; procedural industrial textures are temporary scenery.
+Camera presets stop at least 300 m outside the port. The game transition still
+happens outside; the chamber is visual depth, not a new interior flight scope. This preview implements no flight collision,
 docking authorization, cutscene, station gameplay, construction or production.

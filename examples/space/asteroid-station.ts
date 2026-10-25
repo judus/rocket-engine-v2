@@ -6,6 +6,7 @@ import {
   PerspectiveCamera,
 } from '../../src/3d/index.js';
 import {
+  WebGLAssets,
   WebGLSurface,
   WebGLMeshRenderer3D,
   WebGLBloomPipeline,
@@ -36,9 +37,25 @@ const surface = new WebGLSurface({
     'A huge asteroid with a small docking entrance. Drag to orbit, scroll to approach.',
   onError: fail,
 });
-const station = asteroidStation();
+const assets = surface.own(new WebGLAssets());
+const facadeLease = surface.own(
+  await assets
+    .acquireModel(
+      new URL(
+        '../../../games/farwake/assets/asteroid-station-v1/docking-entrance.glb',
+        import.meta.url,
+      ),
+      { signal },
+    )
+    .catch((error) => {
+      surface.dispose();
+      fail(error);
+      throw error;
+    }),
+);
+const station = asteroidStation(facadeLease.value.instantiate().root);
 const camera = new PerspectiveCamera();
-camera.near = 10;
+camera.near = 2;
 camera.far = 200000;
 camera.verticalFov = Math.PI / 3;
 const distance = element<HTMLInputElement>('distance'),
@@ -49,7 +66,7 @@ const clamp = (x: number, min: number, max: number) =>
 const presets = {
   overview: [40000, 22, 10],
   approach: [12000, 8, 3],
-  port: [stationTrial.standOffM, 0, 2],
+  port: [stationTrial.standOffM, 5, 9],
 } as const;
 let preset: string = 'overview';
 for (const [id, values] of Object.entries(presets))

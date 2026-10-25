@@ -1,3 +1,5 @@
+import { stationEntrance, entranceModel } from './helpers/stationEntrance.js';
+import { PerspectiveCamera, pickMesh3D, Node3D } from '../src/3d/index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -5,26 +7,26 @@ import {
   stationTrial,
 } from '../games/farwake/visuals/AsteroidStation.js';
 
-void test('station exterior has kilometre scale and a shallow small port with no interior', () => {
-  const station = asteroidStation();
+void test('station has kilometre scale, an imported open facade and a larger interior chamber', () => {
+  const station = asteroidStation(stationEntrance());
   const g = station.rock.mesh!.geometry;
   const xs = g.vertices.map((v) => v.x);
   const width = Math.max(...xs) - Math.min(...xs);
   assert.ok(width > 16000 && width < 32000);
   assert.ok(stationTrial.entranceWidthM / width < 0.025);
-  assert.equal(station.triangleCount, 32768);
-  const door = station.root.children.find((n) =>
-    n.name.startsWith('Black entrance'),
-  )!;
-  assert.equal(door.transform.scale.x * 2, stationTrial.entranceWidthM);
-  assert.equal(door.transform.scale.y * 2, stationTrial.entranceHeightM);
-  assert.equal(door.transform.scale.z * 2, 10, 'facade, not a tunnel');
+  assert.ok(station.triangleCount > 32000 && station.triangleCount < 33200);
+  assert.equal(entranceModel.triangles, 800);
+  assert.ok(
+    station.bay.root.children.some(
+      (n) => n.name === 'Cylindrical chamber wall',
+    ),
+  );
   assert.equal(station.reference.transform.scale.x * 2, 18);
   assert.ok(station.port.z < 0);
 });
 void test('station geometry is deterministic and normal-mapped without UV wrap discontinuities', () => {
-  const a = asteroidStation(147),
-    b = asteroidStation(147);
+  const a = asteroidStation(stationEntrance(), 147),
+    b = asteroidStation(stationEntrance(), 147);
   const ga = a.rock.mesh!.geometry,
     gb = b.rock.mesh!.geometry;
   assert.deepEqual(ga.vertices, gb.vertices);
@@ -45,5 +47,22 @@ void test('station geometry is deterministic and normal-mapped without UV wrap d
 });
 void test('station seed boundary rejects invalid content before construction', () => {
   for (const seed of [-1, 1.5, NaN, Infinity, 4294967296])
-    assert.throws(() => asteroidStation(seed), /seed/);
+    assert.throws(() => asteroidStation(new Node3D(), seed), /seed/);
+});
+
+void test('real portal and rock cut-out reveal the chamber while frame and rock still occlude nearby rays', () => {
+  const station = asteroidStation(stationEntrance());
+  const camera = new PerspectiveCamera();
+  camera.near = 1;
+  camera.far = 30000;
+  camera.z = station.port.z - 500;
+  const hit = (x: number, y: number) => {
+    camera.x = x;
+    camera.y = y;
+    return pickMesh3D(station.root, camera, 800, 600, 400, 300);
+  };
+  assert.equal(hit(0, 0)?.node.name, 'Chamber far wall');
+  assert.equal(hit(100, 25)?.node.name, 'Chamber far wall');
+  assert.equal(hit(210, 0)?.node.name, 'PortHousing');
+  assert.equal(hit(400, 0)?.node, station.rock);
 });

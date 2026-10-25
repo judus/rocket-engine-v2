@@ -211,3 +211,16 @@ added to the review demos. Full gate: 878 tests and coverage passed. Browser
 verified the three presets, locator toggle, normal-mapped exterior and no console
 warnings/errors; the sampled view submits 34,008 triangles in 47 draw calls.
 This is an isolated visual experiment, not a docking or surface simulation.
+
+## 25 October: close docking entrance study
+
+Implemented in the isolated asteroid-station demo: Bart’s open GLB facade,
+actual rock aperture, entrance passage and a large cylindrical chamber with
+placeholder procedural industrial wall textures, light bands and simple decks.
+The camera remains outside, down to 300 m; no docking/collision/gameplay added.
+The 388 × 96 m aperture and 1.8 km × 3 km chamber are visual trial dimensions.
+Source GLB remains untouched; the documented derived asset bounds unsupported
+HDR emission and removes unused image alpha. Native emissive-strength/HDR and
+OPAQUE image-alpha handling remain engine capabilities to address separately.
+See `games/farwake/assets/asteroid-station-v1/README.md` and
+`docs/FARWAKE-PRESENTATION.md` for the asset and scope boundaries.
