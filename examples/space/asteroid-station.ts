@@ -79,6 +79,7 @@ const detailLeases = detailResults.map((result) => {
   fail(result.reason);
   throw result.reason;
 });
+const macroRock = station.rock.mesh!;
 applyStationRockDetail(
   station.rock,
   {
@@ -93,6 +94,17 @@ applyStationRockDetail(
     wrapT: 'repeat',
     filter: 'trilinear',
   },
+);
+
+const detailedRock = station.rock.mesh!;
+element<HTMLInputElement>('rock-detail').addEventListener(
+  'change',
+  () => {
+    station.rock.mesh = element<HTMLInputElement>('rock-detail').checked
+      ? detailedRock
+      : macroRock;
+  },
+  { signal },
 );
 
 const camera = new PerspectiveCamera();

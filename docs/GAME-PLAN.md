@@ -280,3 +280,13 @@ Implemented as an opt-in Rocket GPU material feature, with validation, shared
 immutable textures and explicit pipeline/texture-unit ownership. See
 `docs/DETAIL-SURFACES.md`. Neutral GPU probes verify near/mid/far colour values;
 headless tests cover invalid contracts, opt-in enforcement and upload reuse.
+
+## 25 October: close-up rock scale correction
+
+The first material-detail trial used the full Rock035 image as a tiny tile;
+Julien correctly flagged that scale as wrong. Current trial uses UV scale 4
+(kilometre-scale full-image patches, closer to the other scaled asteroid meshes),
+colour strength 0.7 and normal strength 0.9. The distance fade and procedural
+base remain. Added Rock detail on/off to the isolated station preview so the
+same camera pose can compare the layer directly. These are visual tuning values,
+not a promise that periodic mapping is globally non-repeating.
