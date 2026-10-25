@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Farwake · Asteroid station study</title>
+    <link rel="stylesheet" href="../examples/style.css" />
+    <link rel="stylesheet" href="../examples/demo-navigation.css?v=2" />
+    <link rel="stylesheet" href="../examples/space/asteroid-station.css" />
+    <script type="module" src="../dist/examples/demo-navigation.js"></script>
+  </head>
+  <body class="demo-layout">
+    <aside id="demo-navigation" aria-label="Rocket demos"></aside>
+    <main>
+      <div class="eyebrow">FARWAKE · EXTERIOR STUDY 01</div>
+      <h1>A small door in a very large rock.</h1>
+      <p class="intro">
+        A hollow asteroid in the story. A rock and a shallow docking facade on
+        screen. Trial scale: approximately 24 km, with a 360 × 120 m entrance.
+      </p>
+      <div class="station-stage">
+        <div id="station-view"></div>
+        <div class="station-caption">
+          <span>ASTEROID STATION / 01</span
+          ><span id="range-readout">Exterior preview</span>
+        </div>
+        <div id="port-label">
+          <span class="port-pin"></span
+          ><span class="port-caption"
+            >DOCK 01<span>360 × 120 m entrance</span></span
+          >
+        </div>
+        <div class="station-footer">
+          <span>EXTERIOR ONLY · NO LANDING</span
+          ><span>18 m ship below entrance</span>
+        </div>
+      </div>
+      <div class="toolbar station-presets" aria-label="Camera presets">
+        <button id="overview">Whole asteroid</button>
+        <button id="approach">Station approach</button>
+        <button id="port">Dock stand-off</button>
+        <label
+          ><input id="labels" type="checkbox" checked /> Dock locator</label
+        >
+        <output id="station-status" role="status"
+          >Building the exterior…</output
+        >
+      </div>
+      <div class="station-controls">
+        <label
+          >Distance from dock
+          <input
+            id="distance"
+            type="range"
+            min="2500"
+            max="60000"
+            value="40000"
+            step="100"
+          /><output id="distance-value">40.0 km</output></label
+        >
+        <label
+          >Orbit
+          <input
+            id="orbit"
+            type="range"
+            min="-50"
+            max="50"
+            value="22"
+            step="1"
+          /><output id="orbit-value">22°</output></label
+        >
+        <label
+          >Elevation
+          <input
+            id="elevation"
+            type="range"
+            min="-15"
+            max="25"
+            value="10"
+            step="1"
+          /><output id="elevation-value">10°</output></label
+        >
+      </div>
+      <p class="station-help">
+        Drag to orbit; scroll to approach. The inspection camera stops 2.5 km
+        from the dock. The small pale block below the entrance is an 18 m ship
+        scale reference.
+      </p>
+      <p id="station-metrics"></p>
+      <details>
+        <summary>Scope of this experiment</summary>
+        <p>
+          The dark opening has no interior. No surface exploration, station
+          model, docking simulation or collision is implemented here. The
+          intended game flow is request docking → short transition → an
+          illustrated station hub, with conversations, shops and a finite
+          procedural production schematic.
+        </p>
+        <p>
+          Camera positions, dimensions, colours and architectural details are
+          visual trials. This is not an approved story location or a final
+          asset. See
+          <a href="../docs/FARWAKE-PRESENTATION.md"
+            >the recorded first-version scope</a
+          >.
+        </p>
+      </details>
+    </main>
+    <script
+      type="module"
+      src="../dist/examples/space/asteroid-station.js"
+    ></script>
+  </body>
+</html>

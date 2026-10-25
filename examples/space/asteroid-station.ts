@@ -1,0 +1,277 @@
+import { Rocket, Scene2D } from '../../src/index.js';
+import {
+  Mesh3D,
+  MeshGeometry,
+  Node3D,
+  PerspectiveCamera,
+} from '../../src/3d/index.js';
+import {
+  WebGLSurface,
+  WebGLMeshRenderer3D,
+  WebGLBloomPipeline,
+} from '../../src/webgl/index.js';
+import {
+  asteroidStation,
+  stationTrial,
+} from '../../games/farwake/visuals/AsteroidStation.js';
+
+function element<T extends HTMLElement>(id: string): T {
+  const e = document.querySelector<T>(`#${id}`);
+  if (!e) throw new Error(`Missing station preview element: ${id}`);
+  return e;
+}
+const status = element<HTMLOutputElement>('station-status');
+const events = new AbortController(),
+  signal = events.signal;
+const app = new Rocket({ performance: true, onError: fail });
+function fail(error: unknown) {
+  app.stop();
+  status.value = error instanceof Error ? error.message : String(error);
+}
+const scene = app.scene(new Scene2D());
+const surface = new WebGLSurface({
+  target: element('station-view'),
+  scene,
+  label:
+    'A huge asteroid with a small docking entrance. Drag to orbit, scroll to approach.',
+  onError: fail,
+});
+const station = asteroidStation();
+const camera = new PerspectiveCamera();
+camera.near = 10;
+camera.far = 200000;
+camera.verticalFov = Math.PI / 3;
+const distance = element<HTMLInputElement>('distance'),
+  orbit = element<HTMLInputElement>('orbit'),
+  elevation = element<HTMLInputElement>('elevation');
+const clamp = (x: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, x));
+const presets = {
+  overview: [40000, 22, 10],
+  approach: [12000, 8, 3],
+  port: [stationTrial.standOffM, 0, 2],
+} as const;
+let preset: string = 'overview';
+for (const [id, values] of Object.entries(presets))
+  element(id).addEventListener(
+    'click',
+    () => {
+      [distance.value, orbit.value, elevation.value] = values.map(String) as [
+        string,
+        string,
+        string,
+      ];
+      preset = id;
+      updateCamera();
+    },
+    { signal },
+  );
+function updateCamera() {
+  const d = distance.valueAsNumber,
+    yaw = (orbit.valueAsNumber * Math.PI) / 180,
+    pitch = (elevation.valueAsNumber * Math.PI) / 180;
+  camera.x = station.port.x + Math.sin(yaw) * Math.cos(pitch) * d;
+  camera.y = station.port.y + Math.sin(pitch) * d;
+  camera.z = station.port.z - Math.cos(yaw) * Math.cos(pitch) * d;
+  const dx = station.port.x - camera.x,
+    dy = station.port.y - camera.y,
+    dz = station.port.z - camera.z;
+  camera.yaw = Math.atan2(dx, dz);
+  camera.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+  element<HTMLOutputElement>('distance-value').value =
+    `${(d / 1000).toFixed(1)} km`;
+  element<HTMLOutputElement>('orbit-value').value = `${orbit.value}°`;
+  element<HTMLOutputElement>('elevation-value').value = `${elevation.value}°`;
+  element('range-readout').textContent =
+    `DOCK RANGE / ${(d / 1000).toFixed(1)} km`;
+  for (const id of Object.keys(presets))
+    element(id).setAttribute('aria-pressed', String(preset === id));
+}
+for (const input of [distance, orbit, elevation])
+  input.addEventListener(
+    'input',
+    () => {
+      preset = 'custom';
+      updateCamera();
+    },
+    { signal },
+  );
+let drag: { id: number; x: number; y: number } | null = null;
+surface.canvas.addEventListener(
+  'pointerdown',
+  (e) => {
+    if (e.button !== 0 || drag) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    surface.canvas.setPointerCapture(e.pointerId);
+  },
+  { signal },
+);
+surface.canvas.addEventListener(
+  'pointermove',
+  (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    orbit.value = String(
+      clamp(orbit.valueAsNumber + (e.clientX - drag.x) * 0.15, -50, 50),
+    );
+    elevation.value = String(
+      clamp(elevation.valueAsNumber + (e.clientY - drag.y) * 0.12, -15, 25),
+    );
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    preset = 'custom';
+    updateCamera();
+  },
+  { signal },
+);
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  surface.canvas.addEventListener(
+    type,
+    () => {
+      drag = null;
+    },
+    { signal },
+  );
+surface.canvas.addEventListener(
+  'wheel',
+  (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    distance.value = String(
+      clamp(
+        distance.valueAsNumber * Math.exp(e.deltaY * 0.001),
+        stationTrial.standOffM,
+        60000,
+      ),
+    );
+    preset = 'custom';
+    updateCamera();
+  },
+  { signal, passive: false },
+);
+
+// Camera-centred background stars: one shared mesh, no distant world-coordinate drift.
+const stars = new Node3D('Background stars');
+const starPoints: { x: number; y: number; z: number }[] = [],
+  starFaces: { id: string; indices: number[]; material: number }[] = [];
+let randomState = 147;
+const random = () => {
+  randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
+  return randomState / 4294967296;
+};
+for (let i = 0; i < 700; i++) {
+  const y = random() * 2 - 1,
+    a = random() * Math.PI * 2,
+    h = Math.sqrt(1 - y * y),
+    r = 140000;
+  const p = { x: Math.cos(a) * h * r, y: y * r, z: Math.sin(a) * h * r },
+    size = 12 + random() * 45,
+    offset = starPoints.length;
+  starPoints.push(
+    { x: p.x - size, y: p.y - size, z: p.z },
+    { x: p.x, y: p.y + size, z: p.z },
+    { x: p.x + size, y: p.y - size, z: p.z },
+  );
+  starFaces.push({
+    id: String(i),
+    indices: [offset, offset + 1, offset + 2],
+    material: i % 11 === 0 ? 1 : 0,
+  });
+}
+stars.mesh = new Mesh3D(new MeshGeometry(starPoints, starFaces), [
+  { color: '#bcc9d7', unlit: true },
+  { color: '#d6ba90', unlit: true },
+]);
+station.root.add(stars);
+let renderer: WebGLMeshRenderer3D | undefined,
+  bloom: WebGLBloomPipeline | undefined;
+surface.manage((gl) => {
+  renderer = new WebGLMeshRenderer3D(gl, {
+    lighting: true,
+    textures: true,
+    materialResponse: true,
+    normalMapping: true,
+  });
+  bloom = new WebGLBloomPipeline(gl);
+  return {
+    value: gl,
+    dispose() {
+      bloom?.dispose();
+      bloom = undefined;
+      renderer?.dispose();
+      renderer = undefined;
+      return undefined;
+    },
+  };
+});
+let nextReadout = 0;
+app.presentation({
+  scene,
+  render() {
+    if (surface.lost || !renderer || !bloom) return;
+    const height = clamp(window.innerHeight * 0.64, 420, 760);
+    surface.resize(
+      Math.min(1, 1.5 / window.devicePixelRatio),
+      surface.canvas.parentElement!.clientWidth / height,
+    );
+    stars.transform = {
+      ...stars.transform,
+      position: { x: camera.x, y: camera.y, z: camera.z },
+    };
+    const result = bloom.render(
+      surface.canvas.width,
+      surface.canvas.height,
+      (target) =>
+        renderer!.render(
+          station.root,
+          camera,
+          surface.canvas.width,
+          surface.canvas.height,
+          {
+            target,
+            clearColor: [0.001, 0.002, 0.004],
+            lights: [
+              { kind: 'ambient', color: [0.67, 0.74, 0.9], intensity: 0.12 },
+              {
+                kind: 'directional',
+                direction: { x: -0.75, y: 0.55, z: -0.8 },
+                color: [1, 0.9, 0.76],
+                intensity: 2.1,
+              },
+            ],
+          },
+        ),
+      { threshold: 0.8, strength: 0.16, radius: 1, midtoneLift: 0.12 },
+    );
+    const label = element('port-label'),
+      point = camera.segment(
+        station.port,
+        station.port,
+        surface.width,
+        surface.height,
+      )?.[0];
+    label.hidden = !element<HTMLInputElement>('labels').checked || !point;
+    if (point) {
+      label.style.left = `${point.x}px`;
+      label.style.top = `${point.y}px`;
+    }
+    const now = performance.now();
+    if (now < nextReadout) return;
+    nextReadout = now + 500;
+    const fps = app.performance?.fps;
+    element('station-metrics').textContent =
+      `${result.triangles.toLocaleString()} submitted triangles · ${result.drawCalls} draw calls · ${surface.canvas.width} × ${surface.canvas.height} pixels · ${fps?.toFixed(0) ?? '—'} callback FPS`;
+  },
+  dispose() {
+    events.abort();
+    surface.dispose();
+  },
+});
+window.addEventListener(
+  'pagehide',
+  () => {
+    void app.dispose().catch(fail);
+  },
+  { once: true, signal },
+);
+updateCamera();
+status.value = 'Exterior ready · trial dimensions';
+await app.start().catch(fail);

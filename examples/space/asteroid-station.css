@@ -1,0 +1,132 @@
+main {
+  max-width: 1600px;
+}
+.intro {
+  max-width: 850px;
+}
+.station-stage {
+  position: relative;
+  overflow: hidden;
+  background: #020407;
+  border: 1px solid #273441;
+  border-radius: 8px;
+}
+#station-view canvas {
+  cursor: grab;
+  touch-action: none;
+}
+#station-view canvas:active {
+  cursor: grabbing;
+}
+.station-caption,
+.station-footer {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+  font: 11px monospace;
+  letter-spacing: 0.12em;
+  color: #b7c6ce;
+  text-shadow: 0 1px 4px #000;
+}
+.station-caption {
+  top: 20px;
+}
+.station-footer {
+  bottom: 18px;
+  color: #758792;
+}
+#port-label {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  transform: translate(-10px, -10px);
+}
+#port-label[hidden] {
+  display: none;
+}
+.port-pin {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #d5bd7d;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #e5b97022;
+}
+.port-caption {
+  margin-left: 46px;
+  padding: 7px 9px;
+  border-left: 1px solid #8d815d;
+  background: #050b0fbb;
+  color: #e8d2a3;
+  font: 11px monospace;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.port-caption span {
+  display: block;
+  color: #9ca8ad;
+  font-size: 10px;
+  margin-top: 5px;
+  letter-spacing: 0;
+}
+.station-presets {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+.station-presets button[aria-pressed='true'] {
+  border-color: #9bb7bf;
+  background: #293e48;
+}
+.station-presets input {
+  width: auto;
+}
+.station-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 30px;
+  padding: 18px;
+  background: #101b29;
+  border-radius: 6px;
+}
+.station-controls label {
+  flex-wrap: wrap;
+}
+.station-controls output {
+  width: 60px;
+  margin-left: 0;
+  font: 13px monospace;
+}
+.station-help,
+#station-metrics {
+  font-size: 12px;
+}
+summary {
+  cursor: pointer;
+  color: #a5b8c8;
+}
+@media (max-width: 700px) {
+  main {
+    padding: 24px 16px;
+  }
+  .station-caption,
+  .station-footer {
+    left: 12px;
+    right: 12px;
+    font-size: 9px;
+  }
+  .station-footer span:last-child {
+    display: none;
+  }
+  .station-presets {
+    gap: 8px;
+  }
+  .station-presets button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}

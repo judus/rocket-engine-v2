@@ -198,3 +198,16 @@ separate the toggle from the selected binding. The attempted helper and event
 changes were reverted; input binding/toggle code matches release f7c316c. Future
 settings UX should explain this interaction. The restored checkpoint passes the
 full gate (875 tests); desktop recovery was confirmed by Julien.
+
+First-version location scope is recorded in [FARWAKE-PRESENTATION.md](FARWAKE-PRESENTATION.md):
+3D spaceflight, docking transition, illustrated station hub/character/shop scenes,
+and a huge finite procedural production schematic. No asteroid surface exploration
+or walkable landing. A separate exterior station study tests a huge procedural
+rock with a tiny shallow docking facade; no hollow interior mesh is needed.
+Station-study receipt: procedural rock and generated albedo/normal maps, shallow
+360 × 120 m docking facade, sparse guidance lights and an 18 m ship-scale block.
+Whole-body, approach and 2.5 km stand-off presets plus bounded orbit/zoom were
+added to the review demos. Full gate: 878 tests and coverage passed. Browser
+verified the three presets, locator toggle, normal-mapped exterior and no console
+warnings/errors; the sampled view submits 34,008 triangles in 47 draw calls.
+This is an isolated visual experiment, not a docking or surface simulation.

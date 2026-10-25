@@ -310,6 +310,10 @@ export const demoGroups: readonly {
     title: 'Review · prototypes & tools',
     pages: [
       {
+        title: 'Farwake · asteroid station',
+        href: './demos/farwake-asteroid-station.html',
+      },
+      {
         title: 'Hi3D cockpit · model fitting & lamps',
         href: './demos/webgl-cockpit-hi3d.html',
       },
