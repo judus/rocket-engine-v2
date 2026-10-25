@@ -48,3 +48,24 @@ the local rock surface; procedural industrial textures are temporary scenery.
 Camera presets stop at least 300 m outside the port. The game transition still
 happens outside; the chamber is visual depth, not a new interior flight scope. This preview implements no flight collision,
 docking authorization, cutscene, station gameplay, construction or production.
+
+## First playable docking slice
+
+Implemented in `games/farwake/`: one provisional station, **Haven / Dock 01**.
+The entrance starts 3.5 km ahead for immediate testing, with a navigation contact
+and windshield Map page. Navigation opens that page; C/right mouse still controls
+mouse release independently. Request docking requires the front approach corridor,
+within 4 km, below 50 m/s and weapons idle. These are trial clearance values.
+
+Clearance transfers control to a six-second fixed-clock cinematic, stops 350 m
+outside the entrance and fades to the placeholder illustrated station hub. It does
+not fly inside the asteroid. Departure fades back to a stationary ship 1.8 km
+outside the entrance, facing away. The flight scene and its Ship are retained:
+cargo, production, damage, equipment, crew presentation and resource state are not
+recreated. Simulation is paused during the cinematic and station visit, matching
+the existing paused menu/room behavior. Station time/progression rules are future
+work. Flight input and weapon audio are disabled outside flight.
+
+Hub conversations, trade and production buttons are explicitly unavailable.
+The station illustration and name are placeholders. The asteroid still has no
+flight collision or enforced manual stand-off; clearance validates docking only.

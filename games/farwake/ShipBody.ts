@@ -5,6 +5,10 @@ import type { Vec3 } from '../../src/3d/index.js';
 import { numberIn, validateBodyProfile } from './ShipProfiles.js';
 import type { BodyProfile } from './ShipProfiles.js';
 
+export interface BodyPose {
+  readonly positionM: Readonly<Vec3>;
+  readonly orientation: Readonly<ShipQuaternion>;
+}
 export interface BodyReading {
   readonly positionM: Readonly<Vec3>;
   readonly velocityMps: Readonly<Vec3>;
@@ -64,6 +68,21 @@ export class ShipBody implements Behavior {
       y: (p.pitchInertiaKgM2 - p.rollInertiaKgM2) * w.z * w.x,
       z: (p.yawInertiaKgM2 - p.pitchInertiaKgM2) * w.x * w.y,
     };
+  }
+  /** Explicit scene-transfer boundary; clears motion without rebuilding the ship. */
+  relocate(position: Readonly<Vec3>, orientation: ShipQuaternion): void {
+    const next = copyVector(position, 'Relocation position');
+    const q = { ...orientation };
+    if (
+      ![q.x, q.y, q.z, q.w].every(Number.isFinite) ||
+      Math.abs(Math.hypot(q.x, q.y, q.z, q.w) - 1) > 1e-8
+    )
+      throw new Error('Relocation requires a unit orientation');
+    this.#position = next;
+    this.#orientation = q;
+    this.#velocity = zeroVector();
+    this.#acceleration = zeroVector();
+    this.#omega = zeroVector();
   }
   advance(
     worldForceN: Readonly<Vec3>,

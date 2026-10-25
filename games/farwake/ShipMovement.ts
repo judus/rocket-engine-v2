@@ -1,3 +1,4 @@
+import type { BodyPose } from './ShipBody.js';
 import { ShipNavigation } from './ShipNavigation.js';
 import type { NavigationReading } from './ShipNavigation.js';
 import { ShipInternals } from './ShipInternals.js';
@@ -91,6 +92,19 @@ export class ShipMovement implements Behavior {
       cargo: cargo.telemetry,
       mounts: mounts.telemetry,
       internals: internals.telemetry,
+      shipG: 0,
+      crewG: 0,
+      worldForceN: Object.freeze({ x: 0, y: 0, z: 0 }),
+    });
+  }
+  /** Synchronize a cinematic/scene transfer without advancing systems or production. */
+  relocate(pose: BodyPose): void {
+    this.body.relocate(pose.positionM, pose.orientation);
+    this.navigation.commit();
+    this.#telemetry = Object.freeze({
+      ...this.#telemetry,
+      body: this.body.telemetry,
+      navigation: this.navigation.telemetry,
       shipG: 0,
       crewG: 0,
       worldForceN: Object.freeze({ x: 0, y: 0, z: 0 }),

@@ -1,3 +1,4 @@
+import { stationLocation } from './StationDocking.js';
 import { aimProjection } from './AimProjection.js';
 import { asteroidCombatWorld } from './AsteroidHits.js';
 import { gunfireView } from './visuals/GunfireView.js';
@@ -40,6 +41,7 @@ export function createCockpitScene(
   variants: readonly (readonly Mesh3D[])[],
   app: WindshieldApp | null,
   gunfire: ShipGunfire | null,
+  station: Node3D | null,
 ) {
   const root = new Node3D('flight world'),
     rig = new Node3D('ship cockpit');
@@ -47,11 +49,14 @@ export function createCockpitScene(
   const { assembly, fit } = mountCockpitModel(modelRoot);
   const field = originalAsteroidField(2126, 72, variants, true);
   root.add(field).add(rig);
+  if (station) root.add(station);
   const gunEffects = gunfire ? gunfireView() : null;
   const asteroidWorld = gunfire
     ? asteroidCombatWorld(field, () => {
         ship.navigation.setContacts(
-          contacts.filter((c) => asteroidWorld!.isAlive(c.id)),
+          contacts.filter(
+            (c) => c.id === stationLocation.id || asteroidWorld!.isAlive(c.id),
+          ),
         );
       })
     : null;
@@ -159,6 +164,7 @@ export function createCockpitScene(
       positionM: matrixPoint(n.worldMatrix(), { x: 0, y: 0, z: 0 }),
       arrivalRadiusM: 100,
     }));
+  if (station) contacts.unshift(stationLocation);
   ship.navigation.setContacts(contacts);
   ship.navigation.selectDestination(contacts[0]!.id);
   return {
@@ -230,7 +236,8 @@ export function createCockpitScene(
       );
       const targeting = gunfire?.telemetry.targeting;
       hud.update(
-        targeting
+        targeting &&
+          ship.navigation.telemetry.destination?.id !== stationLocation.id
           ? {
               ...instruments.status,
               target: targeting.targetId

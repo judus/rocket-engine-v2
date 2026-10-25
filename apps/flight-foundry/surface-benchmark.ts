@@ -87,6 +87,7 @@ async function start(): Promise<void> {
     family.variants,
     null,
     null,
+    null,
   );
   ship.fixedUpdate(1 / 60, { dt: 1 / 60, tick: 1, time: 1 / 60 });
   cockpit.instruments.update(1 / 15);

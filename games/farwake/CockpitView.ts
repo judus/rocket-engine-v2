@@ -1,3 +1,5 @@
+import { asteroidStation } from './visuals/AsteroidStation.js';
+import { stationLocation } from './StationDocking.js';
 import type { ShipGunfire } from './ShipGunfire.js';
 import { CrewCallVideo } from './CrewCallVideo.js';
 import {
@@ -31,6 +33,10 @@ export async function createCockpitView(
   signal: AbortSignal,
   video: () => VideoSettings,
   onError: (error: unknown) => void,
+  docking: {
+    read: () => { status: string; allowed: boolean };
+    request: () => void;
+  },
 ) {
   signal.throwIfAborted();
   const loading = new AbortController();
@@ -94,7 +100,7 @@ export async function createCockpitView(
       if (result.status === 'rejected') throw result.reason;
       return result.value;
     });
-    const [model, sky, family] = await Promise.all([
+    const [model, sky, family, entrance] = await Promise.all([
       assets.acquireModel(
         new URL(
           'games/farwake/assets/cockpit-medium-dark-test/cockpit.glb',
@@ -110,15 +116,37 @@ export async function createCockpitView(
         { signal: assetSignal },
       ),
       loadAsteroidFamily(assetSignal),
+      assets.acquireModel(
+        new URL(
+          'games/farwake/assets/asteroid-station-v1/docking-entrance.glb',
+          base,
+        ),
+        { signal: assetSignal },
+      ),
     ]);
     assetSignal.throwIfAborted();
-    const app = new WindshieldApp(portraits, callVideo);
+    const app = new WindshieldApp(portraits, callVideo, docking);
+    const station = asteroidStation(entrance.value.instantiate().root);
+    station.reference.visible = false;
+    station.root.transform = {
+      ...station.root.transform,
+      position: {
+        x: stationLocation.positionM.x,
+        y: stationLocation.positionM.y,
+        z: stationLocation.positionM.z - station.port.z,
+      },
+    };
+    station.root.traverse((node) => {
+      node.castsShadow = false;
+      node.receivesShadow = false;
+    });
     const cockpit = createCockpitScene(
       ship,
       model.value.instantiate().root,
       family.variants,
       app,
       gunfire,
+      station.root,
     );
     document.addEventListener(
       'visibilitychange',
@@ -191,7 +219,8 @@ export async function createCockpitView(
             cockpit.windshield.mode === 'display' &&
             document.visibilityState !== 'hidden',
         );
-        if (navigator.scene !== scene) return;
+        if (navigator.scene !== scene && navigator.current !== 'docking')
+          return;
         const resource = gpu.current;
         if (!resource) return;
         const renderer = resource.select(video().surfaceDetail);
@@ -234,6 +263,7 @@ export async function createCockpitView(
         surface.dispose();
         imageLeases.forEach((lease) => lease.dispose());
         model.dispose();
+        entrance.dispose();
         sky.dispose();
         assets.dispose();
       },

@@ -119,9 +119,14 @@ export class WindshieldApp {
   #calling = false;
   #choice: number | null = null;
   #callMember = 0;
+  #dockingStatus = '';
   constructor(
     private readonly portraits: readonly CrewPortrait[],
     private readonly callVideo: CrewCallVideo,
+    private readonly docking: {
+      read: () => { status: string; allowed: boolean };
+      request: () => void;
+    },
   ) {
     if (portraits.length !== crewIds.length)
       throw new Error('Windshield requires four crew portraits');
@@ -161,6 +166,19 @@ export class WindshieldApp {
     const page = this.pages.hit(u, v);
     if (page !== null) {
       this.select(page);
+      return;
+    }
+    if (this.pages.selected === 1) {
+      const x = u * width,
+        y = (1 - v) * height;
+      if (
+        x >= tabs.left &&
+        x <= tabs.left + 630 &&
+        y >= 760 &&
+        y <= 850 &&
+        this.docking.read().allowed
+      )
+        this.docking.request();
       return;
     }
     if (this.pages.selected !== 2) return;
@@ -210,6 +228,13 @@ export class WindshieldApp {
     this.callVideo.setVisible(visible);
   }
   update(): void {
+    if (this.pages.selected === 1) {
+      const status = this.docking.read().status;
+      if (status !== this.#dockingStatus) {
+        this.#dockingStatus = status;
+        this.draw();
+      }
+    }
     if (this.#calling) this.callVideo.changed();
   }
   get callProjection() {
@@ -324,7 +349,32 @@ export class WindshieldApp {
         tabs.top + tabs.height / 2,
       );
     });
-    if (this.pages.selected === 2 && this.#calling) {
+    if (this.pages.selected === 1) {
+      const dock = this.docking.read();
+      this.#dockingStatus = dock.status;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 38px monospace';
+      ctx.fillText('HAVEN / DOCK 01', tabs.left, 330);
+      ctx.font = '27px monospace';
+      ctx.fillText(
+        'ASTEROID STATION · APPROACH FRONT ENTRANCE',
+        tabs.left,
+        420,
+      );
+      ctx.fillText(dock.status, tabs.left, 530, 1400);
+      ctx.fillText(
+        'Clearance: within 4 km · below 50 m/s · weapons idle',
+        tabs.left,
+        620,
+        1400,
+      );
+      this.button(
+        'Request docking',
+        { x: tabs.left, y: 760, width: 630, height: 90 },
+        dock.allowed,
+      );
+    } else if (this.pages.selected === 2 && this.#calling) {
       this.drawCall();
     } else if (this.pages.selected === 2 && this.#detail) {
       this.drawDetails(this.#detail.member, this.#detail.page);

@@ -224,3 +224,15 @@ HDR emission and removes unused image alpha. Native emissive-strength/HDR and
 OPAQUE image-alpha handling remain engine capabilities to address separately.
 See `games/farwake/assets/asteroid-station-v1/README.md` and
 `docs/FARWAKE-PRESENTATION.md` for the asset and scope boundaries.
+
+## 25 October: first playable station visit
+
+Implemented the agreed bounded loop in Farwake: station exterior/contact and
+windshield Map request → safe clearance → automatic approach/fade → placeholder
+illustrated hub → departure to a safe exterior pose. Uses existing Rocket fixed
+clock, retained scene navigation, asset leases and rendering lifecycle. Docking
+rules and scene-transfer state belong to Farwake; no new engine subsystem.
+The same ship is retained and its simulation pauses outside flight. Station
+services, collision and station-time progression remain open; no content beyond
+the placeholder hub is implied. Local browser verified request, arrival and
+return to flight; 882 tests and the complete quality gate passed.

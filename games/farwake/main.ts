@@ -1,3 +1,4 @@
+import { StationDocking, stationLocation } from './StationDocking.js';
 import { Assets } from '../../src/index.js';
 import { GunfireAudio } from './GunfireAudio.js';
 import { ShipGunfire } from './ShipGunfire.js';
@@ -48,6 +49,8 @@ function fail(error: unknown): void {
   settingsButton.disabled = true;
   settingsRoot.hidden = true;
   element('#interior-scene').hidden = true;
+  element('#station-scene').hidden = true;
+  element('#docking-transition').hidden = true;
   loading.textContent = error instanceof Error ? error.message : String(error);
   feedback.textContent = 'Flight unavailable';
 }
@@ -92,6 +95,7 @@ async function start(): Promise<void> {
     videoPreferenceError = `Saved video settings could not be loaded: ${error instanceof Error ? error.message : String(error)}. Apply valid Video settings to replace them.`;
   }
   let launched = false;
+  const docking = new StationDocking();
   const stage = new Stage2D({
     fixed: true,
     fixedUpdate(): undefined {
@@ -195,6 +199,14 @@ async function start(): Promise<void> {
         onChange() {
           engine.refreshScenes();
           const inFlight = navigator.current === 'flight';
+          const inDocking = navigator.current === 'docking';
+          const inStation = navigator.current === 'station';
+          element('#station-scene').hidden = !inStation;
+          element('#docking-transition').hidden = !inDocking;
+          if (inStation) {
+            element('#station-ship-status').textContent =
+              `Ship secured · hull ${Math.round((ship.telemetry.hull.remainingJ / ship.telemetry.hull.capacityJ) * 100)}% · reserves ${Math.round((ship.telemetry.power.energyJ / setup.profile.power.capacityJ) * 100)}%`;
+          }
           gunAudio.setActive(
             inFlight && document.visibilityState !== 'hidden',
             gunfire.telemetry,
@@ -221,7 +233,9 @@ async function start(): Promise<void> {
               selectSettingsPage('controls');
               element<HTMLButtonElement>('#settings-back').focus();
             } else if (inRoom) interiors!.focus();
-            else fly.focus();
+            else if (inStation)
+              element<HTMLButtonElement>('#station-depart').focus();
+            else if (!inDocking) fly.focus();
           }
           return undefined;
         },
@@ -229,7 +243,29 @@ async function start(): Promise<void> {
     )
     .add('flight', { create: () => stage, retain: true })
     .add('menu', { create: () => new Stage2D(), retain: true })
-    .add('settings', { create: () => new Stage2D(), retain: true });
+    .add('settings', { create: () => new Stage2D(), retain: true })
+    .add('station', { create: () => new Stage2D(), retain: true })
+    .add('docking', {
+      create: () =>
+        new Stage2D({
+          fixed: true,
+          fixedUpdate(dt): undefined {
+            if (!['approach', 'departure'].includes(docking.phase))
+              return undefined;
+            const pose = docking.update(dt);
+            ship.movement.relocate(pose);
+            element('#docking-fade').style.opacity = String(docking.fade);
+            if (docking.phase === 'docked') navigate('station');
+            else if (docking.phase === 'flight') navigate('flight');
+            return undefined;
+          },
+          update(dt): undefined {
+            view!.update(dt);
+            return undefined;
+          },
+        }),
+      retain: true,
+    });
   view = await createCockpitView(
     engine,
     navigator,
@@ -240,7 +276,43 @@ async function start(): Promise<void> {
     lifetime.signal,
     () => videoPreferences,
     fail,
+    {
+      read: () => {
+        const body = ship.telemetry.body;
+        const distance = Math.hypot(
+          body.positionM.x - stationLocation.positionM.x,
+          body.positionM.y - stationLocation.positionM.y,
+          body.positionM.z - stationLocation.positionM.z,
+        );
+        const reason = docking.clearance(
+          body,
+          ship.mounts.telemetry.firingRequested,
+        );
+        return {
+          status: `${(Math.round(distance / 100) / 10).toFixed(1)} km · ${reason ?? 'Clearance available'}`,
+          allowed: reason === null,
+        };
+      },
+      request: () => requestDocking(),
+    },
   );
+  function requestDocking() {
+    if (
+      navigator.current !== 'flight' ||
+      !docking.request(
+        ship.telemetry.body,
+        ship.mounts.telemetry.firingRequested,
+      )
+    )
+      return;
+    ship.control.clear();
+    ship.mounts.requestFiring(false);
+    setSystems(false);
+    element('#docking-message').textContent =
+      'Clearance granted · automatic approach';
+    element('#docking-fade').style.opacity = '0';
+    navigate('docking');
+  }
   const setSystems = (active: boolean) => {
     usingSystems = active;
     view!.setWindshieldDisplay(active);
@@ -353,6 +425,37 @@ async function start(): Promise<void> {
     () => ship.telemetry.internals,
     navigate,
     lifetime.signal,
+  );
+  const navigationButton = element<HTMLButtonElement>('#navigation');
+  navigationButton.disabled = false;
+  navigationButton.addEventListener(
+    'click',
+    () => {
+      ship.navigation.selectDestination(stationLocation.id);
+      setSystems(true);
+      view!.selectWindshieldPage(1);
+    },
+    { signal: lifetime.signal },
+  );
+  const depart = () => {
+    docking.depart();
+    element('#docking-message').textContent =
+      'Departure cleared · manual control shortly';
+    element('#docking-fade').style.opacity = '1';
+    navigate('docking');
+  };
+  element('#station-depart').addEventListener('click', depart, {
+    signal: lifetime.signal,
+  });
+  element('#station-scene').addEventListener(
+    'keydown',
+    (event) => {
+      if (event.code === 'Escape' && !event.repeat && !event.defaultPrevented) {
+        event.preventDefault();
+        depart();
+      }
+    },
+    { signal: lifetime.signal },
   );
   const aboard = element<HTMLButtonElement>('#aboard');
   aboard.disabled = false;

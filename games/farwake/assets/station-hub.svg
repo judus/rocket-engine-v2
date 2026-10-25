@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="hall" x2="0" y2="1"><stop stop-color="#1b2931"/><stop offset="1" stop-color="#070d13"/></linearGradient><radialGradient id="glow"><stop stop-color="#557d89"/><stop offset="1" stop-color="#172630"/></radialGradient></defs>
+<path fill="url(#hall)" d="M0 0h1600v900H0z"/>
+<path fill="url(#glow)" stroke="#657079" stroke-width="8" d="M580 180h700v450H580z"/>
+<path fill="#070c13" d="M710 265h430v280H710z"/><g fill="#97a3a6"><circle cx="760" cy="300" r="2"/><circle cx="1070" cy="410" r="2"/><circle cx="940" cy="320" r="2"/></g>
+<g fill="none" stroke="#33464f" stroke-width="18"><path d="M0 0l580 180M1600 0l-320 180M0 900l580-270M1600 900l-320-270"/><path d="M240 0v900M1450 0v900"/></g>
+<g fill="none" stroke="#69717a" stroke-width="5"><path d="M0 750h1600M0 840h1600M580 630l-180 270M1280 630l140 270M930 630v270"/></g>
+<g stroke="#e5bb77" stroke-width="10"><path d="M360 95l300 95M1360 100l-120 75M240 715h210M1330 720h170"/></g>
+<path fill="#303f46" stroke="#78848a" stroke-width="3" d="M1080 600l160-30 120 70-20 85-225-5z"/>
+<g fill="#50636c"><path d="M550 580h90v100h-90zM480 610h65v70h-65z"/></g>
+<text x="1160" y="220" fill="#d8bd85" font-family="monospace" font-size="32">DOCK 01</text>
+</svg>

@@ -482,3 +482,54 @@ output {
   background: #16443e;
   border-color: #86ead6;
 }
+
+#station-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 5vw, 5rem);
+  background:
+    linear-gradient(90deg, #03090cf2, #03090c55),
+    url('./assets/station-hub.svg') center / cover;
+}
+#station-scene[hidden],
+#docking-transition[hidden] {
+  display: none;
+}
+.station-hub-card {
+  max-width: 42rem;
+  padding: 2rem;
+  background: #071116d9;
+  border: 1px solid #51616a;
+}
+.station-hub-card h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin: 0.5rem 0;
+}
+.station-hub-card nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 2rem 0;
+}
+#docking-transition {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+#docking-fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+#docking-message {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+}
