@@ -1,3 +1,5 @@
+import { validateDetailSurface } from './DetailSurface.js';
+import type { DetailSurface3D } from './DetailSurface.js';
 import { textureBinding } from './TextureImage.js';
 import type { TextureBinding3D } from './TextureImage.js';
 import type { Vec3 } from './PerspectiveCamera.js';
@@ -39,6 +41,7 @@ export interface Material3D {
   /** Filtered screen-door coverage in UV space; requires the GPU texture pipeline. */
   readonly screenDoor?: ScreenDoor3D;
   readonly baseColorTexture?: TextureBinding3D;
+  readonly detailSurface?: DetailSurface3D;
   /** Linear data: green roughness, blue metallic. */
   readonly metallicRoughnessTexture?: TextureBinding3D;
   /** Linear data: red occlusion, applied to indirect diffuse fill only. */
@@ -201,8 +204,18 @@ export class Mesh3D {
         )
           throw new Error('Material saturation must be finite in 0..1');
         if (m.screenDoor) validateScreenDoor(m.screenDoor);
+        if (m.detailSurface) validateDetailSurface(m.detailSurface);
         return Object.freeze({
           ...m,
+          ...(m.detailSurface
+            ? {
+                detailSurface: Object.freeze({
+                  ...m.detailSurface,
+                  colorTexture: textureBinding(m.detailSurface.colorTexture),
+                  normalTexture: textureBinding(m.detailSurface.normalTexture),
+                }),
+              }
+            : {}),
           ...(m.screenDoor
             ? {
                 screenDoor: Object.freeze({

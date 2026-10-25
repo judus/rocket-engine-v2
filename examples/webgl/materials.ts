@@ -217,6 +217,7 @@ async function start() {
         lighting: true,
         textures: true,
         materialResponse: true,
+        detailMapping: true,
       });
       renderer = next;
       status.value = `WebGL2 mesh renderer ready · cleaned presentations ${retired}`;

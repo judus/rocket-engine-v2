@@ -1,3 +1,5 @@
+import { validateDetailSurface } from '../3d/DetailSurface.js';
+import type { DetailSurface3D } from '../3d/DetailSurface.js';
 import { VideoTextureImage } from '../3d/VideoTextureImage.js';
 import { validateScreenDoor } from '../3d/Mesh3D.js';
 import type { ScreenDoor3D } from '../3d/Mesh3D.js';
@@ -68,6 +70,7 @@ export interface ColorDraw {
   readonly transform: Matrix4;
   readonly world?: Matrix4;
   readonly texture?: TextureBinding3D;
+  readonly detailSurface?: DetailSurface3D;
   readonly metallicRoughnessTexture?: TextureBinding3D;
   readonly occlusionTexture?: TextureBinding3D;
   readonly occlusionStrength?: number;
@@ -96,6 +99,7 @@ export class WebGLColorRenderer {
   readonly #textures: boolean;
   readonly #materialResponse: boolean;
   readonly #materialMaps: boolean;
+  readonly #detailMapping: boolean;
   readonly #normalMapping: boolean;
   #textureStore?: WebGLTextureStore;
   readonly #shadows: boolean;
@@ -111,6 +115,7 @@ export class WebGLColorRenderer {
       readonly textures?: boolean;
       readonly materialResponse?: boolean;
       readonly materialMaps?: boolean;
+      readonly detailMapping?: boolean;
       readonly normalMapping?: boolean;
       readonly environment?: boolean;
       readonly shadows?: boolean;
@@ -127,6 +132,11 @@ export class WebGLColorRenderer {
     this.#materialResponse = options.materialResponse ?? false;
     this.#materialMaps = options.materialMaps ?? false;
     this.#normalMapping = options.normalMapping ?? false;
+    this.#detailMapping = options.detailMapping ?? false;
+    if (this.#detailMapping && (!this.#materialResponse || !this.#textures))
+      throw new Error(
+        'Detail mapping requires texture and material-response pipelines',
+      );
     if (this.#normalMapping && (!this.#materialResponse || !this.#textures))
       throw new Error(
         'Normal mapping requires texture and material-response pipelines',
@@ -161,6 +171,7 @@ export class WebGLColorRenderer {
                 this.#materialMaps,
                 this.#normalMapping,
                 this.#environment,
+                this.#detailMapping,
               )
             : this.#textures
               ? texturedFragmentSource
@@ -275,6 +286,20 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           const location = gl.getUniformLocation(program, name);
           if (location === null)
             throw new Error(`Missing normal-map uniform ${name}`);
+          this.#litUniforms[name] = location;
+        }
+      }
+      if (this.#detailMapping) {
+        for (const name of [
+          'detailEnabled',
+          'detailColorMap',
+          'detailParameters',
+          'detailResponse',
+          ...(this.#normalMapping ? ['detailNormalMap'] : []),
+        ]) {
+          const location = gl.getUniformLocation(program, name);
+          if (location === null)
+            throw new Error(`Missing detail-map uniform ${name}`);
           this.#litUniforms[name] = location;
         }
       }
@@ -577,6 +602,13 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
         (draw.saturation ?? 1) > 1
       )
         throw new Error('Draw saturation must be finite in 0..1');
+      if (draw.detailSurface) {
+        if (!this.#detailMapping)
+          throw new Error('Detail mapping pipeline is not enabled');
+        validateDetailSurface(draw.detailSurface);
+        if (this.#normalMapping && !draw.normalTexture)
+          throw new Error('Detail normals require a base normal texture');
+      }
       const opacity = draw.opacity ?? 1;
       if (draw.screenDoor) {
         if (!this.#textures)
@@ -728,6 +760,15 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
     if (this.#textureUniform) gl.uniform1i(this.#textureUniform, 0);
     let triangles = lighting.background ? 1 : 0;
     try {
+      if (this.#detailMapping) {
+        gl.uniform1i(this.#litUniforms.detailColorMap!, 8);
+        this.#textureStore!.bind(undefined, 8, 'srgb');
+        if (this.#normalMapping) {
+          gl.uniform1i(this.#litUniforms.detailNormalMap!, 9);
+          this.#textureStore!.bind(undefined, 9, 'linear');
+        }
+      }
+
       if (this.#shadowPass) {
         this.#shadowPass.bind();
         gl.uniform1i(this.#litUniforms.shadowDepth!, 7);
@@ -789,6 +830,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           occlusionStrength,
           normalTexture,
           normalScale,
+          detailSurface,
           saturation = 1,
           receivesShadow,
           unlit,
@@ -852,6 +894,28 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           );
         }
         this.#textureStore?.bind(texture);
+        if (this.#detailMapping) {
+          gl.uniform1i(this.#litUniforms.detailEnabled!, detailSurface ? 1 : 0);
+          if (detailSurface) {
+            gl.uniform4fv(this.#litUniforms.detailParameters!, [
+              detailSurface.uvScale,
+              detailSurface.near,
+              detailSurface.far,
+              detailSurface.colorStrength,
+            ]);
+            gl.uniform2fv(this.#litUniforms.detailResponse!, [
+              detailSurface.colorMidpoint,
+              detailSurface.normalStrength,
+            ]);
+            this.#textureStore!.bind(detailSurface.colorTexture, 8, 'srgb');
+            if (this.#normalMapping)
+              this.#textureStore!.bind(
+                detailSurface.normalTexture,
+                9,
+                'linear',
+              );
+          }
+        }
         if (this.#materialMaps) {
           this.#textureStore!.bind(metallicRoughnessTexture, 1, 'linear');
           this.#textureStore!.bind(occlusionTexture, 2, 'linear');

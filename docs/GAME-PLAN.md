@@ -269,3 +269,14 @@ same. Images are shared with the field, not decoded/uploaded as a separate
 station texture set. The procedural material remains available for the isolated
 station geometry study. Browser checked the new surface; no frame-rate benchmark
 or claim of zero shading cost is implied.
+
+## 25 October: procedural macro colour plus material detail fade
+
+The fully tiled station material exposed oversized/repeated features. Restored
+the procedural macro colour and normal map, then layered subtle, smaller-scale
+Rock035 detail with a smooth per-fragment distance fade. Both Farwake and the
+isolated station preview share the same art tuning. No geometry LOD or displacement.
+Implemented as an opt-in Rocket GPU material feature, with validation, shared
+immutable textures and explicit pipeline/texture-unit ownership. See
+`docs/DETAIL-SURFACES.md`. Neutral GPU probes verify near/mid/far colour values;
+headless tests cover invalid contracts, opt-in enforcement and upload reuse.

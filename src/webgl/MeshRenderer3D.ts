@@ -141,6 +141,7 @@ export class WebGLMeshRenderer3D {
   readonly #textures: boolean;
   readonly #materialResponse: boolean;
   readonly #materialMaps: boolean;
+  readonly #detailMapping: boolean;
   readonly #normalMapping: boolean;
   constructor(
     gl: WebGL2RenderingContext,
@@ -149,6 +150,7 @@ export class WebGLMeshRenderer3D {
       readonly textures?: boolean;
       readonly materialResponse?: boolean;
       readonly materialMaps?: boolean;
+      readonly detailMapping?: boolean;
       readonly normalMapping?: boolean;
       readonly environment?: boolean;
       readonly shadows?: boolean;
@@ -158,6 +160,7 @@ export class WebGLMeshRenderer3D {
     this.#textures = options.textures ?? false;
     this.#materialResponse = options.materialResponse ?? false;
     this.#materialMaps = options.materialMaps ?? false;
+    this.#detailMapping = options.detailMapping ?? false;
     this.#normalMapping = options.normalMapping ?? false;
     if (!gl.getContextAttributes()?.depth)
       throw new Error('WebGL mesh renderer requires a depth buffer');
@@ -166,6 +169,7 @@ export class WebGLMeshRenderer3D {
       textures: this.#textures,
       materialResponse: this.#materialResponse,
       materialMaps: this.#materialMaps,
+      detailMapping: this.#detailMapping,
       normalMapping: this.#normalMapping,
       environment: options.environment ?? false,
       shadows: options.shadows ?? false,
@@ -219,6 +223,8 @@ export class WebGLMeshRenderer3D {
       if (!node.mesh || !node.mesh.geometry.faces.length) return;
       const material =
         node.mesh.materials[node.mesh.geometry.faces[0]!.material]!;
+      if (material.detailSurface && !this.#detailMapping)
+        throw new Error('Detail mapping pipeline is not enabled');
       let opacity = this.#opacities.get(node.mesh);
       if (opacity === undefined) {
         opacity = material.opacity ?? 1;
@@ -328,6 +334,7 @@ export class WebGLMeshRenderer3D {
           throw new Error('Material-map pipeline is not enabled');
         if (
           (material.screenDoor ||
+            material.detailSurface ||
             texture ||
             metallicRoughnessTexture ||
             occlusionTexture ||
@@ -349,10 +356,21 @@ export class WebGLMeshRenderer3D {
         );
         this.#cache.set(node.mesh, mesh);
       }
+      if (
+        node.mesh.materials.some(
+          (m) => m.detailSurface !== material.detailSurface,
+        )
+      )
+        throw new Error(
+          'Split different detail surfaces into separate primitives',
+        );
       const draw: ColorDraw = {
         mesh,
         opacity,
         unlit: material.unlit ?? false,
+        ...(material.detailSurface
+          ? { detailSurface: material.detailSurface }
+          : {}),
         saturation: material.saturation ?? 1,
         ...(material.screenDoor ? { screenDoor: material.screenDoor } : {}),
         castsShadow: node.castsShadow,

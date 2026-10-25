@@ -3,6 +3,7 @@ import {
   MeshGeometry,
   Node3D,
   PerspectiveCamera,
+  TextureImage,
 } from '../../src/3d/index.js';
 import type { Light3D } from '../../src/3d/index.js';
 import type { WebGLMeshRenderer3D } from '../../src/webgl/index.js';
@@ -157,5 +158,73 @@ export function materialProbe(
   samples.push(
     `distant camera-light dark pixels ${dark}/${checked} (expected 0)`,
   );
+  // Exact colour probes verify near/mid/far detail fade without relying on light
+  // intensity or an image comparison. Geometry and image bindings stay unchanged.
+  const detailColor = new TextureImage(
+    1,
+    1,
+    new Uint8Array([255, 255, 255, 255]),
+  );
+  const detailNormal = new TextureImage(
+    1,
+    1,
+    new Uint8Array([128, 128, 255, 255]),
+    { colorSpace: 'linear' },
+  );
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      [
+        { x: -10000, y: -10000, z: 3 },
+        { x: 10000, y: -10000, z: 3 },
+        { x: 10000, y: 10000, z: 3 },
+        { x: -10000, y: 10000, z: 3 },
+      ],
+      [{ id: 'detail', indices: [0, 3, 2, 1], material: 0 }],
+      [],
+      {
+        texCoords: [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+        ],
+      },
+    ),
+    [
+      {
+        color: '#808080',
+        detailSurface: {
+          colorTexture: { image: detailColor },
+          normalTexture: { image: detailNormal },
+          uvScale: 4,
+          near: 50,
+          far: 150,
+          colorStrength: 1,
+          normalStrength: 0,
+          colorMidpoint: 0.5,
+        },
+      },
+    ],
+  );
+  camera.x = 0;
+  const linearGrey = ((128 / 255 + 0.055) / 1.055) ** 2.4;
+  for (const [label, z, factor] of [
+    ['near', 0, 1.5],
+    ['mid', -97, 1.25],
+    ['far', -200, 1],
+  ] as const) {
+    camera.z = z;
+    renderer.render(root, camera, width, height, {
+      lights: [],
+      lightingEnabled: false,
+    });
+    const actual = renderer.readPixel(
+      Math.floor(width / 2),
+      Math.floor(height / 2),
+    )[0]!;
+    const expected = encode(linearGrey * factor);
+    pass &&= Math.abs(actual - expected) <= 2;
+    samples.push(`detail ${label} ${actual}/${expected}`);
+  }
   return `${pass ? 'PASS' : 'FAIL'} · ${samples.join(' · ')} (actual/expected red, tolerance 2).`;
 }

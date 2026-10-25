@@ -1887,3 +1887,156 @@ void test('explicit translucent render order overrides centre sorting without di
   assert.equal(overlay.renderOrder, -1);
   renderer.dispose();
 });
+
+void test('detail surfaces validate their material contract and require an opted-in GPU pipeline', () => {
+  const color = new TextureImage(1, 1, new Uint8Array([128, 128, 128, 255]));
+  const normal = new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+    colorSpace: 'linear',
+  });
+  const detail = {
+    colorTexture: { image: color },
+    normalTexture: { image: normal },
+    uvScale: 20,
+    near: 10,
+    far: 100,
+    colorStrength: 0.25,
+    normalStrength: 0.35,
+    colorMidpoint: 0.2,
+  };
+  const geometry = new MeshGeometry(
+    vertices.map((v) => v.position),
+    [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    [],
+    {
+      texCoords: [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+    },
+  );
+  for (const bad of [
+    { far: 10 },
+    { near: -1 },
+    { uvScale: NaN },
+    { colorStrength: 2 },
+    { normalStrength: -1 },
+    { colorMidpoint: 0 },
+    { colorTexture: { image: normal } },
+    { normalTexture: { image: color } },
+  ])
+    assert.throws(
+      () =>
+        new Mesh3D(geometry, [
+          { color: '#ffffff', detailSurface: { ...detail, ...bad } },
+        ]),
+      /Detail surface|detail surface/,
+    );
+  const root = new Node3D();
+  root.mesh = new Mesh3D(geometry, [
+    { color: '#ffffff', detailSurface: detail },
+  ]);
+  const f = fixture();
+  assert.throws(
+    () => new WebGLMeshRenderer3D(f.gl, { detailMapping: true }),
+    /Detail mapping/,
+  );
+  const disabled = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    textures: true,
+    materialResponse: true,
+  });
+  assert.throws(
+    () => disabled.render(root, new PerspectiveCamera(), 640, 360),
+    /Detail mapping pipeline/,
+  );
+  disabled.dispose();
+  const renderer = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    textures: true,
+    materialResponse: true,
+    detailMapping: true,
+  });
+  renderer.render(root, new PerspectiveCamera(), 640, 360);
+  assert.ok(f.calls.some((c) => c.name === 'uniform1i' && c.args[1] === 8));
+  const valid = root.mesh;
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff', detailSurface: detail }],
+  );
+  assert.throws(
+    () => renderer.render(root, new PerspectiveCamera(), 640, 360),
+    /UV coordinates/,
+  );
+  root.mesh = valid;
+  const uploads = renderer.textureUploadStats;
+  renderer.render(root, new PerspectiveCamera(), 640, 360);
+  assert.deepEqual(renderer.textureUploadStats, uploads);
+  renderer.dispose();
+});
+
+void test('detail normal maps share image uploads with the base and reset on ordinary draws', () => {
+  const f = fixture(),
+    renderer = new WebGLMeshRenderer3D(f.gl, {
+      lighting: true,
+      textures: true,
+      materialResponse: true,
+      normalMapping: true,
+      detailMapping: true,
+    });
+  const color = new TextureImage(1, 1, new Uint8Array([128, 128, 128, 255]));
+  const normal = new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+    colorSpace: 'linear',
+  });
+  const geometry = new MeshGeometry(
+    vertices.map((v) => v.position),
+    [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    [],
+    {
+      texCoords: [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      normals: vertices.map(() => ({ x: 0, y: 0, z: -1 })),
+      tangents: vertices.map(() => [1, 0, 0, 1] as const),
+    },
+  );
+  const root = new Node3D(),
+    detail = {
+      colorTexture: { image: color },
+      normalTexture: { image: normal },
+      uvScale: 2,
+      near: 1,
+      far: 10,
+      colorMidpoint: 0.5,
+      colorStrength: 0.2,
+      normalStrength: 0.3,
+    };
+  root.mesh = new Mesh3D(geometry, [
+    { color: '#ffffff', detailSurface: detail },
+  ]);
+  assert.throws(
+    () => renderer.render(root, new PerspectiveCamera(), 640, 360),
+    /base normal texture/,
+  );
+  root.mesh = new Mesh3D(geometry, [
+    {
+      color: '#ffffff',
+      baseColorTexture: { image: color },
+      normalTexture: { image: normal },
+      detailSurface: detail,
+    },
+  ]);
+  renderer.render(root, new PerspectiveCamera(), 640, 360);
+  const first = renderer.textureUploadStats;
+  renderer.render(root, new PerspectiveCamera(), 640, 360);
+  assert.deepEqual(renderer.textureUploadStats, first);
+  assert.ok(f.calls.some((c) => c.name === 'uniform1i' && c.args[1] === 9));
+  root.mesh = new Mesh3D(geometry, [{ color: '#ffffff' }]);
+  renderer.render(root, new PerspectiveCamera(), 640, 360);
+  renderer.dispose();
+});

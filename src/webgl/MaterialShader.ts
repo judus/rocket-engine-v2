@@ -33,6 +33,7 @@ export function materialFragmentSource(
   maps = false,
   normalMapping = false,
   environment = false,
+  detailMapping = false,
 ): string {
   return `#version 300 es
 precision highp float;
@@ -42,6 +43,8 @@ in vec3 worldNormal;
 in vec3 emissiveColor;
 in vec2 surface;
 ${textures ? 'in vec2 uv; uniform sampler2D baseColorMap;' : ''}
+${detailMapping ? 'uniform bool detailEnabled; uniform sampler2D detailColorMap; uniform vec4 detailParameters; uniform vec2 detailResponse;' : ''}
+${detailMapping && normalMapping ? 'uniform sampler2D detailNormalMap;' : ''}
 ${maps ? 'uniform sampler2D metallicRoughnessMap; uniform sampler2D occlusionMap; uniform float occlusionStrength; uniform int materialDebug;' : ''}
 ${normalMapping ? 'in vec4 worldTangent; uniform sampler2D normalMap; uniform float normalScale; uniform bool normalMapEnabled; uniform bool normalDebug;' : ''}
 ${environment ? 'uniform samplerCube environmentSpecular; uniform samplerCube environmentDiffuse; uniform sampler2D environmentBrdf; uniform float environmentIntensity; uniform float environmentRotation; uniform float environmentMaxLod;' : ''}
@@ -78,6 +81,19 @@ vec3 response(vec3 base,vec3 n,vec3 v,vec3 l,float metallic,float roughness){
 }
 void main(){
   vec3 base=linearColor${textures ? '*texture(baseColorMap,uv).rgb' : ''};
+  ${
+    detailMapping
+      ? `float detailWeight=0.0;
+  if(detailEnabled){
+    detailWeight=1.0-smoothstep(detailParameters.y,detailParameters.z,length(cameraPosition-worldPosition));
+    {
+      vec3 detailColour=texture(detailColorMap,uv*detailParameters.x).rgb;
+      float modulation=clamp(dot(detailColour,vec3(0.2126,0.7152,0.0722))/detailResponse.x,0.5,1.5);
+      base*=mix(1.0,modulation,detailParameters.w*detailWeight);
+    }
+  }`
+      : ''
+  }
   vec3 n=safeUnit(worldNormal), v=safeUnit(cameraPosition-worldPosition);
   ${
     normalMapping
@@ -88,6 +104,15 @@ void main(){
     sampled.xy*=normalScale;
     vec3 mapped=t*sampled.x+b*sampled.y+n*sampled.z;
     if(length(t)>0.0 && length(mapped)>0.0) n=safeUnit(mapped);
+    ${
+      detailMapping
+        ? `if(detailEnabled){
+      vec3 dn=texture(detailNormalMap,uv*detailParameters.x).rgb*2.0-1.0;
+      vec3 detailed=safeUnit(t*dn.x+b*dn.y+safeUnit(worldNormal)*dn.z);
+      n=safeUnit(mix(n,detailed,detailResponse.y*detailWeight));
+    }`
+        : ''
+    }
   }
   if(normalDebug){pixel=vec4(n*0.5+0.5,1.0);return;}`
       : ''

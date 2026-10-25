@@ -59,3 +59,5 @@ export { skyBackgroundView } from './SkyBackground.js';
 export type { SkyBackground3D, SkyBackgroundView } from './SkyBackground.js';
 
 export { VideoTextureImage } from './VideoTextureImage.js';
+
+export type { DetailSurface3D } from './DetailSurface.js';

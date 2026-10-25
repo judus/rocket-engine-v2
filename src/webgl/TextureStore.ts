@@ -46,8 +46,13 @@ export class WebGLTextureStore {
     if (this.#disposed || this.gl.isContextLost())
       throw new Error('Texture store is unavailable');
     // An active sampler must always have a complete texture, including untextured draws.
-    if (!Number.isInteger(unit) || unit < 0 || unit > 3)
-      throw new Error('Texture unit must be 0..3');
+    if (
+      !Number.isInteger(unit) ||
+      !((unit >= 0 && unit <= 3) || unit === 8 || unit === 9)
+    )
+      throw new Error(
+        'Texture unit must be 0..3 or detail unit 8..9; 4..7 are reserved',
+      );
     const binding = textureBinding(
         source ?? { image: colorSpace === 'linear' ? linearWhite : white },
       ),

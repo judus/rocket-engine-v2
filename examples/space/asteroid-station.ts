@@ -13,6 +13,7 @@ import {
 } from '../../src/webgl/index.js';
 import {
   asteroidStation,
+  applyStationRockDetail,
   stationTrial,
 } from '../../games/farwake/visuals/AsteroidStation.js';
 
@@ -54,6 +55,46 @@ const facadeLease = surface.own(
     }),
 );
 const station = asteroidStation(facadeLease.value.instantiate().root);
+const detailResults = await Promise.allSettled(
+  [
+    assets.acquireTexture(
+      new URL(
+        '../../../examples/assets/asteroid-family-v1/materials/Rock035/basecolor.png',
+        import.meta.url,
+      ),
+      { signal },
+    ),
+    assets.acquireTexture(
+      new URL(
+        '../../../examples/assets/asteroid-family-v1/materials/Rock035/normal.png',
+        import.meta.url,
+      ),
+      { signal, colorSpace: 'linear' },
+    ),
+  ].map(async (pending) => surface.own(await pending)),
+);
+const detailLeases = detailResults.map((result) => {
+  if (result.status === 'fulfilled') return result.value;
+  surface.dispose();
+  fail(result.reason);
+  throw result.reason;
+});
+applyStationRockDetail(
+  station.rock,
+  {
+    image: detailLeases[0]!.value,
+    wrapS: 'repeat',
+    wrapT: 'repeat',
+    filter: 'trilinear',
+  },
+  {
+    image: detailLeases[1]!.value,
+    wrapS: 'repeat',
+    wrapT: 'repeat',
+    filter: 'trilinear',
+  },
+);
+
 const camera = new PerspectiveCamera();
 camera.near = 2;
 camera.far = 200000;
@@ -206,6 +247,7 @@ surface.manage((gl) => {
     textures: true,
     materialResponse: true,
     normalMapping: true,
+    detailMapping: true,
   });
   bloom = new WebGLBloomPipeline(gl);
   return {

@@ -6,7 +6,11 @@ import {
   Node3D,
   TextureImage,
 } from '../../../src/3d/index.js';
-import type { Vec3, Material3D } from '../../../src/3d/index.js';
+import type {
+  Vec3,
+  Material3D,
+  TextureBinding3D,
+} from '../../../src/3d/index.js';
 
 /** Exterior and bounded interior scenery, not a playable landing surface. */
 export const stationTrial = Object.freeze({
@@ -312,4 +316,32 @@ export function asteroidStation(
     triangleCount: faces.length,
     bay,
   };
+}
+
+/** Farwake art tuning: small-scale Rock035 detail over the broad procedural base.
+ * The measured linear colour midpoint keeps this dark rock map from replacing
+ * the macro colour. The immutable images can be shared with the asteroid field. */
+export function applyStationRockDetail(
+  rock: Node3D,
+  colorTexture: TextureBinding3D,
+  normalTexture: TextureBinding3D,
+): void {
+  const macro = rock.mesh;
+  if (!macro || macro.materials.length !== 1)
+    throw new Error('Station rock requires one macro material');
+  rock.mesh = new Mesh3D(macro.geometry, [
+    {
+      ...macro.materials[0]!,
+      detailSurface: {
+        colorTexture,
+        normalTexture,
+        uvScale: 180,
+        near: 250,
+        far: 2200,
+        colorStrength: 0.25,
+        normalStrength: 0.35,
+        colorMidpoint: 0.01055,
+      },
+    },
+  ]);
 }
