@@ -303,3 +303,18 @@ from 268 m to 13.4 m for the flight camera. Far range, camera position, fitting 
 geometry are unchanged. Browser checked intact cockpit and HUD. This is a cheap
 precision improvement, not a claim that all thin/subpixel distant detail flicker
 is solved. Broader depth-rendering changes are outside this bounded adjustment.
+
+## 25 October: exterior pad landing sequence
+
+Haven now uses Pad 02 for the playable docking trial. The original entrance and
+cylinder remain as exterior scenery. Pad clearance, guided approach, settling,
+synchronized ship/lift descent, hatch closure and hub transition are implemented.
+Departure opens the hatch, raises the ship and clears the pad before returning
+control. Pad assignment lights and shaft guide lights make the sequence readable.
+One existing fixed clock owns the cinematic and lift progress; ship state is
+retained and combat/input stay inactive outside flight. Current detailed trial
+values and scope are in `FARWAKE-PRESENTATION.md`.
+
+Next: Julien tests scale, pacing, sightlines and approach. Then use those findings
+to design a shared terrace with multiple pads. Traffic, collisions, manual pad
+capture and multiple-pad allocation remain open. No new PR or deployment.

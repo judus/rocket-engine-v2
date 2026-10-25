@@ -73,7 +73,11 @@ void test('seeded field retains outside rocks unchanged and leaves the actual ha
   const station = asteroidStation(stationEntrance());
   station.root.transform = {
     ...station.root.transform,
-    position: { x: 0, y: 0, z: stationLocation.positionM.z - station.port.z },
+    position: {
+      x: -station.lift.port.x,
+      y: stationLocation.positionM.y - station.lift.port.y,
+      z: stationLocation.positionM.z - station.lift.port.z,
+    },
   };
   const field = originalAsteroidField(2126, 72, [[mesh]], true);
   const before = new Map(field.children.map((n) => [n, n.transform]));
@@ -84,8 +88,8 @@ void test('seeded field retains outside rocks unchanged and leaves the actual ha
   const intruder = rock(
     field,
     'hangar intruder',
-    0,
-    0,
+    station.root.transform.position.x,
+    station.root.transform.position.y,
     station.bay.chamberStart + station.root.transform.position.z + 1000,
   );
   clearStationField(field, station.root);

@@ -49,38 +49,41 @@ Camera presets stop at least 300 m outside the port. The game transition still
 happens outside; the chamber is visual depth, not a new interior flight scope. This preview implements no flight collision,
 docking authorization, cutscene, station gameplay, construction or production.
 
-## First playable docking slice
+## Playable pad landing slice
 
-Implemented in `games/farwake/`: one provisional station, **Haven / Dock 01**.
-The entrance starts 3.5 km ahead for immediate testing, with a navigation contact
-and windshield Map page. Navigation opens that page; C/right mouse still controls
-mouse release independently. Request docking requires the front approach corridor,
-within 4 km, below 50 m/s and weapons idle. These are trial clearance values.
+Haven / Pad 02 is the active Farwake docking contact. The shared asteroid is
+placed with the raised pad 3.5 km ahead and 800 m below the initial ship; the
+original entrance and cylinder remain in the model. The station study retains
+its original inspection coordinates. Navigation opens the Map page; C/right
+mouse still controls mouse release independently.
 
-Clearance transfers control to a six-second fixed-clock cinematic, stops 350 m
-outside the entrance and fades to the placeholder illustrated station hub. It does
-not fly inside the asteroid. Departure fades back to a stationary ship 1.8 km
-outside the entrance, facing away. The flight scene and its Ship are retained:
-cargo, production, damage, equipment, crew presentation and resource state are not
-recreated. Simulation is paused during the cinematic and station visit, matching
-the existing paused menu/room behavior. Station time/progression rules are future
-work. Flight input and weapon audio are disabled outside flight.
+Clearance requires a position within 4 km, at least 40 m above the pad, at least
+100 m in front, within 1.2 km laterally, below 50 m/s and weapons idle. These are
+trial values for an automatic route, not a manual landing or collision system.
+The assigned pad lights turn amber. Control and weapon audio are suspended for
+the cinematic: six seconds to the overhead approach, four to settle level on the
+pad, eight riding the 160 m lift, then a 1.2-second fade into the illustrated hub.
+The cockpit eye stays 12 m above the raised pad datum and follows the platform.
+Hatches close only after the ship is below the surface. Shaft guide lights make
+the vertical travel visible. Timing, approach and ship clearance are provisional.
 
-Hub conversations, trade and production buttons are explicitly unavailable.
-The station illustration and name are placeholders. The asteroid still has no
-flight collision or enforced manual stand-off; clearance validates docking only.
+Departure fades in underground, opens the hatch and raises the lift, then clears
+the pad upward and backward while turning away. Manual flight resumes stationary
+900 m in front and 350 m above the pad. Flight scene, Ship, resources, damage,
+cargo and production instances are retained. Simulation is paused during the
+cinematic and station visit, matching paused menus/rooms. Station time rules are
+future work. A single cinematic clock drives both ship pose and lift progress.
+
+Hub conversations, trade and production buttons remain unavailable. The station
+illustration and name are placeholders. Flight collision, manual pad capture,
+traffic management and multiple pad assignment are not implemented.
 
 ## Second exterior port trial
 
-The original entrance and cylindrical chamber remain. A separate terrace on the
-same asteroid tests external landing followed by a ship lift: a 140 × 180 m shaft,
-160 m travel, a marked platform and sliding surface hatches. These dimensions and
-the eight-second cycle are visual trial values. The study page has a Pad station
+The original entrance and cylindrical chamber remain. A separate terrace tests
+external landing followed by a ship lift: a 140 × 180 m shaft, 160 m travel,
+a marked platform and sliding surface hatches. The study page has a Pad station
 camera preset and reversible Lower pad / Raise pad control, with an 18 m scale
-block carried by the lift. Geometry has a real opening, not an opaque floor
-covering the shaft.
-
-Farwake shares the visual model, but only Haven / Dock 01 has a navigation contact
-and working docking transition. Pad capture, landing clearance, collision and
-a second station service are not implemented. Neither port authorizes free flight
-or shooting within inhabited docks.
+block carried by the lift. Geometry has a real shaft opening. Farwake uses the
+same mechanism, with the scale block hidden and the cockpit carried instead.
+Neither port authorizes free flight or shooting within inhabited docks.

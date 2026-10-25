@@ -175,11 +175,43 @@ export function liftPort(surfaceY: number) {
   box(root, 'Control room glazing', blue, 115, 38, 100, 60, 12, 1);
   for (const z of [-70, 0, 70])
     box(root, 'Service window', amber, 73, 25, z, 2, 9, 18);
+  // Fixed shaft markers make vertical travel readable from the cockpit.
+  for (const y of [-25, -65, -105, -145]) {
+    for (const x of [-69, 69])
+      box(root, 'Shaft guide light', blue, x, y, 0, 1, 2, 170);
+    box(root, 'Shaft guide light', amber, 0, y, 89, 134, 2, 1);
+  }
   let progress = 0,
-    lowered = false;
+    lowered = false,
+    assigned = false;
   const smooth = (v: number) => v * v * (3 - 2 * v);
+  const setProgress = (value: number) => {
+    numberIn('Lift progress', value, 0, 1);
+    progress = value;
+    platform.transform = {
+      ...platform.transform,
+      position: { x: 0, y: -liftPortSite.depth * smooth(progress), z: 0 },
+    };
+    // Close the surface hatch only once the carried ship is below it.
+    const close = smooth(Math.max(0, Math.min(1, (progress - 0.6) / 0.35)));
+    doors.forEach((door, i) => {
+      door.transform = {
+        ...door.transform,
+        position: { x: (i === 0 ? -1 : 1) * (110 - 75 * close), y: 12, z: 0 },
+      };
+    });
+  };
   return {
     root,
+    setProgress,
+    setAssigned(active: boolean) {
+      if (active === assigned) return;
+      assigned = active;
+      platform.traverse((node) => {
+        if (node.name === 'Pad perimeter light')
+          node.mesh = active ? amber : blue;
+      });
+    },
     platform,
     reference,
     port: Object.freeze({
@@ -204,18 +236,7 @@ export function liftPort(surfaceY: number) {
         0,
         Math.min(1, progress + ((lowered ? 1 : -1) * dt) / 8),
       );
-      platform.transform = {
-        ...platform.transform,
-        position: { x: 0, y: -liftPortSite.depth * smooth(progress), z: 0 },
-      };
-      // Close the surface hatch only once the carried ship is below it.
-      const close = smooth(Math.max(0, Math.min(1, (progress - 0.6) / 0.35)));
-      doors.forEach((door, i) => {
-        door.transform = {
-          ...door.transform,
-          position: { x: (i === 0 ? -1 : 1) * (110 - 75 * close), y: 12, z: 0 },
-        };
-      });
+      setProgress(progress);
     },
   };
 }

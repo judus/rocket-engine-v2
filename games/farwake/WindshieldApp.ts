@@ -355,13 +355,9 @@ export class WindshieldApp {
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'left';
       ctx.font = 'bold 38px monospace';
-      ctx.fillText('HAVEN / DOCK 01', tabs.left, 330);
+      ctx.fillText('HAVEN / PAD 02', tabs.left, 330);
       ctx.font = '27px monospace';
-      ctx.fillText(
-        'ASTEROID STATION · APPROACH FRONT ENTRANCE',
-        tabs.left,
-        420,
-      );
+      ctx.fillText('EXTERIOR SHIP LIFT · APPROACH FROM ABOVE', tabs.left, 420);
       ctx.fillText(dock.status, tabs.left, 530, 1400);
       ctx.fillText(
         'Clearance: within 4 km · below 50 m/s · weapons idle',

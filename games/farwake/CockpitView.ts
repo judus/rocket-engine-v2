@@ -143,9 +143,9 @@ export async function createCockpitView(
     station.root.transform = {
       ...station.root.transform,
       position: {
-        x: stationLocation.positionM.x,
-        y: stationLocation.positionM.y,
-        z: stationLocation.positionM.z - station.port.z,
+        x: stationLocation.positionM.x - station.lift.port.x,
+        y: stationLocation.positionM.y - station.lift.port.y,
+        z: stationLocation.positionM.z - station.lift.port.z,
       },
     };
     station.root.traverse((node) => {
@@ -283,6 +283,10 @@ export async function createCockpitView(
     });
     return {
       surface,
+      setLandingState(progress: number, assigned: boolean) {
+        station.lift.setProgress(progress);
+        station.lift.setAssigned(assigned);
+      },
       instruments: cockpit.instruments,
       setMouseSteering: cockpit.setMouseSteering,
       backWindshield() {

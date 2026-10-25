@@ -254,6 +254,11 @@ async function start(): Promise<void> {
               return undefined;
             const pose = docking.update(dt);
             ship.movement.relocate(pose);
+            view!.setLandingState(
+              docking.liftProgress,
+              docking.phase !== 'flight',
+            );
+            element('#docking-message').textContent = docking.message;
             element('#docking-fade').style.opacity = String(docking.fade);
             if (docking.phase === 'docked') navigate('station');
             else if (docking.phase === 'flight') navigate('flight');
@@ -306,6 +311,7 @@ async function start(): Promise<void> {
     )
       return;
     ship.control.clear();
+    view!.setLandingState(0, true);
     ship.mounts.requestFiring(false);
     setSystems(false);
     element('#docking-message').textContent =
@@ -537,6 +543,7 @@ async function start(): Promise<void> {
     mouseReleased = !mouseReleased;
     configure();
     ship.control.clear();
+    view!.setLandingState(0, true);
     ship.mounts.requestFiring(false);
     actions.activate();
   };

@@ -32,12 +32,12 @@ export function clearStationField(field: Node3D, station: Node3D): number {
   const corridor = {
     min: {
       x: port.x - stationLocation.approachHalfWidthM,
-      y: port.y - stationLocation.approachHalfWidthM,
+      y: port.y,
       z: port.z - stationLocation.arrivalRadiusM,
     },
     max: {
       x: port.x + stationLocation.approachHalfWidthM,
-      y: port.y + stationLocation.approachHalfWidthM,
+      y: port.y + stationLocation.arrivalRadiusM,
       z: port.z,
     },
   };

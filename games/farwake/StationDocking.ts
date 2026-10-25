@@ -1,14 +1,58 @@
 import type { BodyReading, BodyPose } from './ShipBody.js';
+import type { ShipQuaternion } from './ShipAttitude.js';
 import { numberIn } from './ShipProfiles.js';
 
-/** Trial location and clearance envelope, owned by Farwake rather than the renderer. */
+/** Trial pad location and clearance envelope, owned by Farwake. */
 export const stationLocation = Object.freeze({
   id: 'station-01',
-  label: 'Haven · Dock 01',
-  positionM: Object.freeze({ x: 0, y: 0, z: 3500 }),
+  label: 'Haven · Pad 02',
+  positionM: Object.freeze({ x: 0, y: -800, z: 3500 }),
   arrivalRadiusM: 4000,
   approachHalfWidthM: 1200,
 });
+const smooth = (t: number) => {
+  const v = Math.max(0, Math.min(1, t));
+  return v * v * (3 - 2 * v);
+};
+const level = { x: 0, y: 0, z: 0, w: 1 };
+const lookingDown = { x: Math.sin(0.25), y: 0, z: 0, w: Math.cos(0.25) };
+const away = { x: 0, y: 1, z: 0, w: 0 };
+function blend(a: BodyPose, b: BodyPose, t: number): BodyPose {
+  const s = smooth(t),
+    p = a.positionM,
+    end = b.positionM;
+  const qa = a.orientation,
+    qb = b.orientation;
+  const sign =
+    qa.x * qb.x + qa.y * qb.y + qa.z * qb.z + qa.w * qb.w < 0 ? -1 : 1;
+  const q = {
+    x: qa.x * (1 - s) + qb.x * s * sign,
+    y: qa.y * (1 - s) + qb.y * s * sign,
+    z: qa.z * (1 - s) + qb.z * s * sign,
+    w: qa.w * (1 - s) + qb.w * s * sign,
+  };
+  const norm = Math.hypot(q.x, q.y, q.z, q.w);
+  return {
+    positionM: {
+      x: p.x + (end.x - p.x) * s,
+      y: p.y + (end.y - p.y) * s,
+      z: p.z + (end.z - p.z) * s,
+    },
+    orientation: { x: q.x / norm, y: q.y / norm, z: q.z / norm, w: q.w / norm },
+  };
+}
+function padPose(
+  height: number,
+  forward: number,
+  orientation: ShipQuaternion = level,
+): BodyPose {
+  const p = stationLocation.positionM;
+  return {
+    positionM: { x: p.x, y: p.y + height, z: p.z + forward },
+    orientation,
+  };
+}
+/** Scripted pad arrival/departure. Retains ship state; never applies flight forces. */
 export class StationDocking {
   #phase: 'flight' | 'approach' | 'docked' | 'departure' = 'flight';
   #elapsed = 0;
@@ -16,9 +60,31 @@ export class StationDocking {
   get phase() {
     return this.#phase;
   }
+  get liftProgress(): number {
+    if (this.#phase === 'docked') return 1;
+    if (this.#phase === 'approach')
+      return Math.max(0, Math.min(1, (this.#elapsed - 10) / 8));
+    if (this.#phase === 'departure')
+      return 1 - Math.max(0, Math.min(1, (this.#elapsed - 1.2) / 8));
+    return 0;
+  }
+  get message(): string {
+    if (this.#phase === 'approach')
+      return this.#elapsed < 6
+        ? 'Pad 02 assigned · automatic approach'
+        : this.#elapsed < 10
+          ? 'Settling on Pad 02'
+          : 'Secured · lowering ship lift';
+    if (this.#phase === 'departure')
+      return this.#elapsed < 9.2
+        ? 'Departure cleared · raising ship lift'
+        : 'Clearing pad · manual control shortly';
+    return this.#phase === 'docked' ? 'Welcome to Haven' : '';
+  }
   get fade(): number {
+    if (this.#phase === 'docked') return 1;
     return this.#phase === 'approach'
-      ? Math.max(0, Math.min(1, (this.#elapsed - 4.5) / 1.5))
+      ? Math.max(0, Math.min(1, (this.#elapsed - 18) / 1.2))
       : this.#phase === 'departure'
         ? Math.max(0, 1 - this.#elapsed / 1.2)
         : 0;
@@ -31,13 +97,13 @@ export class StationDocking {
       Math.hypot(p.x - dock.x, p.y - dock.y, p.z - dock.z) >
       stationLocation.arrivalRadiusM
     )
-      return 'Approach within 4 km of the entrance';
+      return 'Approach within 4 km of Pad 02';
     if (
-      p.z > dock.z - 300 ||
-      Math.hypot(p.x - dock.x, p.y - dock.y) >
-        stationLocation.approachHalfWidthM
+      p.y < dock.y + 40 ||
+      p.z > dock.z - 100 ||
+      Math.abs(p.x - dock.x) > stationLocation.approachHalfWidthM
     )
-      return 'Approach the front of the entrance corridor';
+      return 'Approach Pad 02 from above and in front';
     if (
       Math.hypot(body.velocityMps.x, body.velocityMps.y, body.velocityMps.z) >
       50
@@ -67,45 +133,27 @@ export class StationDocking {
     if (this.#phase !== 'approach' && this.#phase !== 'departure')
       throw new Error('Docking cinematic is not active');
     this.#elapsed += dt;
+    const t = this.#elapsed;
     if (this.#phase === 'departure') {
-      if (this.#elapsed >= 1.2) this.#phase = 'flight';
-      return {
-        positionM: {
-          ...stationLocation.positionM,
-          z: stationLocation.positionM.z - 1800,
-        },
-        orientation: { x: 0, y: 1, z: 0, w: 0 },
-      };
+      if (t < 9.2) return padPose(12 - 160 * smooth(this.liftProgress), 0);
+      const pose = blend(
+        padPose(12, 0),
+        padPose(350, -900, away),
+        (t - 9.2) / 6,
+      );
+      if (t >= 15.2) this.#phase = 'flight';
+      return pose;
     }
-    const t = Math.min(1, this.#elapsed / 4.5),
-      s = t * t * (3 - 2 * t),
-      start = this.#start!;
-    const end = {
-      ...stationLocation.positionM,
-      z: stationLocation.positionM.z - 350,
-    };
-    // Shortest normalized quaternion blend: a visual transfer of control, not a force simulation.
-    const sign = start.orientation.w < 0 ? -1 : 1;
-    const q = {
-      x: start.orientation.x * (1 - s),
-      y: start.orientation.y * (1 - s),
-      z: start.orientation.z * (1 - s),
-      w: start.orientation.w * (1 - s) + sign * s,
-    };
-    const norm = Math.hypot(q.x, q.y, q.z, q.w);
-    if (this.#elapsed >= 6) this.#phase = 'docked';
-    return {
-      positionM: {
-        x: start.positionM.x + (end.x - start.positionM.x) * s,
-        y: start.positionM.y + (end.y - start.positionM.y) * s,
-        z: start.positionM.z + (end.z - start.positionM.z) * s,
-      },
-      orientation: {
-        x: q.x / norm,
-        y: q.y / norm,
-        z: q.z / norm,
-        w: q.w / norm,
-      },
-    };
+    if (t < 6)
+      return blend(this.#start!, padPose(250, -450, lookingDown), t / 6);
+    if (t < 10)
+      return blend(
+        padPose(250, -450, lookingDown),
+        padPose(12, 0),
+        (t - 6) / 4,
+      );
+    const pose = padPose(12 - 160 * smooth(this.liftProgress), 0);
+    if (t >= 19.2) this.#phase = 'docked';
+    return pose;
   }
 }
