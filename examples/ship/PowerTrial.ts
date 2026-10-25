@@ -5,7 +5,7 @@ import {
   ShipModule,
   Reactor,
   PowerLoad,
-} from '../../games/farwake/PowerLedger.js';
+} from '../../games/farwake/ship/PowerLedger.js';
 
 /** Deliberately short demonstration cycle. All values are SI, not final ship balance. */
 export function createPowerTrial() {

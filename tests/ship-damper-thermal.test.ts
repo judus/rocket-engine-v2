@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Ship } from '../games/farwake/Ship.js';
-import { CapturePlan } from '../games/farwake/CaptureResponse.js';
-import type { ShipProfile } from '../games/farwake/ShipProfiles.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
+import { CapturePlan } from '../games/farwake/ship/CaptureResponse.js';
+import type { ShipProfile } from '../games/farwake/ship/ShipProfiles.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 const close = (a: number, b: number, tolerance = 1e-8) =>

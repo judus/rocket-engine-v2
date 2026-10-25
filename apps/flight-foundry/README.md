@@ -50,7 +50,7 @@ Positive speed sliders use logarithmic exploration; other sliders are linear. Ex
 
 ## Capture response model (not yet connected to this UI)
 
-The next model slice is [documented separately](../../docs/SHIP-CAPTURE-MODEL.md). `games/farwake/CaptureResponse.ts` takes an equipment profile and an entry speed, grows duration and braking concentration above a reference excess speed, and reports nominal crew G from the profile's transmission fraction. It does not cap crew G to the ideal planner's target. The assembled ship screen now integrates this plan through a powered damper capability; the curve planner remains separate. Engine/damper heat and one shared powered cooling circuit are implemented on the assembled ship; crew injury is not.
+The next model slice is [documented separately](../../docs/SHIP-CAPTURE-MODEL.md). `games/farwake/ship/CaptureResponse.ts` takes an equipment profile and an entry speed, grows duration and braking concentration above a reference excess speed, and reports nominal crew G from the profile's transmission fraction. It does not cap crew G to the ideal planner's target. The assembled ship screen now integrates this plan through a powered damper capability; the curve planner remains separate. Engine/damper heat and one shared powered cooling circuit are implemented on the assembled ship; crew injury is not.
 
 ## Assembled ship telemetry
 

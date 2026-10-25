@@ -1,3 +1,5 @@
+import { FlightWorld } from '../../games/farwake/world/FlightWorld.js';
+import { originalAsteroidField } from '../../games/farwake/visuals/OriginalAsteroidField.js';
 import { Rocket } from '../../src/index.js';
 import { Stage2D } from '../../src/experimental/index.js';
 import {
@@ -7,14 +9,14 @@ import {
   WebGLGpuTimer,
 } from '../../src/webgl/index.js';
 import { loadAsteroidFamily } from '../../games/farwake/visuals/AsteroidFamily.js';
-import { createCockpitScene } from '../../games/farwake/CockpitScene.js';
+import { createCockpitScene } from '../../games/farwake/presentation/CockpitScene.js';
 import {
   surfaceVariants,
   surfaceVariantSwitcher,
-} from '../../games/farwake/SurfaceVariants.js';
-import type { SurfaceVariant } from '../../games/farwake/SurfaceVariants.js';
-import { Ship } from '../../games/farwake/Ship.js';
-import { loadShipSetup } from '../../games/farwake/loadShipSetup.js';
+} from '../../games/farwake/presentation/SurfaceVariants.js';
+import type { SurfaceVariant } from '../../games/farwake/presentation/SurfaceVariants.js';
+import { Ship } from '../../games/farwake/ship/Ship.js';
+import { loadShipSetup } from '../../games/farwake/application/loadShipSetup.js';
 
 function node<T extends HTMLElement>(id: string): T {
   const result = document.querySelector<T>(id);
@@ -81,11 +83,17 @@ async function start(): Promise<void> {
   ship.dampers.requestEnabled(true);
   ship.cooling.requestEnabled(true);
   ship.cargo.requestEnabled(true);
+  const world = new FlightWorld(
+    originalAsteroidField(2126, 72, family.variants, true),
+    null,
+    [],
+    (contacts) => ship.navigation.setContacts(contacts),
+  );
+  ship.navigation.selectDestination(world.contacts[0]!.id);
   const cockpit = createCockpitScene(
     ship,
     model.value.instantiate().root,
-    family.variants,
-    null,
+    world,
     null,
     null,
   );

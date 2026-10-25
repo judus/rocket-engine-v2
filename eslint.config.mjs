@@ -23,4 +23,47 @@ export default tseslint.config(
       '@typescript-eslint/no-unsafe-return': 'error',
     },
   },
+  {
+    files: ['games/farwake/{ship,combat,world,stations,crew}/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '(^|/)(presentation|visuals|application|settings|input)/',
+              message:
+                'Game state and domain rules cannot depend on UI, visuals or application orchestration. Pass a narrow port or reading instead.',
+            },
+          ],
+        },
+      ],
+      'no-restricted-globals': [
+        'error',
+        'document',
+        'window',
+        'localStorage',
+        'navigator',
+        'requestAnimationFrame',
+        'setInterval',
+        'setTimeout',
+      ],
+    },
+  },
+  {
+    files: ['src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '(^|/)games/',
+              message: 'Rocket Engine cannot depend on game-specific code.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 );

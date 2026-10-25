@@ -3,7 +3,7 @@ import {
   ShipModule,
   Reactor,
   PowerLoad,
-} from '../../games/farwake/PowerLedger.js';
+} from '../../games/farwake/ship/PowerLedger.js';
 import type { PowerTrial } from '../ship/PowerTrial.js';
 /** Display state only. Requested switches are not claims of powered simulation. */
 export const cockpitSystemPages = [

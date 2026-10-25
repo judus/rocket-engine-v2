@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ShipBody } from '../games/farwake/ShipBody.js';
-import { ShipNavigation } from '../games/farwake/ShipNavigation.js';
-import { Ship } from '../games/farwake/Ship.js';
+import { ShipBody } from '../games/farwake/ship/ShipBody.js';
+import { ShipNavigation } from '../games/farwake/ship/ShipNavigation.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
 import { starterSetup } from './helpers/shipSetup.js';
 const contact = {
   id: 'outpost',

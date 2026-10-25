@@ -4,14 +4,15 @@ A cockpit game prototype built with Rocket Engine. Local entry: `/games/farwake/
 The current game uses `ships/gunship.json`; the original science ship remains
 available to the lab and tests.
 The diagnostic ship page is `/demos/tools/flight-foundry/ship.html`.
+[Game architecture and source map](ARCHITECTURE.md) ·
 [Current work plan](../../docs/GAME-PLAN.md) ·
 [Detailed implementation history](../../docs/history/FARWAKE-IMPLEMENTATION-NOTES.md)
 
 ## Runtime and ownership
 
 `main.ts` assembles one Rocket runtime, retained scene navigation and a fixed-step
-ship scene. `Ship.ts` attaches typed capabilities; `ShipMovement.ts` coordinates
-one committed simulation step. `ShipBody.ts` owns 3D pose and motion. Cockpit sway
+ship scene. `ship/Ship.ts` attaches intrinsic typed capabilities; `ship/ShipSimulation.ts` coordinates
+one committed simulation step. `ship/ShipBody.ts` owns 3D pose and motion. Cockpit sway
 is presentation only, independent of the pilot camera and physical ship state.
 
 - `ShipControl`: translation and pitch/yaw/roll intent from a controller.
@@ -46,7 +47,7 @@ availability, health, thermal trips and recovery remain distinct states.
 Telemetry is read after a completed fixed step. No input or display directly
 writes the body's pose, power reserve or module temperatures.
 
-Turquoise instrument colours are owned by `InstrumentPalette.ts`: primary and
+Turquoise instrument colours are owned by `presentation/InstrumentPalette.ts`: primary and
 muted text, borders, dark surfaces, aiming marks and matching linear light spill.
 Its hue offset shifts that family together. Warning/critical colours, monochrome
 crew pages, menu colours, scene lights and post grading are separate. There is

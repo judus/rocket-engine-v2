@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FlightInput } from '../games/farwake/input/FlightInput.js';
+import { defaultControls } from '../games/farwake/input/ControlSettings.js';
+import { ShipControl } from '../games/farwake/ship/ShipControl.js';
+
+void test('mouse release retains keyboard intent; capture loss clears mouse deflection and disabled input stops firing', () => {
+  const control = new ShipControl();
+  let firing = false,
+    cueActive = false;
+  const input = new FlightInput(
+    control,
+    {
+      requestFiring: (value) => {
+        firing = value;
+      },
+    },
+    (_, __, active) => {
+      cueActive = active;
+    },
+  );
+  const actions = {
+    enabled: true,
+    value: (key: string) => (key === 'forward' || key === 'fire' ? 1 : 0),
+  };
+  const preferences = defaultControls();
+  input.moveX(100);
+  input.step(actions, preferences, false, true, 800, 600);
+  assert.ok(control.intent.yaw > 0);
+  assert.equal(cueActive, true);
+  input.step(actions, preferences, true, true, 800, 600);
+  assert.equal(control.intent.yaw, 0);
+  assert.equal(control.intent.thrust.z, 1);
+  assert.equal(firing, true);
+  input.moveX(100);
+  input.step(actions, preferences, false, false, 800, 600);
+  input.step(actions, preferences, false, true, 800, 600);
+  assert.equal(control.intent.yaw, 0);
+  actions.enabled = false;
+  input.step(actions, preferences, false, true, 800, 600);
+  assert.equal(control.intent.thrust.z, 0);
+  assert.equal(firing, false);
+  assert.equal(cueActive, false);
+});

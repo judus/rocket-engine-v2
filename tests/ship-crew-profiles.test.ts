@@ -5,7 +5,7 @@ import {
   crewIds,
   loadCrewProfiles,
   validateCrewProfile,
-} from '../games/farwake/CrewProfiles.js';
+} from '../games/farwake/crew/CrewProfiles.js';
 
 const base = new URL('../../games/farwake/characters/', import.meta.url);
 const fetcher = async (url: URL) => new Response(await readFile(url, 'utf8'));

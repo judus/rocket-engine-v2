@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { loadShipSetup } from '../games/farwake/loadShipSetup.js';
-import type { ProfileFetch } from '../games/farwake/loadShipSetup.js';
-import { Ship } from '../games/farwake/Ship.js';
+import { loadShipSetup } from '../games/farwake/application/loadShipSetup.js';
+import type { ProfileFetch } from '../games/farwake/application/loadShipSetup.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
 import {
   validateBodyProfile,
   validateEngineProfile,
   validatePowerProfile,
-} from '../games/farwake/ShipProfiles.js';
+} from '../games/farwake/ship/ShipProfiles.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 const manifestUrl = new URL(

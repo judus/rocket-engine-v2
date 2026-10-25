@@ -161,7 +161,7 @@ Current Rocket:
 [C1]: /home/maduser/workspace/rocket-engine-v2/src/InputPresets.ts:102
 [C2]: /home/maduser/workspace/rocket-engine-v2/src/Node2D.ts:134
 [C3]: /home/maduser/workspace/rocket-engine-v2/examples/webgl/CockpitFlight.ts:1
-[C4]: /home/maduser/workspace/rocket-engine-v2/games/farwake/PowerLedger.ts:1
+[C4]: /home/maduser/workspace/rocket-engine-v2/games/farwake/ship/PowerLedger.ts:1
 [C5]: /home/maduser/workspace/rocket-engine-v2/examples/webgl/cockpit.ts:497
 [C6]: /home/maduser/workspace/rocket-engine-v2/games/farwake/visuals/OriginalAsteroidField.ts:1
 [C7]: /home/maduser/workspace/rocket-engine-v2/games/README.md:1

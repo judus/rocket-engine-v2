@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import {
   WindshieldHud,
   hudGlyphGeometry,
-} from '../games/farwake/WindshieldHud.js';
-import { cockpitReadings } from '../games/farwake/CockpitReadings.js';
-import { surfaceVariantSwitcher } from '../games/farwake/SurfaceVariants.js';
-import { Ship } from '../games/farwake/Ship.js';
+} from '../games/farwake/presentation/WindshieldHud.js';
+import { cockpitReadings } from '../games/farwake/presentation/CockpitReadings.js';
+import { surfaceVariantSwitcher } from '../games/farwake/presentation/SurfaceVariants.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 void test('HUD raster emits only glyph coverage with empty background and rejects broken rasters', () => {

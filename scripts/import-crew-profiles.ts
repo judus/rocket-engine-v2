@@ -1,6 +1,9 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { crewIds, validateCrewProfile } from '../games/farwake/CrewProfiles.js';
+import {
+  crewIds,
+  validateCrewProfile,
+} from '../games/farwake/crew/CrewProfiles.js';
 
 const source = resolve(
   process.argv[2] ?? '../madhouse/agents/luna/farwake/characters',

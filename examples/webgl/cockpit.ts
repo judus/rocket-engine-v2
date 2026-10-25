@@ -2,7 +2,7 @@ import {
   shipPowerSystem,
   EnergyReserve,
   ShipModule,
-} from '../../games/farwake/PowerLedger.js';
+} from '../../games/farwake/ship/PowerLedger.js';
 import { createPowerTrial } from '../ship/PowerTrial.js';
 import { cockpitScreenPoint } from './CockpitScreenPoint.js';
 import { FlightOrientation } from '../input/FlightOrientation.js';

@@ -1,11 +1,11 @@
 import { cockpitModel } from './helpers/cockpitModel.js';
-import { ShipTargeting } from '../games/farwake/ShipTargeting.js';
+import { ShipTargeting } from '../games/farwake/combat/ShipTargeting.js';
 import {
   WindshieldHud,
   hudGlyphGeometry,
-} from '../games/farwake/WindshieldHud.js';
+} from '../games/farwake/presentation/WindshieldHud.js';
 import { matrixPoint } from '../src/3d/index.js';
-import { aimProjection } from '../games/farwake/AimProjection.js';
+import { aimProjection } from '../games/farwake/combat/AimProjection.js';
 import { transformMatrix } from '../src/3d/index.js';
 const projection = aimProjection(
   transformMatrix({
@@ -15,7 +15,7 @@ const projection = aimProjection(
   }),
   { x: 0, y: 1.48, z: -3.37 },
 );
-import { cockpitReadings } from '../games/farwake/CockpitReadings.js';
+import { cockpitReadings } from '../games/farwake/presentation/CockpitReadings.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -23,14 +23,17 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Stage2D } from '../src/experimental/index.js';
 import { Mesh3D, MeshGeometry, Node3D } from '../src/3d/index.js';
-import { Ship } from '../games/farwake/Ship.js';
-import { loadShipSetup } from '../games/farwake/loadShipSetup.js';
-import { ShipGunfire, gunHardpoints } from '../games/farwake/ShipGunfire.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
+import { loadShipSetup } from '../games/farwake/application/loadShipSetup.js';
+import {
+  ShipGunfire,
+  gunHardpoints,
+} from '../games/farwake/combat/ShipGunfire.js';
 import {
   pulseLaser,
   weaponDefinitions,
-} from '../games/farwake/WeaponDefinitions.js';
-import { asteroidCombatWorld } from '../games/farwake/AsteroidHits.js';
+} from '../games/farwake/combat/WeaponDefinitions.js';
+import { asteroidCombatWorld } from '../games/farwake/world/AsteroidHits.js';
 import { gunfireView } from '../games/farwake/visuals/GunfireView.js';
 const setup = await loadShipSetup(
   pathToFileURL(resolve('games/farwake/ships/gunship.json')),

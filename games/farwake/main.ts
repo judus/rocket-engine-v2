@@ -1,30 +1,31 @@
-import { StationDocking, stationLocation } from './StationDocking.js';
+import { DockingFlow } from './application/DockingFlow.js';
+import { StationDocking, stationLocation } from './stations/StationDocking.js';
 import { Assets } from '../../src/index.js';
-import { GunfireAudio } from './GunfireAudio.js';
-import { ShipGunfire } from './ShipGunfire.js';
-import { MouseSteering } from './MouseSteering.js';
+import { GunfireAudio } from './presentation/GunfireAudio.js';
+import { ShipGunfire } from './combat/ShipGunfire.js';
+import { FlightInput } from './input/FlightInput.js';
 import { Rocket, Input, createVirtualCornerPreset } from '../../src/index.js';
 import type { ActionContext } from '../../src/index.js';
 import { Stage2D, SceneNavigator } from '../../src/experimental/index.js';
-import { createShipInteriors } from './ShipInteriors.js';
-import { Ship } from './Ship.js';
-import { enterMobileScreen } from './MobileScreen.js';
-import { loadShipSetup } from './loadShipSetup.js';
-import { createCockpitView } from './CockpitView.js';
+import { createShipInteriors } from './presentation/ShipInteriors.js';
+import { Ship } from './ship/Ship.js';
+import { enterMobileScreen } from './presentation/MobileScreen.js';
+import { loadShipSetup } from './application/loadShipSetup.js';
+import { createCockpitView } from './application/CockpitView.js';
 import {
   controlPreset,
   virtualMode,
   defaultControls,
   readControls,
   bindingLabel,
-} from './ControlSettings.js';
-import { VideoPanel } from './VideoPanel.js';
+} from './input/ControlSettings.js';
+import { VideoPanel } from './presentation/VideoPanel.js';
 import {
   defaultVideo,
   readVideo,
   migrateVideoStorage,
-} from './VideoSettings.js';
-import { SettingsPanel } from './SettingsPanel.js';
+} from './settings/VideoSettings.js';
+import { SettingsPanel } from './presentation/SettingsPanel.js';
 
 function element<T extends HTMLElement>(id: string): T {
   const node = document.querySelector<T>(id);
@@ -67,14 +68,8 @@ async function start(): Promise<void> {
   let view: Awaited<ReturnType<typeof createCockpitView>> | undefined;
   let actions: ActionContext;
   let binding: ReturnType<ActionContext['bind']>;
-  const mouseSteering = new MouseSteering();
-  let mouseX = 0,
-    mouseY = 0;
-  const clearMouse = () => {
-    mouseX = mouseY = 0;
-    mouseSteering.reset();
-    view?.setMouseSteering(0, 0, false);
-  };
+  let flightInput: FlightInput;
+  const clearMouse = () => flightInput?.reset();
   const touchFirst = window.matchMedia('(pointer: coarse)').matches;
   let preferences = defaultControls();
   const activeVirtualMode = () => virtualMode(preferences, touchFirst);
@@ -96,40 +91,19 @@ async function start(): Promise<void> {
   }
   let launched = false;
   const docking = new StationDocking();
+  let dockingFlow: DockingFlow;
   const stage = new Stage2D({
     fixed: true,
     fixedUpdate(): undefined {
-      const value = (name: string) =>
-        actions.enabled ? actions.value(name) : 0;
-      const clamp = (v: number) => Math.max(-1, Math.min(1, v));
-      const mouseActive =
-        actions.enabled &&
-        preferences.steering === 'mouse' &&
-        !mouseReleased &&
-        binding.capture?.active === true;
-      if (mouseActive) {
-        const canvas = view!.surface.canvas;
-        mouseSteering.move(
-          mouseX,
-          mouseY,
-          Math.min(canvas.clientWidth, canvas.clientHeight) * 0.25,
-          preferences.sensitivity,
-          preferences.invertPitch,
-        );
-        mouseX = mouseY = 0;
-      } else clearMouse();
-      const steering = mouseSteering.intent;
-      const deflection = mouseSteering.deflection;
-      view!.setMouseSteering(deflection.yaw, deflection.pitch, mouseActive);
-      ship.control.thrust({
-        x: value('right'),
-        y: value('up'),
-        z: value('forward'),
-      });
-      ship.control.turn(clamp(value('yaw') + steering.yaw));
-      ship.control.pitch(clamp(value('pitch') + steering.pitch));
-      ship.control.roll(value('roll'));
-      ship.mounts.requestFiring(value('fire') > 0);
+      const canvas = view!.surface.canvas;
+      flightInput.step(
+        actions,
+        preferences,
+        mouseReleased,
+        binding.capture?.active === true,
+        canvas.clientWidth,
+        canvas.clientHeight,
+      );
       return undefined;
     },
     update(dt): undefined {
@@ -155,6 +129,11 @@ async function start(): Promise<void> {
     id: 'player-ship',
     tags: ['ship', 'player'],
   });
+  flightInput = new FlightInput(
+    ship.control,
+    ship.mounts,
+    (yaw, pitch, active) => view?.setMouseSteering(yaw, pitch, active),
+  );
   const gunfire = ship.attach(new ShipGunfire(ship));
   const gunAudio = await GunfireAudio.load(engine.use(Assets), lifetime.signal);
   element<HTMLInputElement>('#effects-volume').addEventListener(
@@ -250,18 +229,7 @@ async function start(): Promise<void> {
         new Stage2D({
           fixed: true,
           fixedUpdate(dt): undefined {
-            if (!['approach', 'departure'].includes(docking.phase))
-              return undefined;
-            const pose = docking.update(dt);
-            ship.movement.relocate(pose);
-            view!.setLandingState(
-              docking.liftProgress,
-              docking.phase !== 'flight',
-            );
-            element('#docking-message').textContent = docking.message;
-            element('#docking-fade').style.opacity = String(docking.fade);
-            if (docking.phase === 'docked') navigate('station');
-            else if (docking.phase === 'flight') navigate('flight');
+            dockingFlow.step(dt);
             return undefined;
           },
           update(dt): undefined {
@@ -298,27 +266,23 @@ async function start(): Promise<void> {
           allowed: reason === null,
         };
       },
-      request: () => requestDocking(),
+      request: () => {
+        dockingFlow.request(navigator.current);
+      },
     },
   );
-  function requestDocking() {
-    if (
-      navigator.current !== 'flight' ||
-      !docking.request(
-        ship.telemetry.body,
-        ship.mounts.telemetry.firingRequested,
-      )
-    )
-      return;
-    ship.control.clear();
-    view!.setLandingState(0, true);
-    ship.mounts.requestFiring(false);
-    setSystems(false);
-    element('#docking-message').textContent =
-      'Clearance granted · automatic approach';
-    element('#docking-fade').style.opacity = '0';
-    navigate('docking');
-  }
+  dockingFlow = new DockingFlow(ship, docking, {
+    navigate: (route) => navigate(route),
+    closeDisplays: () => setSystems(false),
+    landingState: (progress, assigned) =>
+      view!.setLandingState(progress, assigned),
+    fade: (value) => {
+      element('#docking-fade').style.opacity = String(value);
+    },
+    message: (value) => {
+      element('#docking-message').textContent = value;
+    },
+  });
   const setSystems = (active: boolean) => {
     usingSystems = active;
     view!.setWindshieldDisplay(active);
@@ -334,12 +298,12 @@ async function start(): Promise<void> {
     clearMouse();
     actions.on('lookX', (event) => {
       if (event.cancelled) clearMouse();
-      else mouseX += event.value;
+      else flightInput.moveX(event.value);
       return undefined;
     });
     actions.on('lookY', (event) => {
       if (event.cancelled) clearMouse();
-      else mouseY += event.value;
+      else flightInput.moveY(event.value);
       return undefined;
     });
     actions
@@ -443,13 +407,7 @@ async function start(): Promise<void> {
     },
     { signal: lifetime.signal },
   );
-  const depart = () => {
-    docking.depart();
-    element('#docking-message').textContent =
-      'Departure cleared · manual control shortly';
-    element('#docking-fade').style.opacity = '1';
-    navigate('docking');
-  };
+  const depart = () => dockingFlow.depart();
   element('#station-depart').addEventListener('click', depart, {
     signal: lifetime.signal,
   });

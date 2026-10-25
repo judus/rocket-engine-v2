@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {
   ShipMounts,
   validateMountsProfile,
-} from '../games/farwake/ShipMounts.js';
-import { Ship } from '../games/farwake/Ship.js';
+} from '../games/farwake/ship/ShipMounts.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
 import { starterSetup } from './helpers/shipSetup.js';
 
 const profile = starterSetup.profile.mounts;

@@ -1,4 +1,4 @@
-import { instrumentPalette } from '../InstrumentPalette.js';
+import { instrumentPalette } from '../presentation/InstrumentPalette.js';
 import { matrixPoint } from '../../../src/3d/index.js';
 import type { Node3D, PointLight3D, Vec3 } from '../../../src/3d/index.js';
 

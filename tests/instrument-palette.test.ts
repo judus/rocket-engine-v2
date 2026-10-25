@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   createInstrumentPalette,
   instrumentPalette,
-} from '../games/farwake/InstrumentPalette.js';
+} from '../games/farwake/presentation/InstrumentPalette.js';
 
 void test('default instrument palette preserves authored colours and matching linear spill', () => {
   assert.equal(instrumentPalette.primary, '#86ead6');

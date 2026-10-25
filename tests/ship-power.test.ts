@@ -7,7 +7,7 @@ import {
   PowerLoad,
   ShipOwner,
   Reactor,
-} from '../games/farwake/PowerLedger.js';
+} from '../games/farwake/ship/PowerLedger.js';
 import { createPowerTrial } from '../examples/ship/PowerTrial.js';
 import { CockpitSystemsPanel } from '../examples/webgl/CockpitSystemsPanel.js';
 

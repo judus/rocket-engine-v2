@@ -1,5 +1,5 @@
-import type { Ship } from '../../games/farwake/Ship.js';
-import type { InternalsReading } from '../../games/farwake/ShipInternals.js';
+import type { Ship } from '../../games/farwake/ship/Ship.js';
+import type { InternalsReading } from '../../games/farwake/ship/ShipInternals.js';
 function node<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   text?: string,

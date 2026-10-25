@@ -3,13 +3,13 @@ import { NavigationPanel } from './navigation-panel.js';
 import { navigationContacts } from './navigation-contacts.js';
 import { InternalsPanel } from './internals-panel.js';
 import { MountsPanel } from './mounts-panel.js';
-import type { HealthReading } from '../../games/farwake/ModuleHealth.js';
+import type { HealthReading } from '../../games/farwake/ship/ModuleHealth.js';
 import { Rocket } from '../../src/index.js';
 import { Stage2D } from '../../src/experimental/index.js';
-import { Ship } from '../../games/farwake/Ship.js';
-import { loadShipSetup } from '../../games/farwake/loadShipSetup.js';
-import type { ShipSetup } from '../../games/farwake/ShipProfiles.js';
-import type { ShipTelemetry } from '../../games/farwake/ShipMovement.js';
+import { Ship } from '../../games/farwake/ship/Ship.js';
+import { loadShipSetup } from '../../games/farwake/application/loadShipSetup.js';
+import type { ShipSetup } from '../../games/farwake/ship/ShipProfiles.js';
+import type { ShipTelemetry } from '../../games/farwake/ship/ShipSimulation.js';
 
 function find<T extends HTMLElement>(id: string): T {
   const node = document.querySelector<T>(id);

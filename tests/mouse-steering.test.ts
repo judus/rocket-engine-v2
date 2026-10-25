@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {
   MouseSteering,
   mouseSteeringResponse,
-} from '../games/farwake/MouseSteering.js';
-import { ShipControl } from '../games/farwake/ShipControl.js';
+} from '../games/farwake/input/MouseSteering.js';
+import { ShipControl } from '../games/farwake/ship/ShipControl.js';
 import { mouseSteeringCue } from '../games/farwake/visuals/MouseSteeringCue.js';
 import {
   controlPreset,
   defaultControls,
-} from '../games/farwake/ControlSettings.js';
+} from '../games/farwake/input/ControlSettings.js';
 
 void test('mouse displacement holds steering until returned to centre or explicitly reset', () => {
   const mouse = new MouseSteering(),

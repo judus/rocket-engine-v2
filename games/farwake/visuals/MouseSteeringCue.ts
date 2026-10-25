@@ -1,6 +1,6 @@
 import { cockpitReticleHalfStroke } from './CockpitReticle.js';
 import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
-import { instrumentPalette } from '../InstrumentPalette.js';
+import { instrumentPalette } from '../presentation/InstrumentPalette.js';
 
 /** Command marker on the stabilized aiming plane; not a weapon/target aim solution. */
 export function mouseSteeringCue() {

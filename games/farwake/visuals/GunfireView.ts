@@ -1,7 +1,7 @@
 import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
 import type { Matrix4, Vec3 } from '../../../src/3d/index.js';
-import type { WeaponKind } from '../WeaponDefinitions.js';
-import type { GunfireReading } from '../ShipGunfire.js';
+import type { WeaponKind } from '../combat/WeaponDefinitions.js';
+import type { GunfireReading } from '../combat/ShipGunfire.js';
 
 /** Compact, deliberately different signatures; colour is independent of instruments. */
 export const projectileStyles = Object.freeze({

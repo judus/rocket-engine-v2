@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Assets, AudioPlayer } from '../src/index.js';
 import { imageBrowser, deferred } from './helpers/images.js';
-import { GunfireAudio } from '../games/farwake/GunfireAudio.js';
-import type { GunfireReading } from '../games/farwake/ShipGunfire.js';
+import { GunfireAudio } from '../games/farwake/presentation/GunfireAudio.js';
+import type { GunfireReading } from '../games/farwake/combat/ShipGunfire.js';
 function audioHost() {
   const nodes: {
     kind: string;

@@ -5,10 +5,10 @@ import {
   biographyProse,
   initialCrewKnowledge,
   paginateBiography,
-} from '../games/farwake/CrewBiography.js';
-import { loadCrewProfiles } from '../games/farwake/CrewProfiles.js';
-import type { CrewProfile } from '../games/farwake/CrewProfiles.js';
-import { crewControlAt } from '../games/farwake/WindshieldApp.js';
+} from '../games/farwake/crew/CrewBiography.js';
+import { loadCrewProfiles } from '../games/farwake/crew/CrewProfiles.js';
+import type { CrewProfile } from '../games/farwake/crew/CrewProfiles.js';
+import { crewControlAt } from '../games/farwake/presentation/WindshieldApp.js';
 
 const fixture: CrewProfile = {
   id: 'test',

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CrewCallVideo } from '../games/farwake/CrewCallVideo.js';
+import { CrewCallVideo } from '../games/farwake/presentation/CrewCallVideo.js';
 import {
   commsControlAt,
   crewControlAt,
-} from '../games/farwake/WindshieldApp.js';
+} from '../games/farwake/presentation/WindshieldApp.js';
 
 void test('Call playback loads only the selected crew member and pauses when hidden', () => {
   let plays = 0,

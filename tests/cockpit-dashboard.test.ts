@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { Ship } from '../games/farwake/Ship.js';
-import { CockpitDashboard } from '../games/farwake/CockpitDashboard.js';
-import { loadShipSetup } from '../games/farwake/loadShipSetup.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
+import { CockpitDashboard } from '../games/farwake/presentation/CockpitDashboard.js';
+import { loadShipSetup } from '../games/farwake/application/loadShipSetup.js';
 const setup = await loadShipSetup(
   pathToFileURL(resolve('games/farwake/ships/gunship.json')),
   async (url) => new Response(await readFile(url, 'utf8')),

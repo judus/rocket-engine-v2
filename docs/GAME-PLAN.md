@@ -318,3 +318,18 @@ values and scope are in `FARWAKE-PRESENTATION.md`.
 Next: Julien tests scale, pacing, sightlines and approach. Then use those findings
 to design a shared terrace with multiple pads. Traffic, collisions, manual pad
 capture and multiple-pad allocation remain open. No new PR or deployment.
+
+## 25 October: architecture checkpoint before production gameplay
+
+Grouped Farwake by application, ship, world, combat, station, input, crew and
+presentation responsibilities. Cockpit rendering no longer constructs combat
+authority or edits contacts. Docking application coordination moved out of main.
+ShipMovement is now ShipSimulation, reflecting its existing systems pipeline;
+flight tuning and scene pause behavior are unchanged. Domain-to-UI and engine-to-game
+dependency restrictions are part of the normal lint gate.
+
+See `games/farwake/ARCHITECTURE.md` for ownership and the upcoming mining/tractor/
+production/ammunition/construction boundaries. Before asteroid production is
+implemented, move Workshop clock ownership to one world/session host and choose
+world-time behavior in production/room/station screens. Shared stock and item IDs
+must remain in one Workshop authority rather than separate ship/asteroid ledgers.

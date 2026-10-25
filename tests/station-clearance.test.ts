@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Mesh3D, MeshGeometry, Node3D } from '../src/3d/index.js';
-import { clearStationField } from '../games/farwake/StationClearance.js';
-import { asteroidCombatWorld } from '../games/farwake/AsteroidHits.js';
+import { clearStationField } from '../games/farwake/world/StationClearance.js';
+import { asteroidCombatWorld } from '../games/farwake/world/AsteroidHits.js';
 import { asteroidStation } from '../games/farwake/visuals/AsteroidStation.js';
 import { originalAsteroidField } from '../games/farwake/visuals/OriginalAsteroidField.js';
 import { stationEntrance } from './helpers/stationEntrance.js';
-import { stationLocation } from '../games/farwake/StationDocking.js';
+import { stationLocation } from '../games/farwake/stations/StationDocking.js';
 const mesh = new Mesh3D(
   new MeshGeometry(
     [

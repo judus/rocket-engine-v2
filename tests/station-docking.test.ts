@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {
   StationDocking,
   stationLocation,
-} from '../games/farwake/StationDocking.js';
-import { ShipBody } from '../games/farwake/ShipBody.js';
-import { Ship } from '../games/farwake/Ship.js';
+} from '../games/farwake/stations/StationDocking.js';
+import { ShipBody } from '../games/farwake/ship/ShipBody.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
 import { starterSetup } from './helpers/shipSetup.js';
 const body = () => new ShipBody(starterSetup.profile.body);
 const identity = { x: 0, y: 0, z: 0, w: 1 };
@@ -80,7 +80,7 @@ void test('scene relocation preserves ship resources and refreshes navigation wi
   const before = ship.telemetry;
   const cargo = ship.cargoLink,
     production = ship.production;
-  ship.movement.relocate({
+  ship.simulation.relocate({
     positionM: { x: 0, y: 0, z: 1700 },
     orientation: identity,
   });

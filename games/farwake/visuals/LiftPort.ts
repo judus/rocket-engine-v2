@@ -5,7 +5,7 @@ import {
   TextureImage,
 } from '../../../src/3d/index.js';
 import type { Vec3 } from '../../../src/3d/index.js';
-import { numberIn } from '../ShipProfiles.js';
+import { numberIn } from '../ship/ShipProfiles.js';
 import { stationBoxGeometry } from './StationPrimitives.js';
 
 export const liftPortSite = Object.freeze({

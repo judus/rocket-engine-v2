@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Simulation } from 'production-workshop';
 import type { InventoryOptions } from 'production-workshop';
-import { Ship } from '../games/farwake/Ship.js';
+import { Ship } from '../games/farwake/ship/Ship.js';
+import { ShipInternals } from '../games/farwake/ship/ShipInternals.js';
 import {
-  ShipInternals,
   validateInternalsProfile,
   validateProductionConfiguration,
-} from '../games/farwake/ShipInternals.js';
+} from '../games/farwake/ship/InternalProfiles.js';
 import { starterSetup } from './helpers/shipSetup.js';
 const profile = {
   ...starterSetup.profile,

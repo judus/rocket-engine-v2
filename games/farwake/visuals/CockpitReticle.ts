@@ -1,5 +1,5 @@
-import { acquisitionRadius } from '../AimProjection.js';
-import { instrumentPalette } from '../InstrumentPalette.js';
+import { acquisitionRadius } from '../combat/AimProjection.js';
+import { instrumentPalette } from '../presentation/InstrumentPalette.js';
 import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
 import type { GeometryFace, Vec3 } from '../../../src/3d/index.js';
 
