@@ -83,7 +83,7 @@ traffic management and multiple pad assignment are not implemented.
 The original entrance and cylindrical chamber remain. A separate 896 m modular
 surface port replaces the temporary pad: two medium pads, six small pads, service
 buildings, storage, defenses and three domes. Runtime assets and layout are stored
-under `games/farwake/assets/port-kit-v1/`; Blender sources remain in Bart's delivery.
+under `games/farwake/assets/port-kit-v2/`; Blender sources remain in Bart's delivery.
 
 One assigned small pad uses its authored 104 × 128 m shaft, 100 m lift travel and
 sliding blast doors. The study page's Pad station preset and reversible Lower pad /

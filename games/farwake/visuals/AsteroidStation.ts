@@ -353,7 +353,7 @@ export function asteroidStation(
   );
   const bay = dockingBay(facade, portZ, chamberStartZ);
   root.add(bay.root);
-  const lift = modularPort(kit, liftSurfaceY + 0.5);
+  const lift = modularPort(kit, liftSurfaceY + portSite.elevationM);
   root.add(lift.root);
   return {
     root,

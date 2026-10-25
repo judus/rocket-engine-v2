@@ -54,7 +54,7 @@ export function readPortLayout(value: unknown): PortLayout {
       ids.has(m.id) ||
       typeof m.root !== 'string' ||
       !m.root ||
-      !/^assembled\/[a-z0-9-]+\.glb$/.test(m.asset) ||
+      !/^assembled-v2\/[a-z0-9-]+\.glb$/.test(m.asset) ||
       !Array.isArray(m.position) ||
       m.position.length !== 3 ||
       !m.position.every(Number.isFinite) ||
@@ -90,7 +90,7 @@ export async function loadPortKit(assets: WebGLAssets, signal: AbortSignal) {
   };
   try {
     const base = new URL(
-      '../../../../games/farwake/assets/port-kit-v1/',
+      '../../../../games/farwake/assets/port-kit-v2/',
       import.meta.url,
     );
     const response = await fetch(new URL('site-layout.json', base), {
@@ -102,7 +102,7 @@ export async function loadPortKit(assets: WebGLAssets, signal: AbortSignal) {
     await Promise.all(
       [...new Set(layout.modules.map((m) => m.asset))].map(async (asset) => {
         const lease = await assets.acquireModel(
-          new URL(asset.slice('assembled/'.length), base),
+          new URL(asset.slice('assembled-v2/'.length), base),
           { signal: active },
         );
         if (active.aborted) {

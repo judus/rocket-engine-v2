@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { parseGlb, TextureImage } from '../../src/3d/index.js';
 import { readPortLayout } from '../../games/farwake/visuals/PortKit.js';
 const base = new URL(
-  '../../../games/farwake/assets/port-kit-v1/',
+  '../../../games/farwake/assets/port-kit-v2/',
   import.meta.url,
 );
 const layout = readPortLayout(
@@ -10,7 +10,7 @@ const layout = readPortLayout(
 );
 const models = new Map();
 for (const asset of new Set(layout.modules.map((m) => m.asset))) {
-  const b = await readFile(new URL(asset.slice('assembled/'.length), base));
+  const b = await readFile(new URL(asset.slice('assembled-v2/'.length), base));
   models.set(
     asset,
     parseGlb(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), {

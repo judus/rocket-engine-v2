@@ -139,3 +139,43 @@ void test('port layout rejects invalid tiles and missing assigned pad before ins
     /Missing port asset/,
   );
 });
+
+void test('v2 skirts enclose every elevated tile and overlap the excavated terrain', () => {
+  const station = asteroidStation(stationEntrance(), portKit);
+  const camera = new PerspectiveCamera();
+  camera.near = 1;
+  camera.far = 40000;
+  camera.pitch = -Math.PI / 2;
+  for (const m of station.lift.modules) {
+    const skirts = m.instance.nodes.filter((n) => n.name === 'TerrainSkirt');
+    assert.equal(skirts.length, 1, m.tile.id);
+    let bottom = Infinity;
+    let triangles = 0;
+    skirts[0]!.traverse((node, world) => {
+      for (const p of node.mesh?.geometry.vertices ?? [])
+        bottom = Math.min(bottom, matrixPoint(world, p).y);
+      for (const face of node.mesh?.geometry.faces ?? [])
+        triangles += face.indices.length - 2;
+    });
+    assert.equal(triangles, 48);
+    assert.ok(Math.abs(bottom - (station.lift.port.y - 112)) < 1e-4);
+    for (const xSign of [-1, 1]) {
+      for (const zSign of [-1, 1]) {
+        const corner = matrixPoint(m.root.worldMatrix(), {
+          x: xSign * (m.tile.footprint[0]! / 2 - 4),
+          y: 0,
+          z: zSign * (m.tile.footprint[1]! / 2 - 4),
+        });
+        camera.x = corner.x;
+        camera.z = corner.z;
+        camera.y = corner.y + 100;
+        const rock = pickMesh3D(station.rock, camera, 800, 600, 400, 300);
+        assert.ok(rock, m.tile.id);
+        // Terrain triangles interpolate at the terrace edge. The paving must
+        // clear the rock while the skirt remains buried below it.
+        assert.ok(corner.y - rock.point.y > 6, m.tile.id);
+        assert.ok(bottom < rock.point.y, m.tile.id);
+      }
+    }
+  }
+});

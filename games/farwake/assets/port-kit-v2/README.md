@@ -1,4 +1,4 @@
-# Farwake complete modular port kit v1
+# Farwake complete modular port kit v2
 
 15 independent, self-contained GLB tiles with editable Blender sources. Drop a tile into a scene: its geometry, packed textures, emissive materials, light fixtures, actual punctual lights and default dressing are included. No lighting-library placement pass is required. Original experiments remain preserved outside this delivery folder.
 
@@ -15,7 +15,7 @@ Metres; +Y up; origin at tile centre on paved surface Y=0. Put roots on a 56 m g
 
 Four 56 m tiles fill one 112 m facility plot; four S pads fill one M pad's area. Buildings are not scaled up when the pad size changes. These are surface-port tiles intended to be fitted into asteroid terrain. The game must open corresponding shaft holes in that terrain; collision/terrain cutting is not contained in these render assets.
 
-`site-layout.json` in the archive records the current example: two M pads, six S pads, four storage tiles, four defense tiles, operations, energy, intel, two instances of the crop dome and one park. File paths point into `assembled/`. The second crop instance uses the same dome-crops GLB; its `DomeCropsSecond` root is an instance name assigned by the consumer, while the GLB source root is `DomeCrops`.
+`site-layout.json` in the archive records the current example: two M pads, six S pads, four storage tiles, four defense tiles, operations, energy, intel, two instances of the crop dome and one park. File paths point into `assembled-v2/`. The second crop instance uses the same dome-crops GLB; its `DomeCropsSecond` root is an instance name assigned by the consumer, while the GLB source root is `DomeCrops`.
 
 ## Included lights and renderer boundary
 
@@ -44,3 +44,7 @@ Pads include `<PadS|PadM>_Dressing`, with separate `DressingProps` and `Dressing
 `check.py` verifies single roots, embedded textures/buffers, expected real lights, fixture/marker roles, pad mechanisms and radar pivots. The full parent check also verifies exact non-overlapping layout coverage and preserved original files. Browser preview loads these assembled GLBs directly, not the old asset-plus-lighting-library assembly. Radar/dish motion, signal sequencing and per-port game state are prepared hooks, not implemented game controllers. Tablet performance, collisions and integrated Rocket gameplay are not certified here.
 
 Blender sources contain the complete individual tile; no external image dependencies. `build_tiles.py` is the workspace rebuild script and references preserved source experiments in sibling folders. The .blend files are the standalone editable source in this archive.
+
+## Terrain skirts (v2)
+
+Every tile includes TerrainSkirt, a separate four-wall perimeter group (48 additional triangles). Walls stay within the footprint and extend from the underside of the existing slab (Y=-6 m on pads, -1.2 m on other tiles) down to Y=-112 m. No bottom cap or central slab: lift shafts stay open. Material is PortGround, so tint follows the paving. TerrainSkirt origin is at its top seam. Adjust local Y scale to extend/reduce downward depth while keeping its top connected; game terrain must still meet the exposed wall and cut the landing shaft. This hides gaps up to the skirt depth; it does not flatten terrain or guarantee arbitrary relief. Previous kit v1 is preserved in assembled/.

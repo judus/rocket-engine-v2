@@ -8,7 +8,7 @@
   "modules": [
     {
       "id": "pad-m-01",
-      "asset": "assembled/farwake-pad-m.glb",
+      "asset": "assembled-v2/farwake-pad-m.glb",
       "root": "PadM",
       "position": [-224, 0, -224],
       "footprint": [448, 448],
@@ -17,7 +17,7 @@
     },
     {
       "id": "pad-m-02",
-      "asset": "assembled/farwake-pad-m.glb",
+      "asset": "assembled-v2/farwake-pad-m.glb",
       "root": "PadM",
       "position": [224, 0, -224],
       "footprint": [448, 448],
@@ -26,7 +26,7 @@
     },
     {
       "id": "pad-s-west-mid",
-      "asset": "assembled/farwake-pad-s.glb",
+      "asset": "assembled-v2/farwake-pad-s.glb",
       "root": "PadS",
       "position": [-336, 0, 112],
       "footprint": [224, 224],
@@ -35,7 +35,7 @@
     },
     {
       "id": "pad-s-east-mid",
-      "asset": "assembled/farwake-pad-s.glb",
+      "asset": "assembled-v2/farwake-pad-s.glb",
       "root": "PadS",
       "position": [336, 0, 112],
       "footprint": [224, 224],
@@ -44,7 +44,7 @@
     },
     {
       "id": "pad-s-west-bottom",
-      "asset": "assembled/farwake-pad-s.glb",
+      "asset": "assembled-v2/farwake-pad-s.glb",
       "root": "PadS",
       "position": [-336, 0, 336],
       "footprint": [224, 224],
@@ -53,7 +53,7 @@
     },
     {
       "id": "pad-s-south-left",
-      "asset": "assembled/farwake-pad-s.glb",
+      "asset": "assembled-v2/farwake-pad-s.glb",
       "root": "PadS",
       "position": [-112, 0, 336],
       "footprint": [224, 224],
@@ -62,7 +62,7 @@
     },
     {
       "id": "pad-s-south-right",
-      "asset": "assembled/farwake-pad-s.glb",
+      "asset": "assembled-v2/farwake-pad-s.glb",
       "root": "PadS",
       "position": [112, 0, 336],
       "footprint": [224, 224],
@@ -71,7 +71,7 @@
     },
     {
       "id": "pad-s-east-bottom",
-      "asset": "assembled/farwake-pad-s.glb",
+      "asset": "assembled-v2/farwake-pad-s.glb",
       "root": "PadS",
       "position": [336, 0, 336],
       "footprint": [224, 224],
@@ -80,7 +80,7 @@
     },
     {
       "id": "facilities",
-      "asset": "assembled/farwake-port-facilities.glb",
+      "asset": "assembled-v2/farwake-port-facilities.glb",
       "root": "PortFacilities",
       "position": [-56, 0, 56],
       "footprint": [112, 112],
@@ -88,7 +88,7 @@
     },
     {
       "id": "energy",
-      "asset": "assembled/farwake-port-energy.glb",
+      "asset": "assembled-v2/farwake-port-energy.glb",
       "root": "PortEnergy",
       "position": [56, 0, 56],
       "footprint": [112, 112],
@@ -96,7 +96,7 @@
     },
     {
       "id": "intel",
-      "asset": "assembled/farwake-port-intel.glb",
+      "asset": "assembled-v2/farwake-port-intel.glb",
       "root": "PortIntel",
       "position": [168, 0, 56],
       "footprint": [112, 112],
@@ -104,7 +104,7 @@
     },
     {
       "id": "defense-laser",
-      "asset": "assembled/defense-laser.glb",
+      "asset": "assembled-v2/defense-laser.glb",
       "root": "DefenseLaser",
       "position": [-196, 0, 140],
       "footprint": [56, 56],
@@ -112,7 +112,7 @@
     },
     {
       "id": "defense-cannon",
-      "asset": "assembled/defense-cannon.glb",
+      "asset": "assembled-v2/defense-cannon.glb",
       "root": "DefenseCannon",
       "position": [196, 0, 140],
       "footprint": [56, 56],
@@ -120,7 +120,7 @@
     },
     {
       "id": "defense-missiles",
-      "asset": "assembled/defense-missiles.glb",
+      "asset": "assembled-v2/defense-missiles.glb",
       "root": "DefenseMissiles",
       "position": [-196, 0, 196],
       "footprint": [56, 56],
@@ -128,7 +128,7 @@
     },
     {
       "id": "defense-mixed",
-      "asset": "assembled/defense-mixed.glb",
+      "asset": "assembled-v2/defense-mixed.glb",
       "root": "DefenseMixed",
       "position": [196, 0, 196],
       "footprint": [56, 56],
@@ -136,7 +136,7 @@
     },
     {
       "id": "dome-crops",
-      "asset": "assembled/dome-crops.glb",
+      "asset": "assembled-v2/dome-crops.glb",
       "root": "DomeCrops",
       "position": [-112, 0, 168],
       "footprint": [112, 112],
@@ -144,7 +144,7 @@
     },
     {
       "id": "dome-park",
-      "asset": "assembled/dome-park.glb",
+      "asset": "assembled-v2/dome-park.glb",
       "root": "DomePark",
       "position": [0, 0, 168],
       "footprint": [112, 112],
@@ -152,7 +152,7 @@
     },
     {
       "id": "storage-warehouses",
-      "asset": "assembled/storage-warehouses.glb",
+      "asset": "assembled-v2/storage-warehouses.glb",
       "root": "StorageWarehouses",
       "position": [-196, 0, 28],
       "footprint": [56, 56],
@@ -160,7 +160,7 @@
     },
     {
       "id": "storage-bulk",
-      "asset": "assembled/storage-bulk.glb",
+      "asset": "assembled-v2/storage-bulk.glb",
       "root": "StorageBulk",
       "position": [-140, 0, 28],
       "footprint": [56, 56],
@@ -168,7 +168,7 @@
     },
     {
       "id": "storage-containers",
-      "asset": "assembled/storage-containers.glb",
+      "asset": "assembled-v2/storage-containers.glb",
       "root": "StorageContainers",
       "position": [-196, 0, 84],
       "footprint": [56, 56],
@@ -176,7 +176,7 @@
     },
     {
       "id": "storage-cisterns",
-      "asset": "assembled/storage-cisterns.glb",
+      "asset": "assembled-v2/storage-cisterns.glb",
       "root": "StorageCisterns",
       "position": [-140, 0, 84],
       "footprint": [56, 56],
@@ -184,7 +184,7 @@
     },
     {
       "id": "dome-crops-second",
-      "asset": "assembled/dome-crops.glb",
+      "asset": "assembled-v2/dome-crops.glb",
       "root": "DomeCropsSecond",
       "position": [112, 0, 168],
       "footprint": [112, 112],

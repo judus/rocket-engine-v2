@@ -1,0 +1,21 @@
+{
+  "source": "Bart / farwake-port-demo-2/assembled-v2",
+  "sourceZipSha256": "9d8d83d04a168f7781a05cdc5cb49038e8d761ec74cd4c14b37eaea2e630b1c6",
+  "glbSha256": {
+    "defense-cannon.glb": "cd71706c62d513b97d950b545567a0828daf13866c007c0324b5d40df9382cf2",
+    "defense-laser.glb": "aabcf46180060c828cf244f7cc63316818ab1ff7e275305199f39ea84f019999",
+    "defense-missiles.glb": "8d4268a8a1f0c8329cfbfe3735f65e4e49f45d0b4f91abfef1cb85d238b999fc",
+    "defense-mixed.glb": "56a9428e57781c577e8046df667de335ca9a8ccd7fa5152d94d95f84f5186631",
+    "dome-crops.glb": "d6f0670c38b33ff66d25519338b698369a31a89ef820dd767592a3ec254a6949",
+    "dome-park.glb": "f9efdde48a99a74f909ce0de7d00abcccc97caabb2fff334a998c290534bdf53",
+    "farwake-pad-m.glb": "921ece5d0725301d869154b072b25e9c7ef23f0ac7e9dc1c2b829f6b71969144",
+    "farwake-pad-s.glb": "c395ae77d6efa5bdb60a7dadd456d20bad87d9700854bc7c2014f3dddee37a7f",
+    "farwake-port-energy.glb": "f14feb207a09cd49eedd1e6b186a01af02fbdeb134fa6f38e3a4dde811a3a068",
+    "farwake-port-facilities.glb": "3e04e5e9dbf17c0f571cbf515c61856e10e3678c4a3dc4ab4efcea9875f6cfc6",
+    "farwake-port-intel.glb": "4519a7fa3570306fa59e90e4a1b26041466e6119738a6095235eeb7c63f684ef",
+    "storage-bulk.glb": "f6d273e6b4d4d6eb764d64b8c526051251aa251683d6b62bfdb03a98195a855e",
+    "storage-cisterns.glb": "9494408a180794ee3043a7d030b79040ff5a11c5806db3238df939e449a1a6d7",
+    "storage-containers.glb": "6100f3dfc4ff1e939e75ce6f42b0ccde1409627e0e00bf23f3681010ae3c572b",
+    "storage-warehouses.glb": "423b4a610a2b9dd5384685b94ccb9859e4773c0cb6bb9660a5c262c2e7e5f830"
+  }
+}
