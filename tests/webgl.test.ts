@@ -2040,3 +2040,77 @@ void test('detail normal maps share image uploads with the base and reset on ord
   renderer.render(root, new PerspectiveCamera(), 640, 360);
   renderer.dispose();
 });
+
+void test('per-draw lighting groups stay bounded and texture alpha blends without writing depth', () => {
+  const f = fixture(),
+    renderer = new WebGLColorRenderer(f.gl, { lighting: true, textures: true });
+  const mesh = renderer.upload(
+    vertices.map((v) => ({
+      ...v,
+      normal: { x: 0, y: 0, z: 1 },
+      texCoord: [0, 0] as const,
+      emission: [2, 1, 0] as const,
+    })),
+  );
+  const base = [
+    { kind: 'ambient' as const, color: [1, 1, 1] as const, intensity: 0.1 },
+  ];
+  const group = [
+    ...base,
+    {
+      kind: 'point' as const,
+      color: [1, 1, 1] as const,
+      intensity: 4,
+      position: { x: 0, y: 0, z: 2 },
+      range: 10,
+    },
+  ];
+  const image = new TextureImage(1, 1, new Uint8Array([255, 255, 255, 128]), {
+    alpha: 'straight',
+  });
+  const draw = {
+    mesh,
+    transform: identityMatrix,
+    world: identityMatrix,
+    texture: { image },
+  };
+  renderer.drawFrame(
+    [
+      { ...draw, lights: group, textureAlpha: true },
+      { ...draw, lights: group },
+      { ...draw },
+    ],
+    true,
+    { lights: base },
+  );
+  assert.equal(f.draws, 3);
+  const counts = f.calls
+    .filter(
+      (c) =>
+        c.name === 'uniform1i' &&
+        (c.args[0] as { name?: string }).name === 'lightCount',
+    )
+    .map((c) => c.args[1]);
+  assert.deepEqual(counts, [1, 2, 1, 2]);
+  assert.ok(f.calls.some((c) => c.name === 'depthMask' && c.args[0] === false));
+  assert.ok(
+    f.calls.some(
+      (c) =>
+        c.name === 'uniform1i' &&
+        (c.args[0] as { name?: string }).name === 'drawTextureAlpha' &&
+        c.args[1] === 1,
+    ),
+  );
+  const before = f.draws;
+  assert.throws(
+    () =>
+      renderer.drawFrame(
+        [{ ...draw, lights: Array(15).fill(base[0]) as typeof base }],
+        true,
+        { lights: base },
+      ),
+    /at most/,
+  );
+  assert.equal(f.draws, before);
+  renderer.dispose();
+});

@@ -5,6 +5,7 @@ export async function loadTextureImage(
   options: {
     readonly signal?: AbortSignal;
     readonly colorSpace?: 'srgb' | 'linear';
+    readonly alpha?: 'opaque' | 'straight';
     readonly maxPixels?: number;
     /** Fit decoded output to this dimension, preserving aspect ratio; source pixel budget still applies. */
     readonly maxDimension?: number;
@@ -25,6 +26,7 @@ export async function decodeTextureImage(
   options: {
     readonly signal?: AbortSignal;
     readonly colorSpace?: 'srgb' | 'linear';
+    readonly alpha?: 'opaque' | 'straight';
     readonly maxPixels?: number;
     /** Fit decoded output to this dimension, preserving aspect ratio; source pixel budget still applies. */
     readonly maxDimension?: number;
@@ -65,6 +67,7 @@ export async function decodeTextureImage(
     const pixels = context.getImageData(0, 0, width, height);
     return new TextureImage(width, height, new Uint8Array(pixels.data), {
       colorSpace: options.colorSpace ?? 'srgb',
+      alpha: options.alpha ?? 'opaque',
       maxPixels,
     });
   } finally {

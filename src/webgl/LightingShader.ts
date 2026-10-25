@@ -29,6 +29,8 @@ uniform int lightCount;
 uniform vec4 lightVectors[${maxGpuLights}];
 uniform vec4 lightColors[${maxGpuLights}];
 uniform float lightMinimums[${maxGpuLights}];
+uniform vec4 lightDirections[${maxGpuLights}];
+uniform vec2 lightLimits[${maxGpuLights}];
 out vec4 pixel;
 void main(){
   vec3 illumination=vec3(0.0);
@@ -42,12 +44,17 @@ void main(){
     float attenuation=1.0;
     if(source.w==1.0){
       diffuse=max(0.0,dot(n,source.xyz));
-    } else if(source.w==2.0){
+    } else if(source.w>=2.0){
       vec3 delta=source.xyz-worldPosition;
       float distance=length(delta);
       diffuse=distance>0.0 ? max(0.0,dot(n,delta/distance)) : 0.0;
       float denominator=max(distance,lightMinimums[i]);
       attenuation=1.0/(denominator*denominator);
+      if(lightLimits[i].y>0.0) attenuation*=pow(max(0.0,1.0-pow(distance/lightLimits[i].y,4.0)),2.0);
+      if(source.w==3.0){
+        float cone=clamp((dot(-delta/max(distance,0.0001),lightDirections[i].xyz)-lightDirections[i].w)/(lightLimits[i].x-lightDirections[i].w),0.0,1.0);
+        attenuation*=cone*cone;
+      }
     }
     illumination+=lightColors[i].rgb*lightColors[i].a*diffuse*attenuation;
   }

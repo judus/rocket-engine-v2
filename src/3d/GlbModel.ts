@@ -1,3 +1,6 @@
+import { meshTangents } from './MeshTangents.js';
+import { glbExtensions, glbLights } from './GlbLights.js';
+import type { GlbLight } from './GlbLights.js';
 import { readGlbContainer } from './GlbContainer.js';
 import { TextureImage } from './TextureImage.js';
 import type {
@@ -22,6 +25,7 @@ export interface GlbInstance {
   readonly root: Node3D;
   readonly nodes: readonly Node3D[];
   readonly cameras: readonly GlbCamera[];
+  readonly lights: readonly GlbLight[];
 }
 export interface GlbModel {
   readonly name: string;
@@ -147,15 +151,22 @@ export function parseGlb(
   )
     fail('unsupported asset version');
   for (const key of [
-    'extensionsRequired',
-    'extensionsUsed',
     'animations',
     'skins',
     ...(options.resolveImage ? [] : ['textures', 'images']),
   ])
     if (doc[key] !== undefined && list(doc[key]).length)
       fail(`unsupported ${key}`);
-  absent(doc, ['extensions']);
+  const supported = ['KHR_lights_punctual', 'KHR_materials_emissive_strength'];
+  for (const key of ['extensionsRequired', 'extensionsUsed'])
+    if (
+      doc[key] !== undefined &&
+      list(doc[key]).some((v) => !supported.includes(String(v)))
+    )
+      fail(`unsupported ${key}`);
+  const lightDefinitions = glbLights(
+    glbExtensions(doc.extensions, ['KHR_lights_punctual']).KHR_lights_punctual,
+  );
   const buffers = list(doc.buffers),
     views = list(doc.bufferViews),
     accessors = list(doc.accessors);
@@ -273,7 +284,6 @@ export function parseGlb(
   ).map((value, i): Material3D => {
     const m = object(value);
     absent(m, [
-      'extensions',
       ...(options.resolveImage ? [] : ['normalTexture', 'occlusionTexture']),
       'emissiveTexture',
     ]);
@@ -287,11 +297,20 @@ export function parseGlb(
     if (!options.resolveImage)
       absent(p, ['baseColorTexture', 'metallicRoughnessTexture']);
     // The GPU's current transparency contract is per-primitive coverage.
-    // Texture alpha and MASK require a different shader/depth contract.
-    if (alphaMode === 'BLEND' && p.baseColorTexture !== undefined)
-      fail('BLEND base-color texture alpha is not supported');
+    // MASK still requires an alpha-tested shader/shadow contract.
+
     const base = vector(p.baseColorFactor ?? [1, 1, 1, 1], 4).map(unit);
-    const emissive = vector(m.emissiveFactor ?? [0, 0, 0], 3).map(unit);
+    const extension = glbExtensions(m.extensions, [
+      'KHR_materials_emissive_strength',
+    ]).KHR_materials_emissive_strength;
+    const strength =
+      extension === undefined
+        ? 1
+        : finite(object(extension).emissiveStrength ?? 1);
+    if (strength < 0 || strength > 1e6) fail('invalid emissive strength');
+    const emissive = vector(m.emissiveFactor ?? [0, 0, 0], 3)
+      .map(unit)
+      .map((v) => v * strength);
     const srgb = (n: number) =>
       Math.round(
         255 * (n <= 0.0031308 ? 12.92 * n : 1.055 * n ** (1 / 2.4) - 0.055),
@@ -302,7 +321,9 @@ export function parseGlb(
       name: name(m.name, `material-${i}`),
       color: `#${base.slice(0, 3).map(srgb).join('')}`,
       baseColorFactor: [base[0]!, base[1]!, base[2]!, 1],
-      ...(alphaMode === 'BLEND' ? { opacity: base[3]! } : {}),
+      ...(alphaMode === 'BLEND'
+        ? { opacity: base[3]!, textureAlpha: p.baseColorTexture !== undefined }
+        : {}),
       metallicFactor: unit(p.metallicFactor ?? 1),
       roughnessFactor: unit(p.roughnessFactor ?? 1),
       emissiveFactor: emissive,
@@ -377,7 +398,7 @@ export function parseGlb(
           : accessor(a.TANGENT, 'VEC4').map(
               (t) => [t[0]!, t[1]!, t[2]!, t[3]!] as const,
             );
-      const geometry = new MeshGeometry(points(positions), faces, [], {
+      let geometry = new MeshGeometry(points(positions), faces, [], {
         normals,
         texCoords,
         tangents,
@@ -386,11 +407,14 @@ export function parseGlb(
         p.material === undefined
           ? defaultMaterial
           : (materials[integer(p.material)] ?? fail('material out of range'));
-      if (
-        material.normalTexture &&
-        (!normals.length || !tangents.length || !texCoords.length)
-      )
-        fail('normal texture requires normals, tangents and UV0');
+      if (material.normalTexture && (!normals.length || !texCoords.length))
+        fail('normal texture requires normals and UV0');
+      if (material.normalTexture && !tangents.length)
+        geometry = new MeshGeometry(geometry.vertices, geometry.faces, [], {
+          normals,
+          texCoords,
+          tangents: meshTangents(geometry),
+        });
       if (
         (material.baseColorTexture ||
           material.metallicRoughnessTexture ||
@@ -427,7 +451,16 @@ export function parseGlb(
   }
   definitions.forEach((_, i) => visit(i));
   definitions.forEach((n) => {
-    absent(n, ['skin', 'weights', 'extensions']);
+    absent(n, ['skin', 'weights']);
+    const extension = glbExtensions(n.extensions, [
+      'KHR_lights_punctual',
+    ]).KHR_lights_punctual;
+    if (
+      extension !== undefined &&
+      !lightDefinitions[integer(object(extension).light)]
+    )
+      fail('light out of range');
+    if (n.extras !== undefined) object(n.extras);
     if (n.mesh !== undefined && !meshes[integer(n.mesh)])
       fail('mesh out of range');
   });
@@ -477,6 +510,8 @@ export function parseGlb(
       const nodes = definitions.map((n, i) => {
         const node = new Node3D(name(n.name, `node-${i}`));
         node.matrix = matrices[i]!;
+        if (n.extras !== undefined)
+          node.extras = Object.freeze(structuredClone(object(n.extras)));
         if (n.mesh !== undefined) {
           const parts = meshes[integer(n.mesh)]!;
           if (parts.length === 1) node.mesh = parts[0]!;
@@ -510,6 +545,21 @@ export function parseGlb(
         root,
         nodes: Object.freeze(nodes),
         cameras: Object.freeze(cameras),
+        lights: Object.freeze(
+          definitions.flatMap((n, i) => {
+            const extension = glbExtensions(n.extensions, [
+              'KHR_lights_punctual',
+            ]).KHR_lights_punctual;
+            return extension === undefined || !active.has(nodes[i]!)
+              ? []
+              : [
+                  Object.freeze({
+                    ...lightDefinitions[integer(object(extension).light)]!,
+                    node: nodes[i]!,
+                  }),
+                ];
+          }),
+        ),
       };
     },
   });

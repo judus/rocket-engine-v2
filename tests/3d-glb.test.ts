@@ -388,11 +388,11 @@ void test('textured GLB rejects external/bad image descriptors, unsupported UV/f
             d.meshes as {
               primitives: { attributes: Record<string, unknown> }[];
             }[]
-          )[0]!.primitives[0]!.attributes.TANGENT;
+          )[0]!.primitives[0]!.attributes.NORMAL;
         }),
         { resolveImage: decode },
       ),
-    /normals, tangents/,
+    /normals and UV0/,
   );
   assert.throws(
     () =>
@@ -404,7 +404,7 @@ void test('textured GLB rejects external/bad image descriptors, unsupported UV/f
   );
 });
 
-void test('Uniform BLEND maps alpha to coverage; OPAQUE ignores base alpha, invalid modes and textured alpha reject', () => {
+void test('Uniform BLEND maps alpha to coverage; OPAQUE ignores base alpha, invalid modes and bad texture references reject', () => {
   for (const [alphaMode, expected] of [
     ['BLEND', 0.2],
     ['OPAQUE', 1],

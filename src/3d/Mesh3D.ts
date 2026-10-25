@@ -36,6 +36,7 @@ export interface Material3D {
   readonly saturation?: number;
   /** WebGL straight-alpha coverage, 0..1; opaque by default. */
   readonly opacity?: number;
+  readonly textureAlpha?: boolean;
   /** GPU surface bypasses illumination; depth and perspective remain active. */
   readonly unlit?: boolean;
   /** Filtered screen-door coverage in UV space; requires the GPU texture pipeline. */
@@ -203,6 +204,8 @@ export class Mesh3D {
             m.saturation > 1)
         )
           throw new Error('Material saturation must be finite in 0..1');
+        if (m.textureAlpha !== undefined && typeof m.textureAlpha !== 'boolean')
+          throw Error('Material texture alpha must be boolean');
         if (m.screenDoor) validateScreenDoor(m.screenDoor);
         if (m.detailSurface) validateDetailSurface(m.detailSurface);
         return Object.freeze({

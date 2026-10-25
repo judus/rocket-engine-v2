@@ -32,6 +32,7 @@ export class Node3D {
       throw new Error('Node matrix must be finite and affine');
     this.#matrix = value ? (Object.freeze([...value]) as Matrix4) : null;
   }
+  extras: Readonly<Record<string, unknown>> = Object.freeze({});
   mesh: Mesh3D | null = null;
   visible = true;
   #opacity = 1;

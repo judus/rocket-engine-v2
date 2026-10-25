@@ -69,7 +69,7 @@ export function meshColorVertices(
       if (
         emission.length !== 3 ||
         !Array.from(emission).every(
-          (v) => Number.isFinite(v) && v >= 0 && v <= 1,
+          (v) => Number.isFinite(v) && v >= 0 && v <= 1e6,
         )
       )
         throw new Error('Invalid emissiveFactor');
@@ -188,6 +188,7 @@ export class WebGLMeshRenderer3D {
       readonly depthTest?: boolean;
       readonly reverseOrder?: boolean;
       readonly lights?: readonly Light3D[];
+      readonly lightsForNode?: (node: Node3D) => readonly Light3D[] | undefined;
       readonly lightingEnabled?: boolean;
       readonly materialResponseEnabled?: boolean;
       readonly materialDebug?: 'none' | 'occlusion' | 'roughness' | 'metallic';
@@ -364,10 +365,13 @@ export class WebGLMeshRenderer3D {
         throw new Error(
           'Split different detail surfaces into separate primitives',
         );
+      const localLights = options.lightsForNode?.(node);
       const draw: ColorDraw = {
+        ...(localLights ? { lights: localLights } : {}),
         mesh,
         opacity,
         unlit: material.unlit ?? false,
+        textureAlpha: material.textureAlpha ?? false,
         ...(material.detailSurface
           ? { detailSurface: material.detailSurface }
           : {}),
@@ -390,7 +394,7 @@ export class WebGLMeshRenderer3D {
       };
       draws.push(draw);
       orders.set(draw, node.renderOrder);
-      if (opacity < 1 || material.screenDoor) {
+      if (opacity < 1 || material.screenDoor || material.textureAlpha) {
         let center = this.#centers.get(node.mesh);
         if (!center) {
           const min = { x: Infinity, y: Infinity, z: Infinity },
@@ -422,8 +426,12 @@ export class WebGLMeshRenderer3D {
       this.#cache.delete(source);
     }
     if (options.reverseOrder) draws.reverse();
-    const opaque = draws.filter((d) => d.opacity === 1 && !d.screenDoor);
-    const translucent = draws.filter((d) => d.opacity! < 1 || d.screenDoor);
+    const opaque = draws.filter(
+      (d) => d.opacity === 1 && !d.screenDoor && !d.textureAlpha,
+    );
+    const translucent = draws.filter(
+      (d) => d.opacity! < 1 || d.screenDoor || d.textureAlpha,
+    );
     // Primitive bounds-centre sorting; intersecting surfaces need content splitting.
     translucent.sort(
       (a, b) =>

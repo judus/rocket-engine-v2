@@ -34,6 +34,7 @@ export async function decodeTexturedGlb(
         ...(options.signal ? { signal: options.signal } : {}),
         maxPixels: maxImagePixels,
         colorSpace: 'linear',
+        alpha: 'straight',
       },
     );
     totalPixels += image.width * image.height;
@@ -55,6 +56,7 @@ export async function decodeTexturedGlb(
           ? source
           : new TextureImage(source.width, source.height, source.copyPixels(), {
               colorSpace,
+              alpha: source.alpha,
               maxPixels: maxImagePixels,
             });
       resolved.set(key, image);

@@ -24,8 +24,17 @@ export interface PointLight3D {
   readonly intensity: number;
   /** Positive inverse-square denominator clamp; defaults to 0.1 world units. */
   readonly minimumDistance?: number;
+  readonly range?: number;
 }
-export type Light3D = AmbientLight3D | DirectionalLight3D | PointLight3D;
+export interface SpotLight3D extends Omit<PointLight3D, 'kind'> {
+  readonly kind: 'spot';
+  /** Direction from the emitter into its cone. */
+  readonly direction: Vec3;
+  readonly innerConeAngle: number;
+  readonly outerConeAngle: number;
+}
+export type Light3D =
+  AmbientLight3D | DirectionalLight3D | PointLight3D | SpotLight3D;
 
 function color(values: readonly number[], count: number): void {
   if (
@@ -52,7 +61,7 @@ export function prepareLights(lights: readonly Light3D[]): readonly Light3D[] {
       throw new Error('Invalid light intensity');
     color(light.color, 3);
     if (light.kind === 'ambient') return light;
-    if (light.kind === 'point') {
+    if (light.kind === 'point' || light.kind === 'spot') {
       const p = light.position,
         minimum = light.minimumDistance ?? 0.1;
       if (
@@ -61,6 +70,29 @@ export function prepareLights(lights: readonly Light3D[]): readonly Light3D[] {
         minimum <= 0
       )
         throw new Error('Invalid point light position or minimum distance');
+      if (
+        light.range !== undefined &&
+        (!Number.isFinite(light.range) || light.range <= 0)
+      )
+        throw Error('Invalid light range');
+      if (light.kind === 'spot') {
+        const d = light.direction,
+          length = Math.hypot(d.x, d.y, d.z);
+        if (
+          !Number.isFinite(length) ||
+          !length ||
+          !Number.isFinite(light.innerConeAngle) ||
+          !Number.isFinite(light.outerConeAngle) ||
+          light.innerConeAngle < 0 ||
+          light.outerConeAngle <= light.innerConeAngle ||
+          light.outerConeAngle > Math.PI / 2
+        )
+          throw Error('Invalid spot light cone');
+        return {
+          ...light,
+          direction: { x: d.x / length, y: d.y / length, z: d.z / length },
+        };
+      }
       return light;
     }
     if (light.kind !== 'directional') throw new Error('Unknown light kind');
@@ -98,7 +130,13 @@ export function shadeFaces(
       );
     }
     const emission = face.material?.emissiveFactor ?? [0, 0, 0];
-    color(emission, 3);
+    if (
+      emission.length !== 3 ||
+      !Array.from(emission).every(
+        (v) => Number.isFinite(v) && v >= 0 && v <= 1e6,
+      )
+    )
+      throw Error('Invalid emission');
     const a = face.vertices[0];
     let cx = 0,
       cy = 0,
@@ -132,7 +170,7 @@ export function shadeFaces(
             ny * light.direction.y +
             nz * light.direction.z,
         );
-      } else if (light.kind === 'point') {
+      } else if (light.kind === 'point' || light.kind === 'spot') {
         const dx = light.position.x - cx,
           dy = light.position.y - cy,
           dz = light.position.z - cz;
@@ -145,6 +183,26 @@ export function shadeFaces(
         );
         const denominator = Math.max(distance, light.minimumDistance ?? 0.1);
         attenuation = Math.min(Number.MAX_VALUE, 1 / denominator / denominator);
+        if (light.range !== undefined)
+          attenuation *= Math.max(0, 1 - (distance / light.range) ** 4) ** 2;
+        if (light.kind === 'spot') {
+          const cosine =
+            -(
+              dx * light.direction.x +
+              dy * light.direction.y +
+              dz * light.direction.z
+            ) / distance;
+          const cone = Math.max(
+            0,
+            Math.min(
+              1,
+              (cosine - Math.cos(light.outerConeAngle)) /
+                (Math.cos(light.innerConeAngle) -
+                  Math.cos(light.outerConeAngle)),
+            ),
+          );
+          attenuation *= cone * cone;
+        }
       }
       for (let channel = 0; channel < 3; channel++)
         illumination[channel]! +=

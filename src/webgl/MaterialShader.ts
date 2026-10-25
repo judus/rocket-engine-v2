@@ -55,6 +55,8 @@ uniform int lightCount;
 uniform vec4 lightVectors[${maxGpuLights}];
 uniform vec4 lightColors[${maxGpuLights}];
 uniform float lightMinimums[${maxGpuLights}];
+uniform vec4 lightDirections[${maxGpuLights}];
+uniform vec2 lightLimits[${maxGpuLights}];
 out vec4 pixel;
 const float PI=3.141592653589793;
 vec3 safeUnit(vec3 v){float d=length(v);return d>0.0?v/d:vec3(0.0);}
@@ -138,10 +140,15 @@ void main(){
       continue;
     }
     vec3 l=source.xyz;
-    if(source.w==2.0){
+    if(source.w>=2.0){
       vec3 delta=source.xyz-worldPosition;
       float distance=length(delta), denominator=max(distance,lightMinimums[i]);
       l=safeUnit(delta); energy/=denominator*denominator;
+      if(lightLimits[i].y>0.0) energy*=pow(max(0.0,1.0-pow(distance/lightLimits[i].y,4.0)),2.0);
+      if(source.w==3.0){
+        float cone=clamp((dot(-l,lightDirections[i].xyz)-lightDirections[i].w)/(lightLimits[i].x-lightDirections[i].w),0.0,1.0);
+        energy*=cone*cone;
+      }
     }
     radiance+=energy*(materialResponseEnabled ? response(base,n,v,l,metallic,roughness) : base*max(dot(n,l),0.0));
   }

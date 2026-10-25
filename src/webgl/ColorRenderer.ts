@@ -61,6 +61,8 @@ void main(){
   pixel=vec4(srgb,1.0);
 }`;
 export interface ColorDraw {
+  readonly lights?: readonly Light3D[];
+  readonly textureAlpha?: boolean;
   readonly saturation?: number;
   /** Straight alpha. Caller orders translucent draws back-to-front. */
   readonly opacity?: number;
@@ -89,6 +91,7 @@ export class WebGLColorRenderer {
   #program: WebGLProgram;
   #transform: WebGLUniformLocation;
   #opacity: WebGLUniformLocation;
+  #textureAlpha?: WebGLUniformLocation;
   #screenDoor?: WebGLUniformLocation;
   #screenDoorOffset?: WebGLUniformLocation;
   #saturation!: WebGLUniformLocation;
@@ -193,6 +196,7 @@ export class WebGLColorRenderer {
             '\nuniform float drawOpacity;\nuniform float drawSaturation;\nvoid desaturate(){pixel.rgb=mix(vec3(dot(pixel.rgb,vec3(0.2126,0.7152,0.0722))),pixel.rgb,drawSaturation); }\n' +
             (this.#textures
               ? `
+uniform bool drawTextureAlpha;
 uniform vec3 screenDoor;
 uniform vec2 screenDoorOffset;
 float wireCoverage(){
@@ -203,7 +207,7 @@ float wireCoverage(){
   float resolved=1.0-smoothstep(0.3,1.0,max(footprint.x,footprint.y));
   return mix(screenDoor.z,1.0-hole.x*hole.y,resolved);
 }
-void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? wireCoverage() : 1.0);}`
+void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?texture(baseColorMap,uv).a:1.0)*(screenDoor.z>0.0 ? wireCoverage() : 1.0);}`
               : 'void main(){surfaceMain();desaturate();pixel.a*=drawOpacity;}');
         }
         gl.shaderSource(shader, code);
@@ -228,6 +232,9 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
       if (saturation === null) throw new Error('Missing saturation uniform');
       this.#saturation = saturation;
       if (this.#textures) {
+        const alpha = gl.getUniformLocation(program, 'drawTextureAlpha');
+        if (alpha === null) throw Error('Missing texture alpha uniform');
+        this.#textureAlpha = alpha;
         const coverage = gl.getUniformLocation(program, 'screenDoor');
         if (coverage === null) throw new Error('Missing screen-door uniform');
         this.#screenDoor = coverage;
@@ -247,6 +254,8 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           'lightVectors[0]',
           'lightColors[0]',
           'lightMinimums[0]',
+          'lightDirections[0]',
+          'lightLimits[0]',
         ]) {
           const location = gl.getUniformLocation(program, name);
           if (location === null)
@@ -398,7 +407,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           ![n.x, n.y, n.z].every(Number.isFinite) ||
           emission.length !== 3 ||
           !Array.from(emission).every(
-            (c) => Number.isFinite(c) && c >= 0 && c <= 1,
+            (c) => Number.isFinite(c) && c >= 0 && c <= 1e6,
           )
         )
           throw new Error('Invalid lit vertex');
@@ -610,6 +619,12 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           throw new Error('Detail normals require a base normal texture');
       }
       const opacity = draw.opacity ?? 1;
+      if (
+        draw.textureAlpha !== undefined &&
+        (typeof draw.textureAlpha !== 'boolean' ||
+          (draw.textureAlpha && !this.#textures))
+      )
+        throw Error('Texture alpha requires the texture pipeline');
       if (draw.screenDoor) {
         if (!this.#textures)
           throw new Error('Screen-door coverage requires the texture pipeline');
@@ -619,11 +634,15 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
         throw new Error('Draw opacity must be finite in 0..1');
     }
     const translucent = draws.filter(
-      (d) => ((d.opacity ?? 1) < 1 || d.screenDoor) && (d.opacity ?? 1) > 0,
+      (d) =>
+        ((d.opacity ?? 1) < 1 || d.screenDoor || d.textureAlpha) &&
+        (d.opacity ?? 1) > 0,
     );
     const blending = translucent.length > 0;
     draws = [
-      ...draws.filter((d) => (d.opacity ?? 1) === 1 && !d.screenDoor),
+      ...draws.filter(
+        (d) => (d.opacity ?? 1) === 1 && !d.screenDoor && !d.textureAlpha,
+      ),
       ...translucent,
     ];
     const shadow = lighting.shadow;
@@ -634,6 +653,16 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
     if (lighting.shadowDebug && !this.#shadows)
       throw new Error('Shadow debug requires shadow pipeline');
     const uniforms = this.#lighting ? lightUniforms(lighting.lights) : null;
+    const groups = new Map<
+      readonly Light3D[],
+      ReturnType<typeof lightUniforms>
+    >();
+    if (this.#lighting)
+      for (const draw of draws)
+        if (draw.lights && !groups.has(draw.lights)) {
+          if (shadow) validateDirectionalShadow(shadow, draw.lights);
+          groups.set(draw.lights, lightUniforms(draw.lights));
+        }
     const normals = this.#lighting
       ? draws.map((d) => normalMatrix(d.world ?? identityMatrix))
       : [];
@@ -691,7 +720,9 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
     const gl = this.gl;
     this.#shadowPass?.render(
       draws
-        .filter((d) => (d.opacity ?? 1) === 1 && !d.screenDoor)
+        .filter(
+          (d) => (d.opacity ?? 1) === 1 && !d.screenDoor && !d.textureAlpha,
+        )
         .map((d) => ({
           vao: this.#meshes.get(d.mesh)!.vao,
           vertexCount: d.mesh.vertexCount,
@@ -735,6 +766,11 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
       gl.uniform4fv(this.#litUniforms['lightVectors[0]']!, uniforms.vectors);
       gl.uniform4fv(this.#litUniforms['lightColors[0]']!, uniforms.colors);
       gl.uniform1fv(this.#litUniforms['lightMinimums[0]']!, uniforms.minimums);
+      gl.uniform4fv(
+        this.#litUniforms['lightDirections[0]']!,
+        uniforms.directions,
+      );
+      gl.uniform2fv(this.#litUniforms['lightLimits[0]']!, uniforms.limits);
     }
     if (this.#materialResponse) {
       const eye = lighting.cameraPosition!;
@@ -818,6 +854,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           source.specular.length - 1,
         );
       }
+      let currentLights = uniforms;
       for (const [
         index,
         {
@@ -835,13 +872,35 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           receivesShadow,
           unlit,
           opacity = 1,
+          textureAlpha = false,
           screenDoor,
         },
       ] of draws.entries()) {
+        const selected = draws[index]!.lights
+          ? groups.get(draws[index]!.lights!)!
+          : uniforms;
+        if (selected && selected !== currentLights) {
+          currentLights = selected;
+          gl.uniform1i(this.#litUniforms.lightCount!, selected.count);
+          gl.uniform4fv(
+            this.#litUniforms['lightVectors[0]']!,
+            selected.vectors,
+          );
+          gl.uniform4fv(this.#litUniforms['lightColors[0]']!, selected.colors);
+          gl.uniform1fv(
+            this.#litUniforms['lightMinimums[0]']!,
+            selected.minimums,
+          );
+          gl.uniform4fv(
+            this.#litUniforms['lightDirections[0]']!,
+            selected.directions,
+          );
+          gl.uniform2fv(this.#litUniforms['lightLimits[0]']!, selected.limits);
+        }
         // A seek/loop can temporarily withdraw decoded data; never upload an unavailable frame.
         if (texture?.image instanceof VideoTextureImage && !texture.image.ready)
           continue;
-        if (opacity < 1 || screenDoor) {
+        if (opacity < 1 || screenDoor || textureAlpha) {
           gl.enable(gl.BLEND);
           gl.blendEquation(gl.FUNC_ADD);
           gl.blendFuncSeparate(
@@ -853,6 +912,8 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(screenDoor.z>0.0 ? 
           gl.depthMask(false);
         }
         gl.uniform1f(this.#opacity, opacity);
+        if (this.#textureAlpha)
+          gl.uniform1i(this.#textureAlpha, textureAlpha ? 1 : 0);
         gl.uniform1f(this.#saturation, saturation);
         if (this.#screenDoorOffset)
           gl.uniform2fv(this.#screenDoorOffset, screenDoor?.offset ?? [0, 0]);

@@ -5,6 +5,7 @@ function validatePixels(
   height: number,
   pixels: Uint8Array,
   maxPixels = 16777216,
+  alpha: 'opaque' | 'straight' = 'opaque',
 ): void {
   if (
     !Number.isInteger(width) ||
@@ -15,24 +16,30 @@ function validatePixels(
     pixels.length !== width * height * 4
   )
     throw new Error('Invalid texture dimensions or RGBA8 byte count');
+  if (alpha === 'straight') return;
   for (let i = 3; i < pixels.length; i += 4)
     if (pixels[i] !== 255)
       throw new Error('Only opaque textures are supported');
 }
 
-/** Immutable opaque RGBA8 image with explicit transfer function. Row zero is the top row; UV (0,0) is top-left. */
+/** Immutable RGBA8 image with explicit transfer function. Row zero is the top row; UV (0,0) is top-left. */
 export class TextureImage {
   readonly #pixels: Uint8Array;
   readonly colorSpace: 'srgb' | 'linear';
+  readonly alpha: 'opaque' | 'straight';
   constructor(
     readonly width: number,
     readonly height: number,
     pixels: Uint8Array,
     options: {
       readonly colorSpace?: 'srgb' | 'linear';
+      readonly alpha?: 'opaque' | 'straight';
       readonly maxPixels?: number;
     } = {},
   ) {
+    this.alpha = options.alpha ?? 'opaque';
+    if (!['opaque', 'straight'].includes(this.alpha))
+      throw Error('Invalid texture alpha');
     this.colorSpace = options.colorSpace ?? 'srgb';
     if (!['srgb', 'linear'].includes(this.colorSpace))
       throw new Error('Invalid texture color space');
@@ -43,7 +50,7 @@ export class TextureImage {
       maxPixels > 67108864
     )
       throw new Error('Invalid texture pixel budget');
-    validatePixels(width, height, pixels, maxPixels);
+    validatePixels(width, height, pixels, maxPixels, this.alpha);
     this.#pixels = new Uint8Array(pixels);
     Object.freeze(this);
   }

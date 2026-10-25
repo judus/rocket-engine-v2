@@ -30,6 +30,7 @@ export type {
   AmbientLight3D,
   DirectionalLight3D,
   PointLight3D,
+  SpotLight3D,
 } from './Lighting3D.js';
 
 export { normalMatrix } from './NormalMatrix.js';
@@ -61,3 +62,6 @@ export type { SkyBackground3D, SkyBackgroundView } from './SkyBackground.js';
 export { VideoTextureImage } from './VideoTextureImage.js';
 
 export type { DetailSurface3D } from './DetailSurface.js';
+
+export { glbWorldLights } from './GlbLights.js';
+export type { GlbLight } from './GlbLights.js';
