@@ -126,7 +126,15 @@ export async function createCockpitView(
     ]);
     assetSignal.throwIfAborted();
     const app = new WindshieldApp(portraits, callVideo, docking);
-    const station = asteroidStation(entrance.value.instantiate().root);
+    const stationMaterial = family.materials.find((m) => m.name === 'Rock035');
+    if (!stationMaterial)
+      throw new Error('Missing station rock material Rock035');
+    const station = asteroidStation(entrance.value.instantiate().root, 2126, {
+      // The station's ~60 km circumference needs many more repeats than a small
+      // rock. Reuse the field's already-decoded maps; no separate GPU images.
+      material: { ...stationMaterial, normalScale: 0.8 },
+      uvScale: 16,
+    });
     station.reference.visible = false;
     station.root.transform = {
       ...station.root.transform,

@@ -6,7 +6,7 @@ import {
   Node3D,
   TextureImage,
 } from '../../../src/3d/index.js';
-import type { Vec3 } from '../../../src/3d/index.js';
+import type { Vec3, Material3D } from '../../../src/3d/index.js';
 
 /** Exterior and bounded interior scenery, not a playable landing surface. */
 export const stationTrial = Object.freeze({
@@ -90,9 +90,23 @@ function rockTextures() {
     normal: new TextureImage(size, size, bumps, { colorSpace: 'linear' }),
   };
 }
-export function asteroidStation(facade: Node3D, seed = 2126) {
+export function asteroidStation(
+  facade: Node3D,
+  seed = 2126,
+  surface: {
+    readonly material: Material3D;
+    readonly uvScale: number;
+  } | null = null,
+) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff)
     throw new RangeError('Station seed must be an unsigned 32-bit integer');
+  if (
+    surface &&
+    (!Number.isFinite(surface.uvScale) ||
+      surface.uvScale <= 0 ||
+      surface.uvScale > 128)
+  )
+    throw new RangeError('Invalid station surface UV scale');
   const rng = random(seed);
   const craters = Array.from({ length: 28 }, () => {
     const z = rng() * 2 - 1,
@@ -242,28 +256,32 @@ export function asteroidStation(facade: Node3D, seed = 2126) {
       }),
     };
   });
-  const textures = rockTextures();
+  const textures = surface ? null : rockTextures();
   const root = new Node3D(`Asteroid station · seed ${seed}`),
     rock = new Node3D('24 km rock exterior');
   rock.mesh = new Mesh3D(
     new MeshGeometry(points, geometryFaces, [], {
       normals: smoothNormals,
       tangents,
-      texCoords,
+      texCoords: surface
+        ? texCoords.map(
+            ([u, v]) => [u * surface.uvScale, v * surface.uvScale] as const,
+          )
+        : texCoords,
     }),
     [
-      {
+      surface?.material ?? {
         color: '#ffffff',
         roughnessFactor: 1,
         metallicFactor: 0,
         baseColorTexture: {
-          image: textures.color,
+          image: textures!.color,
           filter: 'trilinear',
           wrapS: 'repeat',
           wrapT: 'repeat',
         },
         normalTexture: {
-          image: textures.normal,
+          image: textures!.normal,
           filter: 'trilinear',
           wrapS: 'repeat',
           wrapT: 'repeat',

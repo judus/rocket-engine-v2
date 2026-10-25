@@ -258,3 +258,14 @@ isolation. Extended the neutral material demo's requested GPU pixel check with a
 3.5 km surface and camera-adjacent light across three camera positions: old shader
 fails 32/576 sampled pixels; corrected shader passes 0/576. Farwake browser image
 also confirms the moving bands are gone with lighting and normal maps enabled.
+
+## 25 October: station rock surface material
+
+Farwake's station reuses the already-loaded Rock035 base colour, packed
+roughness/occlusion and normal images from the small-asteroid family. A positive
+UV scale of 16 increases the station's eight circumferential repeats to 128
+(roughly several hundred metres per tile); geometry and triangle count stay the
+same. Images are shared with the field, not decoded/uploaded as a separate
+station texture set. The procedural material remains available for the isolated
+station geometry study. Browser checked the new surface; no frame-rate benchmark
+or claim of zero shading cost is implied.
