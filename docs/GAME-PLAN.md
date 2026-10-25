@@ -236,3 +236,13 @@ The same ship is retained and its simulation pauses outside flight. Station
 services, collision and station-time progression remain open; no content beyond
 the placeholder hub is implied. Local browser verified request, arrival and
 return to flight; 882 tests and the complete quality gate passed.
+
+## 25 October: station field clearance correction
+
+Reserve the placed station's conservative world bounds plus a 250 m buffer and
+its front approach/departure corridor before building asteroid combat IDs and
+navigation contacts. Remove any intersecting small rock by its complete world
+bounds, not just its centre. Remaining rocks keep their seeded placement and
+materials. This prevents swallowed rocks and hangar/approach obstructions; it is
+static scene composition, not ship/station collision. Regression checks cover
+interior, boundary-overlap, corridor and real chamber cases. Full gate: 885 tests.

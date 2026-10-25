@@ -7,6 +7,7 @@ export const stationLocation = Object.freeze({
   label: 'Haven · Dock 01',
   positionM: Object.freeze({ x: 0, y: 0, z: 3500 }),
   arrivalRadiusM: 4000,
+  approachHalfWidthM: 1200,
 });
 export class StationDocking {
   #phase: 'flight' | 'approach' | 'docked' | 'departure' = 'flight';
@@ -31,7 +32,11 @@ export class StationDocking {
       stationLocation.arrivalRadiusM
     )
       return 'Approach within 4 km of the entrance';
-    if (p.z > dock.z - 300 || Math.hypot(p.x - dock.x, p.y - dock.y) > 1200)
+    if (
+      p.z > dock.z - 300 ||
+      Math.hypot(p.x - dock.x, p.y - dock.y) >
+        stationLocation.approachHalfWidthM
+    )
       return 'Approach the front of the entrance corridor';
     if (
       Math.hypot(body.velocityMps.x, body.velocityMps.y, body.velocityMps.z) >

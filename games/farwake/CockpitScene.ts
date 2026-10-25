@@ -1,3 +1,4 @@
+import { clearStationField } from './StationClearance.js';
 import { stationLocation } from './StationDocking.js';
 import { aimProjection } from './AimProjection.js';
 import { asteroidCombatWorld } from './AsteroidHits.js';
@@ -49,7 +50,10 @@ export function createCockpitScene(
   const { assembly, fit } = mountCockpitModel(modelRoot);
   const field = originalAsteroidField(2126, 72, variants, true);
   root.add(field).add(rig);
-  if (station) root.add(station);
+  if (station) {
+    root.add(station);
+    clearStationField(field, station);
+  }
   const gunEffects = gunfire ? gunfireView() : null;
   const asteroidWorld = gunfire
     ? asteroidCombatWorld(field, () => {
