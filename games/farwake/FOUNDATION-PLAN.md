@@ -31,3 +31,12 @@ world identity through mesh reorder/population growth; view geometry reparenting
 and aim rebinding; one-time world-lease disposal. Browser inspection confirmed
 three-location progress, global pause, screen switching, local power loss/recovery,
 game startup, docking/departure and room visits. No persistent saves or player-built sites claimed.
+
+## Agreed next order
+
+1. Integrate Julien's X-55 HOTAS using the existing input-source contract. The
+   configuration/calibration slice is implemented; physical flight acceptance is pending.
+2. Integrate Bart's composable station ports after delivery and inspection.
+3. Resume the survival loop: recipe selection, mining laser, tractor collection,
+   refinery output and fabrication of parts/ammunition. Keep remote sites under
+   the same session production authority.

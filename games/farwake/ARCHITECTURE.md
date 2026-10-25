@@ -120,3 +120,26 @@ a second simulation clock. Input tests cover capture loss, released mouse with
 keyboard flight retained, and disabled firing. Existing flight, power, production and presentation
 checks remain the regression baseline. Browser checks cover game assets, controls,
 docking/departure and the station study after module relocation.
+
+## Physical controllers
+
+`input/HotasInput` polls the browser Gamepad API before the existing Input service
+and contributes through one independent ActionSource. The engine's action/source
+contract is reused; controller discovery, calibration and Farwake bindings remain
+in the game. `presentation/HotasPanel` owns configuration UI and learning only.
+Neither the ship nor combat knows which physical device supplied an intent.
+
+HOTAS settings use a separate validated `rocket.farwake.hotas.v1` storage record;
+existing keyboard/mouse preferences are untouched. Bindings identify a device by
+browser ID plus preferred slot, allowing a unique matching device to reconnect at
+a different slot but refusing ambiguous replacements. Invalid samples are neutral.
+Keyboard translation overrides HOTAS translation while held; rotational commands
+sum through the clamped FlightInput path. No flight tuning changes are involved.
+
+Menu/settings, hidden pages and window focus loss clear this source. Held buttons
+must be released before resuming; absolute throttle must return to idle after a
+pause or reconnect. Other sources retain their own state. UI live values continue
+while settings pause the simulation. Calibration covers stick centres, inversion,
+deadzone and throttle endpoints. The full gate covers normalization, persisted
+validation, source composition, reconnect and rearming; physical mapping and flight
+feel require Julien's hardware test.

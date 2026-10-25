@@ -54,13 +54,15 @@ export class FlightInput {
       deflection = this.#mouse.deflection;
     this.cue(deflection.yaw, deflection.pitch, active);
     this.control.thrust({
-      x: value('right'),
-      y: value('up'),
-      z: value('forward'),
+      x: value('right') || value('hotas-right'),
+      y: value('up') || value('hotas-up'),
+      z: value('forward') || value('hotas-forward'),
     });
-    this.control.turn(clamp(value('yaw') + steering.yaw));
-    this.control.pitch(clamp(value('pitch') + steering.pitch));
-    this.control.roll(value('roll'));
+    this.control.turn(clamp(value('yaw') + value('hotas-yaw') + steering.yaw));
+    this.control.pitch(
+      clamp(value('pitch') + value('hotas-pitch') + steering.pitch),
+    );
+    this.control.roll(clamp(value('roll') + value('hotas-roll')));
     this.weapons.requestFiring(value('fire') > 0);
   }
 }

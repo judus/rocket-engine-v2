@@ -42,3 +42,21 @@ void test('mouse release retains keyboard intent; capture loss clears mouse defl
   assert.equal(firing, false);
   assert.equal(cueActive, false);
 });
+
+void test('keyboard translation overrides HOTAS throttle while rotations combine and clamp', () => {
+  const control = new ShipControl();
+  const input = new FlightInput(control, { requestFiring: () => {} }, () => {});
+  const values: Record<string, number> = {
+    forward: -1,
+    'hotas-forward': 0.8,
+    yaw: 0.7,
+    'hotas-yaw': 0.6,
+  };
+  const actions = { enabled: true, value: (key: string) => values[key] ?? 0 };
+  input.step(actions, defaultControls(), true, false, 800, 600);
+  assert.equal(control.intent.thrust.z, -1);
+  assert.equal(control.intent.yaw, 1);
+  values.forward = 0;
+  input.step(actions, defaultControls(), true, false, 800, 600);
+  assert.equal(control.intent.thrust.z, 0.8);
+});

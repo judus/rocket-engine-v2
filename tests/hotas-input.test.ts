@@ -1,0 +1,203 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Rocket, Scene2D, Input } from '../src/index.js';
+import { withHost, Key } from './helpers/inputHost.js';
+import {
+  HotasInput,
+  hotasAxis,
+  boundController,
+} from '../games/farwake/input/HotasInput.js';
+import type { ControllerState } from '../games/farwake/input/HotasInput.js';
+import {
+  defaultHotas,
+  validateHotas,
+  saveHotas,
+  readHotas,
+} from '../games/farwake/input/HotasSettings.js';
+import type { AxisBinding } from '../games/farwake/input/HotasSettings.js';
+import {
+  defaultControls,
+  controlPreset,
+  settingsKey,
+  readControls,
+} from '../games/farwake/input/ControlSettings.js';
+const axis: AxisBinding = {
+  id: 'X55 stick',
+  pad: 0,
+  index: 0,
+  centre: 0,
+  invert: false,
+  throttle: false,
+  min: -1,
+  max: 1,
+};
+const controller = (
+  id = 'X55 stick',
+  index = 0,
+  axes = [0],
+  pressed = false,
+): ControllerState => ({
+  id,
+  index,
+  connected: true,
+  axes,
+  buttons: [{ pressed }],
+});
+void test('HOTAS axis calibration rejects hat/invalid samples, applies centre/deadzone/inversion and throttle endpoints', () => {
+  for (const invalid of [NaN, Infinity, 3.28, undefined as unknown as number])
+    assert.equal(hotasAxis(invalid, axis, 0.06), 0);
+  assert.equal(hotasAxis(0.04, axis, 0.06), 0);
+  assert.equal(hotasAxis(1, axis, 0.06), 1);
+  assert.equal(hotasAxis(-1, { ...axis, centre: 0.2 }, 0.06), -1);
+  assert.equal(hotasAxis(0.2, { ...axis, centre: 0.2 }, 0.06), 0);
+  assert.equal(hotasAxis(1, { ...axis, invert: true }, 0.06), -1);
+  assert.equal(
+    hotasAxis(-0.8, { ...axis, throttle: true, min: -0.8, max: 0.9 }, 0.06),
+    0,
+  );
+  assert.equal(
+    hotasAxis(0.9, { ...axis, throttle: true, min: -0.8, max: 0.9 }, 0.06),
+    1,
+  );
+  assert.equal(
+    hotasAxis(1, { ...axis, throttle: true, invert: true }, 0.06),
+    0,
+  );
+});
+void test('HOTAS storage is independent and preserves existing keyboard/mouse preferences', () => {
+  const values = new Map([
+    [settingsKey, JSON.stringify({ ...defaultControls(), sensitivity: 2 })],
+  ]);
+  const storage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      values.set(key, value);
+    },
+  };
+  const settings = defaultHotas();
+  settings.axes.pitch = axis;
+  settings.enabled = true;
+  saveHotas(storage, settings);
+  assert.deepEqual(readHotas(storage), settings);
+  assert.equal(readControls(storage).sensitivity, 2);
+  assert.throws(() => validateHotas({ ...settings, deadzone: 1 }), /settings/);
+  assert.throws(
+    () =>
+      validateHotas({
+        ...settings,
+        axes: { ...settings.axes, yaw: { ...axis, centre: NaN } },
+      }),
+    /calibration/,
+  );
+  assert.throws(
+    () =>
+      validateHotas({
+        ...settings,
+        buttons: { ...settings.buttons, fire: { id: 'x', pad: 0, index: -1 } },
+      }),
+    /binding/,
+  );
+});
+void test('device reconnect follows a unique identity, refuses another device at a reused slot and handles ambiguity', () => {
+  assert.equal(boundController([controller('other')], axis), null);
+  assert.equal(boundController([controller('X55 stick', 3)], axis)?.index, 3);
+  assert.equal(
+    boundController(
+      [controller('X55 stick', 2), controller('X55 stick', 3)],
+      axis,
+    ),
+    null,
+  );
+  assert.equal(
+    boundController(
+      [controller('X55 stick', 0), controller('X55 stick', 3)],
+      axis,
+    )?.index,
+    0,
+  );
+});
+void test('real ActionSource integration retains keys, neutralizes disconnect and rearms throttle/trigger after focus loss', () =>
+  withHost(async (host) => {
+    const app = new Rocket(),
+      scene = app.scene(new Scene2D());
+    const hotas = app.use(HotasInput),
+      input = app.use(Input);
+    const preferences = defaultControls();
+    preferences.steering = 'keyboard';
+    preferences.virtual = 'off';
+    const actions = input.actions(scene).use(controlPreset(preferences));
+    for (const name of [
+      'dampers',
+      'systems',
+      'next-target',
+      'release',
+      'group1',
+      'group2',
+      'group3',
+      'group4',
+      'group5',
+      'group6',
+    ])
+      actions.register(name, 'press');
+    const view = app.view({ target: host.target, scene });
+    actions.bind(view);
+    hotas.settings = defaultHotas();
+    hotas.settings.enabled = true;
+    hotas.settings.axes.yaw = axis;
+    hotas.settings.axes.forward = {
+      ...axis,
+      id: 'X55 throttle',
+      pad: 1,
+      throttle: true,
+    };
+    hotas.settings.buttons.fire = { id: 'X55 stick', pad: 0, index: 0 };
+    hotas.bind(actions);
+    let pads: readonly (ControllerState | null)[] = [
+      controller('X55 stick', 0, [0.5]),
+      controller('X55 throttle', 1, [1]),
+    ];
+    hotas.read = () => pads;
+    let focused = true;
+    hotas.active = () => focused;
+    await app.start();
+    host.frame(0);
+    host.frame(16);
+    assert.ok(actions.value('hotas-yaw') > 0);
+    assert.equal(actions.value('hotas-forward'), 0);
+    assert.equal(hotas.throttleWaiting, true);
+    view.canvas.focus();
+    view.canvas.dispatchEvent(new Key('keydown', 'KeyW'));
+    host.frame(32);
+    assert.equal(actions.value('forward'), 1);
+    pads = [];
+    host.frame(48);
+    assert.equal(actions.value('hotas-yaw'), 0);
+    assert.equal(actions.value('forward'), 1);
+    pads = [
+      controller('X55 stick', 0, [0], true),
+      controller('X55 throttle', 1, [1]),
+    ];
+    host.frame(64);
+    assert.equal(actions.value('fire'), 0);
+    assert.equal(actions.value('hotas-forward'), 0);
+    pads = [controller('X55 stick'), controller('X55 throttle', 1, [-1])];
+    host.frame(80);
+    pads = [
+      controller('X55 stick', 0, [0], true),
+      controller('X55 throttle', 1, [1]),
+    ];
+    host.frame(96);
+    assert.equal(actions.value('fire'), 1);
+    assert.equal(actions.value('hotas-forward'), 1);
+    focused = false;
+    host.frame(112);
+    assert.equal(actions.value('fire'), 0);
+    focused = true;
+    host.frame(128);
+    assert.equal(actions.value('fire'), 0);
+    assert.equal(actions.value('hotas-forward'), 0);
+    hotas.dispose();
+    host.frame(144);
+    assert.equal(actions.value('forward'), 1);
+    await app.dispose();
+  }));

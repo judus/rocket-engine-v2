@@ -176,6 +176,51 @@
                   </select></label
                 >
               </div>
+              <fieldset id="hotas-panel">
+                <legend>HOTAS / Gamepad</legend>
+                <p>
+                  Press a device button to expose it to the browser. Learn or
+                  select each control, check inversion, calibrate, then apply.
+                  Keyboard/mouse bindings stay separate. Choose Keyboard
+                  steering above if you do not want mouse capture.
+                </p>
+                <label class="check"
+                  ><input id="hotas-enabled" type="checkbox" /> Enable
+                  HOTAS</label
+                >
+                <label
+                  >Stick deadzone
+                  <input
+                    id="hotas-deadzone"
+                    type="number"
+                    min="0"
+                    max="0.4"
+                    step="0.01"
+                    value="0.06"
+                /></label>
+                <details>
+                  <summary>Live controller values</summary>
+                  <pre id="hotas-devices"></pre>
+                </details>
+                <div id="hotas-bindings"></div>
+                <div class="lab-controls">
+                  <button id="hotas-centre" type="button">
+                    Capture stick centres
+                  </button>
+                  <button id="hotas-idle" type="button">
+                    Capture throttle idle
+                  </button>
+                  <button id="hotas-full" type="button">
+                    Capture throttle full
+                  </button>
+                  <button id="hotas-apply" type="button">Apply HOTAS</button>
+                  <button id="hotas-reset" type="button">
+                    Reset HOTAS bindings
+                  </button>
+                </div>
+                <p id="hotas-runtime" class="muted"></p>
+                <p id="hotas-note" aria-live="polite"></p>
+              </fieldset>
               <h2>Sound</h2>
               <div class="preferences">
                 <label

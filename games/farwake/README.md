@@ -139,3 +139,12 @@ a session-only effects-volume slider (zero mutes). Placeholder samples come from
 the earlier Space Runner archive, recorded in `examples/assets/audio/README.md`.
 The neutral API example lives at `demos/audio.html`. New authored samples and
 subjective mixing acceptance remain pending.
+
+HOTAS setup is under Settings → Controls → HOTAS / Gamepad. Press a button on each
+device if it is not listed. Enable HOTAS, Learn or select axes/buttons, check
+inversion, capture stick centres and throttle idle/full, then Apply HOTAS. Choose
+Keyboard steering and apply controls to avoid mouse capture while using a stick.
+HOTAS bindings save separately from keyboard/mouse settings. Default deadzone is
+6%. After menu/focus loss or reconnect, release the trigger and return throttle to
+idle before commanding thrust. Physical X-55 discovery is verified; mapping and
+flight feel remain for the pilot to test.

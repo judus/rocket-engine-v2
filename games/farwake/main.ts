@@ -1,3 +1,6 @@
+import { HotasInput } from './input/HotasInput.js';
+import { readHotas } from './input/HotasSettings.js';
+import { HotasPanel } from './presentation/HotasPanel.js';
 import { FarwakeSession, sessionMode } from './application/FarwakeSession.js';
 import { loadSessionWorld } from './application/loadSessionWorld.js';
 import { DockingFlow } from './application/DockingFlow.js';
@@ -110,6 +113,8 @@ async function start(): Promise<void> {
             : binding.capture?.state === 'unavailable'
               ? 'Mouse capture is unavailable in this browser'
               : 'Click to fly · Esc opens menu';
+      if (hotas.settings.enabled && hotas.throttleWaiting)
+        feedback.textContent = 'HOTAS · return throttle to idle to arm thrust';
       return undefined;
     },
   });
@@ -156,6 +161,13 @@ async function start(): Promise<void> {
   ship.dampers.requestEnabled(true);
   ship.cooling.requestEnabled(true);
   ship.cargo.requestEnabled(true);
+  const hotas = engine.use(HotasInput);
+  let hotasLoadError = '';
+  try {
+    hotas.settings = readHotas(localStorage);
+  } catch (error) {
+    hotasLoadError = `HOTAS settings could not be loaded: ${error instanceof Error ? error.message : String(error)}`;
+  }
   const input = engine.use(Input);
   let usingSystems = false;
   let mouseReleased = false;
@@ -201,6 +213,7 @@ async function start(): Promise<void> {
               panel.open();
               videoPanel.open();
               selectSettingsPage('controls');
+              hotasPanel.open();
               element<HTMLButtonElement>('#settings-back').focus();
             } else if (inRoom) interiors!.focus();
             else if (inStation)
@@ -235,6 +248,10 @@ async function start(): Promise<void> {
         }),
       retain: true,
     });
+  hotas.active = () =>
+    navigator.current === 'flight' &&
+    document.visibilityState !== 'hidden' &&
+    document.hasFocus();
   view = await createCockpitView(
     engine,
     navigator,
@@ -344,6 +361,7 @@ async function start(): Promise<void> {
         : controlPreset(preferences, touchFirst).capture,
       mouseButtons: !mouseReleased,
     });
+    hotas.bind(actions);
     const mode = activeVirtualMode();
     if (mode !== 'off') {
       const corners = createVirtualCornerPreset(
@@ -422,6 +440,12 @@ async function start(): Promise<void> {
   aboard.addEventListener('click', () => navigate(interiors!.lastRoute), {
     signal: lifetime.signal,
   });
+  const hotasPanel = new HotasPanel(
+    element('#hotas-panel'),
+    hotas,
+    lifetime.signal,
+    hotasLoadError,
+  );
   const panel = new SettingsPanel(
     settingsRoot,
     () => preferences,

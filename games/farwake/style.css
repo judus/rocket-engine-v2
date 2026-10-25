@@ -533,3 +533,35 @@ output {
   text-align: center;
   color: #fff;
 }
+
+#hotas-panel {
+  min-width: 0;
+  margin: 1.2rem 0;
+  border: 1px solid #34504f;
+}
+#hotas-bindings .binding-row {
+  grid-template-columns: minmax(0, 1fr) auto auto 3.5rem;
+  gap: 0.5rem;
+}
+#hotas-bindings label {
+  min-width: 0;
+}
+#hotas-bindings select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+#hotas-devices {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+#hotas-deadzone {
+  width: 6rem;
+}
+#hotas-panel .lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
