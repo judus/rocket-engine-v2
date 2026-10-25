@@ -21,6 +21,9 @@ import {
   settingsKey,
   readControls,
 } from '../games/farwake/input/ControlSettings.js';
+import { FlightInput } from '../games/farwake/input/FlightInput.js';
+import { StandaloneShip } from '../examples/ship/StandaloneShip.js';
+import { gunshipSetup } from './helpers/shipSetup.js';
 const axis: AxisBinding = {
   id: 'X55 stick',
   pad: 0,
@@ -200,4 +203,74 @@ void test('real ActionSource integration retains keys, neutralizes disconnect an
     host.frame(144);
     assert.equal(actions.value('forward'), 1);
     await app.dispose();
+  }));
+
+void test('HOTAS drives actual ship rotation and thrust through the fixed flight pipeline without mouse capture', () =>
+  withHost(async (host) => {
+    const app = new Rocket({ fixed: { step: 1 / 60, maxSteps: 8 } });
+    const ship = new StandaloneShip(
+      gunshipSetup.profile,
+      gunshipSetup.initialState,
+    );
+    ship.dampers.requestEnabled(true);
+    const preferences = defaultControls();
+    const flight = new FlightInput(ship.control, ship.mounts, () => {});
+    const scene = app.scene(
+      new Scene2D({
+        fixedUpdate(dt, frame) {
+          flight.step(actions, preferences, false, false, 800, 600);
+          ship.fixedUpdate(dt, frame);
+          return undefined;
+        },
+      }),
+    );
+    const hotas = app.use(HotasInput),
+      input = app.use(Input);
+    const actions = input.actions(scene).use(controlPreset(preferences));
+    for (const name of [
+      'dampers',
+      'systems',
+      'next-target',
+      'release',
+      'group1',
+      'group2',
+      'group3',
+      'group4',
+      'group5',
+      'group6',
+    ])
+      actions.register(name, 'press');
+    actions.bind(app.view({ target: host.target, scene }));
+    hotas.settings = defaultHotas();
+    hotas.settings.enabled = true;
+    hotas.settings.axes.yaw = axis;
+    hotas.settings.axes.forward = {
+      ...axis,
+      id: 'X55 throttle',
+      pad: 1,
+      throttle: true,
+    };
+    hotas.bind(actions);
+    let raw = -1;
+    hotas.read = () => [
+      controller('X55 stick', 0, [0.5]),
+      controller('X55 throttle', 1, [raw]),
+    ];
+    hotas.active = () => true;
+    await app.start();
+    host.frame(0);
+    host.frame(20);
+    raw = 1;
+    for (let time = 40; time <= 1000; time += 20) host.frame(time);
+    assert.ok(ship.control.intent.yaw > 0);
+    assert.equal(ship.control.intent.thrust.z, 1);
+    assert.ok(
+      Math.hypot(...Object.values(ship.body.telemetry.velocityMps)) > 0,
+    );
+    assert.ok(
+      Math.hypot(...Object.values(ship.body.telemetry.angularVelocityRadps)) >
+        0,
+    );
+    await app.dispose();
+    ship.dispose();
   }));

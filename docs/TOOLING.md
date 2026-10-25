@@ -12,7 +12,7 @@ npm run dev          # watch/rebuild; use alongside the running HTTP server
 npm run format       # apply formatting
 ```
 
-`npm run build`, `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm test` are available separately. Reload the browser after a watch rebuild. Build outputs and node_modules are ignored by Git and the formatter. The dependency lockfile is committed-ready; no Git repository has been initialized here.
+`npm run build`, `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm test` are available separately. The local server sends `Cache-Control: no-store` so watch rebuilds do not mix cached game modules with new ones. Reload the browser after a watch rebuild; hard-refresh once if you previously used the cacheable Python server. Build outputs and node_modules are ignored by Git and the formatter. The dependency lockfile is committed.
 
 ## Analysis contract
 
