@@ -108,7 +108,9 @@ element<HTMLInputElement>('rock-detail').addEventListener(
 );
 
 const camera = new PerspectiveCamera();
-camera.near = 2;
+// This exterior-only camera stops 300 m from the dock; it needs no cabin-scale
+// near plane. Retain more depth precision for the distant entrance and ridges.
+camera.near = 10;
 camera.far = 200000;
 camera.verticalFov = Math.PI / 3;
 const distance = element<HTMLInputElement>('distance'),

@@ -153,7 +153,10 @@ export function createCockpitScene(
   hud.stableReticle.add(steeringCue.root);
   if (app) windshield.setDisplayImage(app.image);
   const camera = new PerspectiveCamera();
-  camera.near = 0.05;
+  // The fitted cockpit starts >1.4 m ahead of the pilot. Reserving depth to
+  // 5 cm wastes distant precision and makes the kilometre-scale station fight
+  // with its thin dock details. Keep clearance for the cosmetic cockpit motion.
+  camera.near = 1;
   camera.far = 100000;
   const sun = distantSun();
   root.add(sun.node);

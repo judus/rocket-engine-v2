@@ -290,3 +290,16 @@ colour strength 0.7 and normal strength 0.9. The distance fade and procedural
 base remain. Added Rock detail on/off to the isolated station preview so the
 same camera pose can compare the layer directly. These are visual tuning values,
 not a promise that periodic mapping is globally non-repeating.
+
+## 25 October: bounded distant-depth precision improvement
+
+Station ridges and the small dock showed edge flicker at long range. The station
+rock has no exact duplicate triangles. The flight camera unnecessarily used a
+0.05 m near plane: fitted cockpit geometry starts beyond 1.4 m (in-view vertices
+beyond 2.45 m at the checked default pose). Changed the flight near plane to 1 m,
+leaving margin for cockpit response, and the exterior-only study from 2 m to 10 m.
+At 15 km a conventional 24-bit depth buffer's approximate depth interval improves
+from 268 m to 13.4 m for the flight camera. Far range, camera position, fitting and
+geometry are unchanged. Browser checked intact cockpit and HUD. This is a cheap
+precision improvement, not a claim that all thin/subpixel distant detail flicker
+is solved. Broader depth-rendering changes are outside this bounded adjustment.
