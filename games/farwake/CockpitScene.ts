@@ -60,7 +60,7 @@ export function createCockpitScene(
   }
   rig.add(response.root);
   response.root.add(assembly);
-  const instruments = new CockpitInstruments(ship);
+  const instruments = new CockpitInstruments(ship, gunfire);
   const displays = hi3dCockpitDisplays(
     { image: instruments.navigation.image },
     { image: instruments.computer.image },

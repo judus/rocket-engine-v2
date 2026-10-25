@@ -1,3 +1,5 @@
+import { CockpitDashboard } from './CockpitDashboard.js';
+import type { ShipGunfire } from './ShipGunfire.js';
 import { instrumentPalette } from './InstrumentPalette.js';
 import { DynamicTextureImage } from '../../src/3d/index.js';
 import { updateTextureFromCanvas } from '../../src/webgl/index.js';
@@ -32,9 +34,16 @@ export class CockpitInstruments {
     display(512, 96),
   ] as const;
   #elapsed = 1;
-  #page = 0;
+  readonly dashboard: CockpitDashboard;
   #status: CockpitReading;
-  constructor(private readonly ship: Ship) {
+  constructor(
+    private readonly ship: Ship,
+    gunfire: ShipGunfire | null = null,
+  ) {
+    this.dashboard = new CockpitDashboard(
+      ship,
+      (id) => gunfire?.chargeFraction(id) ?? null,
+    );
     this.#status = cockpitReadings(ship.telemetry, ship.computer.telemetry);
   }
   get status(): CockpitReading {
@@ -139,68 +148,62 @@ export class CockpitInstruments {
   private drawComputer(): void {
     const c = this.ship.computer.telemetry,
       ctx = this.computer.ctx;
-    const pages = Math.max(1, Math.ceil(c.modules.length / 5));
-    this.#page %= pages;
-    ctx.fillStyle = cyan;
-    ctx.font = 'bold 22px monospace';
-    ctx.fillText('SHIP SYSTEMS', 18, 27);
-    ctx.font = '16px monospace';
-    ctx.fillStyle = muted;
-    ctx.fillText(
-      `RESERVE ${(c.reserveFraction * 100).toFixed(0)}%  /  ${(c.consumptionW / 1e9).toFixed(2)} GW`,
-      18,
-      52,
-    );
-    c.modules.slice(this.#page * 5, this.#page * 5 + 5).forEach((m, i) => {
-      const y = 85 + i * 53;
-      ctx.strokeStyle = instrumentPalette.border;
-      ctx.beginPath();
-      ctx.moveTo(18, y + 36);
-      ctx.lineTo(494, y + 36);
-      ctx.stroke();
-      ctx.fillStyle = m.healthFraction < 1 ? amber : cyan;
-      ctx.font = 'bold 18px monospace';
-      ctx.fillText(m.label.toUpperCase(), 18, y, 315);
-      ctx.fillStyle = muted;
-      ctx.font = '14px monospace';
+    for (const b of this.dashboard.buttons) {
+      ctx.fillStyle = b.selected
+        ? instrumentPalette.switchOn
+        : instrumentPalette.switchOff;
+      ctx.fillRect(b.x, b.y, b.width, b.height);
+      ctx.strokeStyle = b.selected ? cyan : instrumentPalette.border;
+      ctx.strokeRect(b.x, b.y, b.width, b.height);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = b.selected ? cyan : muted;
+      ctx.font = 'bold 16px monospace';
       ctx.fillText(
-        `${m.state} / ${m.temperatureK === null ? '—' : `${(m.temperatureK - 273.15).toFixed(0)}°C`} / ${(m.healthFraction * 100).toFixed(0)}%`,
-        18,
-        y + 22,
-        350,
+        b.label,
+        b.x + 10,
+        b.y + (b.stat ? 17 : b.height / 2),
+        b.width - (this.dashboard.domain === 'weapons' && b.detail ? 145 : 20),
       );
-      if (m.requested !== null) {
-        ctx.fillStyle = m.requested
-          ? instrumentPalette.switchOn
-          : instrumentPalette.switchOff;
-        ctx.fillRect(392, y - 12, 98, 34);
-        ctx.fillStyle = m.requested ? cyan : muted;
-        ctx.font = 'bold 16px monospace';
-        ctx.fillText(m.requested ? 'ON' : 'OFF', 420, y + 5);
+      if (b.detail) {
+        ctx.font = '13px monospace';
+        if (this.dashboard.domain === 'weapons') {
+          ctx.textAlign = 'right';
+          ctx.fillText(
+            `${b.detail}  [${b.selected ? 'ON' : 'OFF'}]`,
+            b.x + b.width - 8,
+            b.y + b.height / 2,
+            140,
+          );
+        } else ctx.fillText(b.detail, b.x + 10, b.y + 39, b.width - 20);
       }
-    });
+      if (b.stat) {
+        ctx.font = '13px monospace';
+        ctx.fillText(b.stat, b.x + 10, b.y + 59, b.width - 20);
+      }
+    }
+    ctx.textAlign = 'left';
     ctx.fillStyle = muted;
     ctx.font = '14px monospace';
-    ctx.fillText(
-      c.alerts[0]?.message ??
-        `${this.ship.telemetry.dampers.mode.toUpperCase()} / CREW ${this.ship.telemetry.crewG.toFixed(1)} G`,
-      18,
-      350,
-      475,
-    );
-    ctx.fillStyle = cyan;
-    ctx.fillText(`SYSTEMS ${this.#page + 1}/${pages}        NEXT ›`, 18, 377);
+    if (this.dashboard.domain === 'systems') {
+      ctx.fillText(
+        `RESERVE ${(c.reserveFraction * 100).toFixed(0)}% · ${(c.consumptionW / 1e9).toFixed(2)} GW`,
+        18,
+        67,
+      );
+      ctx.fillText(
+        c.alerts[0]?.message ?? 'SYSTEMS · CLICK A TILE TO SWITCH',
+        18,
+        350,
+        476,
+      );
+      ctx.textAlign = 'center';
+      ctx.fillText('SYSTEM BANK', 256, 379);
+    } else
+      ctx.fillText('GROUP = ACTIVE + EDITING · SESSION CONFIG', 18, 380, 476);
   }
   clickComputer(x: number, y: number): void {
-    if (y > 360) {
-      this.#page++;
-      return;
-    }
-    const row = Math.floor((y - 70) / 53);
-    if (x < 390 || row < 0 || row >= 5 || y > 335) return;
-    const m = this.ship.computer.telemetry.modules[this.#page * 5 + row];
-    if (m && m.requested !== null)
-      this.ship.computer.setEnabled(m.id, !m.requested);
+    this.dashboard.click(x, y);
+    this.#elapsed = 1;
   }
   nextDestination(): void {
     const n = this.ship.navigation.telemetry;

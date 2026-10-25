@@ -1,3 +1,5 @@
+import { weaponDefinitions, pulseLaser } from './WeaponDefinitions.js';
+import type { WeaponKind } from './WeaponDefinitions.js';
 import { ShipTargeting } from './ShipTargeting.js';
 import type { TargetingReading } from './ShipTargeting.js';
 import type { AimProjection } from './AimProjection.js';
@@ -11,42 +13,43 @@ import type { GunWorld } from './AsteroidHits.js';
 export const gunHardpoints: Readonly<
   Record<string, readonly Readonly<Vec3>[]>
 > = {
-  'mount-1': [{ x: -1.8, y: 1, z: 2 }],
-  'mount-2': [{ x: 1.8, y: 1, z: 2 }],
-  'mount-3': [{ x: -2.5, y: 0.5, z: 0.5 }],
-  'mount-4': [{ x: 2.5, y: 0.5, z: 0.5 }],
+  // Muzzle tips, not mount bases: forward of the glass/frame, outside the cabin.
+  'mount-1': [{ x: -3.5, y: 1.5, z: 3.2 }],
+  'mount-2': [{ x: 3.5, y: 1.5, z: 3.2 }],
+  'mount-3': [{ x: -5.5, y: 0.7, z: 2.6 }],
+  'mount-4': [{ x: 5.5, y: 0.7, z: 2.6 }],
+  // Compact vertical outer doubles: upper/lower barrels, no wide X-wing split.
   'mount-5': [
-    { x: -3.2, y: 0, z: -0.5 },
-    { x: -3.6, y: 0, z: -0.5 },
+    { x: -8.5, y: 1.75, z: 2 },
+    { x: -8.5, y: -0.75, z: 2 },
   ],
   'mount-6': [
-    { x: 3.2, y: 0, z: -0.5 },
-    { x: 3.6, y: 0, z: -0.5 },
+    { x: 8.5, y: 1.75, z: 2 },
+    { x: 8.5, y: -0.75, z: 2 },
   ],
   'mount-7': [
-    { x: -0.45, y: 0.2, z: 1 },
-    { x: 0.45, y: 0.2, z: 1 },
+    { x: -1.2, y: 4.4, z: 2 },
+    { x: 1.2, y: 4.4, z: 2 },
   ],
 };
-export const pulseCannon = Object.freeze({
-  volleyEnergyJ: 6250000,
-  speedMps: 2400,
-  lifeSeconds: 2.5,
-  convergenceM: 2000,
-});
 export interface GunBolt {
   readonly id: number;
   readonly installationId: string;
+  readonly weapon: WeaponKind;
   readonly position: Readonly<Vec3>;
   readonly velocity: Readonly<Vec3>;
   readonly energyJ: number;
   readonly life: number;
+  readonly travelledM: number;
 }
 export interface GunEffect {
   readonly id: number;
   readonly position: Readonly<Vec3>;
   readonly life: number;
   readonly duration: number;
+}
+export interface GunShotEffect extends GunEffect {
+  readonly weapon: WeaponKind;
 }
 export interface GunDestruction extends GunEffect {
   readonly radiusM: number;
@@ -56,8 +59,8 @@ export interface GunfireReading {
   readonly destructions: readonly GunDestruction[];
   readonly asteroidsDestroyed: number;
   readonly bolts: readonly GunBolt[];
-  readonly flashes: readonly GunEffect[];
-  readonly impacts: readonly GunEffect[];
+  readonly flashes: readonly GunShotEffect[];
+  readonly impacts: readonly GunShotEffect[];
   readonly shotsFired: number;
   readonly hits: number;
   readonly hitEnergyJ: number;
@@ -91,9 +94,13 @@ export class ShipGunfire implements Behavior {
   #reading: GunfireReading = empty;
   #nextId = 1;
   #tick = 0;
+  #disposed = false;
   constructor(private readonly ship: Ship) {
     this.requires = [ship.movement];
     this.validateLoadout();
+    for (const i of ship.mounts.telemetry.installations)
+      if (weaponDefinitions[i.equipmentId])
+        ship.mounts.requestCharging(i.slotId, true);
   }
   private validateLoadout() {
     for (const installation of this.ship.mounts.telemetry.installations) {
@@ -102,7 +109,8 @@ export class ShipGunfire implements Behavior {
       )!;
       if (
         equipment.kind === 'weapon' &&
-        (!gunHardpoints[installation.slotId] || equipment.id !== 'pulse-cannon')
+        (!gunHardpoints[installation.slotId] ||
+          !weaponDefinitions[equipment.id])
       )
         throw new Error(
           `No gun firing definition for ${installation.slotId}/${equipment.id}`,
@@ -169,6 +177,7 @@ export class ShipGunfire implements Behavior {
         impacts.push(
           Object.freeze({
             id: this.#nextId++,
+            weapon: bolt.weapon,
             position: freezePoint(hit.point),
             duration: 0.3,
             life: 0.3,
@@ -179,75 +188,94 @@ export class ShipGunfire implements Behavior {
           Object.freeze({
             ...bolt,
             position: freezePoint(to),
+            travelledM:
+              bolt.travelledM +
+              Math.hypot(bolt.velocity.x, bolt.velocity.y, bolt.velocity.z) *
+                travel,
             life: bolt.life - dt,
           }),
         );
     }
     const targeting = this.#targeting!.update(
       dt,
-      pulseCannon.speedMps,
-      pulseCannon.lifeSeconds,
-      pulseCannon.convergenceM,
+      pulseLaser.speedMps,
+      pulseLaser.lifeSeconds,
+      pulseLaser.convergenceM,
     );
     const mounts = this.ship.telemetry.mounts;
-    const active = new Set<string>();
-    if (mounts.firingRequested)
-      for (const installation of mounts.selectedWeapons) {
-        const operation = mounts.installations.find(
-          (i) => i.installationId === installation.installationId,
-        )!.operation;
-        if (operation.outputJ <= 0) continue;
-        active.add(installation.installationId);
-        let bank =
-          (this.#banks.get(installation.installationId) ?? 0) +
-          operation.outputJ;
-        const muzzles = gunHardpoints[installation.slotId]!;
-        while (bank >= pulseCannon.volleyEnergyJ) {
-          bank -= pulseCannon.volleyEnergyJ;
-          const body = this.ship.telemetry.body;
-          const aim = targeting.aimWorld;
-          for (const muzzle of muzzles) {
-            const position = add(
-              body.positionM,
-              this.ship.body.localToWorld(muzzle),
-            );
-            const delta = {
-              x: aim.x - position.x,
-              y: aim.y - position.y,
-              z: aim.z - position.z,
-            };
-            const length = Math.hypot(delta.x, delta.y, delta.z);
-            const velocity = {
-              x: body.velocityMps.x + (delta.x / length) * pulseCannon.speedMps,
-              y: body.velocityMps.y + (delta.y / length) * pulseCannon.speedMps,
-              z: body.velocityMps.z + (delta.z / length) * pulseCannon.speedMps,
-            };
-            const id = this.#nextId++;
-            bolts.push(
-              Object.freeze({
-                id,
-                installationId: installation.installationId,
-                position: freezePoint(position),
-                velocity: freezePoint(velocity),
-                energyJ: pulseCannon.volleyEnergyJ / muzzles.length,
-                life: pulseCannon.lifeSeconds,
-              }),
-            );
-            flashes.push(
-              Object.freeze({
-                id,
-                position: freezePoint(position),
-                duration: 0.045,
-                life: 0.045,
-              }),
-            );
-            shotsFired++;
-          }
+    const installed = new Set<string>();
+    for (const installation of mounts.installations) {
+      const definition = weaponDefinitions[installation.equipmentId];
+      if (!definition) continue;
+      installed.add(installation.installationId);
+      const operation = installation.operation;
+
+      const selected = mounts.selectedWeapons.some(
+        (i) => i.installationId === installation.installationId,
+      );
+      const firing = mounts.firingRequested && selected;
+      const powered = ['idle', 'operating', 'limited'].includes(
+        operation.state,
+      );
+      let bank = powered
+        ? (this.#banks.get(installation.installationId) ?? 0) +
+          operation.outputJ
+        : 0;
+      if (!firing) bank = Math.min(definition.volleyEnergyJ, bank);
+      const muzzles = gunHardpoints[installation.slotId]!;
+      while (firing && bank + 1e-6 >= definition.volleyEnergyJ) {
+        bank = Math.max(0, bank - definition.volleyEnergyJ);
+        const body = this.ship.telemetry.body;
+        const aim = targeting.aimWorld;
+        for (const muzzle of muzzles) {
+          const position = add(
+            body.positionM,
+            this.ship.body.localToWorld(muzzle),
+          );
+          const delta = {
+            x: aim.x - position.x,
+            y: aim.y - position.y,
+            z: aim.z - position.z,
+          };
+          const length = Math.hypot(delta.x, delta.y, delta.z);
+          const velocity = {
+            x: body.velocityMps.x + (delta.x / length) * definition.speedMps,
+            y: body.velocityMps.y + (delta.y / length) * definition.speedMps,
+            z: body.velocityMps.z + (delta.z / length) * definition.speedMps,
+          };
+          const id = this.#nextId++;
+          bolts.push(
+            Object.freeze({
+              id,
+              installationId: installation.installationId,
+              weapon: definition.kind,
+              position: freezePoint(position),
+              velocity: freezePoint(velocity),
+              energyJ: definition.volleyEnergyJ / muzzles.length,
+              life: definition.lifeSeconds,
+              travelledM: 0,
+            }),
+          );
+          flashes.push(
+            Object.freeze({
+              id,
+              position: freezePoint(position),
+              weapon: definition.kind,
+              duration: definition.kind === 'heavy' ? 0.14 : 0.045,
+              life: definition.kind === 'heavy' ? 0.14 : 0.045,
+            }),
+          );
+          shotsFired++;
         }
-        this.#banks.set(installation.installationId, bank);
       }
+      this.#banks.set(installation.installationId, bank);
+      this.ship.mounts.requestCharging(
+        installation.slotId,
+        bank < definition.volleyEnergyJ,
+      );
+    }
     for (const id of this.#banks.keys())
-      if (!active.has(id)) this.#banks.delete(id);
+      if (!installed.has(id)) this.#banks.delete(id);
     this.#reading = Object.freeze({
       targeting,
       destructions: Object.freeze(destructions),
@@ -260,10 +288,27 @@ export class ShipGunfire implements Behavior {
       hitEnergyJ,
     });
   }
+  chargeFraction(installationId: string): number {
+    const i = this.ship.mounts.telemetry.installations.find(
+      (i) => i.installationId === installationId,
+    );
+    if (!i || !weaponDefinitions[i.equipmentId])
+      throw new Error('Unknown gun installation');
+    return Math.min(
+      1,
+      (this.#banks.get(installationId) ?? 0) /
+        weaponDefinitions[i.equipmentId]!.volleyEnergyJ,
+    );
+  }
   get telemetry(): GunfireReading {
     return this.#reading;
   }
   dispose(): undefined {
+    if (this.#disposed) return;
+    this.#disposed = true;
+    for (const i of this.ship.mounts.telemetry.installations)
+      if (weaponDefinitions[i.equipmentId])
+        this.ship.mounts.requestCharging(i.slotId, false);
     this.#banks.clear();
     this.#reading = empty;
     this.#world = null;

@@ -224,6 +224,7 @@ export class ShipMounts implements Behavior {
   #issuedIds = new Set<string>();
   #enabled = new Map<string, boolean>();
   #firing = false;
+  #charging = new Set<string>();
   #pendingFiring: boolean | undefined;
   constructor(
     profile: MountsProfile,
@@ -271,6 +272,7 @@ export class ShipMounts implements Behavior {
         device.temperatureK > device.profile.thermal.restartTemperatureK)
     )
       throw new Error('Switch equipment off and cool it before removal');
+    this.#charging.delete(slotId);
     this.#pending = validateMountsProfile({
       ...p,
       loadout: p.loadout.filter((i) => i.slotId !== slotId),
@@ -310,6 +312,21 @@ export class ShipMounts implements Behavior {
   selectGroup(groupId: string): void {
     const p = this.live();
     this.#pending = validateMountsProfile({ ...p, selectedGroupId: groupId });
+  }
+  /** Weapon capacitors request funded output even while the trigger is released.
+   * Charging does not select a fire group or fire a weapon. */
+  requestCharging(slotId: string, enabled: boolean): void {
+    const p = this.live();
+    if (typeof enabled !== 'boolean')
+      throw new TypeError('Charging request must be boolean');
+    const i = p.loadout.find((i) => i.slotId === slotId);
+    if (
+      !i ||
+      p.equipment.find((e) => e.id === i.equipmentId)?.kind !== 'weapon'
+    )
+      throw new Error('Only installed weapons can charge');
+    if (enabled) this.#charging.add(slotId);
+    else this.#charging.delete(slotId);
   }
   requestFiring(value: boolean): void {
     this.live();
@@ -392,7 +409,8 @@ export class ShipMounts implements Behavior {
       device.declare(
         this.#state.equipment.find((e) => e.id === i.equipmentId)!.kind ===
           'utility' ||
-          (this.#firing && group.mountIds.includes(i.slotId)),
+          (this.#firing && group.mountIds.includes(i.slotId)) ||
+          this.#charging.has(i.slotId),
       );
     }
   }
@@ -470,6 +488,7 @@ export class ShipMounts implements Behavior {
   dispose(): undefined {
     for (const device of this.#devices.values()) device.dispose();
     this.#enabled.clear();
+    this.#charging.clear();
     this.#pendingFiring = undefined;
     this.#disposed = true;
     this.#pending = undefined;

@@ -151,3 +151,50 @@ Release authorization, 23 October: Julien requested deploying this complete stat
 now, coordinating the changed game/demo paths with Netzy. This supersedes the
 earlier deployment hold for this combined release. PR #9 carries the cleanup,
 lighting, mouse control and weapon/targeting slices; subsequent tuning waits.
+
+25 October continuation: shared engine audio loading/playback and a neutral demo;
+Farwake gets Space Runner placeholder pulse/hit/destruction audio and session
+volume control. The close front pair becomes a faster, smaller-round gatling
+prototype within its existing useful-power budget. No ammo inventory is consumed.
+
+Next proposed gameplay chain, from Julien: mining laser extracts asteroid feedstock
+→ onboard refining yields metals → production fabricates ammunition. Existing
+cargo and production capabilities should supply storage/recipes; resource yields,
+collection, mining beam behavior and ammo consumption need their own bounded
+contract before implementation. The chain is recorded, not implemented. Julien
+will look for final sound samples later.
+
+Validation: `npm run check` passes all 871 tests and the coverage gate. Native
+browser audio demo confirms shared decoding, user-gesture unlock, four overlapping
+voices and stop-all, with no console warnings/errors. Farwake launches, and its
+session volume control updates from mute back to 50%. The embedded browser refuses
+mouse capture; this is not a mouse-flight acceptance test. Subjective sound/mix
+approval awaits Julien. No commit, PR or deployment.
+
+25 October weapon/dashboard continuation: Julien authorized choosing the order
+and implementing the display, group configuration and weapon-response changes.
+The earlier gatling experiment is now an immediate rapid gun (no spool-up).
+Mounts 3–4 are plasma cannons, 5–6 pulse lasers, and 7 a long-recharge heavy cannon.
+Funded capacitors retain charge across trigger release/group switching. Physics,
+propulsion and damper tuning are unchanged; recoil and new audio await later work.
+
+The right physical dashboard now has systems button grids and a weapons page
+using option B: independent membership in six overlapping fire groups. The group
+being edited is the active firing group. Changes are session-only. Core/glow
+projectiles, trails, flashes and impacts have four procedural signatures.
+
+Validation: full `npm run check` passes 875 tests and coverage. Browser checks
+verify the grid, group selection, adding/removing membership (HUD 1/1 → 2/2),
+keyboard firing and no console warnings/errors on the fresh localhost origin.
+The existing 127.0.0.1 embedded tab retained an older module; localhost loads the
+current build. Mouse capture remains refused in the embedded browser. GPU cost
+and subjective visual/audio acceptance are not established. No commit, PR or deploy.
+
+25 October input investigation: Julien confirmed that disabling virtual
+controllers restored desktop capture/steering. The existing preset selects
+focus-only input whenever virtual controllers are enabled; no pointer-lock
+binding is created in that configuration. C still changed modes, which helped
+separate the toggle from the selected binding. The attempted helper and event
+changes were reverted; input binding/toggle code matches release f7c316c. Future
+settings UX should explain this interaction. The restored checkpoint passes the
+full gate (875 tests); desktop recovery was confirmed by Julien.

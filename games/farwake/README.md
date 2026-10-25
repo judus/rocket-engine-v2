@@ -82,7 +82,7 @@ in-depth tablet profiling remain planned work.
 
 ## Current limits
 
-The optional game `ShipGunfire` behavior turns funded pulse-cannon output into
+The optional game `ShipGunfire` behavior turns funded weapon output into
 bolts, muzzle flashes and swept-triangle asteroid impacts. The gunship has seven
 guns and ten muzzles; Space/left mouse fires the selected group. Groups 1–6 select
 all, port, starboard, centre dual, outer dual pair and forward pair. Muzzle
@@ -91,11 +91,11 @@ leave a two-second decorative debris burst. Destroyed rocks stop intercepting
 shots immediately and leave navigation contacts on the next committed ship tick.
 Prototype integrity is max(25 MJ, radius² × 25 kJ/m²), using the largest bounds
 half-extent as radius; this is game balance, not material fracture physics.
-Debris has no collision or loot. State persists during the current flight only. Pulse cannons now acquire unobstructed asteroid centres inside the outer ring;
+Debris has no collision or loot. State persists during the current flight only. Weapons now acquire unobstructed asteroid centres inside the outer ring;
 T cycles candidates. Lock persists outside the ring, while auto-aim drops and the
 segmented indicator opens. In-cone, in-range tracking closes it; the small aiming
 ring follows the actual smoothed firing solution. Crosshair/dot remain fixed.
-Static-target interception compensates ship velocity. Gun audio,
+Static-target interception compensates ship velocity. Final authored gun audio,
 mining laser firing and ship-to-ship damage are not implemented. Shield/hull damage exists as a model
 contract and lab commands. World collision, a combat loop, crew injury/fatigue,
 real call dialogue outcomes, cargo item transfers, core-module replacement and
@@ -106,3 +106,30 @@ complete room interaction system. HOTAS/gamepad flight integration is upcoming.
 ship, power/thermal/health state, equipment, scene/input lifecycle and rendering
 contracts. Browser smoke checks are bounded observations, not universal gameplay
 or real-device acceptance.
+
+## Placeholder sound and weapon families
+
+The gunship uses immediate rapid guns on mounts 1–2, slower plasma cannons on
+3–4, paired pulse lasers on 5–6 and a paired heavy cannon on 7. Nominal cadence is
+24 / 4 / 8 volleys per second and one heavy volley per two seconds, respectively.
+Every volley spends funded capacitor energy, including its first shot. Capacitors
+charge while enabled and keep charge between trigger presses/group changes.
+No spool-up or recoil is implemented. Flight/targeting values remain shared.
+See `docs/WEAPON-REFERENCE.md` for the provisional tuning.
+
+The right dashboard has SYSTEMS and WEAPONS pages. Systems use paginated button
+grids with health, temperature and supply stats; clicking a tile switches it.
+Weapons use six group selectors and seven membership toggles. The highlighted
+group is both active for firing and being edited; a weapon can belong to several
+groups. Membership and charge/status are separate. Configuration currently lasts
+for this flight session; it is not saved to browser storage. Projectiles share
+procedural tapered geometry, with separate core/glow meshes and type-specific
+trails, muzzle flashes and impacts. No downloaded effect assets are needed.
+
+Audio uses engine `Assets.acquireAudio` leases and `AudioPlayer`; the game owns
+funded-shot, hit and destruction triggers. Launch/Resume unlocks browser playback.
+Sounds stop on scene pause/hidden pages; no queued replay on resume. Controls has
+a session-only effects-volume slider (zero mutes). Placeholder samples come from
+the earlier Space Runner archive, recorded in `examples/assets/audio/README.md`.
+The neutral API example lives at `demos/audio.html`. New authored samples and
+subjective mixing acceptance remain pending.

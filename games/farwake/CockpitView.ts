@@ -96,7 +96,10 @@ export async function createCockpitView(
     });
     const [model, sky, family] = await Promise.all([
       assets.acquireModel(
-        new URL('examples/3d/assets/cockpit-hi3d-v3-smartglass.glb', base).href,
+        new URL(
+          'games/farwake/assets/cockpit-medium-dark-test/cockpit.glb',
+          base,
+        ).href,
         { signal: assetSignal },
       ),
       assets.acquireTexture(

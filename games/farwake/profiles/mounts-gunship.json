@@ -32,28 +32,6 @@
   ],
   "equipment": [
     {
-      "id": "pulse-cannon",
-      "label": "Pulse cannon",
-      "kind": "weapon",
-      "health": {
-        "maxPoints": 100,
-        "outputExponent": 1
-      },
-      "thermal": {
-        "heatCapacityJPerK": 200000000,
-        "wasteHeatFraction": 0.1,
-        "tripTemperatureK": 490,
-        "restartTemperatureK": 380,
-        "manualStartSeconds": 0.25,
-        "rebootSeconds": 6
-      },
-      "initialTemperatureK": 290,
-      "baselineW": 5000000,
-      "operatingW": 100000000,
-      "outputEfficiency": 0.5,
-      "restartEnergyJ": 0
-    },
-    {
       "id": "mining-laser",
       "label": "Mining laser",
       "kind": "weapon",
@@ -96,42 +74,130 @@
       "operatingW": 20000000,
       "outputEfficiency": 0.5,
       "restartEnergyJ": 0
+    },
+    {
+      "id": "rapid-gun",
+      "label": "Rapid gun",
+      "kind": "weapon",
+      "health": {
+        "maxPoints": 100,
+        "outputExponent": 1
+      },
+      "thermal": {
+        "heatCapacityJPerK": 200000000,
+        "wasteHeatFraction": 0.1,
+        "tripTemperatureK": 490,
+        "restartTemperatureK": 380,
+        "manualStartSeconds": 0.25,
+        "rebootSeconds": 6
+      },
+      "initialTemperatureK": 290,
+      "baselineW": 5000000,
+      "operatingW": 100000000,
+      "outputEfficiency": 0.5,
+      "restartEnergyJ": 0
+    },
+    {
+      "id": "plasma-cannon",
+      "label": "Plasma cannon",
+      "kind": "weapon",
+      "health": {
+        "maxPoints": 100,
+        "outputExponent": 1
+      },
+      "thermal": {
+        "heatCapacityJPerK": 200000000,
+        "wasteHeatFraction": 0.1,
+        "tripTemperatureK": 490,
+        "restartTemperatureK": 380,
+        "manualStartSeconds": 0.25,
+        "rebootSeconds": 6
+      },
+      "initialTemperatureK": 290,
+      "baselineW": 5000000,
+      "operatingW": 100000000,
+      "outputEfficiency": 0.5,
+      "restartEnergyJ": 0
+    },
+    {
+      "id": "pulse-laser",
+      "label": "Pulse laser",
+      "kind": "weapon",
+      "health": {
+        "maxPoints": 100,
+        "outputExponent": 1
+      },
+      "thermal": {
+        "heatCapacityJPerK": 200000000,
+        "wasteHeatFraction": 0.1,
+        "tripTemperatureK": 490,
+        "restartTemperatureK": 380,
+        "manualStartSeconds": 0.25,
+        "rebootSeconds": 6
+      },
+      "initialTemperatureK": 290,
+      "baselineW": 5000000,
+      "operatingW": 100000000,
+      "outputEfficiency": 0.5,
+      "restartEnergyJ": 0
+    },
+    {
+      "id": "heavy-cannon",
+      "label": "Heavy cannon",
+      "kind": "weapon",
+      "health": {
+        "maxPoints": 100,
+        "outputExponent": 1
+      },
+      "thermal": {
+        "heatCapacityJPerK": 200000000,
+        "wasteHeatFraction": 0.1,
+        "tripTemperatureK": 490,
+        "restartTemperatureK": 380,
+        "manualStartSeconds": 0.25,
+        "rebootSeconds": 6
+      },
+      "initialTemperatureK": 290,
+      "baselineW": 5000000,
+      "operatingW": 100000000,
+      "outputEfficiency": 0.5,
+      "restartEnergyJ": 0
     }
   ],
   "loadout": [
     {
       "slotId": "mount-1",
-      "equipmentId": "pulse-cannon",
+      "equipmentId": "rapid-gun",
       "installationId": "gun-1"
     },
     {
       "slotId": "mount-2",
-      "equipmentId": "pulse-cannon",
+      "equipmentId": "rapid-gun",
       "installationId": "gun-2"
     },
     {
       "slotId": "mount-3",
-      "equipmentId": "pulse-cannon",
+      "equipmentId": "plasma-cannon",
       "installationId": "gun-3"
     },
     {
       "slotId": "mount-4",
-      "equipmentId": "pulse-cannon",
+      "equipmentId": "plasma-cannon",
       "installationId": "gun-4"
     },
     {
       "slotId": "mount-5",
-      "equipmentId": "pulse-cannon",
+      "equipmentId": "pulse-laser",
       "installationId": "gun-5"
     },
     {
       "slotId": "mount-6",
-      "equipmentId": "pulse-cannon",
+      "equipmentId": "pulse-laser",
       "installationId": "gun-6"
     },
     {
       "slotId": "mount-7",
-      "equipmentId": "pulse-cannon",
+      "equipmentId": "heavy-cannon",
       "installationId": "gun-7"
     }
   ],

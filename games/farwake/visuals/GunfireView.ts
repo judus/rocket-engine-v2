@@ -1,7 +1,72 @@
 import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
-import type { Vec3 } from '../../../src/3d/index.js';
+import type { Matrix4, Vec3 } from '../../../src/3d/index.js';
+import type { WeaponKind } from '../WeaponDefinitions.js';
 import type { GunfireReading } from '../ShipGunfire.js';
 
+/** Compact, deliberately different signatures; colour is independent of instruments. */
+export const projectileStyles = Object.freeze({
+  rapid: {
+    core: '#fff4cf',
+    glow: '#ffb64c',
+    width: 0.16,
+    length: 16,
+    halo: 2.2,
+    flash: 0.35,
+  },
+  plasma: {
+    core: '#f5eaff',
+    glow: '#ab72ff',
+    width: 0.5,
+    length: 40,
+    halo: 3,
+    flash: 0.85,
+  },
+  pulse: {
+    core: '#ffecee',
+    glow: '#ff3c61',
+    width: 0.23,
+    length: 68,
+    halo: 2.4,
+    flash: 0.5,
+  },
+  heavy: {
+    core: '#fff6de',
+    glow: '#ff9b32',
+    width: 0.7,
+    length: 85,
+    halo: 3,
+    flash: 1.5,
+  },
+} satisfies Record<WeaponKind, object>);
+/** A pointed, tapered volume, shared by every projectile. No texture uploads. */
+function tracerGeometry(): MeshGeometry {
+  const rings = [
+    [-1, 0],
+    [0.5, 0.35],
+    [0.88, 1],
+    [1, 0],
+  ] as const;
+  const vertices = rings.flatMap(([z, r]) =>
+    Array.from({ length: 8 }, (_, i) => ({
+      x: Math.cos((i * Math.PI) / 4) * r,
+      y: Math.sin((i * Math.PI) / 4) * r,
+      z,
+    })),
+  );
+  const faces = Array.from({ length: 3 }, (_, ring) =>
+    Array.from({ length: 8 }, (_, i) => ({
+      id: `${ring}/${i}`,
+      indices: [
+        ring * 8 + i,
+        ring * 8 + ((i + 1) % 8),
+        (ring + 1) * 8 + ((i + 1) % 8),
+        (ring + 1) * 8 + i,
+      ],
+      material: 0,
+    })),
+  ).flat();
+  return new MeshGeometry(vertices, faces);
+}
 /** Retained shared geometry for bolts/flashes/sparks; no canvas uploads or simulation. */
 export function gunfireView() {
   const root = new Node3D('gunfire effects');
@@ -29,13 +94,27 @@ export function gunfireView() {
       material: 0,
     })),
   );
-  const boltMesh = new Mesh3D(geometry, [{ color: '#ffe5ab', unlit: true }]);
-  const flashMesh = new Mesh3D(geometry, [
-    { color: '#ffd18a', unlit: true, opacity: 0.8 },
-  ]);
-  const impactMesh = new Mesh3D(geometry, [
-    { color: '#ffb969', unlit: true, opacity: 0.85 },
-  ]);
+  const tracer = tracerGeometry();
+  const meshes = Object.fromEntries(
+    Object.entries(projectileStyles).map(([kind, s]) => [
+      kind,
+      {
+        core: new Mesh3D(tracer, [{ color: s.core, unlit: true }]),
+        halo: new Mesh3D(tracer, [
+          { color: s.glow, unlit: true, opacity: 0.16 },
+        ]),
+        flash: new Mesh3D(geometry, [
+          { color: s.core, unlit: true, opacity: 0.85 },
+        ]),
+        impact: new Mesh3D(geometry, [
+          { color: s.glow, unlit: true, opacity: 0.75 },
+        ]),
+      },
+    ]),
+  ) as Record<
+    WeaponKind,
+    { core: Mesh3D; halo: Mesh3D; flash: Mesh3D; impact: Mesh3D }
+  >;
   const debrisMesh = new Mesh3D(geometry, [{ color: '#756d63' }]);
   const nodes = new Map<string, Node3D>();
   return {
@@ -55,7 +134,8 @@ export function gunfireView() {
         return node;
       };
       for (const bolt of reading.bolts) {
-        const n = get(`bolt-${bolt.id}`, boltMesh),
+        const style = projectileStyles[bolt.weapon];
+        const n = get(`bolt-${bolt.id}`, meshes[bolt.weapon].core),
           v = bolt.velocity,
           length = Math.hypot(v.x, v.y, v.z);
         const f = { x: v.x / length, y: v.y / length, z: v.z / length };
@@ -69,33 +149,51 @@ export function gunfireView() {
           z: f.x * r.y - f.y * r.x,
         };
         const p = bolt.position;
+        // A new tracer must not extend behind its muzzle into the cockpit.
+        const halfLength = Math.min(style.length / 2, bolt.travelledM / 2);
+        n.visible = halfLength > 0;
         n.matrix = [
-          r.x * 0.4,
-          r.y * 0.4,
-          r.z * 0.4,
+          r.x * style.width,
+          r.y * style.width,
+          r.z * style.width,
           0,
-          u.x * 0.4,
-          u.y * 0.4,
-          u.z * 0.4,
+          u.x * style.width,
+          u.y * style.width,
+          u.z * style.width,
           0,
-          f.x * 22,
-          f.y * 22,
-          f.z * 22,
+          f.x * halfLength,
+          f.y * halfLength,
+          f.z * halfLength,
           0,
-          p.x - f.x * 22,
-          p.y - f.y * 22,
-          p.z - f.z * 22,
+          p.x - f.x * halfLength,
+          p.y - f.y * halfLength,
+          p.z - f.z * halfLength,
           1,
         ];
+        const halo = get(`halo-${bolt.id}`, meshes[bolt.weapon].halo);
+        halo.visible = n.visible;
+        // Broaden the glow only after it has left the cabin; the tail still starts at the muzzle.
+        const spread = Math.min(
+          style.halo,
+          0.55 / style.width + bolt.travelledM / 80,
+        );
+        halo.matrix = n.matrix.map((v, i) =>
+          i < 8 && i % 4 !== 3 ? v * spread : v,
+        ) as unknown as Matrix4;
       }
-      for (const [kind, effects, mesh] of [
-        ['flash', reading.flashes, flashMesh],
-        ['impact', reading.impacts, impactMesh],
+      for (const [kind, effects] of [
+        ['flash', reading.flashes],
+        ['impact', reading.impacts],
       ] as const)
         for (const effect of effects) {
-          const n = get(`${kind}-${effect.id}`, mesh),
+          const n = get(`${kind}-${effect.id}`, meshes[effect.weapon][kind]),
             progress = 1 - effect.life / effect.duration;
-          const scale = kind === 'flash' ? 0.25 : 1.5 + progress * 7;
+          const style = projectileStyles[effect.weapon];
+          const scale =
+            kind === 'flash'
+              ? style.flash * (1 + progress * 2)
+              : style.flash * 2 +
+                progress * (effect.weapon === 'heavy' ? 18 : 7);
           n.transform = {
             position: effect.position,
             rotation: { x: progress * 4, y: progress * 3, z: 0 },

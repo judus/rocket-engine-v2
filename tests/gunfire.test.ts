@@ -1,3 +1,4 @@
+import { cockpitModel } from './helpers/cockpitModel.js';
 import { ShipTargeting } from '../games/farwake/ShipTargeting.js';
 import {
   WindshieldHud,
@@ -24,11 +25,11 @@ import { Stage2D } from '../src/experimental/index.js';
 import { Mesh3D, MeshGeometry, Node3D } from '../src/3d/index.js';
 import { Ship } from '../games/farwake/Ship.js';
 import { loadShipSetup } from '../games/farwake/loadShipSetup.js';
+import { ShipGunfire, gunHardpoints } from '../games/farwake/ShipGunfire.js';
 import {
-  ShipGunfire,
-  gunHardpoints,
-  pulseCannon,
-} from '../games/farwake/ShipGunfire.js';
+  pulseLaser,
+  weaponDefinitions,
+} from '../games/farwake/WeaponDefinitions.js';
 import { asteroidCombatWorld } from '../games/farwake/AsteroidHits.js';
 import { gunfireView } from '../games/farwake/visuals/GunfireView.js';
 const setup = await loadShipSetup(
@@ -114,20 +115,19 @@ void test('seven-slot gunship has ten muzzles and fire groups select physical in
     },
     projection,
   );
-  f.step(30);
+  f.step(150);
   assert.equal(f.guns.telemetry.shotsFired, 0);
   f.ship.mounts.selectGroup('group-4');
   f.ship.mounts.requestFiring(true);
   f.step(60);
-  assert.ok(
-    f.guns.telemetry.shotsFired >= 14 && f.guns.telemetry.shotsFired <= 16,
-  );
+  assert.equal(f.guns.telemetry.shotsFired, 2);
   assert.ok(
     f.guns.telemetry.bolts.every((bolt) => bolt.installationId === 'gun-7'),
   );
   assert.ok(
     f.guns.telemetry.bolts.every(
-      (bolt) => bolt.energyJ === pulseCannon.volleyEnergyJ / 2,
+      (bolt) =>
+        bolt.energyJ === weaponDefinitions['heavy-cannon']!.volleyEnergyJ / 2,
     ),
   );
   f.stage.dispose();
@@ -146,7 +146,10 @@ void test('funded output supplies shots once, preserves ship velocity, and stops
   );
   f.step(30);
   f.ship.mounts.requestFiring(true);
-  let output = 0;
+  let output = f.ship.telemetry.mounts.installations.reduce(
+    (sum, i) => sum + i.operation.totalOutputJ,
+    0,
+  );
   for (let i = 0; i < 60; i++) {
     f.step();
     output += f.ship.telemetry.mounts.outputW / 60;
@@ -156,9 +159,9 @@ void test('funded output supplies shots once, preserves ship velocity, and stops
     /FIRING/,
   );
   const reading = f.guns.telemetry;
-  assert.ok(reading.shotsFired >= 70 && reading.shotsFired <= 80);
+  assert.ok(reading.shotsFired >= 88 && reading.shotsFired <= 104);
   const spent = reading.bolts.reduce((sum, b) => sum + b.energyJ, 0);
-  assert.ok(spent <= output + 0.01 && spent > output * 0.8);
+  assert.ok(spent <= output + 0.01 && spent > output * 0.5);
   const bolt = reading.bolts[0]!,
     velocity = f.ship.telemetry.body.velocityMps;
   assert.ok(
@@ -167,7 +170,7 @@ void test('funded output supplies shots once, preserves ship velocity, and stops
         bolt.velocity.x - velocity.x,
         bolt.velocity.y - velocity.y,
         bolt.velocity.z - velocity.z,
-      ) - pulseCannon.speedMps,
+      ) - pulseLaser.speedMps,
     ) < 1e-8,
   );
   assert.ok(Object.isFrozen(reading) && Object.isFrozen(bolt.position));
@@ -271,10 +274,12 @@ void test('gun visuals share immutable mesh resources, exclude shadows and retir
       {
         id: 1,
         installationId: 'test',
+        weapon: 'pulse' as const,
         position: { x: 0, y: 0, z: 20 },
         velocity: { x: 0, y: 0, z: 2400 },
         energyJ: 1,
         life: 1,
+        travelledM: 20,
       },
     ],
     flashes: [],
@@ -341,7 +346,10 @@ void test('funded bolts destroy a target once; breakup ages only on fixed steps 
   f.step(25);
   assert.equal(f.guns.telemetry.asteroidsDestroyed, 1);
   assert.deepEqual(removed, ['rock-1']);
-  assert.equal(f.guns.telemetry.hitEnergyJ, 25000000);
+  assert.ok(
+    f.guns.telemetry.hitEnergyJ >= 25000000 &&
+      f.guns.telemetry.hitEnergyJ < 31250001,
+  );
   const snapshot = f.guns.telemetry;
   assert.equal(f.guns.telemetry, snapshot);
   assert.equal(snapshot.destructions.length, 1);
@@ -543,4 +551,175 @@ void test('funded auto-aim bolts hit an off-axis asteroid inside the acquisition
   assert.equal(world.isAlive('rock-1'), false);
   assert.equal(f.guns.telemetry.asteroidsDestroyed, 1);
   f.stage.dispose();
+});
+
+void test('ship muzzle tips clear the actual cockpit, its sway and full tracer width for forward fire', async () => {
+  const { assembly } = await cockpitModel();
+  const max = { x: -Infinity, y: -Infinity, z: -Infinity };
+  assembly.traverse((node, world) => {
+    if (!node.mesh) return;
+    for (const v of node.mesh.geometry.vertices) {
+      const p = matrixPoint(world, v);
+      for (const axis of ['x', 'y', 'z'] as const)
+        max[axis] = Math.max(max[axis], p[axis]);
+    }
+  });
+  // .15 m maximum cosmetic sway plus .4 m tracer radius, with .05 m clearance.
+  const margin = 0.6;
+  for (const muzzle of Object.values(gunHardpoints).flat())
+    assert.ok(muzzle.z > max.z + margin);
+  assert.ok(gunHardpoints['mount-1']![0]!.x < -max.x);
+  assert.ok(gunHardpoints['mount-2']![0]!.x > max.x);
+  assert.ok(gunHardpoints['mount-7']!.every((p) => p.y > max.y + margin));
+  for (const slot of ['mount-5', 'mount-6']) {
+    const [upper, lower] = gunHardpoints[slot]!;
+    assert.equal(upper!.x, lower!.x);
+    assert.ok(upper!.y > lower!.y);
+    assert.ok(Math.abs(upper!.x) > Math.abs(gunHardpoints['mount-3']![0]!.x));
+  }
+});
+void test('tracer grows from its muzzle and never draws a tail through the cockpit at spawn', () => {
+  const f = fixture();
+  f.guns.setWorld(
+    { targets: () => [], trace: () => null, damage: () => null },
+    projection,
+  );
+  f.step(30);
+  f.ship.mounts.requestFiring(true);
+  while (!f.guns.telemetry.bolts.length) f.step();
+  const bolt = f.guns.telemetry.bolts[0]!;
+  assert.equal(bolt.travelledM, 0);
+  const view = gunfireView();
+  view.update(f.guns.telemetry);
+  assert.equal(
+    view.root.children.find((n) => n.name === `bolt-${bolt.id}`)!.visible,
+    false,
+  );
+  f.ship.mounts.requestFiring(false);
+  f.step();
+  const moved = f.guns.telemetry.bolts.find((b) => b.id === bolt.id)!;
+  assert.ok(moved.travelledM > 0 && moved.travelledM < 44);
+  view.update(f.guns.telemetry);
+  const node = view.root.children.find((n) => n.name === `bolt-${bolt.id}`)!;
+  assert.equal(node.visible, true);
+  const tail = matrixPoint(node.matrix!, { x: 0, y: 0, z: -1 });
+  const travel = {
+    x: moved.position.x - bolt.position.x,
+    y: moved.position.y - bolt.position.y,
+    z: moved.position.z - bolt.position.z,
+  };
+  // Shorter weapon trails may already have left the muzzle, but can never go behind it.
+  assert.ok(
+    (tail.x - bolt.position.x) * travel.x +
+      (tail.y - bolt.position.y) * travel.y +
+      (tail.z - bolt.position.z) * travel.z >=
+      -1e-8,
+  );
+  assert.ok(
+    Math.abs(
+      moved.travelledM -
+        Math.hypot(
+          moved.position.x - bolt.position.x,
+          moved.position.y - bolt.position.y,
+          moved.position.z - bolt.position.z,
+        ),
+    ) < 1e-8,
+  );
+  f.stage.dispose();
+});
+
+void test('four weapon families use distinct funded cadence without spool-up', () => {
+  const f = fixture();
+  f.guns.setWorld(
+    { targets: () => [], trace: () => null, damage: () => null },
+    projection,
+  );
+  f.step(30);
+  f.ship.mounts.requestFiring(true);
+  f.step(60);
+  const count = (id: string) =>
+    f.guns.telemetry.bolts.filter((b) => b.installationId === id).length;
+  assert.ok(count('gun-1') >= 24 && count('gun-1') <= 25);
+  assert.ok(count('gun-2') >= 24 && count('gun-2') <= 25);
+  assert.ok(count('gun-3') >= 4 && count('gun-3') <= 5);
+  assert.ok(count('gun-5') >= 16 && count('gun-5') <= 18);
+  assert.equal(count('gun-7'), 0);
+  assert.equal(
+    f.guns.telemetry.bolts.find((b) => b.installationId === 'gun-1')!.energyJ,
+    pulseLaser.volleyEnergyJ / 3,
+  );
+  f.stage.dispose();
+});
+
+void test('charged rapid guns fire on the first trigger step; heavy reload survives release and group switching', () => {
+  const f = fixture();
+  f.guns.setWorld(
+    { targets: () => [], trace: () => null, damage: () => null },
+    projection,
+  );
+  f.step(180);
+  assert.equal(f.guns.chargeFraction('gun-1'), 1);
+  assert.equal(f.guns.chargeFraction('gun-7'), 1);
+  assert.throws(() => f.guns.chargeFraction('missing'), /Unknown/);
+  f.ship.mounts.selectGroup('group-6');
+  f.ship.mounts.requestFiring(true);
+  f.step();
+  assert.equal(f.guns.telemetry.shotsFired, 2);
+  f.ship.mounts.selectGroup('group-4');
+  f.step();
+  assert.equal(f.guns.telemetry.shotsFired, 4);
+  assert.ok(f.guns.chargeFraction('gun-7') < 0.02);
+  f.ship.mounts.requestFiring(false);
+  f.step(60);
+  const partial = f.guns.chargeFraction('gun-7');
+  assert.ok(partial > 0.45 && partial < 0.55);
+  f.ship.mounts.selectGroup('group-6');
+  f.step(10);
+  f.ship.mounts.selectGroup('group-4');
+  f.ship.mounts.requestFiring(true);
+  f.step();
+  assert.equal(f.guns.telemetry.shotsFired, 4);
+  f.step(60);
+  assert.equal(f.guns.telemetry.shotsFired, 6);
+  f.stage.dispose();
+});
+void test('weapon visual signatures differ, retain shared meshes and keep every glow tail ahead of its muzzle', () => {
+  const view = gunfireView();
+  const kinds = ['rapid', 'plasma', 'pulse', 'heavy'] as const;
+  const reading = {
+    targeting: null,
+    destructions: [],
+    asteroidsDestroyed: 0,
+    bolts: kinds.map((weapon, id) => ({
+      id,
+      weapon,
+      installationId: `gun-${id}`,
+      position: { x: 0, y: 0, z: 41 },
+      velocity: { x: 0, y: 0, z: 2400 },
+      energyJ: 1,
+      life: 1,
+      travelledM: 40,
+    })),
+    flashes: [],
+    impacts: [],
+    shotsFired: 4,
+    hits: 0,
+    hitEnergyJ: 0,
+  };
+  view.update(reading);
+  const colors = new Set(
+    kinds.map(
+      (_, id) =>
+        view.root.children.find((n) => n.name === `halo-${id}`)!.mesh!
+          .materials[0]!.color,
+    ),
+  );
+  assert.equal(colors.size, 4);
+  for (const n of view.root.children) {
+    const tail = matrixPoint(n.matrix!, { x: 0, y: 0, z: -1 });
+    assert.ok(tail.z >= 1);
+    assert.equal(n.castsShadow, false);
+  }
+  view.update({ ...reading, bolts: [] });
+  assert.equal(view.root.children.length, 0);
 });
