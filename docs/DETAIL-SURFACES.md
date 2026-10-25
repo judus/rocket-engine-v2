@@ -27,7 +27,7 @@ render a detail material with the feature disabled is an error.
 Farwake's station keeps its procedural macro colour and normal map. Its existing
 Rock035 images provide detail at UV scale 4 (roughly a kilometre or two per full image patch,
 matching the large apparent features on the other scaled asteroid meshes). Trial fade: full at
-250 m, absent at 2.2 km from each surface fragment; colour strength 0.7 and normal
+5 km, absent at 20 km from each surface fragment; colour strength 0.7 and normal
 strength 0.9. `colorMidpoint: 0.01055` approximates the source image's mean linear
 luminance. This is art tuning, not displacement or geometry LOD.
 
