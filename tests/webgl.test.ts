@@ -2114,3 +2114,84 @@ void test('per-draw lighting groups stay bounded and texture alpha blends withou
   assert.equal(f.draws, before);
   renderer.dispose();
 });
+
+void test('frustum culling retains GPU caches and offscreen shadow casters independently of camera draws', () => {
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    shadows: true,
+  });
+  const root = new Node3D(),
+    node = new Node3D();
+  node.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  node.transform = { ...node.transform, position: { x: 0, y: 0, z: 5 } };
+  root.add(node);
+  const camera = new PerspectiveCamera();
+  const lights = [
+    {
+      kind: 'directional' as const,
+      direction: { x: 0, y: 0, z: 1 },
+      color: [1, 1, 1] as const,
+      intensity: 1,
+    },
+  ];
+  assert.equal(
+    renderer.render(root, camera, 640, 360, { lights, frustumCulling: true })
+      .drawCalls,
+    1,
+  );
+  camera.yaw = Math.PI;
+  assert.equal(
+    renderer.render(root, camera, 640, 360, { lights, frustumCulling: true })
+      .drawCalls,
+    0,
+  );
+  assert.equal(
+    renderer.render(root, camera, 640, 360, { lights, frustumCulling: true })
+      .cachedMeshes,
+    1,
+  );
+  const shadow = {
+    lightIndex: 0,
+    matrix: directionalShadowMatrix(
+      { x: 0, y: 0, z: 1 },
+      { x: 0, y: 0, z: 5 },
+      10,
+      20,
+    ),
+    resolution: 64,
+  };
+  const result = renderer.render(root, camera, 640, 360, {
+    lights,
+    shadow,
+    frustumCulling: true,
+  });
+  assert.equal(result.drawCalls, 0);
+  assert.equal(result.triangles, 0);
+  assert.equal(renderer.shadowStats!.drawCalls, 1);
+  node.castsShadow = false;
+  assert.equal(
+    renderer.render(root, camera, 640, 360, {
+      lights,
+      shadow,
+      frustumCulling: true,
+    }).drawCalls,
+    0,
+  );
+  assert.equal(renderer.shadowStats!.drawCalls, 0);
+  camera.yaw = 0;
+  const uploads = f.calls.filter((c) => c.name === 'bufferData').length;
+  assert.equal(
+    renderer.render(root, camera, 640, 360, { lights, frustumCulling: true })
+      .drawCalls,
+    1,
+  );
+  assert.equal(f.calls.filter((c) => c.name === 'bufferData').length, uploads);
+  renderer.dispose();
+});

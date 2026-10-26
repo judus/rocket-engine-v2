@@ -34,7 +34,7 @@ void test('complete modular port uses 15 reusable assets for 22 placements, eigh
   ];
   for (const m of port.modules) {
     let ground = false;
-    m.instance.root.traverse((n) => {
+    m.root.traverse((n) => {
       if (n.mesh?.materials.some((x) => x.name === 'PortGround')) ground = true;
     });
     assert.ok(ground);
@@ -178,4 +178,42 @@ void test('v2 skirts enclose every elevated tile and overlap the excavated terra
       }
     }
   }
+});
+
+void test('port batches preserve every triangle and independent follow-me controls with shared static meshes', () => {
+  const port = modularPort(portKit, 100);
+  let calls = 0,
+    triangles = 0;
+  port.root.traverse((n) => {
+    if (n.mesh) {
+      calls++;
+      triangles += n.mesh.geometry.faces.reduce(
+        (v, f) => v + f.indices.length - 2,
+        0,
+      );
+    }
+  });
+  assert.equal(triangles, 90281);
+  assert.ok(calls < 450, String(calls));
+  const pads = port.modules.filter((m) => m.tile.root === 'PadS');
+  const batch = (root: typeof port.root) =>
+    root.children.find((n) => n.name === 'Static port batches')!.children[0]!
+      .mesh;
+  assert.equal(batch(pads[0]!.root), batch(pads[1]!.root));
+  const assigned = port.modules.find((m) => m.tile.id === 'pad-s-south-left')!;
+  const signal = assigned.instance.nodes.find(
+    (n) => n.extras.signalRole === 'followMe',
+  )!;
+  const original = new Map();
+  signal.traverse((n) => {
+    if (n.mesh) original.set(n, n.mesh);
+  });
+  port.setAssigned(true);
+  signal.traverse((n) => {
+    if (n.mesh) assert.notEqual(n.mesh, original.get(n));
+  });
+  port.setAssigned(false);
+  signal.traverse((n) => {
+    if (n.mesh) assert.equal(n.mesh, original.get(n));
+  });
 });

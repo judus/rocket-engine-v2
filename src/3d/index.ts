@@ -65,3 +65,6 @@ export type { DetailSurface3D } from './DetailSurface.js';
 
 export { glbWorldLights } from './GlbLights.js';
 export type { GlbLight } from './GlbLights.js';
+
+export { staticMeshBatches } from './StaticMeshBatch.js';
+export type { StaticMeshPart } from './StaticMeshBatch.js';

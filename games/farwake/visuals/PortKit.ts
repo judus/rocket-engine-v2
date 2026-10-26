@@ -4,6 +4,7 @@ import {
   glbWorldLights,
   matrixPoint,
   multiplyMatrices,
+  staticMeshBatches,
 } from '../../../src/3d/index.js';
 import type {
   GlbModel,
@@ -153,11 +154,61 @@ function translated(base: Matrix4, x: number, y: number): Matrix4 {
   const movement: Matrix4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, 0, 1];
   return multiplyMatrices(movement, base);
 }
+/** Batch only immutable opaque parts. Keep authored controls and their ancestry
+ * intact; imported light nodes still resolve through their original hierarchy. */
+function prepareStaticPort(instance: GlbInstance, cached?: readonly Mesh3D[]) {
+  const protectedNodes = new Set(instance.lights.map((l) => l.node));
+  const parts: { mesh: Mesh3D; matrix: Matrix4 }[] = [];
+  const sources: Node3D[] = [];
+  instance.root.traverse((node, matrix) => {
+    if (
+      [
+        'LiftPlatform',
+        'BlastDoorLeft',
+        'BlastDoorRight',
+        'TerrainSkirt',
+      ].includes(node.name) ||
+      node.extras.signalRole === 'followMe'
+    ) {
+      node.traverse((n) => protectedNodes.add(n));
+    }
+    if (
+      !node.mesh ||
+      protectedNodes.has(node) ||
+      node.worldOpacity() !== 1 ||
+      !node.castsShadow ||
+      !node.receivesShadow ||
+      node.renderOrder !== 0 ||
+      node.mesh.materials.some(
+        (m) =>
+          (m.opacity ?? 1) !== 1 ||
+          m.textureAlpha ||
+          m.screenDoor ||
+          m.detailSurface,
+      )
+    )
+      return;
+    parts.push({ mesh: node.mesh, matrix });
+    sources.push(node);
+  });
+  const meshes = cached ?? staticMeshBatches(parts);
+  for (const node of sources) node.mesh = null;
+  const prune = (node: Node3D) => {
+    for (const child of node.children) {
+      prune(child);
+      if (!child.mesh && !child.children.length && !protectedNodes.has(child))
+        node.remove(child);
+    }
+  };
+  prune(instance.root);
+  return meshes;
+}
 export function modularPort(kit: PortKit, surfaceY: number) {
   const root = new Node3D('Haven · modular surface port');
   const placement = portPlacement(kit.layout);
   const modules: { tile: PortTile; instance: GlbInstance; root: Node3D }[] = [];
   const owner = new WeakMap<Node3D, GlbInstance>();
+  const batches = new Map<GlbModel, readonly Mesh3D[]>();
   for (const tile of kit.layout.modules) {
     const model = kit.models.get(tile.asset);
     if (!model) throw Error(`Missing port asset ${tile.asset}`);
@@ -169,9 +220,18 @@ export function modularPort(kit: PortKit, surfaceY: number) {
       position: { x: p.x, y: surfaceY, z: p.z },
       rotation: { x: 0, y: p.yaw, z: 0 },
     };
+    const meshes = prepareStaticPort(instance, batches.get(model));
+    batches.set(model, meshes);
     wrapper.add(instance.root);
+    const staticRoot = new Node3D('Static port batches');
+    for (const mesh of meshes) {
+      const node = new Node3D('Static opaque batch');
+      node.mesh = mesh;
+      staticRoot.add(node);
+    }
+    wrapper.add(staticRoot);
     root.add(wrapper);
-    instance.root.traverse((n) => owner.set(n, instance));
+    wrapper.traverse((n) => owner.set(n, instance));
     modules.push({ tile, instance, root: wrapper });
   }
   const assigned = modules.find((m) => m.tile.id === portSite.assignedId)!;

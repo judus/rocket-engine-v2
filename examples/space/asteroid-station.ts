@@ -362,6 +362,7 @@ app.presentation({
           {
             target,
             clearColor: [0.001, 0.002, 0.004],
+            frustumCulling: true,
             lightsForNode: (node) =>
               profileLights.checked
                 ? station.lift.lightsForNode(node, worldLights)

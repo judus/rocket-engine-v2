@@ -249,6 +249,7 @@ export function createCockpitScene(
         fieldShadowFit,
       );
       return renderer.render(root, camera, width, height, {
+        frustumCulling: true,
         ...(target ? { target } : {}),
         shadow: {
           lightIndex: 1,

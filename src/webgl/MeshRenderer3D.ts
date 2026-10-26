@@ -1,3 +1,4 @@
+import { meshIntersectsClip } from '../3d/MeshClipBounds.js';
 import { skyBackgroundView } from '../3d/SkyBackground.js';
 import type { SkyBackground3D } from '../3d/SkyBackground.js';
 import type { WebGLRenderTarget } from './RenderTarget.js';
@@ -187,6 +188,8 @@ export class WebGLMeshRenderer3D {
       readonly background?: SkyBackground3D;
       readonly depthTest?: boolean;
       readonly reverseOrder?: boolean;
+      /** Conservative mesh AABB culling, independent for camera and shadow view. */
+      readonly frustumCulling?: boolean;
       readonly lights?: readonly Light3D[];
       readonly lightsForNode?: (node: Node3D) => readonly Light3D[] | undefined;
       readonly lightingEnabled?: boolean;
@@ -241,6 +244,28 @@ export class WebGLMeshRenderer3D {
       }
       opacity *= node.worldOpacity();
       if (opacity === 0) return;
+      used.add(node.mesh);
+      const transform = multiplyMatrices(clip, world);
+      const colorVisible =
+        !options.frustumCulling ||
+        meshIntersectsClip(node.mesh.geometry, transform);
+      const shadow = options.shadow;
+      if (
+        !colorVisible &&
+        !(
+          shadow &&
+          (shadow.enabled ?? true) &&
+          node.castsShadow &&
+          opacity === 1 &&
+          !material.screenDoor &&
+          !material.textureAlpha &&
+          meshIntersectsClip(
+            node.mesh.geometry,
+            multiplyMatrices(shadow.matrix, world),
+          )
+        )
+      )
+        return;
       const texture = material.baseColorTexture,
         metallicRoughnessTexture = material.metallicRoughnessTexture,
         occlusionTexture = material.occlusionTexture,
@@ -379,7 +404,8 @@ export class WebGLMeshRenderer3D {
         ...(material.screenDoor ? { screenDoor: material.screenDoor } : {}),
         castsShadow: node.castsShadow,
         receivesShadow: node.receivesShadow,
-        transform: multiplyMatrices(clip, world),
+        transform,
+        colorVisible,
         world,
         ...(texture ? { texture } : {}),
         ...(normalTexture ? { normalTexture } : {}),
@@ -458,7 +484,9 @@ export class WebGLMeshRenderer3D {
       },
     );
     return {
-      drawCalls: draws.length + Number(!!background),
+      drawCalls:
+        draws.filter((d) => d.colorVisible !== false).length +
+        Number(!!background),
       triangles,
       cachedMeshes: this.#cache.size,
       uploadedBytes: [...this.#cache.values()].reduce(

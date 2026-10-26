@@ -80,6 +80,8 @@ export interface ColorDraw {
   readonly normalScale?: number;
   readonly castsShadow?: boolean;
   readonly receivesShadow?: boolean;
+  /** Camera-rejected draws can remain in the independent shadow pass. */
+  readonly colorVisible?: boolean;
 }
 interface Allocation {
   readonly vao: WebGLVertexArrayObject;
@@ -663,9 +665,10 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           if (shadow) validateDirectionalShadow(shadow, draw.lights);
           groups.set(draw.lights, lightUniforms(draw.lights));
         }
-    const normals = this.#lighting
-      ? draws.map((d) => normalMatrix(d.world ?? identityMatrix))
-      : [];
+    const normals = new Map<ColorDraw, readonly number[]>();
+    if (this.#lighting)
+      for (const draw of draws)
+        normals.set(draw, normalMatrix(draw.world ?? identityMatrix));
     const debug = (
       ['none', 'occlusion', 'roughness', 'metallic'] as const
     ).indexOf(lighting.materialDebug ?? 'none');
@@ -733,6 +736,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         })),
       shadow,
     );
+    draws = draws.filter((d) => d.colorVisible !== false);
     if (lighting.target) lighting.target.bind(gl);
     else {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -951,7 +955,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           gl.uniformMatrix3fv(
             this.#litUniforms.normalTransform!,
             false,
-            new Float32Array(normals[index]!),
+            new Float32Array(normals.get(draws[index]!)!),
           );
         }
         this.#textureStore?.bind(texture);

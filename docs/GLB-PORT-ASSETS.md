@@ -87,3 +87,36 @@ independently controlled signals and sorted transparency must retain their own
 behavior. Camera-frustum culling is a separate engine improvement; it cannot
 replace batching when the whole port is visible. No production rendering behavior
 was changed during this investigation.
+
+## Static batching and camera culling
+
+`staticMeshBatches` in the engine's `3d` entry point snapshots explicit mesh/matrix
+parts into compatible opaque surface draws. Position, inverse-transpose normals,
+UVs, reflected winding and tangent handedness are baked into batch space. Colour,
+emission and metallic/roughness factors remain per vertex; texture sources,
+sampling, uniform response and vertex layouts define separate groups. This API
+batches faces, not wire edges. Coverage, sorted transparency and detail-mapped
+surfaces are outside its contract. It owns no scene nodes, clocks or GPU resources.
+
+Farwake applies this snapshot once per port asset and shares the result between
+repeated tiles. The game's assembly code keeps authored lights, lift platforms,
+doors, follow-me signal subtrees, skirts and transparent surfaces independent.
+Empty static branches are pruned; surviving control/light ancestry is retained.
+Batch nodes keep their tile's existing light group. The complete port now contains
+397 mesh draws instead of 1,441, with all 90,281 triangles retained.
+
+`WebGLMeshRenderer3D.render({ frustumCulling: true })` rejects conservative local
+AABBs against the camera's six clip planes. Farwake and this station study opt in;
+other consumers retain their existing default. Shadow casters are tested against
+the shadow projection independently: camera rejection must not remove an object
+that casts a visible shadow. Already uploaded meshes remain cached when culled and
+are retired when removed/hidden by scene ownership, avoiding upload churn during
+camera turns.
+
+At the same 500 m / -30° orbit / 45° elevation study view and 1163 × 555 viewport,
+the optimized scene submitted 351 draws versus 1,491 before. CPU submission was
+approximately 3.18 ms versus 9–10 ms, with 142–144 callback FPS. The port's lights
+and skirts remained enabled. These study figures are not a measurement of
+Julien's desktop game's GPU frame time. `npm run check` passed with 922 tests,
+including batching fidelity, live signal controls, cache retention and independent
+offscreen shadow coverage.
