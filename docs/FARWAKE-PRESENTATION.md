@@ -125,3 +125,7 @@ The HTML settings view uses one command matrix with keyboard/mouse and controlle
 ### Flight entry and cockpit navigation
 
 The desktop cockpit has no HTML Navigation/Aboard/Systems/Menu buttons or continuous input-hint banner. The first Launch opens a modal flight briefing while the menu keeps simulation paused. It displays current bindings, links to Settings, and stores the “Don't show again” choice per browser. Resume does not repeat the guide within the same session. I opens Systems; Map is page 2, while page 1 (Ship) contains the Aboard action. The windshield view emits application callbacks for compartment navigation and destination selection, keeping routing outside the canvas UI. Settings Return sits at the bottom left beside Reset and Apply.
+
+### Room viewport overlay
+
+Room scenes place the canvas host, header and compartment selector inside one fitted `interior-frame`. The frame preserves the existing 4:3–16:9 viewport range; container-relative CSS scales the HTML overlay with its width and height, keeping controls out of the letterbox bars. Font and button minima preserve readability, with 44px touch targets on coarse pointers. The compartment selector scrolls horizontally when its buttons no longer fit.
