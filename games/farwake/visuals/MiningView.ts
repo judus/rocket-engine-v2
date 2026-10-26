@@ -1,5 +1,6 @@
 import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
 import type { Matrix4, Vec3 } from '../../../src/3d/index.js';
+import type { TractorReading } from '../mining/ShipTractor.js';
 import type { MiningReading } from '../mining/ShipMining.js';
 
 export const miningBeamStyle = Object.freeze({
@@ -69,7 +70,7 @@ export function miningView() {
   const nodes = new Map<string, Node3D>();
   return {
     root,
-    update(reading: MiningReading) {
+    update(reading: MiningReading, collection: TractorReading | null) {
       const live = new Set<string>();
       const get = (id: string, mesh: Mesh3D) => {
         live.add(id);
@@ -83,7 +84,20 @@ export function miningView() {
         }
         return node;
       };
-      for (const [index, beam] of reading.beams.entries()) {
+      const fragments = collection ? collection.fragments : reading.fragments;
+      const beams = [...reading.beams];
+      if (collection)
+        for (const fragment of fragments) {
+          if (collection.pulling.includes(fragment.id))
+            beams.push({
+              installationId: `tractor-${fragment.id}`,
+              from: collection.intake,
+              to: fragment.position,
+              contact: false,
+              intensity: 0.2,
+            });
+        }
+      for (const [index, beam] of beams.entries()) {
         const delta = {
           x: beam.to.x - beam.from.x,
           y: beam.to.y - beam.from.y,
@@ -148,7 +162,7 @@ export function miningView() {
           }
         }
       }
-      for (const fragment of reading.fragments) {
+      for (const fragment of fragments) {
         const node = get(fragment.id, fragmentMesh);
         node.transform = {
           position: fragment.position,

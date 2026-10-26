@@ -1,9 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Node3D, Mesh3D, MeshGeometry, matrixPoint } from '../src/3d/index.js';
-import { FarwakeSession } from '../games/farwake/application/FarwakeSession.js';
-import type { SessionMode } from '../games/farwake/application/FarwakeSession.js';
-import type { ShipProfile } from '../games/farwake/ship/ShipProfiles.js';
+import { Node3D, matrixPoint } from '../src/3d/index.js';
 import { FlightWorld } from '../games/farwake/world/FlightWorld.js';
 import { MiningField } from '../games/farwake/mining/MiningField.js';
 import { miningLaser } from '../games/farwake/mining/MiningDefinition.js';
@@ -12,83 +9,10 @@ import {
   miningBeamStyle,
 } from '../games/farwake/visuals/MiningView.js';
 import { gunshipSetup } from './helpers/shipSetup.js';
-
-function surface(z: number, x = 0) {
-  const node = new Node3D('ore surface');
-  node.mesh = new Mesh3D(
-    new MeshGeometry(
-      [
-        { x: -100, y: -100, z: 0 },
-        { x: 100, y: -100, z: 0 },
-        { x: 100, y: 100, z: 0 },
-        { x: -100, y: 100, z: 0 },
-      ],
-      [{ id: 'surface', indices: [0, 1, 2, 3], material: 0 }],
-    ),
-    [{ color: '#666666' }],
-  );
-  node.transform = { ...node.transform, position: { x, y: 0, z } };
-  return node;
-}
-function fixture({
-  z = 300,
-  x = 0,
-  station = false,
-  profile = gunshipSetup.profile,
-  empty = false,
-  velocity = { x: 0, y: 0, z: 0 },
-}: {
-  z?: number;
-  x?: number;
-  station?: boolean;
-  profile?: Readonly<ShipProfile>;
-  empty?: boolean;
-  velocity?: { x: number; y: number; z: number };
-} = {}) {
-  const session = new FarwakeSession(
-    profile,
-    {
-      ...gunshipSetup.initialState,
-      velocityMps: velocity,
-      energyJ: empty ? 0 : gunshipSetup.initialState.energyJ,
-    },
-    profile.production,
-  );
-  const field = new Node3D('field'),
-    rock = surface(z, x);
-  field.add(rock);
-  const world = new FlightWorld(
-    field,
-    station ? surface(100) : null,
-    [{ id: 'ore-rock', label: 'Ore rock', node: rock }],
-    [],
-    ['ore-rock'],
-    () => {},
-  );
-  session.installWorld(world, () => {});
-  session.setAimProjection((p) =>
-    p.z > 0 ? { x: p.x / p.z, y: p.y / p.z } : null,
-  );
-  session.ship.mounts.requestEnabled('mount-3', true);
-  session.ship.mounts.selectGroup('group-2');
-  if (empty) session.ship.power.requestEnabled(false);
-  let tick = 0,
-    time = 0;
-  return {
-    session,
-    world,
-    step(count = 1, mode: SessionMode = 'piloted', dt = 0.05) {
-      for (let i = 0; i < count; i++) {
-        tick++;
-        time += dt;
-        session.step(dt, { tick, time, dt }, mode);
-      }
-    },
-    field() {
-      return new MiningField(world, session.economy.simulation);
-    },
-  };
-}
+import {
+  miningFixture as fixture,
+  oreSurface as surface,
+} from './helpers/miningSetup.js';
 
 void test('one plasma hardpoint becomes an isolated, continuously funded mining laser without idle charging', () => {
   const f = fixture();
@@ -382,7 +306,7 @@ void test('beam meshes retain a continuous blue volume from muzzle to contact an
     f.step(5);
     const view = miningView(),
       reading = f.session.mining.telemetry;
-    view.update(reading);
+    view.update(reading, null);
     const core = view.root.children.find((n) => n.name.endsWith('-core'))!,
       mesh = core.mesh;
     const beam = reading.beams[0]!;
@@ -393,7 +317,7 @@ void test('beam meshes retain a continuous blue volume from muzzle to contact an
     assert.deepEqual(matrixPoint(core.matrix!, { x: 0, y: 0, z: 1 }), beam.to);
     assert.equal(core.castsShadow, false);
     assert.equal(mesh!.materials[0]!.color, miningBeamStyle.core);
-    view.update(reading);
+    view.update(reading, null);
     assert.equal(
       view.root.children.find((n) => n.name === core.name),
       core,
@@ -401,7 +325,7 @@ void test('beam meshes retain a continuous blue volume from muzzle to contact an
     assert.equal(core.mesh, mesh);
     f.session.ship.mounts.requestFiring(false);
     f.step();
-    view.update(f.session.mining.telemetry);
+    view.update(f.session.mining.telemetry, null);
     assert.equal(view.root.children.length, 0);
   } finally {
     f.session.dispose();

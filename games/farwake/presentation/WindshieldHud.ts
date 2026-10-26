@@ -96,6 +96,7 @@ export class WindshieldHud {
   #opacity = windshieldProjection.opacity as number;
   #displayMode = false;
   #comms = '';
+  #collection = '';
   #screenDoor: {
     pattern: ScreenDoor3D;
     bounds: { minX: number; maxX: number; minY: number; maxY: number };
@@ -120,6 +121,7 @@ export class WindshieldHud {
       ['mode', -2.1, 1.35, 'left'],
       ['target', -0.7, 1.5, 'center'],
       ['weapons', -0.7, 1.35, 'center'],
+      ['collection', -0.7, 1.2, 'center'],
       ['comms', 0.7, 1.5, 'right'],
       ['alert', 0.7, 1.35, 'right'],
     ] as const) {
@@ -261,7 +263,8 @@ export class WindshieldHud {
           y:
             key === 'heading'
               ? 1.4
-              : (upper ? 1.5 : 1.35) - (active ? 0.28 : 0),
+              : (key === 'collection' ? 1.2 : upper ? 1.5 : 1.35) -
+                (active ? 0.28 : 0),
         },
       };
       line.node.visible = !active && key !== 'heading' && line.text.length > 0;
@@ -276,6 +279,9 @@ export class WindshieldHud {
   setCommsMessage(message: string): void {
     this.#comms = message;
   }
+  setCollectionMessage(message: string): void {
+    this.#collection = message;
+  }
   update(reading: CockpitReading): void {
     for (const [key, line] of this.#lines) {
       const text =
@@ -285,7 +291,11 @@ export class WindshieldHud {
             : ''
           : key === 'comms'
             ? this.#comms
-            : reading[key as 'speed' | 'mode' | 'target' | 'weapons' | 'alert'];
+            : key === 'collection'
+              ? this.#collection
+              : reading[
+                  key as 'speed' | 'mode' | 'target' | 'weapons' | 'alert'
+                ];
       const color =
         key === 'alert'
           ? reading.critical

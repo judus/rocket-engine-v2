@@ -1,4 +1,5 @@
 import { ShipMining } from '../mining/ShipMining.js';
+import { ShipTractor } from '../mining/ShipTractor.js';
 import { MiningField } from '../mining/MiningField.js';
 import type { Configuration } from 'production-workshop';
 import type { FixedFrame } from '../../../src/index.js';
@@ -26,6 +27,7 @@ export class FarwakeSession {
   readonly ship: Ship;
   readonly gunfire: ShipGunfire;
   readonly mining: ShipMining;
+  readonly tractor: ShipTractor;
   #world: FlightWorld | null = null;
   #projection: AimProjection | null = null;
   #disposed = false;
@@ -53,6 +55,7 @@ export class FarwakeSession {
       });
       this.gunfire = this.ship.attach(new ShipGunfire(this.ship));
       this.mining = this.ship.attach(new ShipMining(this.ship, this.gunfire));
+      this.tractor = this.ship.attach(new ShipTractor(this.ship, this.mining));
       this.#unregister = this.economy.register('player-ship', {
         productionCommitted: () => this.ship.internals.productionCommitted(),
         publishProduction: () => this.ship.publishProduction(),
@@ -67,7 +70,9 @@ export class FarwakeSession {
       throw new Error('Session world already installed or disposed');
     if (!world.contacts.length)
       throw new Error('Session world needs a navigation contact');
-    this.mining.setField(new MiningField(world, this.economy.simulation));
+    const miningField = new MiningField(world, this.economy.simulation);
+    this.mining.setField(miningField);
+    this.tractor.setField(miningField);
     this.#world = world;
     this.#releaseWorld = release;
     this.gunfire.setWorld(world.combat, (point) => {
@@ -117,6 +122,7 @@ export class FarwakeSession {
       mode === 'cinematic' || mode === 'berthed'
         ? this.ship.body.telemetry
         : null;
+    this.tractor.requestActive(mode === 'piloted' || mode === 'unpiloted');
     this.ship.fixedUpdate(dt, frame);
     if (hold) this.ship.simulation.relocate(hold);
     this.economy.advance(dt);

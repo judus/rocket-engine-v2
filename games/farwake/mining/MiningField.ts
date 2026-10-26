@@ -70,6 +70,16 @@ export class MiningField {
   isDeposit(id: string): boolean {
     return this.#deposits.has(id);
   }
+  moveFragment(id: string, position: Readonly<Vec3>): void {
+    if (![position.x, position.y, position.z].every(Number.isFinite))
+      throw new Error('Invalid fragment position');
+    const index = this.#fragments.findIndex((fragment) => fragment.id === id);
+    if (index < 0) throw new Error(`Unknown ore fragment ${id}`);
+    this.#fragments[index] = Object.freeze({
+      ...this.#fragments[index]!,
+      position: Object.freeze({ ...position }),
+    });
+  }
   extract(id: string, energyJ: number, position: Readonly<Vec3>): number {
     const deposit = this.#deposits.get(id);
     if (!deposit) throw new Error(`Unknown mining asteroid ${id}`);

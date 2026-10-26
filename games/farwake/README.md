@@ -101,8 +101,8 @@ Debris has no collision or loot. State persists during the current flight only. 
 T cycles candidates. Lock persists outside the ring, while auto-aim drops and the
 segmented indicator opens. In-cone, in-range tracking closes it; the small aiming
 ring follows the actual smoothed firing solution. Crosshair/dot remain fixed.
-Static-target interception compensates ship velocity. Final authored gun audio,
-mining laser firing and ship-to-ship damage are not implemented. Shield/hull damage exists as a model
+Static-target interception compensates ship velocity. Final authored gun audio
+and ship-to-ship damage are not implemented. Shield/hull damage exists as a model
 contract and lab commands. World collision, a combat loop, crew injury/fatigue,
 real call dialogue outcomes, cargo item transfers, core-module replacement and
 full game save/load are not implemented. Room scenes have backgrounds, not a
@@ -121,7 +121,7 @@ Every volley spends funded capacitor energy, including its first shot. Capacitor
 charge while enabled and keep charge between trigger presses/group changes.
 No spool-up or recoil is implemented. Projectile flight/targeting values remain shared.
 
-Group 2 is mining-only: select it with the configured group-2 binding (default **2**) and hold Fire (default **Space/left mouse**). Its steady beam spends current funded output, with no capacitor or idle mining. It reaches at most 2 km and stops at the first asteroid/station surface. Asteroids have finite ore deposits keyed by stable IDs; each 100 MJ of delivered work releases one ore unit into a world fragment backed by the session Workshop ledger. No ore is teleported into Cargo. Tractor collection is the next slice. Power, health, heat, release and non-piloted session modes govern the tool; pause advances no work.
+Group 2 is mining-only: select it with the configured group-2 binding (default **2**) and hold Fire (default **Space/left mouse**). Its steady beam spends current funded output, with no capacitor or idle mining. It reaches at most 2 km and stops at the first asteroid/station surface. Asteroids have finite ore deposits keyed by stable IDs; each 100 MJ of delivered work releases one ore unit into a world fragment backed by the session Workshop ledger. No ore is teleported into Cargo. The powered Cargo Link automatically attracts unobstructed loose ore within 750 m at up to 100 m/s, transferring real stock at its 15 m intake radius. Damage slows the pull; power/heat/link failure stops it. Tractor status and Cargo ore have their own HUD line. Use the Cargo inventory grid to transfer collected ore into the Refinery. Collection continues aboard and pauses in menus; docking/berthing suspends it. Power, health, heat, release and non-piloted session modes govern the tool; pause advances no work.
 See `docs/WEAPON-REFERENCE.md` for the provisional tuning.
 
 The right dashboard has SYSTEMS and WEAPONS pages. Systems use paginated button

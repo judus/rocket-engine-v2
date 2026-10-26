@@ -138,6 +138,25 @@ void test('HUD upper-right is a comms channel and temperature changes cannot rep
     const comms = hud.root.children.find((n) => n.name === 'HUD comms')!;
     assert.equal(comms.visible, false);
     assert.ok(!hud.root.children.some((n) => n.name === 'HUD heat'));
+    hud.setCollectionMessage('TRACTOR PULLING · CARGO ORE 2');
+    hud.update(reading);
+    const collection = hud.root.children.find(
+      (n) => n.name === 'HUD collection',
+    )!;
+    assert.equal(collection.visible, true);
+    assert.ok(painted.includes('TRACTOR PULLING · CARGO ORE 2'));
+    assert.ok(
+      collection.transform.position.y <
+        hud.root.children.find((n) => n.name === 'HUD weapons')!.transform
+          .position.y,
+    );
+    hud.setDisplayMode(true);
+    assert.equal(collection.visible, false);
+    hud.setDisplayMode(false);
+    assert.equal(collection.transform.position.y, 1.2);
+    hud.setCollectionMessage('');
+    hud.update(reading);
+    assert.equal(collection.visible, false);
     hud.setCommsMessage('DOCK AT PAD S-02');
     hud.update(reading);
     assert.equal(comms.visible, true);

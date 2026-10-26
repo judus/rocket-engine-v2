@@ -2,6 +2,8 @@ import { stationLocation } from '../stations/StationDocking.js';
 import { aimProjection } from '../combat/AimProjection.js';
 import { miningLaser } from '../mining/MiningDefinition.js';
 import { miningView } from '../visuals/MiningView.js';
+import { tractorDefinition } from '../mining/ShipTractor.js';
+import type { ShipTractor } from '../mining/ShipTractor.js';
 import type { ShipMining } from '../mining/ShipMining.js';
 import { gunfireView } from '../visuals/GunfireView.js';
 import type { ShipGunfire } from '../combat/ShipGunfire.js';
@@ -48,6 +50,7 @@ export function createCockpitScene(
   app: WindshieldApp | null,
   gunfire: ShipGunfire | null,
   mining: ShipMining | null,
+  tractor: ShipTractor | null,
   aimReady: ((projection: ReturnType<typeof aimProjection>) => void) | null,
   localLights?: (
     node: Node3D,
@@ -180,7 +183,8 @@ export function createCockpitScene(
     setCommsMessage: (message: string) => hud.setCommsMessage(message),
     update(dt: number) {
       response.update(dt);
-      if (mining && miningEffects) miningEffects.update(mining.telemetry);
+      if (mining && miningEffects)
+        miningEffects.update(mining.telemetry, tractor?.telemetry ?? null);
       if (gunfire && gunEffects && asteroidWorld) {
         gunEffects.update(gunfire.telemetry);
         world.asteroids.forEach(({ node, id }) => {
@@ -241,12 +245,18 @@ export function createCockpitScene(
       );
       const targeting = gunfire?.telemetry.targeting;
       const miningReading = mining?.telemetry;
+      const collection = tractor?.telemetry;
+      hud.setCollectionMessage(
+        collection && (miningReading?.selected || collection.status !== 'ready')
+          ? `TRACTOR ${collection.status.toUpperCase()} · ${tractorDefinition.rangeM} m · CARGO ORE ${collection.cargoOre}`
+          : '',
+      );
       const status = miningReading?.selected
         ? {
             ...instruments.status,
             weapons: `${ship.mounts.telemetry.selectedGroupId.toUpperCase()} · MINING LASER · ${miningReading.status.toUpperCase()}`,
             target: miningReading.targetId
-              ? `${world.label(miningReading.targetId)} · ${(miningReading.distanceM / 1000).toFixed(2)} km · ORE ${miningReading.oreRemaining} · LOOSE ${miningReading.fragments.reduce((sum, fragment) => sum + fragment.ore, 0)}`
+              ? `${world.label(miningReading.targetId)} · ${(miningReading.distanceM / 1000).toFixed(2)} km · ORE ${miningReading.oreRemaining} · LOOSE ${(collection?.fragments ?? miningReading.fragments).reduce((sum, fragment) => sum + fragment.ore, 0)}`
               : `MINING RANGE ${(miningLaser.rangeM / 1000).toFixed(1)} km · NO TARGET`,
           }
         : instruments.status;

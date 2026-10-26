@@ -139,6 +139,7 @@ export async function createCockpitView(
       app,
       gunfire,
       session.mining,
+      session.tractor,
       (projection) => session.setAimProjection(projection),
       (node, base) => station.lift.lightsForNode(node, base),
       worldAssets.portShadowFit,
