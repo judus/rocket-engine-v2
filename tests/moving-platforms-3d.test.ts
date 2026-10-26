@@ -380,3 +380,39 @@ void test('moving-platform simulation and matching interpolation are independent
   assert.deepEqual(outcomes[0], outcomes[1]);
   assert.deepEqual(outcomes[1], outcomes[2]);
 });
+
+void test('a character can escape every lower edge of a descending lift stopped against the floor', () => {
+  for (const [right, forward] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ]) {
+    const world = new CollisionWorld3D();
+    world.addMesh('floor', box(0, -0.1, 0, 20, 0.2, 20));
+    const lift = world.addPlatform(
+      'lift',
+      { x: 3, y: 0.2, z: 3 },
+      { x: 0, y: 4, z: 0 },
+    );
+    const actor = new KinematicCharacter3D(world, { x: 0, y: 0, z: 0 });
+    for (let i = 0; i < 180; i++) {
+      lift.moveTo({ x: 0, y: 0.15, z: 0 });
+      world.step(dt);
+      actor.step(dt, { ...idle, right: right!, forward: forward! });
+      assert.ok(!world.overlaps(actor.telemetry.feet, actor.profile));
+      assert.equal(actor.telemetry.groundColliderId, 'floor');
+    }
+    const feet = actor.telemetry.feet;
+    assert.ok(
+      feet.x * right! + feet.z * forward! > 8.9,
+      'must walk freely past the lower edge',
+    );
+    assert.ok(
+      Math.abs(lift.telemetry.position.y - 0.15) < 1e-8,
+      'lift resumes descending after escape',
+    );
+    actor.dispose();
+    world.dispose();
+  }
+});

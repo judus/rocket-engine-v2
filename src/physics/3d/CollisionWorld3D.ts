@@ -283,8 +283,23 @@ export class CollisionWorld3D {
     triangles: readonly Triangle[],
   ): SweepHit3D | null {
     let nearest: SweepHit3D | null = null;
+    const swept = capsuleBounds(feet, capsule, delta, skin);
     for (const triangle of triangles) {
       this.#tested++;
+      const box = bounds([triangle.a, triangle.b, triangle.c]);
+      // Tangency over the entire swept volume cannot block travel. In particular,
+      // lower box edges must not create near-contact normals that wedge a capsule
+      // between a ceiling and floor. Entering either surface still overlaps here.
+      if (
+        ['x', 'y', 'z'].some((axis) => {
+          const key = axis as keyof Vec3;
+          return (
+            swept.max[key] <= box.min[key] + 1e-10 ||
+            swept.min[key] >= box.max[key] - 1e-10
+          );
+        })
+      )
+        continue;
       let t = 0;
       for (let iteration = 0; iteration < 64; iteration++) {
         const position = add(feet, scale(delta, t));
