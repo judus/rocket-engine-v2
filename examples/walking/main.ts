@@ -1,0 +1,218 @@
+import { Rocket, Scene2D, Input, firstPersonInput } from '../../src/index.js';
+import { PerspectiveCamera } from '../../src/3d/index.js';
+import { WebGLSurface, WebGLMeshRenderer3D } from '../../src/webgl/index.js';
+import {
+  StaticCollisionWorld3D,
+  KinematicCharacter3D,
+} from '../../src/physics/3d/index.js';
+import { walkingCourse, walkingSpawns } from './WalkingCourse.js';
+const host = document.querySelector<HTMLElement>('#walking-view')!;
+const status = document.querySelector<HTMLOutputElement>('#walking-status')!;
+const capture = document.querySelector<HTMLInputElement>('#mouse-capture')!;
+const pause = document.querySelector<HTMLButtonElement>('#pause')!;
+const restart = document.querySelector<HTMLButtonElement>('#restart')!;
+const state = document.querySelector<HTMLElement>('#walking-state')!;
+let app: Rocket | undefined,
+  starting = false;
+async function start() {
+  if (starting) return;
+  starting = true;
+  restart.disabled = capture.disabled = true;
+  try {
+    await app?.dispose();
+    const application = new Rocket({
+      fixed: {},
+      performance: true,
+      onError(error) {
+        status.value = String(error);
+        state.textContent = 'ERROR';
+      },
+    });
+    app = application;
+    const { root, collision } = walkingCourse();
+    const world = new StaticCollisionWorld3D();
+    world.addMesh('course', collision);
+    const spawn = walkingSpawns.entrance!;
+    const character = new KinematicCharacter3D(world, spawn.feet);
+    const camera = new PerspectiveCamera();
+    camera.near = 0.04;
+    camera.far = 100;
+    camera.verticalFov = (Math.PI * 70) / 180;
+    camera.yaw = spawn.yaw;
+    camera.pitch = -0.06;
+    let jump = false,
+      paused = false,
+      eyeY = spawn.feet.y + 1.62,
+      resets = 0;
+    const scene = application.scene(
+      new Scene2D({
+        fixedUpdate(dt) {
+          if (paused) return;
+          character.step(dt, {
+            forward: controls.value('forward'),
+            right: controls.value('right'),
+            yaw: camera.yaw,
+            sprint: controls.value('sprint') !== 0,
+            jump,
+          });
+          jump = false;
+          if (character.telemetry.feet.y < -12) {
+            character.teleport(spawn.feet);
+            resets++;
+          }
+        },
+        update(dt) {
+          if (!paused) {
+            camera.yaw +=
+              controls.value('lookX') + controls.value('turn') * dt * 1.5;
+            camera.pitch = Math.max(
+              -1.35,
+              Math.min(
+                1.35,
+                camera.pitch -
+                  controls.value('lookY') +
+                  controls.value('tilt') * dt,
+              ),
+            );
+          }
+          const pose = character.sample(paused ? 1 : application.fixed!.alpha);
+          camera.x = pose.x;
+          camera.z = pose.z;
+          const target = pose.y + 1.62;
+          eyeY = Math.min(
+            target,
+            eyeY + (target - eyeY) * (1 - Math.exp(-20 * dt)),
+          );
+          camera.y = eyeY;
+          const t = character.telemetry,
+            stats = world.stats;
+          state.textContent = paused
+            ? 'PAUSED'
+            : t.grounded
+              ? 'GROUNDED'
+              : 'AIRBORNE';
+          const text = `Feet ${t.feet.x.toFixed(2)}, ${t.feet.y.toFixed(2)}, ${t.feet.z.toFixed(2)} m · ${t.grounded ? 'grounded' : 'airborne'} · vertical ${t.verticalSpeed.toFixed(2)} m/s · ${stats.triangles} collision triangles · last query ${stats.testedTriangles} candidates · resets ${resets}`;
+          if (status.value !== text) status.value = text;
+          surface.canvas.setAttribute(
+            'aria-label',
+            `Walking test course. ${text}`,
+          );
+        },
+      }),
+    );
+    scene.own(world);
+    scene.own(character);
+    const surface = scene.own(
+      new WebGLSurface({
+        target: host,
+        scene,
+        label: 'Walking test course',
+        onError(error) {
+          status.value = String(error);
+          state.textContent = 'ERROR';
+        },
+      }),
+    );
+    const gpu = surface.manage((gl) => {
+      const value = new WebGLMeshRenderer3D(gl);
+      return { value, dispose: () => value.dispose() };
+    });
+    const controls = application
+      .use(Input)
+      .actions(scene)
+      .use(firstPersonInput);
+    controls.bind(surface, {
+      capture: capture.checked ? 'pointer-lock' : 'focus',
+    });
+    controls.on('jump', (event) => {
+      if (event.cancelled) jump = false;
+      else if (event.value && !paused) jump = true;
+    });
+    controls.on('reset', (event) => {
+      if (!event.value || event.cancelled) return;
+      character.teleport(spawn.feet);
+      eyeY = spawn.feet.y + 1.62;
+      jump = false;
+    });
+    const events = new AbortController();
+    scene.own((): undefined => {
+      events.abort();
+    });
+    for (const [id, location] of Object.entries(walkingSpawns)) {
+      document
+        .querySelector<HTMLButtonElement>(`[data-spawn="${id}"]`)!
+        .addEventListener(
+          'click',
+          () => {
+            character.teleport(location.feet);
+            camera.yaw = location.yaw;
+            camera.pitch = -0.06;
+            eyeY = location.feet.y + 1.62;
+            jump = false;
+            controls.activate();
+          },
+          { signal: events.signal },
+        );
+    }
+    pause.textContent = 'Pause';
+    pause.addEventListener(
+      'click',
+      () => {
+        paused = !paused;
+        jump = false;
+        controls.setEnabled(!paused);
+        pause.textContent = paused ? 'Resume' : 'Pause';
+      },
+      { signal: events.signal },
+    );
+    application.presentation({
+      scene,
+      render() {
+        surface.resize(1, 16 / 9);
+        const renderer = gpu.current;
+        if (renderer)
+          renderer.render(
+            root,
+            camera,
+            surface.canvas.width,
+            surface.canvas.height,
+            {
+              clearColor: [0.035, 0.05, 0.075],
+              frustumCulling: true,
+              lights: [
+                { kind: 'ambient', color: [0.75, 0.87, 1], intensity: 0.65 },
+                {
+                  kind: 'directional',
+                  color: [1, 0.93, 0.79],
+                  direction: { x: -0.4, y: 1, z: -0.3 },
+                  intensity: 0.8,
+                },
+              ],
+            },
+          );
+      },
+    });
+    await application.start();
+  } finally {
+    starting = false;
+    restart.disabled = capture.disabled = false;
+  }
+}
+restart.addEventListener('click', () => {
+  void start().catch(fail);
+});
+capture.addEventListener('change', () => {
+  void start().catch(fail);
+});
+function fail(error: unknown) {
+  status.value = String(error);
+  state.textContent = 'ERROR';
+}
+window.addEventListener(
+  'pagehide',
+  () => {
+    void app?.dispose().catch(fail);
+  },
+  { once: true },
+);
+await start();

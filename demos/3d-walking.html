@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rocket · Walking collision lab</title>
+    <link rel="stylesheet" href="../examples/style.css" />
+    <link rel="stylesheet" href="../examples/demo-navigation.css" />
+    <link rel="stylesheet" href="../examples/walking/walking.css" />
+  </head>
+  <body class="demo-layout">
+    <aside id="demo-navigation" aria-label="Rocket demos"></aside>
+    <main>
+      <header class="walk-heading">
+        <div>
+          <p class="eyebrow">ROCKET ENGINE / LOCAL COLLISION</p>
+          <h1>Feet on the deck.</h1>
+          <p class="walk-subtitle">
+            An invisible capsule. Real floors, walls and stairs.
+          </p>
+        </div>
+        <span id="walking-state">STARTING</span>
+      </header>
+      <div class="walk-toolbar">
+        <div class="walk-locations" aria-label="Test locations">
+          <button data-spawn="entrance">Entrance</button
+          ><button data-spawn="stairs">Stairs</button
+          ><button data-spawn="upper">Upper deck</button
+          ><button data-spawn="beneath">Under the deck</button
+          ><button data-spawn="ramp">Ramp</button
+          ><button data-spawn="door">Doorway</button>
+        </div>
+        <div>
+          <label
+            ><input type="checkbox" id="mouse-capture" checked /> Mouse
+            capture</label
+          ><button id="pause">Pause</button
+          ><button id="restart">Rebuild demo</button>
+        </div>
+      </div>
+      <div class="walk-stage">
+        <div id="walking-view"></div>
+        <div class="walk-crosshair" aria-hidden="true">+</div>
+        <span class="walk-caption">COLLISION COURSE / 01</span>
+      </div>
+      <output id="walking-status" role="status"
+        >Loading collision world…</output
+      >
+      <div class="walk-notes">
+        <section>
+          <h2>Take a walk</h2>
+          <p>
+            Click the view. <strong>WASD</strong> moves,
+            <strong>mouse or arrows</strong> looks, <strong>Shift</strong> runs
+            and <strong>Space</strong> jumps. Escape releases the mouse. Uncheck
+            Mouse capture for keyboard-only control.
+          </p>
+        </section>
+        <section>
+          <h2>Try to break it</h2>
+          <p>
+            Climb the cyan stairs to the 3 m deck, walk underneath it, slide
+            into a corner, try the narrow doorway and low ceiling. The amber
+            edge is deliberately unguarded: step off and fall to the floor
+            below. Location buttons reset your position.
+          </p>
+        </section>
+      </div>
+      <p class="walk-boundary">
+        Static triangle collision · 0.30 m capsule radius · 1.80 m height · 0.28
+        m step limit · 45° slope limit. Collision is independent of rendering.
+        <a href="../docs/WALKING-3D.md">Engine contract and asset handoff</a>
+      </p>
+    </main>
+    <script type="module" src="../dist/examples/demo-navigation.js"></script>
+    <script type="module" src="../dist/examples/walking/main.js"></script>
+  </body>
+</html>

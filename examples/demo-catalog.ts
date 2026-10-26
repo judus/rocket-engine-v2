@@ -36,6 +36,10 @@ export const demoGroups: readonly {
         href: './demos/projectiles.html',
       },
       {
+        title: '3D walking & collision',
+        href: './demos/3d-walking.html',
+      },
+      {
         title: 'Physics sandbox',
         href: './demos/physics.html',
       },

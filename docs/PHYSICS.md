@@ -1,6 +1,6 @@
 # Physics and streamed worlds
 
-Status: local physics is a planned extension; large-world/streamed physics is a proposal and later experiment.
+Status: the optional 2D Matter service and [local 3D walking/static collision](WALKING-3D.md) are implemented. The general dynamic-3D and large-world/streamed physics designs below remain proposals.
 
 ## Local foundation
 
