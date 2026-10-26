@@ -16,7 +16,7 @@
           <p class="eyebrow">ROCKET ENGINE / LOCAL COLLISION</p>
           <h1>Feet on the deck.</h1>
           <p class="walk-subtitle">
-            An invisible capsule. Real floors, walls and stairs.
+            An invisible capsule. Real floors, stairs and moving platforms.
           </p>
         </div>
         <span id="walking-state">STARTING</span>
@@ -28,12 +28,15 @@
           ><button data-spawn="upper">Upper deck</button
           ><button data-spawn="beneath">Under the deck</button
           ><button data-spawn="ramp">Ramp</button
-          ><button data-spawn="door">Doorway</button>
+          ><button data-spawn="door">Doorway</button
+          ><button data-spawn="lift">Ride lift</button
+          ><button data-spawn="shuttle">Ride shuttle</button>
         </div>
         <div>
           <label
             ><input type="checkbox" id="mouse-capture" checked /> Mouse
             capture</label
+          ><button id="platforms-toggle">Stop platforms</button
           ><button id="pause">Pause</button
           ><button id="restart">Rebuild demo</button>
         </div>
@@ -62,13 +65,16 @@
             Climb the cyan stairs to the 3 m deck, walk underneath it, slide
             into a corner, try the narrow doorway and low ceiling. The amber
             edge is deliberately unguarded: step off and fall to the floor
-            below. Location buttons reset your position.
+            below. Ride the cyan lift to the balcony or take the amber shuttle
+            across the room. Walk or jump off freely. Location buttons reset
+            your position.
           </p>
         </section>
       </div>
       <p class="walk-boundary">
-        Static triangle collision · 0.30 m capsule radius · 1.80 m height · 0.28
-        m step limit · 45° slope limit. Collision is independent of rendering.
+        Static meshes + translating platforms · 0.30 m capsule radius · 1.80 m
+        height · 0.28 m step limit · 45° slope limit. Collision is independent
+        of rendering.
         <a href="../docs/WALKING-3D.md">Engine contract and asset handoff</a>
       </p>
     </main>

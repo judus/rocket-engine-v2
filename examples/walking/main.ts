@@ -2,15 +2,18 @@ import { Rocket, Scene2D, Input, firstPersonInput } from '../../src/index.js';
 import { PerspectiveCamera } from '../../src/3d/index.js';
 import { WebGLSurface, WebGLMeshRenderer3D } from '../../src/webgl/index.js';
 import {
-  StaticCollisionWorld3D,
+  CollisionWorld3D,
   KinematicCharacter3D,
 } from '../../src/physics/3d/index.js';
+import { MovingCourse } from './MovingCourse.js';
 import { walkingCourse, walkingSpawns } from './WalkingCourse.js';
 const host = document.querySelector<HTMLElement>('#walking-view')!;
 const status = document.querySelector<HTMLOutputElement>('#walking-status')!;
 const capture = document.querySelector<HTMLInputElement>('#mouse-capture')!;
 const pause = document.querySelector<HTMLButtonElement>('#pause')!;
 const restart = document.querySelector<HTMLButtonElement>('#restart')!;
+const platformsButton =
+  document.querySelector<HTMLButtonElement>('#platforms-toggle')!;
 const state = document.querySelector<HTMLElement>('#walking-state')!;
 let app: Rocket | undefined,
   starting = false;
@@ -30,8 +33,10 @@ async function start() {
     });
     app = application;
     const { root, collision } = walkingCourse();
-    const world = new StaticCollisionWorld3D();
+    const world = new CollisionWorld3D();
     world.addMesh('course', collision);
+    const platforms = new MovingCourse(world);
+    root.add(platforms.root);
     const spawn = walkingSpawns.entrance!;
     const character = new KinematicCharacter3D(world, spawn.feet);
     const camera = new PerspectiveCamera();
@@ -43,11 +48,14 @@ async function start() {
     let jump = false,
       paused = false,
       eyeY = spawn.feet.y + 1.62,
-      resets = 0;
+      resets = 0,
+      platformsRunning = true;
     const scene = application.scene(
       new Scene2D({
         fixedUpdate(dt) {
           if (paused) return;
+          platforms.request(dt, platformsRunning);
+          world.step(dt);
           character.step(dt, {
             forward: controls.value('forward'),
             right: controls.value('right'),
@@ -79,19 +87,23 @@ async function start() {
           camera.x = pose.x;
           camera.z = pose.z;
           const target = pose.y + 1.62;
-          eyeY = Math.min(
-            target,
-            eyeY + (target - eyeY) * (1 - Math.exp(-20 * dt)),
-          );
+          eyeY = platforms.isPlatform(character.telemetry.groundColliderId)
+            ? target
+            : Math.min(
+                target,
+                eyeY + (target - eyeY) * (1 - Math.exp(-20 * dt)),
+              );
           camera.y = eyeY;
           const t = character.telemetry,
             stats = world.stats;
           state.textContent = paused
             ? 'PAUSED'
             : t.grounded
-              ? 'GROUNDED'
+              ? platforms.isPlatform(t.groundColliderId)
+                ? `RIDING ${t.groundColliderId!.toUpperCase()}`
+                : 'GROUNDED'
               : 'AIRBORNE';
-          const text = `Feet ${t.feet.x.toFixed(2)}, ${t.feet.y.toFixed(2)}, ${t.feet.z.toFixed(2)} m · ${t.grounded ? 'grounded' : 'airborne'} · vertical ${t.verticalSpeed.toFixed(2)} m/s · ${stats.triangles} collision triangles · last query ${stats.testedTriangles} candidates · resets ${resets}`;
+          const text = `Feet ${t.feet.x.toFixed(2)}, ${t.feet.y.toFixed(2)}, ${t.feet.z.toFixed(2)} m · ${t.grounded ? 'grounded' : 'airborne'} · support ${t.groundColliderId ?? 'none'} · lift ${(platforms.lift.telemetry.position.y + 0.1).toFixed(2)} m${platforms.lift.telemetry.blockedBy ? ` blocked by ${platforms.lift.telemetry.blockedBy}` : ''} · shuttle x${platforms.shuttle.telemetry.position.x.toFixed(2)} m · ${stats.triangles} collision triangles · last query ${stats.testedTriangles} candidates · resets ${resets}`;
           if (status.value !== text) status.value = text;
           surface.canvas.setAttribute(
             'aria-label',
@@ -138,12 +150,26 @@ async function start() {
     scene.own((): undefined => {
       events.abort();
     });
-    for (const [id, location] of Object.entries(walkingSpawns)) {
+    const locations = new Map(
+      Object.entries(walkingSpawns).map(
+        ([id, location]) => [id, () => location] as const,
+      ),
+    );
+    locations.set('lift', () => ({
+      label: 'Lift',
+      ...platforms.location('lift'),
+    }));
+    locations.set('shuttle', () => ({
+      label: 'Shuttle',
+      ...platforms.location('shuttle'),
+    }));
+    for (const [id, readLocation] of locations) {
       document
         .querySelector<HTMLButtonElement>(`[data-spawn="${id}"]`)!
         .addEventListener(
           'click',
           () => {
+            const location = readLocation();
             character.teleport(location.feet);
             camera.yaw = location.yaw;
             camera.pitch = -0.06;
@@ -154,6 +180,17 @@ async function start() {
           { signal: events.signal },
         );
     }
+    platformsButton.textContent = 'Stop platforms';
+    platformsButton.addEventListener(
+      'click',
+      () => {
+        platformsRunning = !platformsRunning;
+        platformsButton.textContent = platformsRunning
+          ? 'Stop platforms'
+          : 'Start platforms';
+      },
+      { signal: events.signal },
+    );
     pause.textContent = 'Pause';
     pause.addEventListener(
       'click',
@@ -168,6 +205,7 @@ async function start() {
     application.presentation({
       scene,
       render() {
+        platforms.present(paused ? 1 : application.fixed!.alpha);
         surface.resize(1, 16 / 9);
         const renderer = gpu.current;
         if (renderer)

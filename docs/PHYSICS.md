@@ -1,6 +1,6 @@
 # Physics and streamed worlds
 
-Status: the optional 2D Matter service and [local 3D walking/static collision](WALKING-3D.md) are implemented. The general dynamic-3D and large-world/streamed physics designs below remain proposals.
+Status: the optional 2D Matter service and [local 3D walking, collision and translating platforms](WALKING-3D.md) are implemented. The general dynamic-3D and large-world/streamed physics designs below remain proposals.
 
 ## Local foundation
 
