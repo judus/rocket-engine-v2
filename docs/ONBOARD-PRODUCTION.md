@@ -10,7 +10,7 @@ The Fabricator offers a single part (2 alloy → 1 part, 3 seconds) or a bulk ba
 
 The Refinery is automatic. It finishes retained work first, otherwise selects the first recipe in the facility's authored recipe order for which every input is available. No eligible inputs means no selected job or reservation. The current profile defines 2 ore → 1 alloy in 4 seconds. Switching the Refinery on and assigning an operator still governs automatic processing; automatic does not bypass operating gates.
 
-The current ship starts with 8 alloy in the Fabricator, 12 ore in the Refinery and Engineers A/B assigned respectively. The Refinery starts on, the Fabricator off. These provisions are explicit application bootstrap commands, applied at launch rather than on room entry. They provide a playable starting stock before mining and collection are implemented. Material transfers never mint replacement stock. CargoLink remains a pocket reference, not another inventory ledger.
+The current ship starts with 8 alloy in the Fabricator and 12 ore in the Refinery. There is one engineer, initially assigned to the Refinery; the Fabricator starts unstaffed. The Refinery starts on, the Fabricator off. Unassign the engineer before assigning them to another installation. These provisions are explicit application bootstrap commands, applied at launch rather than on room entry. They provide a playable starting stock before mining and collection are implemented. Material transfers never mint replacement stock. CargoLink remains a pocket reference, not another inventory ledger.
 
 ## Ownership
 

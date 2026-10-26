@@ -13,10 +13,10 @@ export const onboardProvisions = [
   {
     room: 'fabricator',
     stock: { alloy: 8 },
-    worker: 'engineer-a',
+    worker: null,
     enabled: false,
   },
-  { room: 'refinery', stock: { ore: 12 }, worker: 'engineer-b', enabled: true },
+  { room: 'refinery', stock: { ore: 12 }, worker: 'engineer-a', enabled: true },
 ] as const;
 
 export class OnboardProduction {
@@ -100,7 +100,8 @@ export function provisionOnboardProduction(ship: Ship): void {
     const { installation } = production.read(provision.room);
     if (
       Object.values(installation.inventory!.quantities).some((n) => n !== 0) ||
-      !ship.internals.profile.workers.some((w) => w.id === provision.worker)
+      (provision.worker !== null &&
+        !ship.internals.profile.workers.some((w) => w.id === provision.worker))
     )
       throw new Error(
         'Starting onboard provisions require empty inventories and authored operators',

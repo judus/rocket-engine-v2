@@ -241,12 +241,7 @@
   "workers": [
     {
       "id": "engineer-a",
-      "label": "Engineer A",
-      "specialty": "engineer"
-    },
-    {
-      "id": "engineer-b",
-      "label": "Engineer B",
+      "label": "Engineer",
       "specialty": "engineer"
     },
     {

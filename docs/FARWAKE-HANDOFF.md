@@ -4,7 +4,7 @@
 
 ## Working state
 
-- Repo: `/home/maduser/workspace/rocket-engine-v2`, branch **dev**, latest implementation commit **849ba7d**.
+- Repo: `/home/maduser/workspace/rocket-engine-v2`, branch **dev**, onboard production baseline commit **849ba7d** (inspect `git log` for follow-up corrections).
 - Local commits are encouraged. **No PR, push, merge or deployment for now**; Julien wants a combined PR later. Previous deployment requests do not authorize another deployment.
 - Game: <http://127.0.0.1:8092/games/farwake/>. Demos live under `demos/`; old `/games/ship/` paths are obsolete. Production sites are `farwake.maduser.net` and `rocket.maduser.net`, but are not proof of the current local state.
 - Gate: `npm run check` — **950 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
@@ -41,7 +41,7 @@ Implemented in **849ba7d**, following the local Workshop recipe-selection contra
 
 - Fabricator/Refinery rooms now show recipes, stock, available inputs, progress, completed batches and operating blockers, with operator assignment, power controls and alloy transfer.
 - The Fabricator selects single-part or bulk-part recipes. Switching pauses retained work; reselecting resumes without another input debit. The Refinery automatically finishes retained work, then chooses the first authored recipe with sufficient available input.
-- Launch provisions: Fabricator 8 alloy, Engineer A, switched off; Refinery 12 ore, Engineer B, switched on. These are bootstrap commands, never room-entry grants.
+- Launch provisions: Fabricator 8 alloy, unstaffed, switched off; Refinery 12 ore, the sole engineer assigned, switched on. These are bootstrap commands, never room-entry grants.
 - The same Workshop inventories, session clock and power/heat/health/staffing gates remain authoritative. No simulation framework or offline progression was introduced.
 - Dependency: local **production-workshop-2.4.0-farwake.1**, not an upstream release. Selection persists in save format 8; explicit format-7 migration and reproducible source patch are documented in `vendor/patches/README.md`.
 - `npm run check` passes: **950 tests and coverage gate**, including existing socket/subprocess fixtures run with the necessary local permissions. Interactive browser checks passed at **1280×720** and **390×844**; viewport override restored. Production rooms use the available portrait height. Physical-device acceptance is separate.

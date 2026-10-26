@@ -323,7 +323,7 @@ void test('Multiple installed factories share one Workshop advance per ship inte
   const ship = make();
   ship.internals.install('internal-2', 'fabricator-starter', 'fabricator-two');
   step(ship);
-  ship.internals.assignWorker('internal-2', 'engineer-b');
+  ship.internals.assignWorker('internal-2', 'scientist');
   const before = ship.production.summary().tick;
   for (const slot of ['internal-1', 'internal-2']) {
     ship.internals.supply(slot, 'alloy', 2);
@@ -785,13 +785,13 @@ void test('Post-commit installation and staffing observer faults leave readable 
   unlisten = ship.production.onEvent((e) => {
     if (e.type === 'facility-condition') throw Error('staff observer');
   });
-  ship.internals.assignWorker('internal-2', 'engineer-b');
+  ship.internals.assignWorker('internal-2', 'scientist');
   assert.throws(() => ship.internals.commit(), /command committed.*observer/i);
   unlisten();
   const facility = ship.internals.telemetry.installations.find(
     (i) => i.slotId === 'internal-2',
   )!.facility!;
-  assert.equal(facility.workerSlots[0]?.id, 'engineer-b');
+  assert.equal(facility.workerSlots[0]?.id, 'scientist');
   assert.equal(facility.conditions.staffed, true);
   assert.equal(ship.internals.telemetry.commands[0]?.ok, true);
   ship.dispose();

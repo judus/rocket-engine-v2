@@ -68,6 +68,22 @@ void test('onboard commands consume real stock, switch retained recipes, and res
       f.commands.read('fabricator').installation.inventory!.quantities.alloy,
       8,
     );
+    assert.equal(
+      f.commands
+        .read('fabricator')
+        .workers.filter((w) => w.specialty === 'engineer').length,
+      1,
+    );
+    assert.equal(
+      f.commands.read('fabricator').installation.facility!.workerSlots[0],
+      null,
+    );
+    assert.equal(
+      f.commands.read('refinery').installation.facility!.workerSlots[0]?.id,
+      'engineer-a',
+    );
+    f.commands.assignWorker('refinery', null);
+    f.commands.assignWorker('fabricator', 'engineer-a');
     f.commands.setEnabled('fabricator', true);
     f.step(20);
     const first = f.commands.read('fabricator').recipes[0]!.job;
@@ -149,7 +165,7 @@ void test('automatic refinery uses authored eligibility order, waits for raw mat
   const f = fixture(profile);
   try {
     const ship = f.session.ship;
-    ship.internals.assignWorker('internal-2', 'engineer-b');
+    ship.internals.assignWorker('internal-2', 'engineer-a');
     ship.internals.requestEnabled('internal-2', true);
     f.step(20);
     assert.ok(f.commands.read('refinery').recipes.every((r) => !r.job.enabled));
@@ -178,7 +194,10 @@ void test('rooms retain production, menus pause without catch-up, operating gate
   const f = fixture();
   try {
     provisionOnboardProduction(f.session.ship);
+    f.commands.assignWorker('refinery', null);
+    f.commands.assignWorker('fabricator', 'engineer-a');
     f.commands.setEnabled('fabricator', true);
+    f.commands.assignWorker('refinery', 'scientist');
     f.step(20, sessionMode('aboard:fabricator'));
     const before = f.commands.read('fabricator').recipes[0]!.job.progress;
     f.step(10, sessionMode('aboard:refinery'));

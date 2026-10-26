@@ -687,6 +687,11 @@ output {
   font-size: var(--room-font);
   line-height: 1.45;
 }
+#interior-scene[data-compartment='refinery'] #interior-production {
+  left: var(--room-edge);
+  right: auto;
+}
+
 #interior-production h2 {
   margin: 0;
   font-size: 1.2em;

@@ -189,6 +189,7 @@ export function createShipInteriors(
     show(route: string | null): boolean {
       const room = shipCompartments.find((r) => compartmentRoute(r) === route);
       root.hidden = !room;
+      root.dataset.compartment = room?.id ?? '';
       productionPanel.show(room?.id ?? null);
       root.classList.toggle(
         'has-production',
