@@ -62,13 +62,15 @@ export function validateDirectionalShadow(
 }
 /** Direction points FROM the surface TOWARD the light, matching DirectionalLight3D.
  * Volume is centered on center, spans ±extent horizontally/vertically, ±depth/2 along the light.
- * No automatic camera fitting, scene traversal, texel snapping or cascades.
+ * Optional texel snapping stabilizes XY translation; callers keep extents stable.
+ * No automatic camera fitting, scene traversal or cascades.
  */
 export function directionalShadowMatrix(
   direction: Vec3,
   center: Vec3,
   extent: number,
   depth: number,
+  snapResolution?: number,
 ): Matrix4 {
   if (
     ![
@@ -85,6 +87,16 @@ export function directionalShadowMatrix(
     depth < 0.01
   )
     throw new Error('Invalid directional shadow volume');
+  if (
+    snapResolution !== undefined &&
+    (!Number.isInteger(snapResolution) ||
+      snapResolution < 64 ||
+      snapResolution > 8192 ||
+      snapResolution & (snapResolution - 1))
+  )
+    throw Error(
+      'Shadow snapping resolution must be a power of two in 64..8192',
+    );
   const length = Math.hypot(direction.x, direction.y, direction.z);
   if (length < 1e-6) throw new Error('Shadow light direction must be nonzero');
   const forward = {
@@ -104,6 +116,10 @@ export function directionalShadowMatrix(
     right = { x: r.x / rl, y: r.y / rl, z: r.z / rl },
     vertical = cross(forward, right);
   const dot = (v: Vec3) => v.x * center.x + v.y * center.y + v.z * center.z;
+  const snap = (v: number) =>
+    snapResolution === undefined
+      ? v
+      : (Math.round((v * snapResolution) / 2) * 2) / snapResolution;
   return [
     right.x / extent,
     vertical.x / extent,
@@ -117,8 +133,8 @@ export function directionalShadowMatrix(
     vertical.z / extent,
     (2 * forward.z) / depth,
     0,
-    -dot(right) / extent,
-    -dot(vertical) / extent,
+    snap(-dot(right) / extent),
+    snap(-dot(vertical) / extent),
     (-2 * dot(forward)) / depth,
     1,
   ];

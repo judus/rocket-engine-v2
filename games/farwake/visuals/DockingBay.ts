@@ -246,6 +246,11 @@ export function dockingBay(
   return {
     root,
     reference,
+    setViewDistance(distanceM: number) {
+      for (const child of root.children)
+        if (child !== reference)
+          child.visible = child === placement || distanceM < 5000;
+    },
     port: Object.freeze({ x: 0, y: 0, z: frontZ }),
     frontZ,
     rearZ,

@@ -1,3 +1,6 @@
+import { PortRenderBudget } from '../visuals/PortRenderBudget.js';
+import { registerStationPortViews } from '../visuals/StationPortViews.js';
+import { cockpitShadowFit } from '../visuals/CockpitShadowFit.js';
 import { loadPortKit } from '../visuals/PortKit.js';
 import { WebGLAssets } from '../../../src/webgl/index.js';
 import { loadAsteroidFamily } from '../visuals/AsteroidFamily.js';
@@ -63,6 +66,7 @@ export async function loadSessionWorld(
     station.lift.dust.traverse((node) => {
       node.castsShadow = node.receivesShadow = false;
     });
+    const portShadowFit = cockpitShadowFit(station.lift.root);
     const world = createFlightWorld(
       originalAsteroidField(2126, 72, family.variants, true),
       2126,
@@ -70,10 +74,15 @@ export async function loadSessionWorld(
       [stationLocation],
       (contacts) => session.ship.navigation.setContacts(contacts),
     );
+    const portViews = new PortRenderBudget();
+    registerStationPortViews(portViews, station, stationLocation.id);
     const lease = {
       station,
+      portViews,
+      portShadowFit,
       dispose() {
         loading.abort();
+        portViews.dispose();
         kit.dispose();
         entrance.dispose();
         assets.dispose();

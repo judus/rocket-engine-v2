@@ -80,3 +80,33 @@ void test('shadow contract rejects non-directional indices, bad budgets, singula
     /projection/,
   );
 });
+
+void test('optional shadow texel snapping ignores sub-texel camera shifts and advances in whole texels', () => {
+  const d = { x: 0, y: 0, z: -1 };
+  const a = directionalShadowMatrix(d, { x: 0, y: 0, z: 0 }, 100, 300, 1024);
+  const b = directionalShadowMatrix(
+    d,
+    { x: 0.001, y: 0.001, z: 0 },
+    100,
+    300,
+    1024,
+  );
+  assert.equal(a[12], b[12]);
+  assert.equal(a[13], b[13]);
+  const moved = directionalShadowMatrix(
+    d,
+    { x: 1, y: 1, z: 0 },
+    100,
+    300,
+    1024,
+  );
+  for (const i of [12, 13])
+    assert.ok(Math.abs(moved[i]! * 512 - Math.round(moved[i]! * 512)) < 1e-10);
+  assert.notEqual(a[12], moved[12]);
+  for (const resolution of [0, 63, 100, 16384, NaN])
+    assert.throws(
+      () =>
+        directionalShadowMatrix(d, { x: 0, y: 0, z: 0 }, 100, 300, resolution),
+      /power of two/,
+    );
+});

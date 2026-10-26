@@ -157,3 +157,50 @@ winding and tangent handedness. Source GLB bytes and texture pixels remain intac
 A projection regression checks that the assigned pad's texture reads left-to-right
 and top-to-bottom from above. This is an explicit port integration convention,
 not a global glTF loader or camera change.
+
+## Distance detail and one-port budget
+
+Farwake and the station study now share `registerStationPortViews` / `PortRenderBudget`.
+The session owns one budget shared by all stations. Both the surface port and
+the older tunnel entrance register with this budget;
+only one lease may be active, and the old view releases before the next creates.
+Additional ports register position/identity/factory metadata without allocating
+views. A test registers 100 ports and asserts that no update has more than one
+live view. This is a presentation budget, not a production/docking simulation or
+an asynchronous asset-download scheduler. CPU kit resources remain shared and
+session-owned; hidden/retired views naturally release their unused GPU uploads.
+
+Nearest eligible ports activate within 60 km and release beyond 66 km. An active
+port is retained until another candidate is at least 20% closer. This hysteresis
+avoids selection churn. The surface port itself has three exclusive detail levels:
+
+- Close: full authored geometry; enters below 3 km and remains until 4 km.
+- Overview: one solid-colour draw with pad outlines and building masses; enters
+  below 10 km and remains until 12 km.
+- Distant: one draw, 284 triangles, with solid pad/terrace shapes. No paint overlays,
+  masts, wear, glass, dust or local-light groups are submitted.
+
+Proxy tops are partitioned faces rather than overlapping decals. Lift and signal
+state remains on its existing controller when its visual representation is
+inactive. The tunnel entrance withdraws its internal chamber geometry beyond
+5 km. Clearance is baked before hiding presentation nodes. Neither selection nor
+LOD mutates navigation, inventory, production, docking or collision authority.
+The study's metrics show the active representation.
+
+## Large-scene depth and moving shadows
+
+The opt-in engine `logarithmicDepth` pipeline now stores fragment depth as
+`log2(1 + cameraDepth) / log2(1 + far)`. Ordinary clip-space positions still perform
+near/far clipping; picking and camera controls are unchanged. The renderer requires
+a finite far distance, and all geometry within its target uses this convention.
+Shadow maps retain their separate linear light-space depth. Farwake enables this
+for every cockpit surface-detail variant; the station study also enables it. This
+preserves substantially more distant precision when a metre-scale cockpit and
+kilometre-scale port share one depth buffer. It is not temporal anti-aliasing and
+cannot remove every source of subpixel shimmer.
+
+Directional shadow projection supports optional texel snapping. Farwake quantizes
+its fitted volume extent in 128 m steps and snaps XY translation to its 4096px
+shadow grid, reducing camera-motion crawl. The study's fixed port projection snaps
+to its 2048px grid. The giant station rock receives local port shadows only in
+close detail, avoiding distant asteroid-field shadows projected onto its surface.

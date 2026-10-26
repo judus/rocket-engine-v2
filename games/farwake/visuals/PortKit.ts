@@ -1,3 +1,4 @@
+import { portOverview } from './PortOverview.js';
 import {
   portAtmosphereLights,
   portDust,
@@ -210,6 +211,8 @@ function prepareStaticPort(instance: GlbInstance, cached?: readonly Mesh3D[]) {
 }
 export function modularPort(kit: PortKit, surfaceY: number) {
   const root = new Node3D('Haven · modular surface port');
+  const detail = new Node3D('Port close detail');
+  root.add(detail);
   const placement = portPlacement(kit.layout);
   const modules: { tile: PortTile; instance: GlbInstance; root: Node3D }[] = [];
   const owner = new WeakMap<Node3D, GlbInstance>();
@@ -242,12 +245,16 @@ export function modularPort(kit: PortKit, surfaceY: number) {
       staticRoot.add(node);
     }
     wrapper.add(staticRoot);
-    root.add(wrapper);
+    detail.add(wrapper);
     wrapper.traverse((n) => owner.set(n, instance));
     modules.push({ tile, instance, root: wrapper });
   }
   const dust = portDust({ x: portSite.x, y: surfaceY, z: portSite.z });
-  root.add(dust);
+  detail.add(dust);
+  const medium = portOverview(kit.layout, placement, surfaceY, true);
+  const distant = portOverview(kit.layout, placement, surfaceY, false);
+  root.add(medium).add(distant);
+  let level: 'close' | 'overview' | 'distant' = 'close';
   const assigned = modules.find((m) => m.tile.id === portSite.assignedId)!;
   const platform = part(assigned.instance, 'LiftPlatform');
   const left = part(assigned.instance, 'BlastDoorLeft'),
@@ -284,6 +291,20 @@ export function modularPort(kit: PortKit, surfaceY: number) {
   };
   return {
     root,
+    get level() {
+      return level;
+    },
+    setViewDistance(distance: number) {
+      numberIn('Port view distance', distance, 0);
+      if (distance < 3000 || (level === 'close' && distance < 4000))
+        level = 'close';
+      else if (distance < 10000 || (level === 'overview' && distance < 12000))
+        level = 'overview';
+      else level = 'distant';
+      detail.visible = level === 'close';
+      medium.visible = level === 'overview';
+      distant.visible = level === 'distant';
+    },
     modules,
     dust,
     platform,

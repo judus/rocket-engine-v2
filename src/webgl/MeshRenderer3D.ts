@@ -144,6 +144,7 @@ export class WebGLMeshRenderer3D {
   readonly #materialMaps: boolean;
   readonly #detailMapping: boolean;
   readonly #normalMapping: boolean;
+  readonly #logDepth: boolean;
   constructor(
     gl: WebGL2RenderingContext,
     options: {
@@ -155,8 +156,10 @@ export class WebGLMeshRenderer3D {
       readonly normalMapping?: boolean;
       readonly environment?: boolean;
       readonly shadows?: boolean;
+      readonly logarithmicDepth?: boolean;
     } = {},
   ) {
+    this.#logDepth = options.logarithmicDepth ?? false;
     this.#lighting = options.lighting ?? false;
     this.#textures = options.textures ?? false;
     this.#materialResponse = options.materialResponse ?? false;
@@ -174,6 +177,7 @@ export class WebGLMeshRenderer3D {
       normalMapping: this.#normalMapping,
       environment: options.environment ?? false,
       shadows: options.shadows ?? false,
+      logarithmicDepth: this.#logDepth,
     });
   }
 
@@ -471,6 +475,7 @@ export class WebGLMeshRenderer3D {
         ...(options.target ? { target: options.target } : {}),
         ...(options.clearColor ? { clearColor: options.clearColor } : {}),
         ...(background ? { background } : {}),
+        ...(this.#logDepth ? { logarithmicDepthFar: camera.far } : {}),
         lights: options.lights ?? [],
         enabled: options.lightingEnabled ?? true,
         cameraPosition: { x: camera.x, y: camera.y, z: camera.z },

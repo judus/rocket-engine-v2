@@ -1,3 +1,4 @@
+import { logDepthShader } from './LogDepthShader.js';
 import { validateDetailSurface } from '../3d/DetailSurface.js';
 import type { DetailSurface3D } from '../3d/DetailSurface.js';
 import { VideoTextureImage } from '../3d/VideoTextureImage.js';
@@ -97,6 +98,7 @@ export class WebGLColorRenderer {
   #screenDoor?: WebGLUniformLocation;
   #screenDoorOffset?: WebGLUniformLocation;
   #saturation!: WebGLUniformLocation;
+  #logDepth?: WebGLUniformLocation;
   #meshes = new Map<ColorMesh, Allocation>();
   #disposed = false;
   #skyPass: WebGLSkyBackgroundPass | undefined;
@@ -124,6 +126,7 @@ export class WebGLColorRenderer {
       readonly normalMapping?: boolean;
       readonly environment?: boolean;
       readonly shadows?: boolean;
+      readonly logarithmicDepth?: boolean;
     } = {},
   ) {
     this.#shadows = options.shadows ?? false;
@@ -212,6 +215,8 @@ float wireCoverage(){
 void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?texture(baseColorMap,uv).a:1.0)*(screenDoor.z>0.0 ? wireCoverage() : 1.0);}`
               : 'void main(){surfaceMain();desaturate();pixel.a*=drawOpacity;}');
         }
+        if (options.logarithmicDepth)
+          code = logDepthShader(code, kind === gl.VERTEX_SHADER);
         gl.shaderSource(shader, code);
         gl.compileShader(shader);
         if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
@@ -227,6 +232,11 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         throw new Error(
           `WebGL program linking failed: ${gl.getProgramInfoLog(program) ?? 'no diagnostic'}`,
         );
+      if (options.logarithmicDepth) {
+        const depth = gl.getUniformLocation(program, 'logDepthScale');
+        if (depth === null) throw Error('Missing logarithmic depth uniform');
+        this.#logDepth = depth;
+      }
       const opacity = gl.getUniformLocation(program, 'drawOpacity');
       if (opacity === null) throw new Error('Missing opacity uniform');
       this.#opacity = opacity;
@@ -548,6 +558,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     depthTest = true,
     lighting: {
       readonly target?: WebGLRenderTarget;
+      readonly logarithmicDepthFar?: number;
       readonly clearColor?: readonly [number, number, number];
       readonly background?: SkyBackgroundView;
       readonly lights: readonly Light3D[];
@@ -563,6 +574,13 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     } = { lights: [] },
   ): number {
     this.#live();
+    const far = lighting.logarithmicDepthFar;
+    if (this.#logDepth && (!Number.isFinite(far) || far! <= 0 || far! > 1e9))
+      throw Error(
+        'Logarithmic depth requires a finite far distance in 0..1000000000',
+      );
+    if (!this.#logDepth && far !== undefined)
+      throw Error('Logarithmic depth pipeline is not enabled');
     const clearColor = lighting.clearColor ?? [0.035, 0.06, 0.095];
     if (
       clearColor.length !== 3 ||
@@ -761,6 +779,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       if (depthTest) gl.enable(gl.DEPTH_TEST);
     }
     gl.useProgram(this.#program);
+    if (this.#logDepth) gl.uniform1f(this.#logDepth, 1 / Math.log2(1 + far!));
     if (uniforms) {
       gl.uniform1i(
         this.#litUniforms.lightingEnabled!,

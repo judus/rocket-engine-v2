@@ -1,3 +1,5 @@
+import { PortRenderBudget } from '../../games/farwake/visuals/PortRenderBudget.js';
+import { registerStationPortViews } from '../../games/farwake/visuals/StationPortViews.js';
 import type { Light3D } from '../../src/3d/index.js';
 import { loadPortKit } from '../../games/farwake/visuals/PortKit.js';
 import { Rocket, Scene2D } from '../../src/index.js';
@@ -298,6 +300,7 @@ let renderer: WebGLMeshRenderer3D | undefined,
   bloom: WebGLBloomPipeline | undefined;
 surface.manage((gl) => {
   renderer = new WebGLMeshRenderer3D(gl, {
+    logarithmicDepth: true,
     lighting: true,
     textures: true,
     materialResponse: true,
@@ -325,6 +328,14 @@ const skirtNodes: Node3D[] = [];
 station.lift.root.traverse((node) => {
   if (node.name === 'TerrainSkirt') skirtNodes.push(node);
 });
+const portViews = new PortRenderBudget();
+registerStationPortViews(
+  portViews,
+  station,
+  'study-port',
+  () => profilePort.checked,
+  () => profileAtmosphere.checked,
+);
 let renderMs = 0,
   renderSamples = 0;
 for (const input of [
@@ -336,7 +347,6 @@ for (const input of [
   input.addEventListener(
     'change',
     () => {
-      station.lift.root.visible = profilePort.checked;
       station.lift.setAtmosphere(profileAtmosphere.checked);
       for (const node of skirtNodes) node.visible = profileSkirts.checked;
       renderMs = 0;
@@ -358,6 +368,7 @@ app.presentation({
       ...stars.transform,
       position: { x: camera.x, y: camera.y, z: camera.z },
     };
+    portViews.update({ x: camera.x, y: camera.y, z: camera.z });
     const renderStart = performance.now();
     const result = bloom.render(
       surface.canvas.width,
@@ -373,7 +384,10 @@ app.presentation({
             clearColor: [0.001, 0.002, 0.004],
             frustumCulling: true,
             shadow: {
-              enabled: profileAtmosphere.checked,
+              enabled:
+                profileAtmosphere.checked &&
+                portViews.activeId === 'study-port' &&
+                station.lift.level === 'close',
               lightIndex: 1,
               matrix: directionalShadowMatrix(
                 { x: -0.75, y: 0.28, z: -0.8 },
@@ -384,6 +398,7 @@ app.presentation({
                 },
                 750,
                 2400,
+                2048,
               ),
               resolution: 2048,
               bias: 0.00015,
@@ -424,9 +439,10 @@ app.presentation({
       renderSamples = 0;
     }
     element('station-metrics').textContent =
-      `${result.triangles.toLocaleString()} submitted triangles · ${result.drawCalls} draw calls · ${surface.canvas.width} × ${surface.canvas.height} pixels · ${fps?.toFixed(0) ?? '—'} callback FPS`;
+      `${result.triangles.toLocaleString()} submitted triangles · ${result.drawCalls} draw calls · ${surface.canvas.width} × ${surface.canvas.height} pixels · ${fps?.toFixed(0) ?? '—'} callback FPS · port ${portViews.activeId?.endsWith('/entrance') ? 'entrance' : portViews.activeId ? station.lift.level : 'hidden'}`;
   },
   dispose() {
+    portViews.dispose();
     events.abort();
     surface.dispose();
   },

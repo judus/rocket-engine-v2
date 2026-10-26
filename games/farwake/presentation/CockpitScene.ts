@@ -269,8 +269,9 @@ export function createCockpitScene(
           matrix: directionalShadowMatrix(
             sunDirection,
             shadowFit.center,
-            shadowFit.radius * 1.05,
-            shadowFit.radius * 2.2,
+            Math.ceil((shadowFit.radius * 1.05) / 128) * 128,
+            Math.ceil((shadowFit.radius * 2.2) / 128) * 128,
+            4096,
           ),
           resolution: 4096,
           bias: 0.0003,

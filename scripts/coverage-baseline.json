@@ -519,6 +519,11 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 99.5,
       "coveredFunctionPercent": 99.5
+    },
+    "webgl/LogDepthShader.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
     }
   }
 }

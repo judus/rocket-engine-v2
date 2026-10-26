@@ -2195,3 +2195,55 @@ void test('frustum culling retains GPU caches and offscreen shadow casters indep
   assert.equal(f.calls.filter((c) => c.name === 'bufferData').length, uploads);
   renderer.dispose();
 });
+
+void test('logarithmic depth composes with lit textured shadows, validates its range before drawing and retains normal clipping', () => {
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    logarithmicDepth: true,
+  });
+  const root = new Node3D(),
+    node = new Node3D();
+  node.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  node.transform = { ...node.transform, position: { x: 0, y: 0, z: 20000 } };
+  root.add(node);
+  const camera = new PerspectiveCamera();
+  camera.far = 100000;
+  assert.equal(renderer.render(root, camera, 800, 600).drawCalls, 1);
+  assert.ok(
+    f.calls.some(
+      (c) => c.name === 'uniform1f' && c.args[1] === 1 / Math.log2(100001),
+    ),
+  );
+  const sources = f.calls
+    .filter((c) => c.name === 'shaderSource')
+    .map((c) => String(c.args[1]));
+  assert.ok(sources.some((s) => s.includes('gl_FragDepth=log2')));
+  assert.ok(sources.some((s) => s.includes('cameraDepth=gl_Position.w')));
+  renderer.dispose();
+  const low = new WebGLColorRenderer(fixture().gl, { logarithmicDepth: true });
+  for (const far of [undefined, 0, NaN, Infinity, 1e10])
+    assert.throws(
+      () =>
+        low.drawFrame([], true, {
+          lights: [],
+          ...(far === undefined ? {} : { logarithmicDepthFar: far }),
+        }),
+      /finite far distance/,
+    );
+  low.drawFrame([], true, { lights: [], logarithmicDepthFar: 100000 });
+  low.dispose();
+  const ordinary = new WebGLColorRenderer(fixture().gl);
+  assert.throws(
+    () =>
+      ordinary.drawFrame([], true, { lights: [], logarithmicDepthFar: 100 }),
+    /not enabled/,
+  );
+  ordinary.dispose();
+});

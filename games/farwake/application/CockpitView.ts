@@ -1,4 +1,3 @@
-import { cockpitShadowFit } from '../visuals/CockpitShadowFit.js';
 import type { FarwakeSession } from './FarwakeSession.js';
 import type { loadSessionWorld } from './loadSessionWorld.js';
 import { CrewCallVideo } from '../presentation/CrewCallVideo.js';
@@ -135,7 +134,7 @@ export async function createCockpitView(
       gunfire,
       (projection) => session.setAimProjection(projection),
       (node, base) => station.lift.lightsForNode(node, base),
-      cockpitShadowFit(station.lift.root),
+      worldAssets.portShadowFit,
     );
     document.addEventListener(
       'visibilitychange',
@@ -154,6 +153,7 @@ export async function createCockpitView(
       let detail = video().surfaceDetail;
       const createRenderer = (selected: SurfaceDetail) =>
         new WebGLMeshRenderer3D(gl, {
+          logarithmicDepth: true,
           lighting: true,
           textures: true,
           detailMapping: true,
@@ -213,6 +213,7 @@ export async function createCockpitView(
           return;
         const resource = gpu.current;
         if (!resource) return;
+        worldAssets.portViews.update(ship.telemetry.body.positionM);
         const renderer = resource.select(video().surfaceDetail);
         surface.resize(
           videoSurfaceScale(video(), window.devicePixelRatio || 1),
