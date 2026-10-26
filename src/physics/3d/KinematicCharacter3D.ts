@@ -1,10 +1,7 @@
 import type { Vec3 } from '../../3d/PerspectiveCamera.js';
 import { add, sub, scale, dot, length, vector } from './geometry.js';
-import {
-  StaticCollisionWorld3D,
-  validateCapsule,
-} from './StaticCollisionWorld3D.js';
-import type { Capsule3D } from './StaticCollisionWorld3D.js';
+import { CollisionWorld3D, validateCapsule } from './CollisionWorld3D.js';
+import type { Capsule3D } from './CollisionWorld3D.js';
 export interface CharacterProfile3D extends Capsule3D {
   readonly speed: number;
   readonly sprintSpeed: number;
@@ -41,6 +38,7 @@ export interface CharacterReading3D {
   readonly grounded: boolean;
   readonly groundColliderId: string | null;
   readonly stepped: boolean;
+  readonly carried: Readonly<Vec3>;
 }
 /** Upright local-space capsule. This is the sole movement authority; views sample
  * committed/interpolated feet. A host calls step once per Rocket fixed interval. */
@@ -53,8 +51,11 @@ export class KinematicCharacter3D {
   #ground: string | null = null;
   #stepped = false;
   #disposed = false;
+  #committedTick: number;
+  #release: () => undefined;
+  #carried: Readonly<Vec3> = Object.freeze({ x: 0, y: 0, z: 0 });
   constructor(
-    private readonly world: StaticCollisionWorld3D,
+    private readonly world: CollisionWorld3D,
     feet: Readonly<Vec3>,
     profile: Readonly<CharacterProfile3D> = defaultCharacterProfile3D,
   ) {
@@ -85,6 +86,43 @@ export class KinematicCharacter3D {
     this.profile = Object.freeze({ ...profile });
     this.#feet = this.#previous = vector(feet);
     this.teleport(feet);
+    this.#committedTick = world.frame.tick;
+    const owner = this;
+    this.#release = world.registerCharacter({
+      get feet() {
+        return owner.#feet;
+      },
+      get capsule() {
+        return owner.profile;
+      },
+      get skin() {
+        return owner.profile.skin;
+      },
+      get committedTick() {
+        return owner.#committedTick;
+      },
+      supportCollider() {
+        if (owner.#vertical > 0) return null;
+        const hit = world.sweep(
+          owner.#feet,
+          owner.profile,
+          { x: 0, y: -0.02, z: 0 },
+          owner.profile.skin,
+        );
+        return hit &&
+          (owner.walkable(hit.normal) || (owner.#stepped && hit.normal.y > 0))
+          ? hit.colliderId
+          : null;
+      },
+      beginStep() {
+        owner.#previous = owner.#feet;
+        owner.#carried = vector({ x: 0, y: 0, z: 0 });
+      },
+      carry(delta) {
+        owner.#feet = vector(add(owner.#feet, delta));
+        owner.#carried = vector(add(owner.#carried, delta));
+      },
+    });
   }
   private live(): void {
     if (this.#disposed) throw new Error('Character disposed');
@@ -120,6 +158,7 @@ export class KinematicCharacter3D {
     this.#grounded = false;
     this.#ground = null;
     this.#stepped = false;
+    this.#carried = vector({ x: 0, y: 0, z: 0 });
   }
   private walkable(normal: Vec3): boolean {
     return normal.y >= Math.cos(this.profile.maxSlopeRadians);
@@ -162,6 +201,9 @@ export class KinematicCharacter3D {
       typeof input.jump !== 'boolean'
     )
       throw new Error('Invalid fixed character step or intent');
+    const frame = this.world.frame;
+    if (frame.tick <= this.#committedTick || frame.dt !== dt)
+      throw new Error('Character requires a new matching world fixed step');
     const start = this.#feet;
     const wasGrounded = this.#grounded;
     const supportDepth = Math.max(
@@ -288,7 +330,7 @@ export class KinematicCharacter3D {
       if (vertical > 0 && moved.y < position.y + fall.y - 1e-7) vertical = 0;
       position = moved;
     }
-    this.#previous = start;
+    this.#committedTick = frame.tick;
     this.#feet = vector(position);
     this.#vertical = vertical;
     this.#grounded = grounded;
@@ -311,9 +353,12 @@ export class KinematicCharacter3D {
       grounded: this.#grounded,
       groundColliderId: this.#ground,
       stepped: this.#stepped,
+      carried: this.#carried,
     });
   }
   dispose(): undefined {
+    if (this.#disposed) return;
     this.#disposed = true;
+    this.#release();
   }
 }

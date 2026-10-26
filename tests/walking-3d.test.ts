@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Node3D, Mesh3D, MeshGeometry } from '../src/3d/index.js';
 import {
-  StaticCollisionWorld3D,
+  CollisionWorld3D,
   KinematicCharacter3D,
   defaultCharacterProfile3D,
 } from '../src/physics/3d/index.js';
@@ -26,11 +26,14 @@ function box(x: number, y: number, z: number, w: number, h: number, d: number) {
   return node;
 }
 function fixture(floor = true) {
-  const world = new StaticCollisionWorld3D();
+  const world = new CollisionWorld3D();
   if (floor) world.addMesh('floor', box(0, -0.1, 0, 40, 0.2, 40));
   const actor = new KinematicCharacter3D(world, { x: 0, y: 0, z: 0 });
   const step = (n = 1, input: Partial<CharacterInput3D> = {}, dt = 1 / 60) => {
-    for (let i = 0; i < n; i++) actor.step(dt, { ...idle, ...input });
+    for (let i = 0; i < n; i++) {
+      world.step(dt);
+      actor.step(dt, { ...idle, ...input });
+    }
   };
   return { world, actor, step };
 }
@@ -243,11 +246,14 @@ void test('the actual demo course supports its stair route, upper deck, underpas
   const { walkingCourse, walkingSpawns } =
     await import('../examples/walking/WalkingCourse.js');
   const course = walkingCourse();
-  const world = new StaticCollisionWorld3D();
+  const world = new CollisionWorld3D();
   world.addMesh('demo', course.collision);
   for (const location of Object.values(walkingSpawns)) {
     const character = new KinematicCharacter3D(world, location.feet);
-    for (let i = 0; i < 10; i++) character.step(1 / 60, idle);
+    for (let i = 0; i < 10; i++) {
+      world.step(1 / 60);
+      character.step(1 / 60, idle);
+    }
     assert.equal(character.telemetry.grounded, true, location.label);
     assert.ok(
       Math.abs(character.telemetry.feet.y - location.feet.y) < 0.003,
@@ -256,14 +262,23 @@ void test('the actual demo course supports its stair route, upper deck, underpas
     character.dispose();
   }
   const actor = new KinematicCharacter3D(world, walkingSpawns.stairs!.feet);
-  for (let i = 0; i < 190; i++) actor.step(1 / 60, { ...idle, forward: 1 });
+  for (let i = 0; i < 190; i++) {
+    world.step(1 / 60);
+    actor.step(1 / 60, { ...idle, forward: 1 });
+  }
   assert.ok(Math.abs(actor.telemetry.feet.y - 3) < 0.003);
   assert.ok(actor.telemetry.feet.z > 7);
   actor.teleport(walkingSpawns.door!.feet);
-  for (let i = 0; i < 100; i++) actor.step(1 / 60, { ...idle, forward: 1 });
+  for (let i = 0; i < 100; i++) {
+    world.step(1 / 60);
+    actor.step(1 / 60, { ...idle, forward: 1 });
+  }
   assert.ok(actor.telemetry.feet.z > 12);
   actor.teleport({ x: 7, y: 0, z: 12 });
-  for (let i = 0; i < 100; i++) actor.step(1 / 60, { ...idle, forward: 1 });
+  for (let i = 0; i < 100; i++) {
+    world.step(1 / 60);
+    actor.step(1 / 60, { ...idle, forward: 1 });
+  }
   assert.ok(actor.telemetry.feet.z < 13.5);
   actor.dispose();
   world.dispose();
@@ -279,6 +294,7 @@ void test('one fixed movement authority produces the same result with 30, 60 and
       const count = clock.begin(1 / rate);
       for (let i = 0; i < count; i++) {
         const fixed = clock.next();
+        f.world.step(fixed.dt);
         f.actor.step(fixed.dt, { ...idle, forward: 1 });
       }
       f.actor.sample(clock.stats.alpha);
@@ -290,7 +306,7 @@ void test('one fixed movement authority produces the same result with 30, 60 and
 });
 
 void test('collision snapshots include hidden parent transforms and change only on explicit removal/rebuild', () => {
-  const world = new StaticCollisionWorld3D(),
+  const world = new CollisionWorld3D(),
     parent = new Node3D('interior');
   parent.transform = {
     position: { x: 5, y: 0, z: 0 },

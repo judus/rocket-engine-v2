@@ -540,9 +540,19 @@
       "coveredBranchPercent": 94,
       "coveredFunctionPercent": 99.5
     },
-    "physics/3d/StaticCollisionWorld3D.js": {
+    "physics/3d/CollisionWorld3D.js": {
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 94,
+      "coveredFunctionPercent": 99.5
+    },
+    "physics/3d/KinematicPlatform3D.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
+    },
+    "physics/3d/platformGeometry.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 90,
       "coveredFunctionPercent": 99.5
     }
   }
