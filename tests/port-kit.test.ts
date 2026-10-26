@@ -287,3 +287,52 @@ void test('port floods use broad soft cones and capped near-source intensity wit
     assert.equal(light.range, source.range);
   }
 });
+
+void test('pad lettering projects left-to-right from above while its authored approach axis is retained', () => {
+  const port = modularPort(portKit, 100);
+  const assigned = port.modules.find((m) => m.tile.id === 'pad-s-south-left')!;
+  const deck = assigned.instance.nodes.find((n) =>
+    n.mesh?.materials.some((m) => m.name === 'Lift deck paint and seams'),
+  )!;
+  const g = deck.mesh!.geometry,
+    matrix = deck.worldMatrix();
+  const at = (u: number, v: number) => {
+    const i = g.texCoords.findIndex((t) => t[0] === u && t[1] === v);
+    assert.ok(i >= 0);
+    return matrixPoint(matrix, g.vertices[i]!);
+  };
+  const center = port.platformPosition();
+  const camera = new PerspectiveCamera();
+  camera.x = center.x;
+  camera.y = center.y + 300;
+  camera.z = center.z;
+  camera.pitch = -Math.PI / 2;
+  camera.far = 1000;
+  const project = (p: ReturnType<typeof at>) =>
+    camera.segment(p, p, 800, 600)![0]!;
+  const topLeft = project(at(0, 0)),
+    topRight = project(at(1, 0)),
+    bottomLeft = project(at(0, 1));
+  assert.ok(
+    topLeft.x < topRight.x,
+    'lettering must read left-to-right, not mirrored',
+  );
+  assert.ok(
+    topLeft.y < bottomLeft.y,
+    'texture top must remain above texture bottom',
+  );
+  const origin = matrixPoint(assigned.instance.root.worldMatrix(), {
+    x: 0,
+    y: 0,
+    z: 0,
+  });
+  const forward = matrixPoint(assigned.instance.root.worldMatrix(), {
+    x: 0,
+    y: 0,
+    z: 1,
+  });
+  assert.ok(
+    forward.z < origin.z,
+    'existing approach-axis rotation must remain unchanged',
+  );
+});

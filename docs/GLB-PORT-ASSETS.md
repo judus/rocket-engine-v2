@@ -144,3 +144,16 @@ intensity is multiplied by 0.55, the near-source inverse-square denominator is
 capped at 55 m, and the cone fades from its axis to at least 0.75 radians half-angle
 (about 43°). Fixture position, aim and range remain authored. This softens the
 clipped apron hotspots without additional lights, shadow maps or blur passes.
+
+### Port coordinate handedness
+
+The source deck images and exported UVs are readable in Bart's reference viewer.
+Rocket's +Z-forward camera views this right-handed asset space with the opposite
+handedness. Port assembly therefore reflects each imported asset's local X axis
+before static batching. This conversion preserves the authored Y-up/Z-approach
+axes, tile placement, shaft cuts and docking coordinates. Dynamic mechanisms and
+authored lights inherit the same conversion; static batches bake it with reflected
+winding and tangent handedness. Source GLB bytes and texture pixels remain intact.
+A projection regression checks that the assigned pad's texture reads left-to-right
+and top-to-bottom from above. This is an explicit port integration convention,
+not a global glTF loader or camera change.

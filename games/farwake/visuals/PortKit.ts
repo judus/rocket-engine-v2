@@ -219,6 +219,13 @@ export function modularPort(kit: PortKit, surfaceY: number) {
     if (!model) throw Error(`Missing port asset ${tile.asset}`);
     const instance = model.instantiate(),
       p = placement(tile);
+    // glTF assets use the opposite view handedness to Rocket's +Z-forward
+    // camera. Reflect the asset's lateral axis at this integration boundary;
+    // keep its authored approach axis and the site's docking coordinates intact.
+    instance.root.transform = {
+      ...instance.root.transform,
+      scale: { x: -1, y: 1, z: 1 },
+    };
     const wrapper = new Node3D(tile.id);
     wrapper.transform = {
       ...wrapper.transform,
