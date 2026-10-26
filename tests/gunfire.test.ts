@@ -731,3 +731,35 @@ void test('weapon visual signatures differ, retain shared meshes and keep every 
   view.update({ ...reading, bolts: [] });
   assert.equal(view.root.children.length, 0);
 });
+
+void test('muzzle-flash events no longer create visible geometry while impact effects remain', () => {
+  const view = gunfireView();
+  const effect = {
+    id: 7,
+    weapon: 'heavy' as const,
+    position: { x: 0, y: 0, z: 10 },
+    life: 0.1,
+    duration: 0.14,
+  };
+  const reading = {
+    targeting: null,
+    destructions: [],
+    asteroidsDestroyed: 0,
+    bolts: [],
+    flashes: [effect],
+    impacts: [],
+    shotsFired: 1,
+    hits: 0,
+    hitEnergyJ: 0,
+  };
+  view.update(reading);
+  assert.equal(view.root.children.length, 0);
+  view.update({ ...reading, impacts: [effect] });
+  assert.equal(view.root.children.length, 1);
+  assert.equal(view.root.children[0]!.name, 'impact-7');
+  assert.equal(
+    reading.flashes.length,
+    1,
+    'presentation must not mutate shot events',
+  );
+});

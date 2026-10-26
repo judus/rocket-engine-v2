@@ -53,19 +53,13 @@ export async function loadSessionWorld(
         z: stationLocation.positionM.z - station.lift.port.z,
       },
     };
-    station.root.traverse((node) => {
-      node.castsShadow = false;
-      node.receivesShadow = false;
-    });
-    // Keep the giant rock out of the shadow depth pass; the port can cast
-    // local shadows onto its terrace without reintroducing rock self-shadow acne.
-    station.rock.receivesShadow = true;
-    station.lift.root.traverse((node) => {
-      node.castsShadow = node.receivesShadow = true;
-    });
-    station.lift.dust.traverse((node) => {
+    // The giant rock stays out of the depth pass. Port visuals retain their
+    // own caster policy (paint, haze and distance proxies do not cast shadows).
+    station.bay.root.traverse((node) => {
       node.castsShadow = node.receivesShadow = false;
     });
+    station.rock.castsShadow = false;
+    station.rock.receivesShadow = true;
     const portShadowFit = cockpitShadowFit(station.lift.root);
     const world = createFlightWorld(
       originalAsteroidField(2126, 72, family.variants, true),

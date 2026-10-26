@@ -6,19 +6,6 @@ export function cockpitReadings(
   t: Readonly<ShipTelemetry>,
   c: Readonly<ComputerReading>,
 ) {
-  const hottest = c.modules.reduce<(typeof c.modules)[number] | undefined>(
-    (hot, module) =>
-      module.temperatureK !== null &&
-      (hot?.temperatureK === null ||
-        hot?.temperatureK === undefined ||
-        module.temperatureK > hot.temperatureK)
-        ? module
-        : hot,
-    undefined,
-  );
-  const heat = hottest
-    ? `${hottest.label.toUpperCase()} ${(hottest.temperatureK! - 273.15).toFixed(0)}°C`
-    : 'NO THERMAL DATA';
   const selected = new Set(
     t.mounts.selectedWeapons.map((m) => m.installationId),
   );
@@ -60,7 +47,6 @@ export function cockpitReadings(
       ? `${target.label} · ${(target.distanceM / 1000).toFixed(2)} km`
       : 'NO DESTINATION',
     weapons: `${t.mounts.selectedGroupId.toUpperCase()} · ${ready}/${selected.size} ${firing ? 'FIRING' : 'MOUNTS READY'}`,
-    heat,
     alert: c.alerts[0]?.message ?? '',
     critical: c.alerts[0]?.severity === 'critical',
   };

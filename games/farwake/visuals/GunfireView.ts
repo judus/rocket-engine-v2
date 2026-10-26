@@ -11,7 +11,7 @@ export const projectileStyles = Object.freeze({
     width: 0.16,
     length: 16,
     halo: 2.2,
-    flash: 0.35,
+    impactRadius: 0.35,
   },
   plasma: {
     core: '#f5eaff',
@@ -19,7 +19,7 @@ export const projectileStyles = Object.freeze({
     width: 0.5,
     length: 40,
     halo: 3,
-    flash: 0.85,
+    impactRadius: 0.85,
   },
   pulse: {
     core: '#ffecee',
@@ -27,7 +27,7 @@ export const projectileStyles = Object.freeze({
     width: 0.23,
     length: 68,
     halo: 2.4,
-    flash: 0.5,
+    impactRadius: 0.5,
   },
   heavy: {
     core: '#fff6de',
@@ -35,7 +35,7 @@ export const projectileStyles = Object.freeze({
     width: 0.7,
     length: 85,
     halo: 3,
-    flash: 1.5,
+    impactRadius: 1.5,
   },
 } satisfies Record<WeaponKind, object>);
 /** A pointed, tapered volume, shared by every projectile. No texture uploads. */
@@ -67,7 +67,7 @@ function tracerGeometry(): MeshGeometry {
   ).flat();
   return new MeshGeometry(vertices, faces);
 }
-/** Retained shared geometry for bolts/flashes/sparks; no canvas uploads or simulation. */
+/** Retained shared geometry for bolts/impacts/sparks; no canvas uploads or simulation. */
 export function gunfireView() {
   const root = new Node3D('gunfire effects');
   const geometry = new MeshGeometry(
@@ -103,18 +103,12 @@ export function gunfireView() {
         halo: new Mesh3D(tracer, [
           { color: s.glow, unlit: true, opacity: 0.16 },
         ]),
-        flash: new Mesh3D(geometry, [
-          { color: s.core, unlit: true, opacity: 0.85 },
-        ]),
         impact: new Mesh3D(geometry, [
           { color: s.glow, unlit: true, opacity: 0.75 },
         ]),
       },
     ]),
-  ) as Record<
-    WeaponKind,
-    { core: Mesh3D; halo: Mesh3D; flash: Mesh3D; impact: Mesh3D }
-  >;
+  ) as Record<WeaponKind, { core: Mesh3D; halo: Mesh3D; impact: Mesh3D }>;
   const debrisMesh = new Mesh3D(geometry, [{ color: '#756d63' }]);
   const nodes = new Map<string, Node3D>();
   return {
@@ -181,26 +175,21 @@ export function gunfireView() {
           i < 8 && i % 4 !== 3 ? v * spread : v,
         ) as unknown as Matrix4;
       }
-      for (const [kind, effects] of [
-        ['flash', reading.flashes],
-        ['impact', reading.impacts],
-      ] as const)
-        for (const effect of effects) {
-          const n = get(`${kind}-${effect.id}`, meshes[effect.weapon][kind]),
-            progress = 1 - effect.life / effect.duration;
-          const style = projectileStyles[effect.weapon];
-          const scale =
-            kind === 'flash'
-              ? style.flash * (1 + progress * 2)
-              : style.flash * 2 +
-                progress * (effect.weapon === 'heavy' ? 18 : 7);
-          n.transform = {
-            position: effect.position,
-            rotation: { x: progress * 4, y: progress * 3, z: 0 },
-            scale: { x: scale, y: scale, z: scale },
-          };
-          n.opacity = 1 - progress;
-        }
+      // Muzzle flashes were unlit meshes, not lights. Retain impacts only.
+      for (const effect of reading.impacts) {
+        const n = get(`impact-${effect.id}`, meshes[effect.weapon].impact),
+          progress = 1 - effect.life / effect.duration;
+        const style = projectileStyles[effect.weapon];
+        const scale =
+          style.impactRadius * 2 +
+          progress * (effect.weapon === 'heavy' ? 18 : 7);
+        n.transform = {
+          position: effect.position,
+          rotation: { x: progress * 4, y: progress * 3, z: 0 },
+          scale: { x: scale, y: scale, z: scale },
+        };
+        n.opacity = 1 - progress;
+      }
       for (const effect of reading.destructions) {
         const progress = 1 - effect.life / effect.duration;
         for (let i = 0; i < 12; i++) {

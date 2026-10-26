@@ -199,7 +199,7 @@ void test('port batches preserve every triangle and independent follow-me contro
         );
       }
     });
-  assert.equal(triangles, 90281);
+  assert.equal(triangles, 90281 + 8 * 2);
   assert.ok(calls < 450, String(calls));
   const pads = port.modules.filter((m) => m.tile.root === 'PadS');
   const batch = (root: typeof port.root) =>
@@ -335,4 +335,38 @@ void test('pad lettering projects left-to-right from above while its authored ap
     forward.z < origin.z,
     'existing approach-axis rotation must remain unchanged',
   );
+});
+
+void test('every pad has a unique, opaque deck identifier attached to its lift, including assigned S-02', () => {
+  const port = modularPort(portKit, 100),
+    labels = new Set<string>();
+  for (const module of port.modules.filter(
+    (m) => m.tile.root === 'PadS' || m.tile.root === 'PadM',
+  )) {
+    const lift = module.instance.nodes.find((n) => n.name === 'LiftPlatform')!;
+    const found: (typeof lift)[] = [];
+    lift.traverse((n) => {
+      if (typeof n.extras.padLabel === 'string') found.push(n);
+    });
+    assert.equal(found.length, 1);
+    const node = found[0]!,
+      label = node.extras.padLabel as string;
+    assert.ok(!labels.has(label));
+    labels.add(label);
+    const image = node.mesh!.materials[0]!.baseColorTexture!.image;
+    assert.equal(image.width, 256);
+    assert.equal(image.height, 128);
+    if (module.tile.id === 'pad-s-south-left') assert.equal(label, 'S-02');
+    assert.equal(node.castsShadow, false);
+  }
+  assert.deepEqual([...labels].sort(), [
+    'M-01',
+    'M-02',
+    'S-01',
+    'S-02',
+    'S-03',
+    'S-04',
+    'S-05',
+    'S-06',
+  ]);
 });

@@ -1,3 +1,4 @@
+import { numberPortPad } from './PortPadMarkings.js';
 import { portOverview } from './PortOverview.js';
 import {
   portAtmosphereLights,
@@ -22,7 +23,7 @@ import type {
 import type { WebGLAssets } from '../../../src/webgl/index.js';
 import { numberIn } from '../ship/ShipProfiles.js';
 
-import { portSite } from '../stations/PortDefinition.js';
+import { portSite, portPadLabel } from '../stations/PortDefinition.js';
 export { portSite } from '../stations/PortDefinition.js';
 export interface PortTile {
   readonly id: string;
@@ -76,6 +77,7 @@ export function readPortLayout(value: unknown): PortLayout {
     )
       throw Error('Invalid port tile');
     ids.add(m.id);
+    if (m.root === 'PadS' || m.root === 'PadM') portPadLabel(m.id);
     return structuredClone(m);
   });
   if (!ids.has(portSite.assignedId))
@@ -229,6 +231,8 @@ export function modularPort(kit: PortKit, surfaceY: number) {
       ...instance.root.transform,
       scale: { x: -1, y: 1, z: 1 },
     };
+    if (tile.root === 'PadS' || tile.root === 'PadM')
+      numberPortPad(instance, portPadLabel(tile.id));
     const wrapper = new Node3D(tile.id);
     wrapper.transform = {
       ...wrapper.transform,

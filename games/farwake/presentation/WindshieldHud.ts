@@ -95,6 +95,7 @@ export class WindshieldHud {
   readonly stableReticle = new Node3D('stabilized inner aiming marks');
   #opacity = windshieldProjection.opacity as number;
   #displayMode = false;
+  #comms = '';
   #screenDoor: {
     pattern: ScreenDoor3D;
     bounds: { minX: number; maxX: number; minY: number; maxY: number };
@@ -119,7 +120,7 @@ export class WindshieldHud {
       ['mode', -2.1, 1.35, 'left'],
       ['target', -0.7, 1.5, 'center'],
       ['weapons', -0.7, 1.35, 'center'],
-      ['heat', 0.7, 1.5, 'right'],
+      ['comms', 0.7, 1.5, 'right'],
       ['alert', 0.7, 1.35, 'right'],
     ] as const) {
       const node = new Node3D(`HUD ${key}`);
@@ -252,7 +253,7 @@ export class WindshieldHud {
     this.reticle.visible = !active;
     this.stableReticle.visible = !active;
     for (const [key, line] of this.#lines) {
-      const upper = ['speed', 'target', 'heat'].includes(key);
+      const upper = ['speed', 'target', 'comms'].includes(key);
       line.node.transform = {
         ...line.node.transform,
         position: {
@@ -272,6 +273,9 @@ export class WindshieldHud {
         );
     }
   }
+  setCommsMessage(message: string): void {
+    this.#comms = message;
+  }
   update(reading: CockpitReading): void {
     for (const [key, line] of this.#lines) {
       const text =
@@ -279,9 +283,9 @@ export class WindshieldHud {
           ? this.#displayMode
             ? 'WINDSHIELD / SHIP SYSTEMS'
             : ''
-          : reading[
-              key as 'speed' | 'mode' | 'target' | 'weapons' | 'heat' | 'alert'
-            ];
+          : key === 'comms'
+            ? this.#comms
+            : reading[key as 'speed' | 'mode' | 'target' | 'weapons' | 'alert'];
       const color =
         key === 'alert'
           ? reading.critical

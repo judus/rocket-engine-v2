@@ -125,5 +125,23 @@ void test('radial deadzone is neutral diagonally and activation is continuous an
   assert.ok(justOutside.intent.yaw > 0 && justOutside.intent.yaw < 0.000001);
   const afterRamp = new MouseSteering();
   afterRamp.move(deadzone + (1 - deadzone) * activation, 0, 1, 1, false);
-  assert.ok(Math.abs(afterRamp.intent.yaw - activation) < 1e-12);
+  assert.ok(afterRamp.intent.yaw > 0 && afterRamp.intent.yaw < activation);
+});
+
+void test('mouse intent is progressive across the whole travel while full deflection still reaches maximum', () => {
+  const response = (travel: number) => {
+    const m = new MouseSteering();
+    m.move(travel, 0, 1, 1, false);
+    return m.intent.yaw;
+  };
+  const quarter = response(0.25),
+    half = response(0.5),
+    threeQuarters = response(0.75);
+  assert.ok(half - quarter > quarter);
+  assert.ok(threeQuarters - half > half - quarter);
+  assert.equal(response(1), 1);
+  assert.ok(
+    response(0.5) < 0.35,
+    'half travel should support precise aiming rather than half maximum rotation',
+  );
 });

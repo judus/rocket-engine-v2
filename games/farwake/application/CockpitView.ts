@@ -265,6 +265,7 @@ export async function createCockpitView(
         station.lift.setAssigned(assigned);
       },
       instruments: cockpit.instruments,
+      setCommsMessage: cockpit.setCommsMessage,
       setMouseSteering: cockpit.setMouseSteering,
       backWindshield() {
         return app.back();

@@ -285,6 +285,8 @@ async function start(): Promise<void> {
       },
     },
   );
+  element('#station-arrival').textContent =
+    `ARRIVAL / PAD ${stationLocation.padLabel}`;
   dockingFlow = new DockingFlow(ship, docking, {
     navigate: (route) => navigate(route),
     closeDisplays: () => setSystems(false),
@@ -295,6 +297,13 @@ async function start(): Promise<void> {
     },
     message: (value) => {
       element('#docking-message').textContent = value;
+      view!.setCommsMessage(
+        docking.phase === 'approach'
+          ? `DOCK AT PAD ${stationLocation.padLabel}`
+          : docking.phase === 'departure'
+            ? `DEPARTING PAD ${stationLocation.padLabel}`
+            : '',
+      );
     },
   });
   const setSystems = (active: boolean) => {

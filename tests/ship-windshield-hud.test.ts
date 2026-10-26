@@ -124,3 +124,39 @@ void test('Inner aiming marks retain windshield position and tilt without inheri
   hud.setDisplayMode(false);
   assert.equal(hud.stableReticle.visible, true);
 });
+
+void test('HUD upper-right is a comms channel and temperature changes cannot replace its message', () => {
+  const painted: string[] = [];
+  const hud = new WindshieldHud((text) => {
+    painted.push(text);
+    return hudGlyphGeometry(1, 1, new Uint8ClampedArray([255, 255, 255, 255]));
+  });
+  const ship = new Ship(starterSetup.profile, starterSetup.initialState);
+  try {
+    const reading = cockpitReadings(ship.telemetry, ship.computer.telemetry);
+    hud.update(reading);
+    const comms = hud.root.children.find((n) => n.name === 'HUD comms')!;
+    assert.equal(comms.visible, false);
+    assert.ok(!hud.root.children.some((n) => n.name === 'HUD heat'));
+    hud.setCommsMessage('DOCK AT PAD S-02');
+    hud.update(reading);
+    assert.equal(comms.visible, true);
+    assert.ok(painted.includes('DOCK AT PAD S-02'));
+    const geometry = comms.mesh!.geometry;
+    hud.update(
+      cockpitReadings(ship.telemetry, {
+        ...ship.computer.telemetry,
+        modules: ship.computer.telemetry.modules.map((m, i) => ({
+          ...m,
+          temperatureK: 400 + i,
+        })),
+      }),
+    );
+    assert.equal(comms.mesh!.geometry, geometry);
+    hud.setCommsMessage('');
+    hud.update(reading);
+    assert.equal(comms.visible, false);
+  } finally {
+    ship.dispose();
+  }
+});

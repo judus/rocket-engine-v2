@@ -204,3 +204,14 @@ its fitted volume extent in 128 m steps and snaps XY translation to its 4096px
 shadow grid, reducing camera-motion crawl. The study's fixed port projection snaps
 to its 2048px grid. The giant station rock receives local port shadows only in
 close detail, avoiding distant asteroid-field shadows projected onto its surface.
+
+## Unique pad identifiers
+
+`PortDefinition.ts` owns the eight prototype pad identifiers: M-01/M-02 and
+S-01 through S-06. The assigned pad is S-02. Docking clearance, navigation,
+windshield UI, arrival captions and deck markings read the same definition.
+`PortPadMarkings.ts` generates small opaque 256×128 stencil-paint patches, attached
+to each lift so they follow its motion. The patches cover the stock baked number
+without duplicating 1K/2K deck maps or changing source GLBs. They add eight close-LOD
+draws and sixteen triangles, use no lights and cast no shadows. The port's visual
+caster policy is retained when installing the world. Distance proxies omit them.

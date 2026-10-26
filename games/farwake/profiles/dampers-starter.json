@@ -1,7 +1,7 @@
 {
   "id": "dampers-starter",
   "responseSeconds": 3,
-  "maxYawAccelerationRadps2": 18,
+  "maxYawAccelerationRadps2": 6,
   "baselineW": 100000000,
   "wattsPerNewton": 100,
   "wattsPerNewtonMeter": 10,
@@ -28,10 +28,10 @@
     "maxPoints": 100,
     "outputExponent": 1
   },
-  "maxPitchAccelerationRadps2": 18,
-  "maxRollAccelerationRadps2": 24,
+  "maxPitchAccelerationRadps2": 6,
+  "maxRollAccelerationRadps2": 8,
   "rotationBrakingSeconds": 0.15,
-  "maxYawRateRadps": 6,
-  "maxPitchRateRadps": 6,
-  "maxRollRateRadps": 8
+  "maxYawRateRadps": 2,
+  "maxPitchRateRadps": 2,
+  "maxRollRateRadps": 2.6666666666666665
 }

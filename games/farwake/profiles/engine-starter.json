@@ -1,7 +1,7 @@
 {
   "id": "engine-starter",
   "maxThrustN": 1000000,
-  "maxYawTorqueNm": 10000000,
+  "maxYawTorqueNm": 3333333,
   "baselineW": 10000000,
   "fullThrustW": 20000000000,
   "fullYawW": 1000000000,
@@ -18,8 +18,8 @@
     "maxPoints": 100,
     "outputExponent": 1
   },
-  "maxPitchTorqueNm": 10000000,
-  "maxRollTorqueNm": 10000000,
+  "maxPitchTorqueNm": 3333333,
+  "maxRollTorqueNm": 3333333,
   "fullPitchW": 1000000000,
   "fullRollW": 1000000000
 }

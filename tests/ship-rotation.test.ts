@@ -64,6 +64,11 @@ const profile = {
   },
   dampers: {
     ...starterSetup.profile.dampers,
+    // Physics fixture owns its rate targets; gameplay tuning must not alter
+    // this three-second acceleration/braking contract.
+    maxYawRateRadps: 6,
+    maxPitchRateRadps: 6,
+    maxRollRateRadps: 8,
     maxYawAccelerationRadps2: 0.6,
     maxPitchAccelerationRadps2: 0.4,
     maxRollAccelerationRadps2: 0.8,

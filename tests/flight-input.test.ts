@@ -60,3 +60,15 @@ void test('keyboard translation overrides HOTAS throttle while rotations combine
   input.step(actions, defaultControls(), true, false, 800, 600);
   assert.equal(control.intent.thrust.z, 0.8);
 });
+
+void test('mouse needs longer travel for maximum steering at the default sensitivity', () => {
+  const control = new ShipControl();
+  const input = new FlightInput(control, { requestFiring() {} }, () => {});
+  const actions = { enabled: true, value: () => 0 };
+  input.moveX(150);
+  input.step(actions, defaultControls(), false, true, 800, 600);
+  assert.ok(control.intent.yaw > 0 && control.intent.yaw < 0.5);
+  input.moveX(120);
+  input.step(actions, defaultControls(), false, true, 800, 600);
+  assert.ok(control.intent.yaw > 0.999);
+});

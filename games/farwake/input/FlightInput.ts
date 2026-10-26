@@ -2,7 +2,7 @@ import type { ActionContext } from '../../../src/index.js';
 import type { ShipControl } from '../ship/ShipControl.js';
 import type { ShipMounts } from '../ship/ShipMounts.js';
 import type { ControlSettings } from './ControlSettings.js';
-import { MouseSteering } from './MouseSteering.js';
+import { MouseSteering, mouseSteeringResponse } from './MouseSteering.js';
 
 /** Device adaptation only. Produces the same intent for the existing ship pipeline. */
 export class FlightInput {
@@ -44,7 +44,7 @@ export class FlightInput {
       this.#mouse.move(
         this.#x,
         this.#y,
-        Math.min(width, height) * 0.25,
+        Math.min(width, height) * mouseSteeringResponse.viewportRadiusFraction,
         preferences.sensitivity,
         preferences.invertPitch,
       );

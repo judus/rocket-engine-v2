@@ -1,3 +1,4 @@
+import { assignedPadLabel } from '../../games/farwake/stations/PortDefinition.js';
 import { PortRenderBudget } from '../../games/farwake/visuals/PortRenderBudget.js';
 import { registerStationPortViews } from '../../games/farwake/visuals/StationPortViews.js';
 import type { Light3D } from '../../src/3d/index.js';
@@ -184,9 +185,9 @@ function updateCamera() {
   element<HTMLOutputElement>('orbit-value').value = `${orbit.value}°`;
   element<HTMLOutputElement>('elevation-value').value = `${elevation.value}°`;
   element('range-readout').textContent =
-    `${focus === 'pad' ? 'PAD 02' : 'DOCK 01'} RANGE / ${(d / 1000).toFixed(1)} km`;
+    `${focus === 'pad' ? `PAD ${assignedPadLabel}` : 'DOCK 01'} RANGE / ${(d / 1000).toFixed(1)} km`;
   element('port-name').textContent =
-    focus === 'pad' ? 'PAD 02 / SHIP LIFT' : 'DOCK 01';
+    focus === 'pad' ? `PAD ${assignedPadLabel} / SHIP LIFT` : 'DOCK 01';
   element('port-dimensions').textContent =
     focus === 'pad' ? '104 × 128 m shaft' : '388 × 96 m entrance';
   for (const id of Object.keys(presets))

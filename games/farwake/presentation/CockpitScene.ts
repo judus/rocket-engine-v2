@@ -171,6 +171,7 @@ export function createCockpitScene(
     windshield,
     app,
     setMouseSteering: steeringCue.update,
+    setCommsMessage: (message: string) => hud.setCommsMessage(message),
     update(dt: number) {
       response.update(dt);
       if (gunfire && gunEffects && asteroidWorld) {

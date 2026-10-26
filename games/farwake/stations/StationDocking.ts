@@ -1,4 +1,4 @@
-import { portSite } from './PortDefinition.js';
+import { portSite, assignedPadLabel } from './PortDefinition.js';
 import type { BodyReading, BodyPose } from '../ship/ShipBody.js';
 import type { ShipQuaternion } from '../ship/ShipAttitude.js';
 import { numberIn } from '../ship/ShipProfiles.js';
@@ -6,7 +6,8 @@ import { numberIn } from '../ship/ShipProfiles.js';
 /** Trial pad location and clearance envelope, owned by Farwake. */
 export const stationLocation = Object.freeze({
   id: 'station-01',
-  label: 'Haven · Pad 02',
+  label: `Haven · Pad ${assignedPadLabel}`,
+  padLabel: assignedPadLabel,
   positionM: Object.freeze({ x: 0, y: -800, z: 3500 }),
   arrivalRadiusM: 4000,
   approachHalfWidthM: 1200,
@@ -72,9 +73,9 @@ export class StationDocking {
   get message(): string {
     if (this.#phase === 'approach')
       return this.#elapsed < 6
-        ? 'Pad 02 assigned · automatic approach'
+        ? `Pad ${assignedPadLabel} assigned · automatic approach`
         : this.#elapsed < 10
-          ? 'Settling on Pad 02'
+          ? `Settling on Pad ${assignedPadLabel}`
           : 'Secured · lowering ship lift';
     if (this.#phase === 'departure')
       return this.#elapsed < 9.2
@@ -98,13 +99,13 @@ export class StationDocking {
       Math.hypot(p.x - dock.x, p.y - dock.y, p.z - dock.z) >
       stationLocation.arrivalRadiusM
     )
-      return 'Approach within 4 km of Pad 02';
+      return `Approach within 4 km of Pad ${assignedPadLabel}`;
     if (
       p.y < dock.y + 40 ||
       p.z > dock.z - 100 ||
       Math.abs(p.x - dock.x) > stationLocation.approachHalfWidthM
     )
-      return 'Approach Pad 02 from above and in front';
+      return `Approach Pad ${assignedPadLabel} from above and in front`;
     if (
       Math.hypot(body.velocityMps.x, body.velocityMps.y, body.velocityMps.z) >
       50

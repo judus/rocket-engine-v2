@@ -1,8 +1,10 @@
-/** Normalized stick travel. The first 8% is neutral; the next 15% of the
- * remaining range smoothly blends into the linear response. */
+/** Radial virtual stick: neutral centre, smooth activation and a progressive
+ * full-travel curve. Calibration is shared with the device adapter. */
 export const mouseSteeringResponse = {
   deadzone: 0.08,
   activation: 0.15,
+  exponent: 1.7,
+  viewportRadiusFraction: 0.45,
 } as const;
 
 /** Mouse displacement acts as a virtual stick, not a momentary angular impulse.
@@ -40,11 +42,11 @@ export class MouseSteering {
   }
   get intent() {
     const magnitude = Math.hypot(this.#yaw, this.#pitch);
-    const { deadzone, activation } = mouseSteeringResponse;
+    const { deadzone, activation, exponent } = mouseSteeringResponse;
     if (magnitude <= deadzone) return { yaw: 0, pitch: 0 };
     const travel = (magnitude - deadzone) / (1 - deadzone);
     const t = Math.min(1, travel / activation);
-    const response = travel * t * t * (3 - 2 * t);
+    const response = travel ** exponent * t * t * (3 - 2 * t);
     return {
       yaw: (this.#yaw / magnitude) * response,
       pitch: (this.#pitch / magnitude) * response,

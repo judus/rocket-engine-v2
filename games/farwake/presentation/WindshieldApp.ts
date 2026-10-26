@@ -1,3 +1,4 @@
+import { assignedPadLabel } from '../stations/PortDefinition.js';
 import type { CrewCallVideo } from './CrewCallVideo.js';
 import {
   initialCrewKnowledge,
@@ -358,7 +359,7 @@ export class WindshieldApp {
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'left';
       ctx.font = 'bold 38px monospace';
-      ctx.fillText('HAVEN / PAD 02', tabs.left, 330);
+      ctx.fillText(`HAVEN / PAD ${assignedPadLabel}`, tabs.left, 330);
       ctx.font = '27px monospace';
       ctx.fillText('EXTERIOR SHIP LIFT · APPROACH FROM ABOVE', tabs.left, 420);
       ctx.fillText(dock.status, tabs.left, 530, 1400);

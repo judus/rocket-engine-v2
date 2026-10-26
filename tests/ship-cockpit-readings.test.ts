@@ -36,7 +36,7 @@ void test('Cockpit presents independent hull, stored shield charge and reserve w
   }
 });
 
-void test('Cockpit selects hottest module and committed alert priority, with honest mount availability', () => {
+void test('Cockpit reserves thermal telemetry for instruments and retains committed alert priority and mount availability', () => {
   const ship = new Ship(starterSetup.profile, starterSetup.initialState);
   try {
     const t = ship.telemetry,
@@ -57,7 +57,7 @@ void test('Cockpit selects hottest module and committed alert priority, with hon
         temperatureK: i === 1 ? 473.15 : null,
       })),
     });
-    assert.match(reading.heat, /200°C/);
+    assert.equal('heat' in reading, false);
     assert.equal(
       reading.overhead[0]!.warning,
       false,
@@ -73,7 +73,7 @@ void test('Cockpit selects hottest module and committed alert priority, with hon
       },
       { ...c, modules: [], alerts: [] },
     );
-    assert.equal(empty.heat, 'NO THERMAL DATA');
+    assert.equal('heat' in empty, false);
     assert.equal(empty.target, 'NO DESTINATION');
     assert.match(empty.weapons, /0\/0 MOUNTS READY/);
     assert.equal(empty.alert, '');

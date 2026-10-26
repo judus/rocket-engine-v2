@@ -90,3 +90,24 @@ sliding blast doors. The study page's Pad station preset and reversible Lower pa
 Raise pad control inspect the same mechanism used by Farwake's cinematic. Only
 that pad moves; other facilities remain scenery. All eight shafts are cut into
 the asteroid. Neither port authorizes free flight or shooting within inhabited docks.
+
+## Current flight/HUD tuning
+
+Mouse steering retains the 8% radial deadzone and soft activation, with a 1.7 power
+curve over the remaining travel. Full deflection now requires 45% of the smaller
+viewport dimension instead of 25% (1.8× travel at the same stored sensitivity).
+Keyboard and HOTAS intent arbitration is unchanged.
+
+The latest rotation trial halves the previous acceleration/rate limits, then
+reduces them by another third following playtesting. Final assisted yaw/pitch are
+2 rad/s with 6 rad/s² acceleration; roll is 8/3 rad/s with 8 rad/s² acceleration.
+Raw engine rotational torque is 3,333,333 Nm per axis. Thrust and the 0.15 s neutral
+rotation-braking response remain unchanged. The rotation physics fixture owns its
+own test caps rather than inheriting changing gameplay balance.
+
+Muzzle-flash meshes were unlit effects, not light sources, and are no longer drawn.
+Projectile cores, trails, impacts, shot events and audio remain on their existing
+paths. HUD upper-right temperature telemetry has been removed; temperatures remain
+on the instruments. The upper-right comms line is blank in normal flight, accepts
+explicit messages and displays the assigned pad during docking/departure. Existing
+prioritized alerts retain the separate line below it.
