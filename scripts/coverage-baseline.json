@@ -524,6 +524,26 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 99.5,
       "coveredFunctionPercent": 99.5
+    },
+    "physics/3d/geometry.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 90,
+      "coveredFunctionPercent": 99.5
+    },
+    "physics/3d/index.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
+    },
+    "physics/3d/KinematicCharacter3D.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 94,
+      "coveredFunctionPercent": 99.5
+    },
+    "physics/3d/StaticCollisionWorld3D.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 94,
+      "coveredFunctionPercent": 99.5
     }
   }
 }
