@@ -1,3 +1,8 @@
+import { createInventoryPanel } from './InventoryPanel.js';
+import {
+  isProductionRoom,
+  isInventoryRoom,
+} from '../application/OnboardProduction.js';
 import { createProductionPanel } from './ProductionPanel.js';
 import type { OnboardProduction } from '../application/OnboardProduction.js';
 import { Assets } from '../../../src/index.js';
@@ -122,6 +127,11 @@ export function createShipInteriors(
     production,
     signal,
   );
+  const inventoryPanel = createInventoryPanel(
+    get('#interior-inventory'),
+    production,
+    signal,
+  );
   const assets = engine.use(Assets);
   const canvas = engine.view({
     target: viewport,
@@ -182,6 +192,7 @@ export function createShipInteriors(
   return {
     update() {
       productionPanel.update();
+      inventoryPanel.update();
     },
     get lastRoute() {
       return last;
@@ -191,9 +202,10 @@ export function createShipInteriors(
       root.hidden = !room;
       root.dataset.compartment = room?.id ?? '';
       productionPanel.show(room?.id ?? null);
+      inventoryPanel.show(room?.id ?? null);
       root.classList.toggle(
-        'has-production',
-        room?.id === 'fabricator' || room?.id === 'refinery',
+        'has-console',
+        isProductionRoom(room?.id ?? null) || isInventoryRoom(room?.id ?? null),
       );
       if (!room) return false;
       const available = installedCompartments(readInternals());

@@ -7,7 +7,7 @@
 - Repo: `/home/maduser/workspace/rocket-engine-v2`, branch **dev**, onboard production baseline commit **849ba7d** (inspect `git log` for follow-up corrections).
 - Local commits are encouraged. **No PR, push, merge or deployment for now**; Julien wants a combined PR later. Previous deployment requests do not authorize another deployment.
 - Game: <http://127.0.0.1:8092/games/farwake/>. Demos live under `demos/`; old `/games/ship/` paths are obsolete. Production sites are `farwake.maduser.net` and `rocket.maduser.net`, but are not proof of the current local state.
-- Gate: `npm run check` — **950 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
+- Gate: `npm run check` — **953 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
 - If Node is missing: `export PATH=/home/maduser/.nvm/versions/node/v24.14.0/bin:$PATH`. Dev server: `python3 -u scripts/dev-server.py --port 8092 --bind 127.0.0.1` from the repo. Inspect existing listeners before restarting; another LAN server previously served an older snapshot on the same port.
 - Preserve unrelated untracked `games/farwake/assets/cockpit-bright-test/` and `cockpit-medium-test/`.
 
@@ -44,7 +44,15 @@ Implemented in **849ba7d**, following the local Workshop recipe-selection contra
 - Launch provisions: Fabricator 8 alloy, unstaffed, switched off; Refinery 12 ore, the sole engineer assigned, switched on. These are bootstrap commands, never room-entry grants.
 - The same Workshop inventories, session clock and power/heat/health/staffing gates remain authoritative. No simulation framework or offline progression was introduced.
 - Dependency: local **production-workshop-2.4.0-farwake.1**, not an upstream release. Selection persists in save format 8; explicit format-7 migration and reproducible source patch are documented in `vendor/patches/README.md`.
-- `npm run check` passes: **950 tests and coverage gate**, including existing socket/subprocess fixtures run with the necessary local permissions. Interactive browser checks passed at **1280×720** and **390×844**; viewport override restored. Production rooms use the available portrait height. Physical-device acceptance is separate.
+- `npm run check` passes: **953 tests and coverage gate**, including existing socket/subprocess fixtures run with the necessary local permissions. Interactive browser checks passed at **1280×720** and **390×844**; viewport override restored. Production rooms use the available portrait height. Physical-device acceptance is separate.
+
+## Accepted console and storage extension
+
+Julien approved the reviewed console proposal for local commit on 26 October 2026. Fabricator, Refinery, Galley, Science Lab and Infirmary share the compact console, one operator control and an expandable recipe catalogue. Fridge and Cargo are stock-pile grids, without production controls. Fridge keeps the authored food-only shared limit of 60 units; Cargo has no gameplay capacity or slot limit.
+
+`FarwakeSession` now owns one Workshop inventory attached to the existing cargo pocket identity. Transfers use the existing queued `ShipInternals` command/receipt path and obey live Cargo Link access, reservations, stock/admission/capacity and installation identity. Link outages/loss do not erase or recreate the ledger. Galley, Science Lab and Infirmary use their existing recipes with Nadia, Ren and Sera; they start off with authored input stock. No healing/eating/research-effect mechanics were added.
+
+The accepted state passes `npm run check`: **953 tests and coverage gate**. Browser checks covered all added rooms, real Fridge-to-Galley and Cargo-to-Lab transfers, and desktop/portrait storage layouts. See [Onboard production](ONBOARD-PRODUCTION.md) for current launch provisions and ownership. Mining laser and tractor collection remain the next player-loop work; no PR, push or deployment is authorized.
 
 ## Next work and scope decisions
 

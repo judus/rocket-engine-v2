@@ -36,6 +36,10 @@ export interface InternalsReading {
   readonly productionTick: number;
   readonly commands: readonly Readonly<{ ok: boolean; message: string }>[];
 }
+interface StockEndpoint {
+  readonly inventoryId: string | null;
+  check(): string | null;
+}
 type Command = () => Readonly<{ ok: boolean; message: string }>;
 /** Host bindings and operating gates. Workshop alone owns stock, jobs and reservations. */
 export class ShipInternals implements Behavior {
@@ -544,11 +548,21 @@ export class ShipInternals implements Behavior {
         ok,
         message: ok
           ? deposit
-            ? 'Lab stock supplied'
-            : 'Lab stock collected'
+            ? 'Stock supplied'
+            : 'Stock collected'
           : 'Stock unavailable or inventory full',
       };
     });
+  }
+  private stockEndpoint(slotId: string): StockEndpoint {
+    const binding = this.binding(slotId);
+    return {
+      inventoryId: binding.inventoryId,
+      check: () =>
+        this.#bindings.get(slotId)?.installationId === binding.installationId
+          ? null
+          : 'Internal installation changed',
+    };
   }
   transfer(
     fromSlot: string,
@@ -556,10 +570,52 @@ export class ShipInternals implements Behavior {
     resourceId: string,
     quantity: number,
   ): void {
-    const fromId = this.binding(fromSlot).installationId;
-    const toId = this.binding(toSlot).installationId;
     if (fromSlot === toSlot)
       throw new Error('Choose a different destination slot');
+    this.queueTransfer(
+      this.stockEndpoint(fromSlot),
+      this.stockEndpoint(toSlot),
+      resourceId,
+      quantity,
+    );
+  }
+  /** External stock stays owned by the session. The host supplies its live access gate. */
+  transferExternal(
+    slotId: string,
+    externalInventoryId: string,
+    direction: 'in' | 'out',
+    resourceId: string,
+    quantity: number,
+    accessible: () => boolean,
+  ): void {
+    this.production.inventory(externalInventoryId);
+    if (!['in', 'out'].includes(direction) || typeof accessible !== 'function')
+      throw new Error('Invalid external inventory transfer contract');
+    const internal = this.stockEndpoint(slotId);
+    const external: StockEndpoint = {
+      inventoryId: externalInventoryId,
+      check: () =>
+        !this.production.inventoryIds().includes(externalInventoryId)
+          ? 'External inventory removed'
+          : accessible()
+            ? null
+            : 'Cargo link unavailable',
+    };
+    this.queueTransfer(
+      direction === 'in' ? external : internal,
+      direction === 'in' ? internal : external,
+      resourceId,
+      quantity,
+    );
+  }
+  private queueTransfer(
+    from: StockEndpoint,
+    to: StockEndpoint,
+    resourceId: string,
+    quantity: number,
+  ): void {
+    if (from.inventoryId && from.inventoryId === to.inventoryId)
+      throw new Error('Choose a different destination inventory');
     this.production.registry.resource(resourceId);
     numberIn(
       'Internal transfer quantity',
@@ -570,10 +626,8 @@ export class ShipInternals implements Behavior {
     if (!Number.isSafeInteger(quantity))
       throw new Error('Transfer quantity must be an integer');
     this.#commands.push(() => {
-      const from = this.#bindings.get(fromSlot),
-        to = this.#bindings.get(toSlot);
-      if (from?.installationId !== fromId || to?.installationId !== toId)
-        return { ok: false, message: 'Internal installation changed' };
+      const failure = from.check() ?? to.check();
+      if (failure) return { ok: false, message: failure };
       if (!from.inventoryId || !to.inventoryId)
         return { ok: false, message: 'Both installations need an inventory' };
       const source = from.inventoryId,

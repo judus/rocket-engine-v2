@@ -197,7 +197,7 @@ void test('rooms retain production, menus pause without catch-up, operating gate
     f.commands.assignWorker('refinery', null);
     f.commands.assignWorker('fabricator', 'engineer-a');
     f.commands.setEnabled('fabricator', true);
-    f.commands.assignWorker('refinery', 'scientist');
+    f.commands.assignWorker('refinery', 'generalist');
     f.step(20, sessionMode('aboard:fabricator'));
     const before = f.commands.read('fabricator').recipes[0]!.job.progress;
     f.step(10, sessionMode('aboard:refinery'));
@@ -261,6 +261,164 @@ void test('rooms retain production, menus pause without catch-up, operating gate
     assert.equal(
       f.commands.read('fabricator').installation.facility!.conditions.staffed,
       false,
+    );
+  } finally {
+    f.session.dispose();
+  }
+});
+
+void test('galley, science lab and infirmary use their real recipes, operators and the session clock', () => {
+  const f = fixture();
+  try {
+    provisionOnboardProduction(f.session.ship);
+    for (const room of ['galley', 'science-lab', 'infirmary'] as const)
+      f.commands.setEnabled(room, true);
+    f.step(350, sessionMode('aboard:galley'));
+    for (const [room, input, output, expected] of [
+      ['galley', 'ingredients', 'meal', 4],
+      ['science-lab', 'part', 'science', 3],
+      ['infirmary', 'medical-supplies', 'health-pack', 4],
+    ] as const) {
+      const reading = f.commands.read(room);
+      assert.equal(reading.installation.inventory!.quantities[input], 0);
+      assert.equal(
+        reading.installation.inventory!.quantities[output],
+        expected,
+      );
+      assert.equal(reading.recipes[0]!.job.batchesCompleted, expected);
+      assert.equal(reading.installation.facility!.conditions.staffed, true);
+    }
+    const before = f.session.economy.simulation.save();
+    f.step(40, 'paused');
+    assert.deepEqual(f.session.economy.simulation.save(), before);
+    f.commands.transfer('galley', 'fridge', 'meal', 2);
+    f.step();
+    assert.equal(f.commands.readStock('fridge').inventory.quantities.meal, 6);
+    assert.equal(
+      f.commands.read('galley').installation.inventory!.quantities.meal,
+      2,
+    );
+    f.commands.reassignWorker('galley', 'scientist');
+    f.step();
+    assert.equal(
+      f.commands.read('science-lab').installation.facility!.conditions.staffed,
+      false,
+    );
+    assert.equal(
+      f.commands.read('galley').installation.facility!.workerSlots[0]?.id,
+      'scientist',
+    );
+  } finally {
+    f.session.dispose();
+  }
+});
+
+void test('fridge enforces shared food capacity while the session cargo pocket has no gameplay size limit', () => {
+  const f = fixture();
+  try {
+    provisionOnboardProduction(f.session.ship);
+    f.session.ship.cargo.requestEnabled(true);
+    f.step(70);
+    const sim = f.session.economy.simulation;
+    const pocketId = f.session.ship.cargoLink.pocketId;
+    assert.equal(f.commands.readStock('cargo-link').inventory.id, pocketId);
+    assert.equal(f.commands.readStock('cargo-link').capacity, null);
+    assert.equal(sim.inventory(pocketId).summary().capacity, undefined);
+    assert.equal(
+      sim.deposit(pocketId, { ingredients: 1000, ore: 1_000_000 }),
+      true,
+    );
+    f.commands.transfer('cargo-link', 'fridge', 'ingredients', 48);
+    f.step();
+    assert.equal(f.commands.readStock('fridge').capacity!.used, 60);
+    const stock = sim.inventory(pocketId).quantity('ingredients');
+    f.commands.transfer('cargo-link', 'fridge', 'ingredients', 1);
+    f.step();
+    assert.equal(sim.inventory(pocketId).quantity('ingredients'), stock);
+    assert.equal(f.commands.readStock('fridge').capacity!.used, 60);
+    assert.match(f.commands.readStock('cargo-link').receipt, /refused/);
+    f.commands.transfer('fridge', 'cargo-link', 'meal', 2);
+    f.step();
+    assert.equal(f.commands.readStock('fridge').capacity!.used, 58);
+    const alloy = sim.inventory(pocketId).quantity('alloy');
+    f.commands.transfer('cargo-link', 'fridge', 'alloy', 1);
+    f.step();
+    assert.equal(sim.inventory(pocketId).quantity('alloy'), alloy);
+    assert.equal(f.commands.readStock('fridge').inventory.quantities.alloy, 0);
+    assert.equal(
+      f.commands
+        .destinations('cargo-link', 'alloy')
+        .some((d) => d.room === 'fridge'),
+      false,
+    );
+    assert.equal(
+      f.commands
+        .destinations('science-lab', 'science')
+        .some((d) => d.room === 'cargo-link'),
+      false,
+    );
+    const inventory = f.commands.readStock('cargo-link').inventory;
+    f.step(5, sessionMode('aboard:fridge'));
+    f.step(5, sessionMode('aboard:cargo-link'));
+    assert.deepEqual(
+      f.commands.readStock('cargo-link').inventory.quantities,
+      inventory.quantities,
+    );
+  } finally {
+    f.session.dispose();
+  }
+});
+
+void test('cargo transfers check live access at commit, retain stock across outages, and resume after recovery', () => {
+  const f = fixture();
+  try {
+    provisionOnboardProduction(f.session.ship);
+    f.session.ship.cargo.requestEnabled(true);
+    f.step(70);
+    assert.equal(f.commands.readStock('cargo-link').accessible, true);
+    const before =
+      f.commands.readStock('cargo-link').inventory.quantities[
+        'medical-supplies'
+      ];
+    f.commands.transfer('cargo-link', 'infirmary', 'medical-supplies', 1);
+    f.session.ship.cargo.requestEnabled(false);
+    f.step();
+    assert.equal(
+      f.commands.readStock('cargo-link').inventory.quantities[
+        'medical-supplies'
+      ],
+      before,
+    );
+    assert.match(
+      f.commands.readStock('cargo-link').receipt,
+      /link unavailable/,
+    );
+    f.session.ship.cargo.requestEnabled(true);
+    f.step(70);
+    f.commands.transfer('cargo-link', 'infirmary', 'medical-supplies', 1);
+    f.step();
+    assert.equal(
+      f.commands.readStock('cargo-link').inventory.quantities[
+        'medical-supplies'
+      ],
+      before! - 1,
+    );
+    assert.equal(
+      f.commands.read('infirmary').installation.inventory!.quantities[
+        'medical-supplies'
+      ],
+      9,
+    );
+    f.session.ship.cargo.requestEnabled(false);
+    f.step(400);
+    assert.equal(f.session.ship.cargoLink.telemetry.state, 'lost');
+    const lostStock = f.commands.readStock('cargo-link').inventory.quantities;
+    f.commands.transfer('infirmary', 'cargo-link', 'medical-supplies', 1);
+    f.step();
+    assert.equal(f.commands.readStock('cargo-link').accessible, false);
+    assert.deepEqual(
+      f.commands.readStock('cargo-link').inventory.quantities,
+      lostStock,
     );
   } finally {
     f.session.dispose();

@@ -37,6 +37,17 @@ export class FarwakeSession {
     this.economy = new ProductionRuntime(production);
     this.ship = new Ship(profile, initial, this.economy.simulation);
     try {
+      // The pocket is session stock. CargoLink retains only its identity/access state.
+      this.economy.simulation.createInventory({
+        id: this.ship.cargoLink.pocketId,
+        attachment: { objectId: this.ship.cargoLink.pocketId, slot: 'stock' },
+        capacityPerMaterial: Number.MAX_SAFE_INTEGER,
+        rules: {
+          accepts: production.resources
+            .filter((r) => r.kind === 'material')
+            .map((r) => r.id),
+        },
+      });
       this.gunfire = this.ship.attach(new ShipGunfire(this.ship));
       this.#unregister = this.economy.register('player-ship', {
         productionCommitted: () => this.ship.internals.productionCommitted(),
