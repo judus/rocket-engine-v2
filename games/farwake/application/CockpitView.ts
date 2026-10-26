@@ -1,3 +1,4 @@
+import { cockpitShadowFit } from '../visuals/CockpitShadowFit.js';
 import type { FarwakeSession } from './FarwakeSession.js';
 import type { loadSessionWorld } from './loadSessionWorld.js';
 import { CrewCallVideo } from '../presentation/CrewCallVideo.js';
@@ -134,6 +135,7 @@ export async function createCockpitView(
       gunfire,
       (projection) => session.setAimProjection(projection),
       (node, base) => station.lift.lightsForNode(node, base),
+      cockpitShadowFit(station.lift.root),
     );
     document.addEventListener(
       'visibilitychange',

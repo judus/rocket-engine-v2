@@ -54,6 +54,15 @@ export async function loadSessionWorld(
       node.castsShadow = false;
       node.receivesShadow = false;
     });
+    // Keep the giant rock out of the shadow depth pass; the port can cast
+    // local shadows onto its terrace without reintroducing rock self-shadow acne.
+    station.rock.receivesShadow = true;
+    station.lift.root.traverse((node) => {
+      node.castsShadow = node.receivesShadow = true;
+    });
+    station.lift.dust.traverse((node) => {
+      node.castsShadow = node.receivesShadow = false;
+    });
     const world = createFlightWorld(
       originalAsteroidField(2126, 72, family.variants, true),
       2126,

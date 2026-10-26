@@ -6,6 +6,7 @@ import {
   MeshGeometry,
   Node3D,
   PerspectiveCamera,
+  directionalShadowMatrix,
 } from '../../src/3d/index.js';
 import {
   WebGLAssets,
@@ -123,7 +124,7 @@ const worldLights: readonly Light3D[] = [
   { kind: 'ambient', color: [0.67, 0.74, 0.9], intensity: 0.12 },
   {
     kind: 'directional',
-    direction: { x: -0.75, y: 0.55, z: -0.8 },
+    direction: { x: -0.75, y: 0.28, z: -0.8 },
     color: [1, 0.9, 0.76],
     intensity: 2.1,
   },
@@ -302,6 +303,7 @@ surface.manage((gl) => {
     materialResponse: true,
     normalMapping: true,
     detailMapping: true,
+    shadows: true,
   });
   bloom = new WebGLBloomPipeline(gl);
   return {
@@ -315,6 +317,7 @@ surface.manage((gl) => {
     },
   };
 });
+const profileAtmosphere = element<HTMLInputElement>('profile-atmosphere');
 const profilePort = element<HTMLInputElement>('profile-port');
 const profileLights = element<HTMLInputElement>('profile-lights');
 const profileSkirts = element<HTMLInputElement>('profile-skirts');
@@ -324,11 +327,17 @@ station.lift.root.traverse((node) => {
 });
 let renderMs = 0,
   renderSamples = 0;
-for (const input of [profilePort, profileLights, profileSkirts])
+for (const input of [
+  profilePort,
+  profileLights,
+  profileSkirts,
+  profileAtmosphere,
+])
   input.addEventListener(
     'change',
     () => {
       station.lift.root.visible = profilePort.checked;
+      station.lift.setAtmosphere(profileAtmosphere.checked);
       for (const node of skirtNodes) node.visible = profileSkirts.checked;
       renderMs = 0;
       renderSamples = 0;
@@ -363,6 +372,24 @@ app.presentation({
             target,
             clearColor: [0.001, 0.002, 0.004],
             frustumCulling: true,
+            shadow: {
+              enabled: profileAtmosphere.checked,
+              lightIndex: 1,
+              matrix: directionalShadowMatrix(
+                { x: -0.75, y: 0.28, z: -0.8 },
+                {
+                  x: station.lift.port.x - 110,
+                  y: station.lift.port.y,
+                  z: station.lift.port.z + 330,
+                },
+                750,
+                2400,
+              ),
+              resolution: 2048,
+              bias: 0.00015,
+              slopeBias: 0.0004,
+              filter: 'pcf',
+            },
             lightsForNode: (node) =>
               profileLights.checked
                 ? station.lift.lightsForNode(node, worldLights)

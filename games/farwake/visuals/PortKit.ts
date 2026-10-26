@@ -1,3 +1,4 @@
+import { portAtmosphereLights, portDust } from './PortAtmosphere.js';
 import {
   Node3D,
   Mesh3D,
@@ -234,6 +235,8 @@ export function modularPort(kit: PortKit, surfaceY: number) {
     wrapper.traverse((n) => owner.set(n, instance));
     modules.push({ tile, instance, root: wrapper });
   }
+  const dust = portDust({ x: portSite.x, y: surfaceY, z: portSite.z });
+  root.add(dust);
   const assigned = modules.find((m) => m.tile.id === portSite.assignedId)!;
   const platform = part(assigned.instance, 'LiftPlatform');
   const left = part(assigned.instance, 'BlastDoorLeft'),
@@ -246,7 +249,8 @@ export function modularPort(kit: PortKit, surfaceY: number) {
   const lights = new Map<GlbInstance, readonly Light3D[]>();
   let progress = 0,
     lowered = false,
-    assignedActive = false;
+    assignedActive = false,
+    atmospheric = true;
   const signals = assigned.instance.nodes.filter(
     (n) => n.extras.signalRole === 'followMe',
   );
@@ -270,6 +274,7 @@ export function modularPort(kit: PortKit, surfaceY: number) {
   return {
     root,
     modules,
+    dust,
     platform,
     port: Object.freeze({
       x: portSite.x,
@@ -286,10 +291,18 @@ export function modularPort(kit: PortKit, surfaceY: number) {
       if (!instance) return undefined;
       let group = lights.get(instance);
       if (!group) {
-        group = [...base, ...glbWorldLights(instance.lights)];
+        group = [
+          ...(atmospheric ? portAtmosphereLights(base) : base),
+          ...glbWorldLights(instance.lights),
+        ];
         lights.set(instance, group);
       }
       return group;
+    },
+    setAtmosphere(active: boolean) {
+      atmospheric = active;
+      dust.visible = active;
+      lights.clear();
     },
     refreshLights() {
       lights.clear();

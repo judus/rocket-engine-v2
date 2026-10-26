@@ -120,3 +120,21 @@ and skirts remained enabled. These study figures are not a measurement of
 Julien's desktop game's GPU frame time. `npm run check` passed with 922 tests,
 including batching fidelity, live signal controls, cache retention and independent
 offscreen shadow coverage.
+
+## Port atmosphere trial
+
+`PortAtmosphere.ts` owns a port-only warm sunlight response and subdued cool fill.
+The world sunlight direction and shadow light slot are preserved. The authored
+GLBs, textures, lamps, layout and mechanisms are unchanged. Four shared procedural
+RGBA dust wisps add eight triangles and four transparent draws close to the deck;
+this is a restrained surface-layer illusion, not volumetric fog or asteroid weather.
+The wisps do not cast or receive shadows and have no update clock.
+
+The station study uses low-angle sunlight and a 2048px PCF shadow projection over
+the port terrace. Farwake enables the port's authored surfaces as local shadow
+casters/receivers, while the giant rock receives shadows but does not cast into
+the depth map. This avoids the rock's prior self-shadow artifacts. Within 8 km,
+the game's existing shadow volume fits the port plus cockpit rather than the
+whole asteroid field; farther away it retains its field fit. No additional shadow
+map is introduced in the game. The study's Rendering diagnostics includes a
+**Port atmosphere** switch for comparison.

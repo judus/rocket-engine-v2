@@ -184,15 +184,16 @@ void test('port batches preserve every triangle and independent follow-me contro
   const port = modularPort(portKit, 100);
   let calls = 0,
     triangles = 0;
-  port.root.traverse((n) => {
-    if (n.mesh) {
-      calls++;
-      triangles += n.mesh.geometry.faces.reduce(
-        (v, f) => v + f.indices.length - 2,
-        0,
-      );
-    }
-  });
+  for (const module of port.modules)
+    module.root.traverse((n) => {
+      if (n.mesh) {
+        calls++;
+        triangles += n.mesh.geometry.faces.reduce(
+          (v, f) => v + f.indices.length - 2,
+          0,
+        );
+      }
+    });
   assert.equal(triangles, 90281);
   assert.ok(calls < 450, String(calls));
   const pads = port.modules.filter((m) => m.tile.root === 'PadS');
@@ -216,4 +217,46 @@ void test('port batches preserve every triangle and independent follow-me contro
   signal.traverse((n) => {
     if (n.mesh) assert.equal(n.mesh, original.get(n));
   });
+});
+
+void test('port atmosphere stays separate from authored geometry and preserves the sunlight shadow slot', () => {
+  const port = modularPort(portKit, 100);
+  const base = [
+    { kind: 'ambient' as const, color: [1, 1, 1] as const, intensity: 0.025 },
+    {
+      kind: 'directional' as const,
+      color: [1, 1, 1] as const,
+      intensity: 1.1,
+      direction: { x: -0.6, y: 0.35, z: -0.72 },
+    },
+  ];
+  const module = port.modules[0]!;
+  const meshNode = module.root.children.find(
+    (n) => n.name === 'Static port batches',
+  )!.children[0]!;
+  const lit = port.lightsForNode(meshNode, base)!;
+  assert.equal(lit[1]!.kind, 'directional');
+  assert.ok(lit[1]!.kind === 'directional');
+  assert.deepEqual(lit[1]!.direction, base[1]!.direction);
+  assert.deepEqual(lit[1]!.color, [1, 0.83, 0.62]);
+  assert.deepEqual(base[1]!.color, [1, 1, 1]);
+  assert.equal(port.dust.children.length, 4);
+  const haze = port.dust.children[0]!.mesh!;
+  const pixels = haze.materials[0]!.baseColorTexture!.image;
+  assert.ok('copyPixels' in pixels);
+  const rgba = pixels.copyPixels();
+  assert.equal(rgba[3], 0);
+  assert.ok(rgba.some((v, i) => i % 4 === 3 && v > 0 && v < 255));
+  for (const node of port.dust.children) {
+    assert.equal(node.mesh, haze);
+    assert.equal(node.castsShadow, false);
+    assert.equal(node.receivesShadow, false);
+    assert.ok(node.transform.position.y > 0 && node.transform.position.y < 20);
+  }
+  port.setAtmosphere(false);
+  assert.equal(port.dust.visible, false);
+  assert.deepEqual(port.lightsForNode(meshNode, base)!.slice(0, 2), base);
+  port.setAtmosphere(true);
+  assert.equal(port.dust.visible, true);
+  assert.deepEqual(port.lightsForNode(meshNode, base), lit);
 });

@@ -10,7 +10,12 @@ import {
   directionalShadowMatrix,
   pickMesh3D,
 } from '../../../src/3d/index.js';
-import type { Light3D, Matrix4, TextureImage } from '../../../src/3d/index.js';
+import type {
+  Light3D,
+  Matrix4,
+  TextureImage,
+  Vec3,
+} from '../../../src/3d/index.js';
 import type {
   WebGLRenderTarget,
   WebGLMeshRenderer3D,
@@ -44,6 +49,7 @@ export function createCockpitScene(
     node: Node3D,
     base: readonly Light3D[],
   ) => readonly Light3D[] | undefined,
+  portShadowFit?: { readonly center: Vec3; readonly radius: number },
 ) {
   const root = new Node3D('flight world'),
     rig = new Node3D('ship cockpit');
@@ -246,7 +252,14 @@ export function createCockpitScene(
           ),
           radius: cabinShadowFit.radius + 0.3,
         },
-        fieldShadowFit,
+        portShadowFit &&
+          Math.hypot(
+            eye.x - portShadowFit.center.x,
+            eye.y - portShadowFit.center.y,
+            eye.z - portShadowFit.center.z,
+          ) < 8000
+          ? portShadowFit
+          : fieldShadowFit,
       );
       return renderer.render(root, camera, width, height, {
         frustumCulling: true,
