@@ -14,13 +14,13 @@ if (
   !manifest ||
   typeof manifest !== 'object' ||
   !('version' in manifest) ||
-  manifest.version !== '2.4.0'
+  manifest.version !== '2.4.0-farwake.1'
 )
-  throw new Error('Expected pinned Production Workshop 2.4.0');
+  throw new Error('Expected pinned Production Workshop 2.4.0-farwake.1');
 await mkdir(new URL('../vendor/', import.meta.url), { recursive: true });
 await cp(
   new URL('../../node_modules/production-workshop/dist/', import.meta.url),
-  new URL('../vendor/production-workshop-2.4.0/', import.meta.url),
+  new URL('../vendor/production-workshop-2.4.0-farwake.1/', import.meta.url),
   { recursive: true },
 );
 // Publish the exact accepted CFW browser bundle, including its validators and notices.

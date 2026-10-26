@@ -35,7 +35,7 @@ void test('imported Workshop owns attached equipment, exact swaps and contextual
     restored.inventory('hand').effectiveItemAttributes(next)!.power,
     15,
   );
-  assert.equal(restored.save().version, 7);
+  assert.equal(restored.save().version, 8);
 });
 
 void test('imported synchronized layers sample one paused master without changing phase or completion', () => {

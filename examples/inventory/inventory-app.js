@@ -1,4 +1,4 @@
-import { Simulation } from '../../dist/vendor/production-workshop-2.4.0/index.js';
+import { Simulation } from '../../dist/vendor/production-workshop-2.4.0-farwake.1/index.js';
 import { createObjectInventoryDemo } from './object-inventory-demo.js';
 let sim = createObjectInventoryDemo(),
   checkpoint;

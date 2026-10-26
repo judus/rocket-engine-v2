@@ -1,0 +1,339 @@
+--- a/src/models.ts
++++ b/src/models.ts
+@@ -148,6 +148,7 @@
+   | 'waiting-condition'
+   | 'waiting-workers';
+ export interface JobSnapshot {
++  enabled: boolean;
+   id: string;
+   recipeId: string;
+   state: JobState;
+@@ -192,8 +193,10 @@
+   reservedItemIds: string[];
+ }
+ /** Inventory totals without item records or reserved-item identity lists. */
+-export interface InventorySummary
+-  extends Omit<InventorySnapshot, 'items' | 'reservedItemIds'> {
++export interface InventorySummary extends Omit<
++  InventorySnapshot,
++  'items' | 'reservedItemIds'
++> {
+   itemCount: number;
+   reservedItemCount: number;
+ }
+@@ -227,8 +230,7 @@
+   constructionOrders: ConstructionOrderSnapshot[];
+ }
+ export type CommandResult =
+-  | { ok: true; facilityId: string }
+-  | { ok: false; reason: string };
++  { ok: true; facilityId: string } | { ok: false; reason: string };
+ export type SimulationEvent =
+   | {
+       type:
+@@ -313,15 +315,10 @@
+   destinationInventoryId: string;
+   quantities: Record<string, number>;
+   state:
+-    | 'reserved'
+-    | 'in-transit'
+-    | 'arrival-blocked'
+-    | 'delivered'
+-    | 'cancelled';
++    'reserved' | 'in-transit' | 'arrival-blocked' | 'delivered' | 'cancelled';
+ }
+ export type DeliveryResult =
+-  | { ok: true; deliveryId: string }
+-  | { ok: false; reason: string };
++  { ok: true; deliveryId: string } | { ok: false; reason: string };
+ 
+ /** A live, read-only handle; returned snapshots/items are detached. */
+ export interface InventoryView {
+@@ -354,6 +351,7 @@
+   reservations: { token: string; quantities: Quantities; itemIds: string[] }[];
+ }
+ export interface JobSave {
++  enabled: boolean;
+   id: string;
+   recipeId: string;
+   elapsedTicks: number;
+@@ -404,17 +402,12 @@
+   deliveries: DeliverySnapshot[];
+ }
+ 
+-/** New saves use format 7; restore also accepts genuine legacy formats 4, 5 and 6. */
+-export type SimulationSave = SimulationState &
+-  (
+-    | { version: 4; inventoryAttachments?: never }
+-    | { version: 5; inventoryAttachments: InventoryAttachment[] }
+-    | {
+-        version: 6 | 7;
+-        inventoryAttachments: InventoryAttachment[];
+-        nextInventoryOperation: number;
+-      }
+-  );
++/** Recipe selection is persisted in format 8. Older saves require migration. */
++export type SimulationSave = SimulationState & {
++  version: 8;
++  inventoryAttachments: InventoryAttachment[];
++  nextInventoryOperation: number;
++};
+ 
+ export type ItemLocation =
+   | { kind: 'inventory'; inventoryId: string; reservationOwner: string | null }
+@@ -437,8 +430,7 @@
+   | { code: 'workforce'; workerId: string; shortage: number }
+   | { code: 'capacity'; resourceId: string; excess: number };
+ export type RemovalResult =
+-  | { ok: true; facilityId: string }
+-  | { ok: false; blockers: RemovalBlocker[] };
++  { ok: true; facilityId: string } | { ok: false; blockers: RemovalBlocker[] };
+ export type InventoryRemovalBlocker =
+   | {
+       code: 'construction-reference';
+@@ -523,9 +515,7 @@
+   | { code: 'workforce'; quantities: Record<string, number> }
+   | {
+       code:
+-        | 'capacity-overflow'
+-        | 'workforce-overflow'
+-        | 'facility-id-exhausted';
++        'capacity-overflow' | 'workforce-overflow' | 'facility-id-exhausted';
+     };
+ export interface ConstructionOrderSave {
+   id: string;
+--- a/src/simulation.ts
++++ b/src/simulation.ts
+@@ -57,6 +57,7 @@
+ import { resolveOutcome, producedQuantities } from './outcome.js';
+ import { Inventory } from './inventory.js';
+ interface Job {
++  enabled: boolean;
+   id: string;
+   recipe: RecipeDefinition;
+   durationTicks: number;
+@@ -843,6 +844,7 @@
+       const recipe = this.registry.recipe(recipeId);
+       return {
+         id: `${id}.job-${index}`,
++        enabled: true,
+         recipe,
+         durationTicks:
+           (recipe.durationSeconds * 1e6) / this.registry.tickMicroseconds,
+@@ -1535,6 +1537,24 @@
+     // Registry validates the maximum combined recipe inputs; selections use declared quantities.
+     return inputs;
+   }
++  /** Select one recipe (or stop all). Retains active batches; releases idle
++   * reservations. Reselecting resumes retained work without another input debit. */
++  selectRecipe(facilityId: string, recipeId: string | null): void {
++    this.#mutate('selectRecipe', () => {
++      const f = this.#facility(facilityId);
++      invariant(
++        recipeId === null || f.jobs.some((j) => j.recipe.id === recipeId),
++        'recipe is not available at facility',
++      );
++      for (const j of f.jobs) {
++        j.enabled = j.recipe.id === recipeId;
++        if (!j.enabled) {
++          this.#releaseDemand(f, j);
++          j.state = 'paused';
++        }
++      }
++    });
++  }
+   setFacilityEnabled(id: string, enabled: boolean): void {
+     this.#mutate('setFacilityEnabled', () => {
+       invariant(typeof enabled === 'boolean', 'enabled must be boolean');
+@@ -1706,11 +1726,12 @@
+       for (const j of f.jobs) {
+         work.set(
+           j,
+-          j.active && j.readySince === null && f.rate > 0
++          j.enabled && j.active && j.readySince === null && f.rate > 0
+             ? f.rate + j.deferredWork
+             : 0,
+         );
+-        if (f.rate > 0) j.deferredWork = 0;
++        if (j.enabled && f.rate > 0) j.deferredWork = 0;
++        if (!j.enabled) j.state = 'paused';
+       }
+     // Multiple rounds spend only this tick's earned work, with allocation between completions.
+     // A processing limit bounds pathological boosts; unspent active work is deferred, never discarded.
+@@ -1718,7 +1739,7 @@
+       let progressed = false;
+       for (const f of enabled)
+         for (const j of f.jobs) {
+-          if (!j.active || j.readySince !== null) continue;
++          if (!j.enabled || !j.active || j.readySince !== null) continue;
+           const budget = work.get(j)!;
+           const used = Math.min(
+             budget,
+@@ -1746,7 +1767,9 @@
+         }
+       const completed = enabled
+         .flatMap((f) =>
+-          f.jobs.filter((j) => j.readySince !== null).map((j) => ({ f, j })),
++          f.jobs
++            .filter((j) => j.enabled && j.readySince !== null)
++            .map((j) => ({ f, j })),
+         )
+         .sort(
+           (a, b) =>
+@@ -1792,6 +1815,7 @@
+         for (const j of f.jobs)
+           if (
+             !f.draining &&
++            j.enabled &&
+             !j.active &&
+             j.demandSince === null &&
+             f.rate > 0
+@@ -1806,7 +1830,9 @@
+           }
+       const demands = enabled
+         .flatMap((f) =>
+-          f.jobs.filter((j) => !j.active && !f.draining).map((j) => ({ f, j })),
++          f.jobs
++            .filter((j) => j.enabled && !j.active && !f.draining)
++            .map((j) => ({ f, j })),
+         )
+         .sort((a, b) => a.j.demandOrder - b.j.demandOrder);
+       for (const { f, j } of demands) {
+@@ -1892,7 +1918,7 @@
+     for (const f of enabled)
+       for (const j of f.jobs) {
+         if (f.draining && !j.active) j.state = 'drained';
+-        if (f.rate > 0)
++        if (j.enabled && f.rate > 0)
+           j.deferredWork = j.active && j.readySince === null ? work.get(j)! : 0;
+       }
+   }
+@@ -1918,7 +1944,9 @@
+           f.rate > 0 &&
+           Object.values(f.conditions).every(Boolean),
+       )
+-      .flatMap((f) => f.jobs.filter((j) => !j.active).map((j) => ({ f, j })))
++      .flatMap((f) =>
++        f.jobs.filter((j) => j.enabled && !j.active).map((j) => ({ f, j })),
++      )
+       .sort((a, b) => a.j.demandOrder - b.j.demandOrder);
+     const result: MaterialDemand[] = [];
+     const claimedItems = new Set<string>();
+@@ -2290,7 +2318,7 @@
+     const required = this.#inputs(j),
+       held = input.reservation(j.id);
+     const blockers: JobExplanation['blockers'] = [];
+-    if (!f.enabled) blockers.push({ code: 'disabled' });
++    if (!f.enabled || !j.enabled) blockers.push({ code: 'disabled' });
+     if (!f.attendanceReady)
+       blockers.push({
+         code: 'missing-workforce',
+@@ -2477,7 +2505,7 @@
+     };
+     return {
+       ...state,
+-      version: 7,
++      version: 8,
+       nextInventoryOperation: this.#nextInventoryOperation,
+       inventoryAttachments: [...this.#inventoryAttachments.values()].map(
+         (a) => ({ ...a }),
+@@ -2501,11 +2529,7 @@
+     );
+     const header = data as { format?: unknown; version?: unknown };
+     invariant(
+-      header.format === 'production-workshop' &&
+-        (header.version === 4 ||
+-          header.version === 5 ||
+-          header.version === 6 ||
+-          header.version === 7),
++      header.format === 'production-workshop' && header.version === 8,
+       'unsupported save format or version',
+     );
+     // Validate opaque context before cloning can erase non-JSON values or descriptors.
+@@ -2526,28 +2550,8 @@
+         Number.isFinite(n) && n >= 0 && n <= Number.MAX_SAFE_INTEGER,
+         'invalid saved work/time',
+       );
+-    if (state.version !== 7)
+-      invariant(
+-        state.inventories.every(
+-          (i) =>
+-            !['modifiers', 'metadata', 'equipment'].some((k) =>
+-              Object.hasOwn(i, k),
+-            ),
+-        ),
+-        'inventory context requires save version 7',
+-      );
+-    if (state.version === 6 || state.version === 7) {
+-      integer(state.nextInventoryOperation, 1);
+-      s.#nextInventoryOperation = state.nextInventoryOperation;
+-    } else
+-      invariant(
+-        !Object.hasOwn(state, 'nextInventoryOperation') &&
+-          state.inventories.every((i) => !Object.hasOwn(i, 'rules')) &&
+-          state.configuration.resources.every(
+-            (r) => r.unitWeight === undefined && r.unitVolume === undefined,
+-          ),
+-        'advanced inventory state requires save version 6',
+-      );
++    integer(state.nextInventoryOperation, 1);
++    s.#nextInventoryOperation = state.nextInventoryOperation;
+     integer(state.tick);
+     integer(state.nextId, 1);
+     integer(state.nextDelivery, 1);
+@@ -2631,7 +2635,7 @@
+         savedReservations.set(r.token, { inventoryId: i.id, reservation: r });
+       }
+     }
+-    if (state.version === 5 || state.version === 6 || state.version === 7) {
++    {
+       invariant(
+         Array.isArray(state.inventoryAttachments),
+         'invalid saved inventory attachments',
+@@ -2646,12 +2650,6 @@
+         s.#checkAttachment(attachment);
+         s.#putAttachment(attachment);
+       }
+-    } else {
+-      invariant(
+-        !Object.hasOwn(state, 'inventoryAttachments') &&
+-          state.inventories.every((i) => !Object.hasOwn(i, 'capacity')),
+-        'extended inventory state requires save version 5',
+-      );
+     }
+     const workers = new Set<string>();
+     const jobIds = new Set<string>();
+@@ -2791,6 +2789,7 @@
+         invariant(
+           j.elapsedTicks <= durationTicks &&
+             typeof j.active === 'boolean' &&
++            typeof j.enabled === 'boolean' &&
+             [
+               'drained',
+               'waiting-inputs',
+@@ -2881,6 +2880,7 @@
+         if (reservationOwners.has(j.id)) {
+           invariant(
+             !j.active &&
++              j.enabled &&
+               !f.draining &&
+               f.enabled &&
+               f.attendanceReady &&
+@@ -3350,6 +3350,7 @@
+       jobs: f.jobs.map((j) => ({
+         id: j.id,
+         recipeId: j.recipe.id,
++        enabled: j.enabled,
+         state: j.state,
+         progress: j.elapsedTicks / j.durationTicks,
+         batchesCompleted: j.completed,
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "production-workshop",
+-  "version": "2.4.0",
++  "version": "2.4.0-farwake.1",
+   "private": true,
+   "type": "module",
+   "exports": {
