@@ -1,14 +1,15 @@
 --- a/src/models.ts
 +++ b/src/models.ts
-@@ -148,6 +148,7 @@
+@@ -148,6 +148,8 @@
    | 'waiting-condition'
    | 'waiting-workers';
  export interface JobSnapshot {
++  active: boolean;
 +  enabled: boolean;
    id: string;
    recipeId: string;
    state: JobState;
-@@ -192,8 +193,10 @@
+@@ -192,8 +194,10 @@
    reservedItemIds: string[];
  }
  /** Inventory totals without item records or reserved-item identity lists. */
@@ -21,7 +22,7 @@
    itemCount: number;
    reservedItemCount: number;
  }
-@@ -227,8 +230,7 @@
+@@ -227,8 +231,7 @@
    constructionOrders: ConstructionOrderSnapshot[];
  }
  export type CommandResult =
@@ -31,7 +32,7 @@
  export type SimulationEvent =
    | {
        type:
-@@ -313,15 +315,10 @@
+@@ -313,15 +316,10 @@
    destinationInventoryId: string;
    quantities: Record<string, number>;
    state:
@@ -49,7 +50,7 @@
  
  /** A live, read-only handle; returned snapshots/items are detached. */
  export interface InventoryView {
-@@ -354,6 +351,7 @@
+@@ -354,6 +352,7 @@
    reservations: { token: string; quantities: Quantities; itemIds: string[] }[];
  }
  export interface JobSave {
@@ -57,7 +58,7 @@
    id: string;
    recipeId: string;
    elapsedTicks: number;
-@@ -404,17 +402,12 @@
+@@ -404,17 +403,12 @@
    deliveries: DeliverySnapshot[];
  }
  
@@ -81,7 +82,7 @@
  
  export type ItemLocation =
    | { kind: 'inventory'; inventoryId: string; reservationOwner: string | null }
-@@ -437,8 +430,7 @@
+@@ -437,8 +431,7 @@
    | { code: 'workforce'; workerId: string; shortage: number }
    | { code: 'capacity'; resourceId: string; excess: number };
  export type RemovalResult =
@@ -91,7 +92,7 @@
  export type InventoryRemovalBlocker =
    | {
        code: 'construction-reference';
-@@ -523,9 +515,7 @@
+@@ -523,9 +516,7 @@
    | { code: 'workforce'; quantities: Record<string, number> }
    | {
        code:
@@ -319,10 +320,11 @@
                !f.draining &&
                f.enabled &&
                f.attendanceReady &&
-@@ -3350,6 +3350,7 @@
+@@ -3350,6 +3350,8 @@
        jobs: f.jobs.map((j) => ({
          id: j.id,
          recipeId: j.recipe.id,
++        active: j.active,
 +        enabled: j.enabled,
          state: j.state,
          progress: j.elapsedTicks / j.durationTicks,

@@ -12,6 +12,10 @@ import {
 } from './input/FlightControlSettings.js';
 import { HotasPanel } from './presentation/HotasPanel.js';
 import { FarwakeSession, sessionMode } from './application/FarwakeSession.js';
+import {
+  OnboardProduction,
+  provisionOnboardProduction,
+} from './application/OnboardProduction.js';
 import { loadSessionWorld } from './application/loadSessionWorld.js';
 import { DockingFlow } from './application/DockingFlow.js';
 import { StationDocking, stationLocation } from './stations/StationDocking.js';
@@ -128,6 +132,8 @@ async function start(): Promise<void> {
     setup.profile.production,
   );
   const { ship, gunfire } = session;
+  const onboardProduction = new OnboardProduction(ship);
+  provisionOnboardProduction(ship);
   lifetime.signal.addEventListener('abort', () => session.dispose(), {
     once: true,
   });
@@ -444,6 +450,7 @@ async function start(): Promise<void> {
     navigator,
     element('#interior-scene'),
     () => ship.telemetry.internals,
+    onboardProduction,
     navigate,
     lifetime.signal,
   );
@@ -733,6 +740,7 @@ async function start(): Promise<void> {
           );
         }
         session.step(dt, frame, mode);
+        interiors?.update();
         if (mode === 'cinematic') dockingFlow.step(dt);
         return undefined;
       },

@@ -207,6 +207,10 @@ export class ShipInternals implements Behavior {
           `Authored internal installation failed: ${result.reason}`,
         );
       facilityId = result.facilityId;
+      this.production.selectRecipe(
+        facilityId,
+        this.production.registry.facility(definitionId).recipes[0] ?? null,
+      );
     }
     const device = new PoweredModule(d, this.power);
     this.#bindings.set(i.slotId, { ...i, device, inventoryId, facilityId });
@@ -340,6 +344,54 @@ export class ShipInternals implements Behavior {
         return { ok: false, message: 'Internal installation changed' };
       b.device.requestEnabled(value);
       return { ok: true, message: 'Internal switch applied' };
+    });
+  }
+  /** Game-owned selection command; rooms never mutate Workshop directly. */
+  selectRecipe(
+    slotId: string,
+    recipeId: string | null,
+    expectedInstallationId?: string,
+  ): void {
+    const b = this.binding(slotId);
+    if (
+      expectedInstallationId !== undefined &&
+      b.installationId !== expectedInstallationId
+    )
+      throw new Error('Internal installation changed');
+    if (!b.facilityId)
+      throw new Error('Installation has no production facility');
+    const definition = this.production.registry.facility(
+      this.definition(b.definitionId).facilityDefinitionId!,
+    );
+    if (definition.category === 'refining')
+      throw new Error('Refinery recipe selection is automatic');
+    if (recipeId !== null && !definition.recipes.includes(recipeId))
+      throw new Error('Recipe is not available at installation');
+    const installationId = b.installationId;
+    this.#commands.push(() => {
+      const current = this.#bindings.get(slotId);
+      if (!current || current.installationId !== installationId)
+        return { ok: false, message: 'Internal installation changed' };
+      const facilityId = current.facilityId!;
+      this.mutation(
+        () => {
+          this.production.selectRecipe(facilityId, recipeId);
+          return true;
+        },
+        () =>
+          this.production
+            .facilitySnapshot(facilityId)
+            .jobs.every((job) => job.enabled === (job.recipeId === recipeId))
+            ? true
+            : undefined,
+      );
+      return {
+        ok: true,
+        message:
+          recipeId === null
+            ? 'Recipes paused; work retained'
+            : 'Recipe selected; previous work retained',
+      };
     });
   }
   assignWorker(slotId: string, workerId: string | null): void {
@@ -612,7 +664,31 @@ export class ShipInternals implements Behavior {
       b.device.finishStep(dt);
       if (!b.facilityId) continue;
       const o = b.device.telemetry;
-      const facility = this.production.facilitySnapshot(b.facilityId);
+      let facility = this.production.facilitySnapshot(b.facilityId);
+      const definition = this.production.registry.facility(
+        facility.definitionId,
+      );
+      if (definition.category === 'refining') {
+        const inventory = this.production.inventory(facility.inputInventoryId);
+        // Finish retained work first; otherwise use the first eligible recipe in
+        // authored order. No eligible inputs means no job or reservation.
+        const retained = facility.jobs.find((j) => j.active);
+        const recipeId =
+          retained?.recipeId ??
+          definition.recipes.find((id) =>
+            Object.entries(this.production.registry.recipe(id).inputs).every(
+              ([resource, quantity]) =>
+                inventory.available(resource) >= quantity,
+            ),
+          ) ??
+          null;
+        if (
+          facility.jobs.some((j) => j.enabled !== (j.recipeId === recipeId))
+        ) {
+          this.production.selectRecipe(b.facilityId, recipeId);
+          facility = this.production.facilitySnapshot(b.facilityId);
+        }
+      }
       const healthy = !o.health.failed,
         cool = !o.thermal.tripped;
       const powered = o.state === 'operating' || o.state === 'limited';

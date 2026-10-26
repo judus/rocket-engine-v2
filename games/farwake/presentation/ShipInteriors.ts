@@ -1,3 +1,5 @@
+import { createProductionPanel } from './ProductionPanel.js';
+import type { OnboardProduction } from '../application/OnboardProduction.js';
 import { Assets } from '../../../src/index.js';
 import type { Rocket } from '../../../src/index.js';
 import { Stage2D } from '../../../src/experimental/index.js';
@@ -51,7 +53,7 @@ export function roomCrop(
   };
 }
 
-/** Each visit owns its image lease. Ship and Workshop state stay with the retained flight scene. */
+/** Each visit owns its image lease. Ship and Workshop state stay with the retained session. */
 export function compartmentScene(
   room: ShipCompartment,
   assets: Pick<Assets, 'acquireImage'>,
@@ -103,6 +105,7 @@ export function createShipInteriors(
   navigator: SceneNavigator,
   root: HTMLElement,
   readInternals: () => InternalsReading,
+  production: OnboardProduction,
   navigate: (route: string) => void,
   signal: AbortSignal,
 ) {
@@ -114,6 +117,11 @@ export function createShipInteriors(
   const viewport = get('#interior-viewport'),
     title = get('#interior-title'),
     choices = get('#interior-choices');
+  const productionPanel = createProductionPanel(
+    get('#interior-production'),
+    production,
+    signal,
+  );
   const assets = engine.use(Assets);
   const canvas = engine.view({
     target: viewport,
@@ -172,12 +180,20 @@ export function createShipInteriors(
     { signal },
   );
   return {
+    update() {
+      productionPanel.update();
+    },
     get lastRoute() {
       return last;
     },
     show(route: string | null): boolean {
       const room = shipCompartments.find((r) => compartmentRoute(r) === route);
       root.hidden = !room;
+      productionPanel.show(room?.id ?? null);
+      root.classList.toggle(
+        'has-production',
+        room?.id === 'fabricator' || room?.id === 'refinery',
+      );
       if (!room) return false;
       const available = installedCompartments(readInternals());
       if (!available.includes(room))

@@ -84,3 +84,21 @@ void test('deselection releases unconsumed reservations and suppresses material 
   assert.equal(s.materialDemands().length, 0);
   assert.equal(s.validateState().ok, true);
 });
+
+void test('a deselected batch cannot unload its pending output until reselected', () => {
+  const { simulation: s, id } = fixture();
+  s.selectRecipe(id, 'first');
+  s.advance(0.4);
+  s.deposit('stock', { metal: 10 });
+  s.advance(1);
+  assert.equal(s.facilitySnapshot(id).jobs[0]!.state, 'output-blocked');
+  s.selectRecipe(id, null);
+  s.withdraw('stock', { metal: 10 });
+  s.advance(1);
+  assert.equal(s.inventory('stock').quantity('metal'), 0);
+  assert.equal(s.facilitySnapshot(id).jobs[0]!.progress, 1);
+  s.selectRecipe(id, 'first');
+  s.advance(0.05);
+  assert.equal(s.inventory('stock').quantity('metal'), 1);
+  assert.equal(s.facilitySnapshot(id).jobs[0]!.batchesCompleted, 1);
+});

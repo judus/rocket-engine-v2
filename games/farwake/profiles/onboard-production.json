@@ -54,6 +54,17 @@
       }
     },
     {
+      "id": "fabricate-parts-batch",
+      "label": "Fabricate machine parts in bulk",
+      "durationSeconds": 8,
+      "inputs": {
+        "alloy": 5
+      },
+      "outputs": {
+        "part": 3
+      }
+    },
+    {
       "id": "refine-alloy",
       "label": "Refine alloy",
       "durationSeconds": 4,
@@ -103,7 +114,7 @@
       "id": "onboard-fabricator",
       "label": "Onboard fabricator",
       "category": "fabrication",
-      "recipes": ["fabricate-part"],
+      "recipes": ["fabricate-part", "fabricate-parts-batch"],
       "constructionCost": {},
       "operatingConditions": [
         "powered",

@@ -671,6 +671,79 @@ output {
   }
 }
 
+#interior-production {
+  position: absolute;
+  top: max(66px, 12%);
+  bottom: max(68px, 12%);
+  right: var(--room-edge);
+  width: min(580px, calc(100% - 2 * var(--room-edge)));
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(10px, 1.5cqw, 22px);
+  background: #061116ee;
+  border: 1px solid #46756c;
+  border-radius: 6px;
+  font-size: var(--room-font);
+  line-height: 1.45;
+}
+#interior-production h2 {
+  margin: 0;
+  font-size: 1.2em;
+}
+#interior-production h3 {
+  margin: 0;
+  font-size: 1em;
+}
+#interior-production p {
+  margin: 0.5em 0;
+}
+.production-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.production-controls label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 140px;
+}
+.production-controls select {
+  width: 100%;
+  min-width: 0;
+}
+#interior-production button,
+#interior-production select {
+  min-height: 40px;
+  padding: 0.4em;
+  font: inherit;
+}
+#interior-production article {
+  border-top: 1px solid #36534f;
+  padding: 0.7em 0;
+}
+#interior-production progress {
+  width: 100%;
+  height: 12px;
+  accent-color: #86ead6;
+}
+#interior-production [data-receipt] {
+  color: #a9ded2;
+}
+
+@media (max-width: 600px) {
+  #interior-scene.has-production #interior-frame {
+    width: 100vw;
+    height: 100dvh;
+  }
+  #interior-scene.has-production #interior-production {
+    top: 64px;
+    bottom: 72px;
+  }
+}
+
 #station-scene {
   position: absolute;
   inset: 0;
