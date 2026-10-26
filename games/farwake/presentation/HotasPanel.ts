@@ -2,6 +2,7 @@ import {
   defaultHotas,
   hotasAxes,
   hotasButtons,
+  hotasAxisLabels,
   validateHotas,
 } from '../input/HotasSettings.js';
 import type {
@@ -49,7 +50,7 @@ export class HotasPanel {
         const row = document.createElement('div');
         row.className = axis ? 'axis-row' : 'controller-input';
         const label = document.createElement('label');
-        label.textContent = name === 'forward' ? 'Throttle (forward)' : name;
+        label.textContent = axis ? hotasAxisLabels[name as HotasAxis] : name;
         const select = document.createElement('select');
         select.setAttribute('aria-label', `HOTAS ${name} binding`);
         label.append(select);

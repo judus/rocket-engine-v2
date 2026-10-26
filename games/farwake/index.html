@@ -24,19 +24,28 @@
       <output id="fps-counter" aria-label="Frames per second" hidden
         >FPS —</output
       >
-      <div id="flight-feedback" role="status" aria-live="polite"></div>
       <p id="screen-status" role="status" aria-live="polite" hidden></p>
       <p id="rotate-hint" hidden>Rotate your phone to landscape to fly.</p>
-      <nav id="cockpit-controls" aria-label="Cockpit controls">
-        <button id="navigation" type="button" disabled>Navigation</button>
-        <button id="aboard" type="button" disabled>Aboard</button>
-        <button id="systems" type="button" disabled>
-          Systems <kbd>I</kbd>
-        </button>
-        <button id="menu-button" type="button" disabled>
-          Menu <kbd>Esc</kbd>
-        </button>
-      </nav>
+      <dialog id="flight-guide" aria-labelledby="guide-title">
+        <p class="eyebrow">BUCKET / FLIGHT BRIEFING</p>
+        <h2 id="guide-title">Welcome aboard, Captain.</h2>
+        <p id="guide-steering"></p>
+        <dl id="guide-keys"></dl>
+        <p class="muted">
+          Open Settings for all bindings, controller calibration and display
+          options. Ship compartments are under Systems → 1. Ship → Aboard.
+          Docking is under Systems → 2. Map.
+        </p>
+        <label class="check"
+          ><input id="guide-hide" type="checkbox" />Don't show again</label
+        >
+        <div class="guide-actions">
+          <button id="guide-settings" type="button">Settings</button
+          ><button id="guide-continue" class="primary" type="button">
+            Take the helm
+          </button>
+        </div>
+      </dialog>
       <div id="touch-controls" hidden></div>
       <div id="docking-transition" hidden aria-live="polite">
         <div id="docking-fade"></div>
@@ -96,7 +105,6 @@
               <p class="eyebrow">FARWAKE / SETTINGS</p>
               <h1 id="settings-title">Ship configuration</h1>
             </div>
-            <button id="settings-back" type="button">Return / Esc</button>
           </header>
           <div
             class="settings-tabs"
@@ -313,6 +321,7 @@
             </section>
           </div>
           <footer>
+            <button id="settings-back" type="button">Return / Esc</button>
             <p id="settings-status" role="status" aria-live="polite"></p>
             <div id="controls-buttons">
               <button id="reset-controls" type="button">Reset keyboard</button>

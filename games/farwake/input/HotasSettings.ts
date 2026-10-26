@@ -6,7 +6,31 @@ export const hotasAxes = [
   'right',
   'up',
 ] as const;
+/** Direction buttons share intent with calibrated axes; device choice stays in input. */
+export const hotasDirectionButtons = {
+  forward: 'thrust-forward',
+  reverse: 'thrust-reverse',
+  right: 'strafe-right',
+  left: 'strafe-left',
+  up: 'strafe-up',
+  down: 'strafe-down',
+  yawRight: 'yaw-right',
+  yawLeft: 'yaw-left',
+  pitchUp: 'pitch-up',
+  pitchDown: 'pitch-down',
+  rollRight: 'roll-right',
+  rollLeft: 'roll-left',
+} as const;
+export const hotasAxisLabels = {
+  yaw: 'Yaw · left / right',
+  pitch: 'Pitch · up / down',
+  roll: 'Roll · left / right',
+  forward: 'Throttle · forward',
+  right: 'Strafe · left / right',
+  up: 'Strafe · down / up',
+} as const;
 export const hotasButtons = [
+  ...Object.values(hotasDirectionButtons),
   'fire',
   'dampers',
   'systems',

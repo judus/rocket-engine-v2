@@ -9,6 +9,7 @@ import {
 } from '../../../src/webgl/index.js';
 import { Assets } from '../../../src/index.js';
 import type { ImageLease } from '../../../src/Assets.js';
+import type { WindshieldActions } from '../presentation/WindshieldApp.js';
 import { WindshieldApp } from '../presentation/WindshieldApp.js';
 import { loadCrewProfiles } from '../crew/CrewProfiles.js';
 import type { Rocket } from '../../../src/index.js';
@@ -43,6 +44,7 @@ export async function createCockpitView(
     read: () => { status: string; allowed: boolean };
     request: () => void;
   },
+  windshieldActions: WindshieldActions,
 ) {
   signal.throwIfAborted();
   const { ship, gunfire, world } = session;
@@ -52,8 +54,7 @@ export async function createCockpitView(
   const surface = new WebGLSurface({
     target: host,
     scene,
-    label:
-      'Spaceship cockpit. Click to fly; use Systems for displays or Menu for settings.',
+    label: 'Spaceship cockpit. I opens systems; Escape opens the menu.',
     onError,
   });
   const assets = new WebGLAssets({
@@ -125,7 +126,12 @@ export async function createCockpitView(
       ),
     ]);
     assetSignal.throwIfAborted();
-    const app = new WindshieldApp(portraits, callVideo, docking);
+    const app = new WindshieldApp(
+      portraits,
+      callVideo,
+      windshieldActions,
+      docking,
+    );
     const cockpit = createCockpitScene(
       ship,
       model.value.instantiate().root,

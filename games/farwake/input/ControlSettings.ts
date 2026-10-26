@@ -166,6 +166,8 @@ export function bindingLabel(binding: InputBinding): string {
     .join(' / ')
     .replaceAll('Key', '')
     .replaceAll('Digit', '')
+    .replaceAll('BracketLeft', '[')
+    .replaceAll('BracketRight', ']')
     .replaceAll('Mouse0', 'Left mouse')
     .replaceAll('Mouse1', 'Middle mouse')
     .replaceAll('Mouse2', 'Right mouse');

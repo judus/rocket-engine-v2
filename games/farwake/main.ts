@@ -1,5 +1,11 @@
+import { FlightGuide } from './presentation/FlightGuide.js';
 import { HotasInput } from './input/HotasInput.js';
-import { hotasKey, validateHotas, readHotas } from './input/HotasSettings.js';
+import {
+  hotasKey,
+  validateHotas,
+  readHotas,
+  hotasDirectionButtons,
+} from './input/HotasSettings.js';
 import {
   saveFlightControls,
   migrateTargetingBindings,
@@ -26,7 +32,6 @@ import {
   readControls,
   settingsKey,
   validateControls,
-  bindingLabel,
 } from './input/ControlSettings.js';
 import { VideoPanel } from './presentation/VideoPanel.js';
 import {
@@ -41,12 +46,9 @@ function element<T extends HTMLElement>(id: string): T {
   if (!node) throw new Error(`Missing game element ${id}`);
   return node;
 }
-const feedback = element('#flight-feedback'),
-  loading = element('#loading'),
+const loading = element('#loading'),
   entry = element('#entry');
 const fly = element<HTMLButtonElement>('#fly'),
-  systems = element<HTMLButtonElement>('#systems'),
-  menuButton = element<HTMLButtonElement>('#menu-button'),
   settingsButton = element<HTMLButtonElement>('#open-settings'),
   settingsRoot = element('#settings-scene'),
   touch = element('#touch-controls');
@@ -62,7 +64,6 @@ function fail(error: unknown): void {
   element('#station-scene').hidden = true;
   element('#docking-transition').hidden = true;
   loading.textContent = error instanceof Error ? error.message : String(error);
-  feedback.textContent = 'Flight unavailable';
 }
 async function start(): Promise<void> {
   const setup = await loadShipSetup(
@@ -117,21 +118,6 @@ async function start(): Promise<void> {
     update(dt): undefined {
       view?.update(dt);
       gunAudio.update(gunfire.telemetry);
-      feedback.textContent = mouseReleased
-        ? 'Mouse free · keyboard flight active · C / right mouse resumes steering · I toggles displays'
-        : (
-              binding.capture
-                ? binding.capture.active
-                : document.activeElement === view?.surface.canvas
-            )
-          ? ''
-          : binding.capture?.state === 'error'
-            ? 'Mouse capture refused · choose Keyboard in Menu → Settings'
-            : binding.capture?.state === 'unavailable'
-              ? 'Mouse capture is unavailable in this browser'
-              : 'Click to fly · Esc opens menu';
-      if (hotas.settings.enabled && hotas.throttleWaiting)
-        feedback.textContent = 'HOTAS · return throttle to idle to arm thrust';
       return undefined;
     },
   });
@@ -188,7 +174,19 @@ async function start(): Promise<void> {
       {
         'target-ahead': null,
         'previous-target': null,
+        ...Object.fromEntries(
+          Object.values(hotasDirectionButtons).map((name) => [name, null]),
+        ),
       },
+      validateHotas,
+    );
+    migrateTargetingBindings(
+      localStorage,
+      hotasKey,
+      'buttons',
+      Object.fromEntries(
+        Object.values(hotasDirectionButtons).map((name) => [name, null]),
+      ),
       validateHotas,
     );
     hotas.settings = readHotas(localStorage);
@@ -226,8 +224,6 @@ async function start(): Promise<void> {
           entry.hidden = navigator.current !== 'menu';
           settingsRoot.hidden = navigator.current !== 'settings';
           touch.hidden = !inFlight || activeVirtualMode() === 'off';
-          element<HTMLElement>('#cockpit-controls').hidden = !inFlight;
-          feedback.hidden = !inFlight;
           element('#rotate-hint').hidden = !inFlight;
           element('#screen-status').hidden = !inFlight;
           if (!inFlight) {
@@ -310,6 +306,10 @@ async function start(): Promise<void> {
         dockingFlow.request(navigator.current);
       },
     },
+    {
+      aboard: () => navigate(interiors!.lastRoute),
+      openMap: () => ship.navigation.selectDestination(stationLocation.id),
+    },
   );
   element('#station-arrival').textContent =
     `ARRIVAL / PAD ${stationLocation.padLabel}`;
@@ -335,10 +335,6 @@ async function start(): Promise<void> {
   const setSystems = (active: boolean) => {
     usingSystems = active;
     view!.setWindshieldDisplay(active);
-    systems.textContent = active
-      ? `Clear glass · ${bindingLabel(preferences.bindings.systems!)}`
-      : `Systems · ${bindingLabel(preferences.bindings.systems!)}`;
-    systems.setAttribute('aria-pressed', String(active));
     if (!binding.capture?.active) view!.surface.canvas.focus();
   };
   const configure = () => {
@@ -451,17 +447,6 @@ async function start(): Promise<void> {
     navigate,
     lifetime.signal,
   );
-  const navigationButton = element<HTMLButtonElement>('#navigation');
-  navigationButton.disabled = false;
-  navigationButton.addEventListener(
-    'click',
-    () => {
-      ship.navigation.selectDestination(stationLocation.id);
-      setSystems(true);
-      view!.selectWindshieldPage(1);
-    },
-    { signal: lifetime.signal },
-  );
   const depart = () => dockingFlow.depart();
   element('#station-depart').addEventListener('click', depart, {
     signal: lifetime.signal,
@@ -476,11 +461,6 @@ async function start(): Promise<void> {
     },
     { signal: lifetime.signal },
   );
-  const aboard = element<HTMLButtonElement>('#aboard');
-  aboard.disabled = false;
-  aboard.addEventListener('click', () => navigate(interiors!.lastRoute), {
-    signal: lifetime.signal,
-  });
   const panel = new SettingsPanel(
     settingsRoot,
     () => preferences,
@@ -565,9 +545,6 @@ async function start(): Promise<void> {
     );
   }
   configure();
-  systems.addEventListener('click', () => setSystems(!usingSystems), {
-    signal: lifetime.signal,
-  });
   const toggleMouse = () => {
     mouseReleased = !mouseReleased;
     configure();
@@ -680,45 +657,52 @@ async function start(): Promise<void> {
   );
   fly.disabled = false;
   settingsButton.disabled = false;
-  systems.disabled = false;
-  menuButton.disabled = false;
   loading.textContent = preferenceError() || 'Your ship is ready.';
+  const launch = () => {
+    void gunAudio.player.unlock().catch((error: unknown) => {
+      loading.textContent = `Audio unavailable: ${error instanceof Error ? error.message : String(error)}`;
+    });
+    // Fullscreen must be requested within the original user gesture.
+    if (touchFirst) {
+      void enterMobileScreen(
+        element('#game'),
+        document,
+        window.screen.orientation as ScreenOrientation & {
+          lock?: (orientation: 'landscape') => Promise<void>;
+        },
+      )
+        .then((message) => {
+          element('#screen-status').textContent = message;
+        })
+        .catch(fail);
+    }
+    launched = true;
+    fly.textContent = 'Resume flight';
+    loading.textContent = preferenceError() || 'Flight paused.';
+    element('#menu-note').textContent =
+      'Your ship is held here while the menu is open.';
+    void navigator
+      .run('flight')
+      .then(() => actions.activate())
+      .catch(fail);
+  };
+  const guide = new FlightGuide(
+    element<HTMLDialogElement>('#flight-guide'),
+    localStorage,
+    () => preferences,
+    launch,
+    () => navigate('settings'),
+    lifetime.signal,
+  );
   fly.addEventListener(
     'click',
     () => {
-      void gunAudio.player.unlock().catch((error: unknown) => {
-        feedback.textContent = `Audio unavailable: ${error instanceof Error ? error.message : String(error)}`;
-      });
-      // Fullscreen must be requested within the original user gesture.
-      if (touchFirst) {
-        void enterMobileScreen(
-          element('#game'),
-          document,
-          window.screen.orientation as ScreenOrientation & {
-            lock?: (orientation: 'landscape') => Promise<void>;
-          },
-        )
-          .then((message) => {
-            element('#screen-status').textContent = message;
-          })
-          .catch(fail);
-      }
-      launched = true;
-      fly.textContent = 'Resume flight';
-      loading.textContent = preferenceError() || 'Flight paused.';
-      element('#menu-note').textContent =
-        'Your ship is held here while the menu is open.';
-      void navigator
-        .run('flight')
-        .then(() => actions.activate())
-        .catch(fail);
+      if (launched) launch();
+      else guide.open();
     },
     { signal: lifetime.signal },
   );
   settingsButton.addEventListener('click', () => navigate('settings'), {
-    signal: lifetime.signal,
-  });
-  menuButton.addEventListener('click', () => navigate('menu'), {
     signal: lifetime.signal,
   });
   element('#settings-back').addEventListener(

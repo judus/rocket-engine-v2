@@ -1,3 +1,4 @@
+import { ShipControl } from '../games/farwake/ship/ShipControl.js';
 import {
   saveFlightControls,
   migrateTargetingBindings,
@@ -16,6 +17,7 @@ import {
   defaultHotas,
   hotasKey,
   hotasButtons,
+  hotasDirectionButtons,
   validateHotas,
   saveHotas,
   readHotas,
@@ -363,7 +365,13 @@ void test('all three targeting actions dispatch once per HOTAS press and also ac
     const actions = input.actions(scene).use(controlPreset(preferences));
     const names = ['target-ahead', 'next-target', 'previous-target'] as const;
     for (const name of hotasButtons)
-      if (name !== 'fire' && !names.includes(name as (typeof names)[number]))
+      if (
+        name !== 'fire' &&
+        !Object.values(hotasDirectionButtons).includes(
+          name as (typeof hotasDirectionButtons)[keyof typeof hotasDirectionButtons],
+        ) &&
+        !names.includes(name as (typeof names)[number])
+      )
         actions.register(name, 'press');
     const received: string[] = [];
     for (const name of names)
@@ -410,3 +418,119 @@ void test('all three targeting actions dispatch once per HOTAS press and also ac
     assert.deepEqual(received, [...names, ...names]);
     await app.dispose();
   }));
+
+void test('controller direction buttons hold ship intent, override axes, neutralize opposites and clear on disconnect', () =>
+  withHost(async (host) => {
+    const app = new Rocket(),
+      scene = app.scene(new Scene2D());
+    const hotas = app.use(HotasInput),
+      input = app.use(Input);
+    const preferences = defaultControls();
+    preferences.steering = 'keyboard';
+    preferences.virtual = 'off';
+    const actions = input.actions(scene).use(controlPreset(preferences));
+    for (const name of hotasButtons)
+      if (
+        name !== 'fire' &&
+        !Object.values(hotasDirectionButtons).includes(
+          name as (typeof hotasDirectionButtons)[keyof typeof hotasDirectionButtons],
+        )
+      )
+        actions.register(name, 'press');
+    actions.bind(app.view({ target: host.target, scene }));
+    hotas.settings = defaultHotas();
+    hotas.settings.enabled = true;
+    const names = Object.values(hotasDirectionButtons);
+    names.forEach((name, index) => {
+      hotas.settings.buttons[name] = { id: 'X55 stick', pad: 0, index };
+    });
+    hotas.settings.axes.right = axis;
+    hotas.bind(actions);
+    let pressed = new Set<string>();
+    let connected = true;
+    hotas.read = () =>
+      connected
+        ? [
+            {
+              ...controller('X55 stick', 0, [0.5]),
+              buttons: names.map((name) => ({ pressed: pressed.has(name) })),
+            },
+          ]
+        : [];
+    hotas.active = () => true;
+    const control = new ShipControl();
+    const flight = new FlightInput(
+      control,
+      { requestFiring: () => {} },
+      () => {},
+    );
+    await app.start();
+    let time = 0;
+    const step = () => {
+      host.frame((time += 16));
+      flight.step(actions, preferences, true, false, 800, 600);
+      return control.intent;
+    };
+    step();
+    assert.ok(step().thrust.x > 0);
+    pressed = new Set([
+      'strafe-left',
+      'strafe-up',
+      'thrust-reverse',
+      'yaw-left',
+      'pitch-up',
+      'roll-right',
+    ]);
+    for (let i = 0; i < 4; i++) {
+      const intent = step();
+      assert.deepEqual(intent.thrust, {
+        x: -1 / Math.sqrt(3),
+        y: 1 / Math.sqrt(3),
+        z: -1 / Math.sqrt(3),
+      });
+      assert.equal(intent.yaw, -1);
+      assert.equal(intent.pitch, 1);
+      assert.equal(intent.roll, 1);
+    }
+    pressed.add('strafe-right');
+    assert.equal(
+      step().thrust.x,
+      0,
+      'opposing buttons neutralize even with an off-centre axis',
+    );
+    pressed.clear();
+    assert.ok(step().thrust.x > 0, 'releasing buttons returns to the axis');
+    connected = false;
+    assert.deepEqual(step().thrust, { x: 0, y: 0, z: 0 });
+    assert.equal(control.intent.yaw, 0);
+    await app.dispose();
+  }));
+
+void test('direction-button schema upgrade retains existing device axes and action buttons', () => {
+  const current = defaultHotas();
+  current.enabled = true;
+  current.axes.up = { ...axis, index: 3 };
+  current.buttons['next-target'] = { id: 'X55 stick', pad: 0, index: 2 };
+  const old = JSON.parse(JSON.stringify(current)) as {
+    buttons: Record<string, unknown>;
+  };
+  for (const name of Object.values(hotasDirectionButtons))
+    delete old.buttons[name];
+  let saved = JSON.stringify(old);
+  const storage = {
+    getItem: () => saved,
+    setItem: (_key: string, value: string) => {
+      saved = value;
+    },
+  };
+  migrateTargetingBindings(
+    storage,
+    hotasKey,
+    'buttons',
+    Object.fromEntries(
+      Object.values(hotasDirectionButtons).map((name) => [name, null]),
+    ),
+    validateHotas,
+  );
+  assert.deepEqual(readHotas(storage), current);
+});

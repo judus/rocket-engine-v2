@@ -61,32 +61,6 @@ button:disabled {
   border-color: #86ead6;
   background: #16443e;
 }
-#game > nav {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: flex;
-  gap: 0.5rem;
-}
-kbd {
-  font: inherit;
-  opacity: 0.55;
-  margin-left: 0.5rem;
-}
-#flight-feedback {
-  position: absolute;
-  left: 50%;
-  top: 1rem;
-  transform: translateX(-50%);
-  padding: 0.6rem 1rem;
-  font-size: 0.85rem;
-  background: #061116c9;
-  border-radius: 5px;
-  pointer-events: none;
-}
-#flight-feedback:empty {
-  display: none;
-}
 .scene-panel {
   position: absolute;
   inset: 0;
@@ -406,17 +380,29 @@ output {
   grid-template-columns: minmax(0, 24rem);
 }
 .settings-card footer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
   flex-shrink: 0;
   border-top: 1px solid var(--console-line);
   padding: 0.6rem 0 0;
 }
 .settings-card footer [role='status'] {
+  grid-column: 1 / -1;
+  grid-row: 1;
   min-height: 1rem;
   color: var(--console-accent);
   font-size: 0.75rem;
   margin: 0 0 0.5rem;
 }
+#settings-back {
+  grid-column: 1;
+  grid-row: 2;
+}
 .settings-card footer > div {
+  grid-column: 2;
+  grid-row: 2;
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -463,16 +449,6 @@ output {
   display: none;
 }
 @media (max-width: 650px) {
-  #game > nav {
-    top: 0.5rem;
-    right: 0.5rem;
-  }
-  #flight-feedback {
-    top: auto;
-    bottom: 1rem;
-    width: max-content;
-    max-width: 94vw;
-  }
   .settings-card header {
     align-items: start;
   }
@@ -539,9 +515,6 @@ output {
   }
   #touch-controls .rocket-virtual-corner .rocket-virtual-buttons button {
     font-size: 12px;
-  }
-  #game > nav button {
-    min-height: 48px;
   }
 }
 @media (pointer: coarse) and (max-width: 480px) {
@@ -723,4 +696,52 @@ output {
   right: 0;
   text-align: center;
   color: #fff;
+}
+
+#flight-guide {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #7fada066;
+  border-top: 3px solid #d7bc7b;
+  background: #081416;
+  color: #cee1d7;
+  font:
+    0.85rem 'Courier New',
+    monospace;
+}
+#flight-guide::backdrop {
+  background: #010609dd;
+  backdrop-filter: blur(5px);
+}
+#flight-guide h2 {
+  margin-top: 0;
+  color: #d7bc7b;
+}
+#flight-guide p {
+  line-height: 1.5;
+}
+#guide-keys {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.75rem 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid #7fada033;
+}
+#guide-keys dt {
+  color: #9eafa5;
+}
+#guide-keys dd {
+  margin: 0;
+}
+.guide-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+#flight-guide button {
+  border-radius: 0;
+  font: inherit;
 }

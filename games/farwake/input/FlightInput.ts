@@ -1,6 +1,7 @@
 import type { ActionContext } from '../../../src/index.js';
 import type { ShipControl } from '../ship/ShipControl.js';
 import type { ShipMounts } from '../ship/ShipMounts.js';
+import { hotasDirectionButtons } from './HotasSettings.js';
 import type { ControlSettings } from './ControlSettings.js';
 import { MouseSteering, mouseSteeringResponse } from './MouseSteering.js';
 
@@ -34,6 +35,15 @@ export class FlightInput {
     height: number,
   ): void {
     const value = (name: string) => (actions.enabled ? actions.value(name) : 0);
+    const controllerAxis = (
+      positive: keyof typeof hotasDirectionButtons,
+      negative: keyof typeof hotasDirectionButtons,
+      axis: string,
+    ) => {
+      const plus = value(hotasDirectionButtons[positive]),
+        minus = value(hotasDirectionButtons[negative]);
+      return plus || minus ? plus - minus : value(`hotas-${axis}`);
+    };
     const clamp = (v: number) => Math.max(-1, Math.min(1, v));
     const active =
       actions.enabled &&
@@ -54,15 +64,27 @@ export class FlightInput {
       deflection = this.#mouse.deflection;
     this.cue(deflection.yaw, deflection.pitch, active);
     this.control.thrust({
-      x: value('right') || value('hotas-right'),
-      y: value('up') || value('hotas-up'),
-      z: value('forward') || value('hotas-forward'),
+      x: value('right') || controllerAxis('right', 'left', 'right'),
+      y: value('up') || controllerAxis('up', 'down', 'up'),
+      z: value('forward') || controllerAxis('forward', 'reverse', 'forward'),
     });
-    this.control.turn(clamp(value('yaw') + value('hotas-yaw') + steering.yaw));
-    this.control.pitch(
-      clamp(value('pitch') + value('hotas-pitch') + steering.pitch),
+    this.control.turn(
+      clamp(
+        value('yaw') +
+          controllerAxis('yawRight', 'yawLeft', 'yaw') +
+          steering.yaw,
+      ),
     );
-    this.control.roll(clamp(value('roll') + value('hotas-roll')));
+    this.control.pitch(
+      clamp(
+        value('pitch') +
+          controllerAxis('pitchUp', 'pitchDown', 'pitch') +
+          steering.pitch,
+      ),
+    );
+    this.control.roll(
+      clamp(value('roll') + controllerAxis('rollRight', 'rollLeft', 'roll')),
+    );
     this.weapons.requestFiring(value('fire') > 0);
   }
 }

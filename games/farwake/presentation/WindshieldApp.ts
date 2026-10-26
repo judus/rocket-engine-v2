@@ -10,6 +10,21 @@ import type { CrewProfile } from '../crew/CrewProfiles.js';
 import { DynamicTextureImage } from '../../../src/3d/index.js';
 
 export const windshieldPages = ['Ship', 'Map', 'Crew', '...'] as const;
+export interface WindshieldActions {
+  readonly aboard: () => void;
+  readonly openMap: () => void;
+}
+const aboardButton = { x: 319, y: 420, width: 630, height: 90 };
+export function aboardControlAt(u: number, v: number): boolean {
+  const x = u * 2048,
+    y = (1 - v) * 1408;
+  return (
+    x >= aboardButton.x &&
+    x <= aboardButton.x + aboardButton.width &&
+    y >= aboardButton.y &&
+    y <= aboardButton.y + aboardButton.height
+  );
+}
 export interface CrewPortrait {
   readonly profile: Readonly<CrewProfile>;
   readonly image: ImageBitmap;
@@ -127,6 +142,7 @@ export class WindshieldApp {
   constructor(
     private readonly portraits: readonly CrewPortrait[],
     private readonly callVideo: CrewCallVideo,
+    private readonly actions: WindshieldActions,
     private readonly docking: {
       read: () => { status: string; allowed: boolean };
       request: () => void;
@@ -161,6 +177,7 @@ export class WindshieldApp {
     if (index === this.pages.selected && !this.#detail && !this.#calling)
       return;
     this.pages.select(index);
+    if (index === 1) this.actions.openMap();
     this.#detail = null;
     this.#calling = false;
     this.callVideo.stop();
@@ -170,6 +187,10 @@ export class WindshieldApp {
     const page = this.pages.hit(u, v);
     if (page !== null) {
       this.select(page);
+      return;
+    }
+    if (this.pages.selected === 0) {
+      if (aboardControlAt(u, v)) this.actions.aboard();
       return;
     }
     if (this.pages.selected === 1) {
@@ -353,7 +374,9 @@ export class WindshieldApp {
         tabs.top + tabs.height / 2,
       );
     });
-    if (this.pages.selected === 1) {
+    if (this.pages.selected === 0) {
+      this.button('Aboard', aboardButton, true);
+    } else if (this.pages.selected === 1) {
       const dock = this.docking.read();
       this.#dockingStatus = dock.status;
       ctx.fillStyle = '#ffffff';

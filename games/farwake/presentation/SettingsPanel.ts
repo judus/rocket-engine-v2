@@ -1,4 +1,4 @@
-import { hotasButtons } from '../input/HotasSettings.js';
+import { hotasButtons, hotasDirectionButtons } from '../input/HotasSettings.js';
 import {
   controls,
   bindingLabel,
@@ -71,8 +71,10 @@ export class SettingsPanel {
       keyboard.append(button, add);
       const controller = document.createElement('div');
       controller.className = 'controller-binding';
-      if (hotasButtons.some((name) => name === id))
-        controller.dataset.hotasButton = id;
+      const controllerAction =
+        hotasDirectionButtons[id as keyof typeof hotasDirectionButtons] ?? id;
+      if (hotasButtons.some((name) => name === controllerAction))
+        controller.dataset.hotasButton = controllerAction;
       else {
         controller.classList.add('axis-reference');
         controller.textContent = 'Axis setup';
@@ -83,10 +85,10 @@ export class SettingsPanel {
     const release = document.createElement('div');
     release.className = 'binding-row';
     const releaseLabel = document.createElement('span');
-    releaseLabel.textContent = 'Release mouse steering';
+    releaseLabel.textContent = 'Menu';
     const releaseKeys = document.createElement('span');
     releaseKeys.className = 'fixed-binding';
-    releaseKeys.textContent = 'C / Right mouse';
+    releaseKeys.textContent = 'Esc';
     const releaseController = document.createElement('div');
     releaseController.className = 'controller-binding';
     releaseController.dataset.hotasButton = 'release';

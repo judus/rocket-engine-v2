@@ -1,5 +1,10 @@
 import type { ActionContext, ActionSource, Frame } from '../../../src/index.js';
-import { defaultHotas, hotasAxes, hotasButtons } from './HotasSettings.js';
+import {
+  defaultHotas,
+  hotasAxes,
+  hotasButtons,
+  hotasDirectionButtons,
+} from './HotasSettings.js';
 import type {
   HotasSettings,
   AxisBinding,
@@ -71,6 +76,8 @@ export class HotasInput {
   bind(actions: ActionContext): void {
     this.#source?.dispose();
     for (const name of hotasAxes) actions.register(`hotas-${name}`, 'axis');
+    for (const name of Object.values(hotasDirectionButtons))
+      actions.register(name, 'hold');
     this.#source = actions.source();
     this.#live = false;
     this.#armed.clear();
