@@ -30,7 +30,8 @@
           ><button data-spawn="ramp">Ramp</button
           ><button data-spawn="door">Doorway</button
           ><button data-spawn="lift">Ride lift</button
-          ><button data-spawn="shuttle">Ride shuttle</button>
+          ><button data-spawn="shuttle">Ride shuttle</button
+          ><button data-spawn="turntable">Ride turntable</button>
         </div>
         <div>
           <label
@@ -66,15 +67,16 @@
             into a corner, try the narrow doorway and low ceiling. The amber
             edge is deliberately unguarded: step off and fall to the floor
             below. Ride the cyan lift to the balcony or take the amber shuttle
-            across the room. Walk or jump off freely. Location buttons reset
-            your position.
+            across the room. The purple turntable carries your feet and facing;
+            walk and look freely while it turns. Walk or jump off freely.
+            Location buttons reset your position.
           </p>
         </section>
       </div>
       <p class="walk-boundary">
-        Static meshes + translating platforms · 0.30 m capsule radius · 1.80 m
-        height · 0.28 m step limit · 45° slope limit. Collision is independent
-        of rendering.
+        Static meshes + translating and rotating platforms · 0.30 m capsule
+        radius · 1.80 m height · 0.28 m step limit · 45° slope limit. Collision
+        is independent of rendering.
         <a href="../docs/WALKING-3D.md">Engine contract and asset handoff</a>
       </p>
     </main>

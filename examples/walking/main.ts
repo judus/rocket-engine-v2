@@ -45,7 +45,8 @@ async function start() {
     camera.verticalFov = (Math.PI * 70) / 180;
     camera.yaw = spawn.yaw;
     camera.pitch = -0.06;
-    let jump = false,
+    let lookYaw = spawn.yaw,
+      jump = false,
       paused = false,
       eyeY = spawn.feet.y + 1.62,
       resets = 0,
@@ -59,7 +60,7 @@ async function start() {
           character.step(dt, {
             forward: controls.value('forward'),
             right: controls.value('right'),
-            yaw: camera.yaw,
+            yaw: lookYaw,
             sprint: controls.value('sprint') !== 0,
             jump,
           });
@@ -71,7 +72,7 @@ async function start() {
         },
         update(dt) {
           if (!paused) {
-            camera.yaw +=
+            lookYaw +=
               controls.value('lookX') + controls.value('turn') * dt * 1.5;
             camera.pitch = Math.max(
               -1.35,
@@ -83,7 +84,9 @@ async function start() {
               ),
             );
           }
-          const pose = character.sample(paused ? 1 : application.fixed!.alpha);
+          const alpha = paused ? 1 : application.fixed!.alpha;
+          const pose = character.sample(alpha);
+          camera.yaw = character.sampleHeading(lookYaw, alpha);
           camera.x = pose.x;
           camera.z = pose.z;
           const target = pose.y + 1.62;
@@ -103,7 +106,7 @@ async function start() {
                 ? `RIDING ${t.groundColliderId!.toUpperCase()}`
                 : 'GROUNDED'
               : 'AIRBORNE';
-          const text = `Feet ${t.feet.x.toFixed(2)}, ${t.feet.y.toFixed(2)}, ${t.feet.z.toFixed(2)} m · ${t.grounded ? 'grounded' : 'airborne'} · support ${t.groundColliderId ?? 'none'} · lift ${(platforms.lift.telemetry.position.y + 0.1).toFixed(2)} m${platforms.lift.telemetry.blockedBy ? ` blocked by ${platforms.lift.telemetry.blockedBy}` : ''} · shuttle x${platforms.shuttle.telemetry.position.x.toFixed(2)} m · ${stats.triangles} collision triangles · last query ${stats.testedTriangles} candidates · resets ${resets}`;
+          const text = `Feet ${t.feet.x.toFixed(2)}, ${t.feet.y.toFixed(2)}, ${t.feet.z.toFixed(2)} m · ${t.grounded ? 'grounded' : 'airborne'} · support ${t.groundColliderId ?? 'none'} · facing ${(((camera.yaw * 180) / Math.PI) % 360).toFixed(0)}° · turntable ${(((platforms.turntable.telemetry.yaw * 180) / Math.PI) % 360).toFixed(0)}° · lift ${(platforms.lift.telemetry.position.y + 0.1).toFixed(2)} m${platforms.lift.telemetry.blockedBy ? ` blocked by ${platforms.lift.telemetry.blockedBy}` : ''} · shuttle x${platforms.shuttle.telemetry.position.x.toFixed(2)} m · ${stats.triangles} collision triangles · last query ${stats.testedTriangles} candidates · resets ${resets}`;
           if (status.value !== text) status.value = text;
           surface.canvas.setAttribute(
             'aria-label',
@@ -163,6 +166,10 @@ async function start() {
       label: 'Shuttle',
       ...platforms.location('shuttle'),
     }));
+    locations.set('turntable', () => ({
+      label: 'Turntable',
+      ...platforms.location('turntable'),
+    }));
     for (const [id, readLocation] of locations) {
       document
         .querySelector<HTMLButtonElement>(`[data-spawn="${id}"]`)!
@@ -171,7 +178,7 @@ async function start() {
           () => {
             const location = readLocation();
             character.teleport(location.feet);
-            camera.yaw = location.yaw;
+            lookYaw = location.yaw - character.telemetry.carrierYaw;
             camera.pitch = -0.06;
             eyeY = location.feet.y + 1.62;
             jump = false;
