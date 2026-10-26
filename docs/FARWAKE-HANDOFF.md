@@ -7,7 +7,7 @@
 - Repo: `/home/maduser/workspace/rocket-engine-v2`, branch **dev**, onboard production baseline commit **849ba7d** (inspect `git log` for follow-up corrections).
 - Local commits are encouraged. **No PR, push, merge or deployment for now**; Julien wants a combined PR later. Previous deployment requests do not authorize another deployment.
 - Game: <http://127.0.0.1:8092/games/farwake/>. Demos live under `demos/`; old `/games/ship/` paths are obsolete. Production sites are `farwake.maduser.net` and `rocket.maduser.net`, but are not proof of the current local state.
-- Gate: `npm run check` — **953 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
+- Gate: `npm run check` — **963 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
 - If Node is missing: `export PATH=/home/maduser/.nvm/versions/node/v24.14.0/bin:$PATH`. Dev server: `python3 -u scripts/dev-server.py --port 8092 --bind 127.0.0.1` from the repo. Inspect existing listeners before restarting; another LAN server previously served an older snapshot on the same port.
 - Preserve unrelated untracked `games/farwake/assets/cockpit-bright-test/` and `cockpit-medium-test/`.
 
@@ -52,11 +52,21 @@ Julien approved the reviewed console proposal for local commit on 26 October 202
 
 `FarwakeSession` now owns one Workshop inventory attached to the existing cargo pocket identity. Transfers use the existing queued `ShipInternals` command/receipt path and obey live Cargo Link access, reservations, stock/admission/capacity and installation identity. Link outages/loss do not erase or recreate the ledger. Galley, Science Lab and Infirmary use their existing recipes with Nadia, Ren and Sera; they start off with authored input stock. No healing/eating/research-effect mechanics were added.
 
-The accepted state passes `npm run check`: **953 tests and coverage gate**. Browser checks covered all added rooms, real Fridge-to-Galley and Cargo-to-Lab transfers, and desktop/portrait storage layouts. See [Onboard production](ONBOARD-PRODUCTION.md) for current launch provisions and ownership. Mining laser and tractor collection remain the next player-loop work; no PR, push or deployment is authorized.
+The accepted state passes `npm run check`: **953 tests and coverage gate**. Browser checks covered all added rooms, real Fridge-to-Galley and Cargo-to-Lab transfers, and desktop/portrait storage layouts. See [Onboard production](ONBOARD-PRODUCTION.md) for current launch provisions and ownership. The mining slice below follows this console work; no PR, push or deployment is authorized.
+
+## Continuous mining laser
+
+One left plasma cannon (mount 3) is now a mining laser; mount 4 remains plasma. Default **2** selects only the mining laser; hold **Space** to fire a continuous blue beam with a **2 km** range. Group 1 excludes the mining tool. Other combat groups remain available.
+
+`ShipMining` consumes committed useful mount output on the existing fixed ship clock, with power, heat and module health governing operation. It shares the gunfire target lock but uses an instantaneous ray rather than projectile lead; the first asteroid or station surface stops the beam. The HUD shows tool status, target distance, remaining ore and loose stock.
+
+`MiningField` owns finite deposits derived from stable asteroid IDs. Extraction creates visible loose ore fragments backed by real shared Workshop inventories; it never grants cargo or destroys the asteroid. Views render retained beams/fragments and committed telemetry. No tractor, offline progression or new simulation framework was added.
+
+`npm run check` passes: **963 tests and coverage gate**, including energy/material conservation, finite deposits, selection/release/pause, timestep equivalence, moving-ship aim, power/heat/health blockers, occlusion and committed-inventory observer failures. Browser checks confirmed the continuous blue beam and HUD without console warnings/errors. Interactive extraction at an asteroid remains covered by automated session tests rather than browser piloting.
 
 ## Next work and scope decisions
 
-The production loop is the next substantial game direction, after cockpit/port work Julien chooses to prioritize: recipe selection → mining laser → tractor/vacuum collection → ore → refined metal → parts/ammunition. Onboard refinery processes eligible input; fabricator has selected recipes. Asteroid facilities use recipes too, with construction costs and real chains. The onboard production foundation and room controls are implemented; mining laser, tractor/vacuum collection, asteroid facility placement and the complete player-facing loop remain open. No collector limpets or tedious cargo scooping.
+The production loop is the next substantial game direction, after cockpit/port work Julien chooses to prioritize: recipe selection → mining laser → tractor/vacuum collection → ore → refined metal → parts/ammunition. Onboard refinery processes eligible input; fabricator has selected recipes. Asteroid facilities use recipes too, with construction costs and real chains. The onboard production foundation and room controls are implemented; tractor/vacuum collection, asteroid facility placement and the complete player-facing loop remain open. The next slice is collecting loose ore into the existing cargo inventory, then transferring it to the onboard refinery. No collector limpets or tedious cargo scooping.
 
 First-version stations use docking transitions into illustrated hubs, conversations, shops and a **finite procedural terrain schematic** for production placement. Full planetary landing, walkable asteroids/ship, seamless station exploration and similar ideas are **not committed game requirements**. Terrain/LOD experiments can belong to Rocket separately. Three distinct inertia-damper ON/OFF/OFFLINE behaviours were discussed; do not assume the full proposal is implemented.
 

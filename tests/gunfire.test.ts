@@ -649,7 +649,8 @@ void test('four weapon families use distinct funded cadence without spool-up', (
     f.guns.telemetry.bolts.filter((b) => b.installationId === id).length;
   assert.ok(count('gun-1') >= 24 && count('gun-1') <= 25);
   assert.ok(count('gun-2') >= 24 && count('gun-2') <= 25);
-  assert.ok(count('gun-3') >= 4 && count('gun-3') <= 5);
+  assert.ok(count('gun-4') >= 4 && count('gun-4') <= 5);
+  assert.equal(count('mining-port'), 0);
   assert.ok(count('gun-5') >= 16 && count('gun-5') <= 18);
   assert.equal(count('gun-7'), 0);
   assert.equal(
@@ -676,11 +677,11 @@ void test('charged rapid guns fire on the first trigger step; heavy reload survi
   f.ship.mounts.selectGroup('group-4');
   f.step();
   assert.equal(f.guns.telemetry.shotsFired, 4);
-  assert.ok(f.guns.chargeFraction('gun-7') < 0.02);
+  assert.ok(f.guns.chargeFraction('gun-7')! < 0.02);
   f.ship.mounts.requestFiring(false);
   f.step(60);
   const partial = f.guns.chargeFraction('gun-7');
-  assert.ok(partial > 0.45 && partial < 0.55);
+  assert.ok(partial !== null && partial > 0.45 && partial < 0.55);
   f.ship.mounts.selectGroup('group-6');
   f.step(10);
   f.ship.mounts.selectGroup('group-4');

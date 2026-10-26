@@ -1,3 +1,4 @@
+import { miningLaser } from '../mining/MiningDefinition.js';
 import { weaponDefinitions, pulseLaser } from './WeaponDefinitions.js';
 import type { WeaponKind } from './WeaponDefinitions.js';
 import { ShipTargeting } from './ShipTargeting.js';
@@ -110,7 +111,8 @@ export class ShipGunfire implements Behavior {
       if (
         equipment.kind === 'weapon' &&
         (!gunHardpoints[installation.slotId] ||
-          !weaponDefinitions[equipment.id])
+          (!weaponDefinitions[equipment.id] &&
+            equipment.id !== miningLaser.equipmentId))
       )
         throw new Error(
           `No gun firing definition for ${installation.slotId}/${equipment.id}`,
@@ -288,10 +290,11 @@ export class ShipGunfire implements Behavior {
       hitEnergyJ,
     });
   }
-  chargeFraction(installationId: string): number {
+  chargeFraction(installationId: string): number | null {
     const i = this.ship.mounts.telemetry.installations.find(
       (i) => i.installationId === installationId,
     );
+    if (i?.equipmentId === miningLaser.equipmentId) return null;
     if (!i || !weaponDefinitions[i.equipmentId])
       throw new Error('Unknown gun installation');
     return Math.min(

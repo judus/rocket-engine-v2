@@ -1,5 +1,8 @@
 import { stationLocation } from '../stations/StationDocking.js';
 import { aimProjection } from '../combat/AimProjection.js';
+import { miningLaser } from '../mining/MiningDefinition.js';
+import { miningView } from '../visuals/MiningView.js';
+import type { ShipMining } from '../mining/ShipMining.js';
 import { gunfireView } from '../visuals/GunfireView.js';
 import type { ShipGunfire } from '../combat/ShipGunfire.js';
 import { mouseSteeringCue } from '../visuals/MouseSteeringCue.js';
@@ -44,6 +47,7 @@ export function createCockpitScene(
   world: FlightWorld,
   app: WindshieldApp | null,
   gunfire: ShipGunfire | null,
+  mining: ShipMining | null,
   aimReady: ((projection: ReturnType<typeof aimProjection>) => void) | null,
   localLights?: (
     node: Node3D,
@@ -58,6 +62,8 @@ export function createCockpitScene(
   const field = world.field;
   root.add(field).add(rig);
   if (world.station) root.add(world.station);
+  const miningEffects = mining ? miningView() : null;
+  if (miningEffects) root.add(miningEffects.root);
   const gunEffects = gunfire ? gunfireView() : null;
   const asteroidWorld = world.combat;
   if (gunfire && gunEffects && asteroidWorld) {
@@ -174,6 +180,7 @@ export function createCockpitScene(
     setCommsMessage: (message: string) => hud.setCommsMessage(message),
     update(dt: number) {
       response.update(dt);
+      if (mining && miningEffects) miningEffects.update(mining.telemetry);
       if (gunfire && gunEffects && asteroidWorld) {
         gunEffects.update(gunfire.telemetry);
         world.asteroids.forEach(({ node, id }) => {
@@ -233,16 +240,27 @@ export function createCockpitScene(
         ship.computer.telemetry.alerts.some((a) => a.severity === 'critical'),
       );
       const targeting = gunfire?.telemetry.targeting;
+      const miningReading = mining?.telemetry;
+      const status = miningReading?.selected
+        ? {
+            ...instruments.status,
+            weapons: `${ship.mounts.telemetry.selectedGroupId.toUpperCase()} · MINING LASER · ${miningReading.status.toUpperCase()}`,
+            target: miningReading.targetId
+              ? `${world.label(miningReading.targetId)} · ${(miningReading.distanceM / 1000).toFixed(2)} km · ORE ${miningReading.oreRemaining} · LOOSE ${miningReading.fragments.reduce((sum, fragment) => sum + fragment.ore, 0)}`
+              : `MINING RANGE ${(miningLaser.rangeM / 1000).toFixed(1)} km · NO TARGET`,
+          }
+        : instruments.status;
       hud.update(
-        targeting &&
+        !miningReading?.selected &&
+          targeting &&
           ship.navigation.telemetry.destination?.id !== stationLocation.id
           ? {
-              ...instruments.status,
+              ...status,
               target: targeting.targetId
                 ? `${world.label(targeting.targetId)} · ${(targeting.distanceM / 1000).toFixed(2)} km · ${targeting.tracking ? 'TRACKING' : 'LOCKED'}`
                 : 'NO TARGET',
             }
-          : instruments.status,
+          : status,
       );
       if (targeting) hud.updateTargeting(targeting);
       const shadowFit = mergeShadowFits(

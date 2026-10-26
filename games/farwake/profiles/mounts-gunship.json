@@ -177,8 +177,8 @@
     },
     {
       "slotId": "mount-3",
-      "equipmentId": "plasma-cannon",
-      "installationId": "gun-3"
+      "equipmentId": "mining-laser",
+      "installationId": "mining-port"
     },
     {
       "slotId": "mount-4",
@@ -207,7 +207,6 @@
       "mountIds": [
         "mount-1",
         "mount-2",
-        "mount-3",
         "mount-4",
         "mount-5",
         "mount-6",
@@ -216,7 +215,7 @@
     },
     {
       "id": "group-2",
-      "mountIds": ["mount-1", "mount-3", "mount-5"]
+      "mountIds": ["mount-3"]
     },
     {
       "id": "group-3",

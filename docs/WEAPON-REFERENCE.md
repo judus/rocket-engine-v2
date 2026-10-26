@@ -16,22 +16,34 @@ walls and farther forward; an intermediate single pair; widely spaced outer
 upper/lower doubles with a 2.5 m vertical separation; and a roof-mounted
 double with 2.4 m between barrels. The tips sit forward of the current cockpit mesh, including clearance
 for its cosmetic sway and tracer width. A hull mesh is not required to establish
-these ship-local positions. Slot identities, groups and energy split are unchanged.
-Current firing types (25 October, provisional tuning):
+these ship-local positions. Hardpoint positions and paired-volley energy splits are preserved.
+Current firing types (26 October, provisional tuning):
 
 | Mounts | Type                   | Nominal funded cadence    | Visual signature             |
 | ------ | ---------------------- | ------------------------- | ---------------------------- |
 | 1–2    | Rapid gun, no spool-up | 24 rounds/s each          | Short warm tracers           |
-| 3–4    | Plasma cannon          | 4 rounds/s each           | Broad violet core/glow       |
+| 3      | Mining laser           | Continuous funded output  | Steady blue beam             |
+| 4      | Plasma cannon          | 4 rounds/s                | Broad violet core/glow       |
 | 5–6    | Pulse laser            | 8 paired volleys/s each   | Narrow red streaks           |
 | 7      | Heavy cannon           | One paired volley per 2 s | Heavy amber projectile/trail |
 
-All four currently share 2400 m/s speed, 2.5 s flight life and the same aiming
+The four projectile families share 2400 m/s speed, 2.5 s flight life and the same aiming
 solution. Each installation retains its existing 50 MW useful-output budget;
 round energy sets recharge time. Capacitors charge while enabled, retain charge
 across release/group changes, and cannot fire when switched off, failed or
 unpowered. A charged rapid gun fires on the next fixed trigger step. No mechanical
-spool-up, ammunition consumption or heavy recoil is implemented. Mining and
-long-range specializations remain ideas.
+spool-up, ammunition consumption or heavy recoil is implemented. Long-range specializations remain open.
 
 Tracers grow only over distance already travelled, up to their weapon-specific maximum length (16/40/68/85 m). They no longer spawn a full backward tail through the cabin.
+
+## Continuous mining tool
+
+The left plasma installation is replaced by `mining-port` on mount 3, using the existing mining-laser module profile: 5 MW baseline, 100 MW active input and 50 MW nominal useful output. It has no capacitor. Group 2 contains only this mount; the normal combat group excludes it. Other fire groups and the physical muzzle positions remain available for configuration in the dashboard.
+
+`ShipMining` runs after the committed ship/mount interval and shared target lock. The instantaneous beam uses actual current delivered joules rather than projectile cadence, velocity inheritance or lead. It stops at its first traced surface or 2,000 m range. The renderer keeps the same blue core/glow meshes alive across frames, from the external muzzle to the committed endpoint; contact and loose ore have retained scene geometry. It introduces no independent timer, resource ledger or render-time extraction.
+
+`MiningField` belongs to the session. Ore potential is deterministic per stable asteroid ID (12–24 units in this first profile), and 100 MJ of work extracts one unit. Partial work remains on that asteroid. Extracted ore lives in Workshop fragment inventories attached to fragment identities; its position is world state. Depletion does not destroy the asteroid. Station geometry and nearer asteroids occlude the beam. Creating fragment stock reconciles verified post-commit reporting failures once and never adopts an existing inventory ID.
+
+Release, deselection, switch-off, missing useful power, failed health or thermal shutdown stops the beam. Limited useful power/condition proportionally reduces work and intensity. Rooms clear firing; pause has no progression or catch-up. No automatic Cargo credit, tractor collection, fragment drift simulation or new asteroid facility system is included.
+
+Validation: `npm run check` and focused mining tests cover finite extraction, conserved real fragment stock, work at different fixed rates, no idle charging/free shot, instantaneous aiming while moving, range/occlusion, module gates, pause, depletion, stable IDs, observer failures and retained beam geometry. Browser checks establish local appearance and input behavior, not physical-device acceptance.

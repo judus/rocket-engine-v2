@@ -115,12 +115,13 @@ or real-device acceptance.
 
 ## Placeholder sound and weapon families
 
-The gunship uses immediate rapid guns on mounts 1–2, slower plasma cannons on
-3–4, paired pulse lasers on 5–6 and a paired heavy cannon on 7. Nominal cadence is
+The gunship uses immediate rapid guns on mounts 1–2, a continuous blue mining laser on mount 3, a plasma cannon on mount 4, paired pulse lasers on 5–6 and a paired heavy cannon on 7. Nominal cadence is
 24 / 4 / 8 volleys per second and one heavy volley per two seconds, respectively.
 Every volley spends funded capacitor energy, including its first shot. Capacitors
 charge while enabled and keep charge between trigger presses/group changes.
-No spool-up or recoil is implemented. Flight/targeting values remain shared.
+No spool-up or recoil is implemented. Projectile flight/targeting values remain shared.
+
+Group 2 is mining-only: select it with the configured group-2 binding (default **2**) and hold Fire (default **Space/left mouse**). Its steady beam spends current funded output, with no capacitor or idle mining. It reaches at most 2 km and stops at the first asteroid/station surface. Asteroids have finite ore deposits keyed by stable IDs; each 100 MJ of delivered work releases one ore unit into a world fragment backed by the session Workshop ledger. No ore is teleported into Cargo. Tractor collection is the next slice. Power, health, heat, release and non-piloted session modes govern the tool; pause advances no work.
 See `docs/WEAPON-REFERENCE.md` for the provisional tuning.
 
 The right dashboard has SYSTEMS and WEAPONS pages. Systems use paginated button
