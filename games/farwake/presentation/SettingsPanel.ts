@@ -1,3 +1,4 @@
+import { hotasButtons } from '../input/HotasSettings.js';
 import {
   controls,
   bindingLabel,
@@ -10,6 +11,7 @@ import type { InputButton, InputModifier } from '../../../src/Input.js';
 
 /** HTML view of game-owned preferences. No simulation or global keyboard capture. */
 export class SettingsPanel {
+  beforeListen: () => void = () => {};
   #draft: ControlSettings;
   #pending: { id: string; append: boolean } | undefined;
   #buttons = new Map<string, HTMLButtonElement>();
@@ -64,9 +66,32 @@ export class SettingsPanel {
         { signal },
       );
       this.#buttons.set(id, button);
-      row.append(text, button, add);
+      const keyboard = document.createElement('div');
+      keyboard.className = 'keyboard-binding';
+      keyboard.append(button, add);
+      const controller = document.createElement('div');
+      controller.className = 'controller-binding';
+      if (hotasButtons.some((name) => name === id))
+        controller.dataset.hotasButton = id;
+      else {
+        controller.classList.add('axis-reference');
+        controller.textContent = 'Axis setup';
+      }
+      row.append(text, keyboard, controller);
       list.append(row);
     }
+    const release = document.createElement('div');
+    release.className = 'binding-row';
+    const releaseLabel = document.createElement('span');
+    releaseLabel.textContent = 'Release mouse steering';
+    const releaseKeys = document.createElement('span');
+    releaseKeys.className = 'fixed-binding';
+    releaseKeys.textContent = 'C / Right mouse';
+    const releaseController = document.createElement('div');
+    releaseController.className = 'controller-binding';
+    releaseController.dataset.hotasButton = 'release';
+    release.append(releaseLabel, releaseKeys, releaseController);
+    list.append(release);
     root.addEventListener(
       'keydown',
       (event) => {
@@ -170,6 +195,7 @@ export class SettingsPanel {
     this.#status.textContent = '';
   }
   private listen(id: string, append: boolean): void {
+    this.beforeListen();
     this.#pending = { id, append };
     this.refreshBindings();
     this.#buttons.get(id)!.textContent = 'Press a key…';

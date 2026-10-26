@@ -94,9 +94,9 @@
           <header>
             <div>
               <p class="eyebrow">FARWAKE / SETTINGS</p>
-              <h1 id="settings-title">Settings</h1>
+              <h1 id="settings-title">Ship configuration</h1>
             </div>
-            <button id="settings-back" type="button">Back to menu</button>
+            <button id="settings-back" type="button">Return / Esc</button>
           </header>
           <div
             class="settings-tabs"
@@ -129,29 +129,29 @@
               role="tabpanel"
               aria-labelledby="controls-tab"
             >
-              <p class="muted">
-                Flight is paused. Changes take effect when you apply them.
-              </p>
-              <div class="preferences">
+              <div class="console-section-heading">
+                <h2>Flight interface</h2>
+                <span>CONFIGURATION / FLIGHT PAUSED</span>
+              </div>
+              <div class="preferences flight-preferences">
                 <label
-                  >Steering
-                  <select id="steering">
+                  >Steering<select id="steering">
                     <option value="mouse">
                       Mouse virtual stick + keyboard
                     </option>
-                    <option value="keyboard">Keyboard</option>
+                    <option value="keyboard">Keyboard / controller</option>
                   </select></label
                 >
-                <p class="hint">
-                  Move the mouse away from centre to keep turning; return the
-                  small HUD marker to centre to stop commanding a turn.
-                  Sensitivity changes the mouse travel needed. C/right mouse
-                  releases steering and recentres it. Ship acceleration and
-                  braking still apply.
-                </p>
                 <label
-                  >Mouse sensitivity
-                  <span class="range-line"
+                  >Virtual controls<select id="virtual-controls">
+                    <option value="auto">Automatic (touch)</option>
+                    <option value="off">Off</option>
+                    <option value="analog">Analog sticks</option>
+                    <option value="digital">Digital pads</option>
+                  </select></label
+                >
+                <label
+                  >Mouse travel sensitivity<span class="range-line"
                     ><input
                       id="sensitivity"
                       type="range"
@@ -162,70 +162,71 @@
                     /><output for="sensitivity">1.0×</output></span
                   ></label
                 >
-                <label class="check"
-                  ><input id="invert-pitch" type="checkbox" /> Invert mouse
-                  pitch</label
-                >
-                <label
-                  >Virtual controllers
-                  <select id="virtual-controls">
-                    <option value="auto">Automatic (touch devices)</option>
-                    <option value="off">Off</option>
-                    <option value="analog">Analog sticks</option>
-                    <option value="digital">Digital pads</option>
-                  </select></label
-                >
+                <div class="input-switches">
+                  <label class="check"
+                    ><input id="invert-pitch" type="checkbox" />Invert mouse
+                    pitch</label
+                  ><label class="check"
+                    ><input id="hotas-enabled" type="checkbox" />Enable
+                    controller input</label
+                  >
+                </div>
               </div>
-              <fieldset id="hotas-panel">
-                <legend>HOTAS / Gamepad</legend>
-                <p>
-                  Press a device button to expose it to the browser. Learn or
-                  select each control, check inversion, calibrate, then use
-                  Apply controls below. Keyboard/mouse bindings stay separate.
-                  Choose Keyboard steering above if you do not want mouse
-                  capture.
+              <div class="console-section-heading">
+                <h2>Command bindings</h2>
+                <span>SELECT A FIELD TO REBIND</span>
+              </div>
+              <p class="muted binding-help">
+                Keyboard: select a field, then press a key. + adds an
+                alternative. Controller: select an input or Learn. Escape
+                cancels. C / right mouse releases steering.
+              </p>
+              <div class="bindings-table">
+                <div class="binding-columns" aria-hidden="true">
+                  <span>COMMAND</span><span>KEYBOARD / MOUSE</span
+                  ><span>CONTROLLER</span>
+                </div>
+                <div id="bindings"></div>
+              </div>
+              <details id="axis-setup" class="axis-setup">
+                <summary>Axis setup &amp; calibration</summary>
+                <p class="muted">
+                  Bind rotation and thrust axes here. Check inversion, centre
+                  the stick and capture the throttle endpoints before applying.
                 </p>
-                <label class="check"
-                  ><input id="hotas-enabled" type="checkbox" /> Enable
-                  HOTAS</label
-                >
-                <label
-                  >Stick deadzone
-                  <input
-                    id="hotas-deadzone"
-                    type="number"
-                    min="0"
-                    max="0.4"
-                    step="0.01"
-                    value="0.06"
-                /></label>
-                <details>
-                  <summary>Live controller values</summary>
-                  <pre id="hotas-devices"></pre>
-                </details>
+                <div class="axis-toolbar">
+                  <label
+                    >Stick deadzone<input
+                      id="hotas-deadzone"
+                      type="number"
+                      min="0"
+                      max="0.4"
+                      step="0.01"
+                      value="0.06"
+                  /></label>
+                </div>
                 <div id="hotas-bindings"></div>
                 <div class="lab-controls">
-                  <button id="hotas-centre" type="button">
-                    Capture stick centres
-                  </button>
-                  <button id="hotas-idle" type="button">
-                    Capture throttle idle
-                  </button>
-                  <button id="hotas-full" type="button">
-                    Capture throttle full
-                  </button>
-                  <button id="hotas-reset" type="button">
-                    Reset HOTAS bindings
+                  <button id="hotas-centre" type="button">Centre sticks</button
+                  ><button id="hotas-idle" type="button">Throttle idle</button
+                  ><button id="hotas-full" type="button">Throttle full</button
+                  ><button id="hotas-reset" type="button">
+                    Reset controller
                   </button>
                 </div>
-                <p id="hotas-runtime" class="muted"></p>
-                <p id="hotas-note" aria-live="polite"></p>
-              </fieldset>
-              <h2>Sound</h2>
-              <div class="preferences">
+                <details class="device-diagnostics">
+                  <summary>Connected devices / live signals</summary>
+                  <pre id="hotas-devices"></pre>
+                </details>
+              </details>
+              <p id="hotas-runtime" class="muted"></p>
+              <div class="console-section-heading">
+                <h2>Audio</h2>
+                <span>THIS SESSION</span>
+              </div>
+              <div class="preferences audio-preferences">
                 <label
-                  >Effects volume (this session)
-                  <span class="range-line"
+                  >Effects volume<span class="range-line"
                     ><input
                       id="effects-volume"
                       type="range"
@@ -236,18 +237,9 @@
                     /><output id="effects-volume-value" for="effects-volume"
                       >50%</output
                     ></span
-                  >
-                </label>
+                  ></label
+                >
               </div>
-              <h2>Bindings</h2>
-              <p class="muted">
-                Select a binding to replace it, or + to add an alternative.
-                Escape cancels a waiting binding; otherwise it returns to the
-                menu. C and right mouse are reserved for toggling mouse
-                steering. Default targeting: T targets ahead; ] / [ select the
-                next / previous target.
-              </p>
-              <div id="bindings"></div>
             </section>
             <section
               id="video-page"
@@ -323,9 +315,7 @@
           <footer>
             <p id="settings-status" role="status" aria-live="polite"></p>
             <div id="controls-buttons">
-              <button id="reset-controls" type="button">
-                Restore defaults
-              </button>
+              <button id="reset-controls" type="button">Reset keyboard</button>
               <button id="apply-controls" class="primary" type="button">
                 Apply controls
               </button>

@@ -117,3 +117,7 @@ prioritized alerts retain the separate line below it.
 Target ahead (default **T**), next target (**]**) and previous target (**[**) are editable keyboard controls and independent HOTAS button actions. Target ahead selects the unobstructed target nearest the fixed crosshair inside the acquisition ring. Cycling traverses unobstructed targets in stable ID order, including outside the ring, and wraps in both directions. Selection does not grant weapon tracking outside the ring or firing range. A failed selection preserves the existing lock. The existing automatic initial acquisition remains.
 
 A one-time settings migration adds the keyboard bindings and unassigned HOTAS actions while preserving calibration and the existing next-target button. Runtime settings validation remains strict.
+
+### Settings console
+
+The HTML settings view uses one command matrix with keyboard/mouse and controller fields on each button action. Directional keyboard bindings remain separate from the controller axis calibration disclosure. The reserved mouse-release keys are shown alongside their configurable controller button. `SettingsPanel` creates the rows and controller mount points; `HotasPanel` owns its draft, device learning and calibration within the Controls page. Opening one device capture cancels the other. Apply still validates and saves both drafts together through `saveFlightControls`; the input schemas and flight simulation are unchanged.

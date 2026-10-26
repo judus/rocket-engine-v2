@@ -22,6 +22,7 @@ type Row = {
   options: Map<string, DeviceBinding>;
 };
 export class HotasPanel {
+  beforeLearn: () => void = () => {};
   #draft: HotasSettings;
   #rows: Row[] = [];
   #signature = '';
@@ -36,6 +37,7 @@ export class HotasPanel {
     private root: HTMLElement,
     private input: HotasInput,
     signal: AbortSignal,
+    private status: HTMLElement,
     private warning = '',
   ) {
     this.#draft = structuredClone(input.settings);
@@ -45,7 +47,7 @@ export class HotasPanel {
     ] as const)
       for (const name of names) {
         const row = document.createElement('div');
-        row.className = 'binding-row';
+        row.className = axis ? 'axis-row' : 'controller-input';
         const label = document.createElement('label');
         label.textContent = name === 'forward' ? 'Throttle (forward)' : name;
         const select = document.createElement('select');
@@ -68,7 +70,7 @@ export class HotasPanel {
           options: new Map(),
         };
         this.#rows.push(record);
-        row.append(label, learn);
+        row.append(...(axis ? [label, learn] : [select, learn]));
         if (invert) {
           invert.type = 'checkbox';
           invert.setAttribute('aria-label', `Invert HOTAS ${name}`);
@@ -86,13 +88,18 @@ export class HotasPanel {
           );
         }
         row.append(output);
-        this.node('#hotas-bindings').append(row);
+        this.node(
+          axis ? '#hotas-bindings' : `[data-hotas-button="${name}"]`,
+        ).append(row);
         select.addEventListener(
           'change',
           () => {
             this.cancel();
             const value = record.options.get(select.value);
             this.assign(record, value ?? null);
+            this.notice(
+              'Controller binding updated in this draft. Apply to save.',
+            );
           },
           { signal },
         );
@@ -104,6 +111,7 @@ export class HotasPanel {
               this.notice('Learning cancelled.');
               return;
             }
+            this.beforeLearn();
             this.cancel();
             this.#learning = {
               row: record,
@@ -130,6 +138,17 @@ export class HotasPanel {
           { signal },
         );
       }
+    this.node<HTMLDetailsElement>('#axis-setup').addEventListener(
+      'toggle',
+      () => {
+        if (
+          !this.node<HTMLDetailsElement>('#axis-setup').open &&
+          this.#learning?.row.axis
+        )
+          this.cancel();
+      },
+      { signal },
+    );
     this.node<HTMLInputElement>('#hotas-enabled').addEventListener(
       'change',
       () => {
@@ -214,7 +233,7 @@ export class HotasPanel {
     return n;
   }
   private notice(text: string) {
-    this.node('#hotas-note').textContent = text;
+    this.status.textContent = text;
   }
   private binding(row: Row): DeviceBinding | AxisBinding | null {
     return row.axis
@@ -264,7 +283,7 @@ export class HotasPanel {
     this.render();
     this.notice(
       this.warning ||
-        'Press a button on each device if it is not yet listed. Bind, calibrate, then Apply controls.',
+        'Press a controller button to connect. Learn bindings, calibrate axes, then Apply.',
     );
   }
   private render() {
@@ -291,7 +310,7 @@ export class HotasPanel {
           row.options.set(key, b);
           row.select.add(
             new Option(
-              `Device ${pad.index} · ${row.axis ? 'axis' : 'button'} ${index} · ${pad.id}`,
+              `D${pad.index} · ${row.axis ? 'Axis' : 'Button'} ${index}`,
               key,
             ),
           );
@@ -299,13 +318,17 @@ export class HotasPanel {
       }
       const b = this.binding(row),
         pad = b && boundController(pads, b);
+      row.select.title = b ? b.id : 'Select or learn a controller input';
       if (b) {
         const key = pad
           ? `${pad.index}:${b.index}`
           : `disconnected:${b.id}:${b.index}`;
         if (!pad)
           row.select.add(
-            new Option(`Disconnected · ${b.id} · ${b.index}`, key),
+            new Option(
+              `Disconnected · D${b.pad} · ${row.axis ? 'Axis' : 'Button'} ${b.index}`,
+              key,
+            ),
           );
         row.select.value = key;
       }

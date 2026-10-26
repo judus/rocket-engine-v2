@@ -481,12 +481,6 @@ async function start(): Promise<void> {
   aboard.addEventListener('click', () => navigate(interiors!.lastRoute), {
     signal: lifetime.signal,
   });
-  const hotasPanel = new HotasPanel(
-    element('#hotas-panel'),
-    hotas,
-    lifetime.signal,
-    hotasLoadError,
-  );
   const panel = new SettingsPanel(
     settingsRoot,
     () => preferences,
@@ -506,6 +500,15 @@ async function start(): Promise<void> {
     },
     lifetime.signal,
   );
+  const hotasPanel = new HotasPanel(
+    element('#controls-page'),
+    hotas,
+    lifetime.signal,
+    element('#settings-status'),
+    hotasLoadError,
+  );
+  panel.beforeListen = () => hotasPanel.cancel();
+  hotasPanel.beforeLearn = () => panel.cancel();
   const videoPanel = new VideoPanel(
     settingsRoot,
     () => videoPreferences,
@@ -526,6 +529,7 @@ async function start(): Promise<void> {
   );
   const selectSettingsPage = (page: 'controls' | 'video') => {
     panel.cancel();
+    element('.settings-content').scrollTop = 0;
     for (const name of ['controls', 'video'] as const) {
       const active = page === name;
       element(`#${name}-page`).hidden = !active;
