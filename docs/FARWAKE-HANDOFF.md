@@ -4,10 +4,10 @@
 
 ## Working state
 
-- Repo: `/home/maduser/workspace/rocket-engine-v2`, branch **dev**, latest implementation commit **42caec3**.
+- Repo: `/home/maduser/workspace/rocket-engine-v2`, branch **dev**, latest implementation commit **849ba7d**.
 - Local commits are encouraged. **No PR, push, merge or deployment for now**; Julien wants a combined PR later. Previous deployment requests do not authorize another deployment.
 - Game: <http://127.0.0.1:8092/games/farwake/>. Demos live under `demos/`; old `/games/ship/` paths are obsolete. Production sites are `farwake.maduser.net` and `rocket.maduser.net`, but are not proof of the current local state.
-- Gate: `npm run check` — **944 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
+- Gate: `npm run check` — **950 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
 - If Node is missing: `export PATH=/home/maduser/.nvm/versions/node/v24.14.0/bin:$PATH`. Dev server: `python3 -u scripts/dev-server.py --port 8092 --bind 127.0.0.1` from the repo. Inspect existing listeners before restarting; another LAN server previously served an older snapshot on the same port.
 - Preserve unrelated untracked `games/farwake/assets/cockpit-bright-test/` and `cockpit-medium-test/`.
 
@@ -35,9 +35,20 @@
 - Return/Esc and capture prompts live in the footer. Keyboard/controller learning are mutually exclusive.
 - Room image and HTML controls share `interior-frame`, with bounded scaling/readability and horizontal overflow. Wide/narrow layouts checked; a compact interaction check hit a browser approval timeout and remains unverified. Browser sizing was restored.
 
+## Onboard production slice
+
+Implemented in **849ba7d**, following the local Workshop recipe-selection contract commit **2ac7789**. See [Onboard production](ONBOARD-PRODUCTION.md) for controls, ownership and validation.
+
+- Fabricator/Refinery rooms now show recipes, stock, available inputs, progress, completed batches and operating blockers, with operator assignment, power controls and alloy transfer.
+- The Fabricator selects single-part or bulk-part recipes. Switching pauses retained work; reselecting resumes without another input debit. The Refinery automatically finishes retained work, then chooses the first authored recipe with sufficient available input.
+- Launch provisions: Fabricator 8 alloy, Engineer A, switched off; Refinery 12 ore, Engineer B, switched on. These are bootstrap commands, never room-entry grants.
+- The same Workshop inventories, session clock and power/heat/health/staffing gates remain authoritative. No simulation framework or offline progression was introduced.
+- Dependency: local **production-workshop-2.4.0-farwake.1**, not an upstream release. Selection persists in save format 8; explicit format-7 migration and reproducible source patch are documented in `vendor/patches/README.md`.
+- `npm run check` passes: **950 tests and coverage gate**, including existing socket/subprocess fixtures run with the necessary local permissions. Interactive browser checks passed at **1280×720** and **390×844**; viewport override restored. Production rooms use the available portrait height. Physical-device acceptance is separate.
+
 ## Next work and scope decisions
 
-The production loop is the next substantial game direction, after cockpit/port work Julien chooses to prioritize: recipe selection → mining laser → tractor/vacuum collection → ore → refined metal → parts/ammunition. Onboard refinery processes eligible input; fabricator has selected recipes. Asteroid facilities use recipes too, with construction costs and real chains. The existing production foundation is implemented; this complete player-facing loop is **not**. No collector limpets or tedious cargo scooping.
+The production loop is the next substantial game direction, after cockpit/port work Julien chooses to prioritize: recipe selection → mining laser → tractor/vacuum collection → ore → refined metal → parts/ammunition. Onboard refinery processes eligible input; fabricator has selected recipes. Asteroid facilities use recipes too, with construction costs and real chains. The onboard production foundation and room controls are implemented; mining laser, tractor/vacuum collection, asteroid facility placement and the complete player-facing loop remain open. No collector limpets or tedious cargo scooping.
 
 First-version stations use docking transitions into illustrated hubs, conversations, shops and a **finite procedural terrain schematic** for production placement. Full planetary landing, walkable asteroids/ship, seamless station exploration and similar ideas are **not committed game requirements**. Terrain/LOD experiments can belong to Rocket separately. Three distinct inertia-damper ON/OFF/OFFLINE behaviours were discussed; do not assume the full proposal is implemented.
 
