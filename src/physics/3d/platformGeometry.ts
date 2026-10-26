@@ -1,16 +1,21 @@
+import { rotateYaw } from './rotationGeometry.js';
 import type { Vec3 } from '../../3d/PerspectiveCamera.js';
 import { add, sub, scale, cross, dot, length } from './geometry.js';
 import type { Triangle, Bounds } from './geometry.js';
-/** Fixed world-axis orientation; translation changes no triangle normals. */
+/** Upright oriented boxes; only yaw changes their horizontal orientation. */
 export function platformTriangles(
   id: string,
   center: Vec3,
   half: Vec3,
+  yaw = 0,
 ): readonly Triangle[] {
   const vertices = [-1, 1].flatMap((x) =>
     [-1, 1].flatMap((y) =>
       [-1, 1].map((z) =>
-        add(center, { x: half.x * x, y: half.y * y, z: half.z * z }),
+        add(
+          center,
+          rotateYaw({ x: half.x * x, y: half.y * y, z: half.z * z }, yaw),
+        ),
       ),
     ),
   );
@@ -40,10 +45,27 @@ export function platformTriangles(
     }),
   );
 }
-export const platformBounds = (position: Vec3, half: Vec3): Bounds => ({
-  min: sub(position, half),
-  max: add(position, half),
-});
+export const platformBounds = (position: Vec3, half: Vec3, yaw = 0): Bounds => {
+  const extent = {
+    x: Math.abs(Math.cos(yaw)) * half.x + Math.abs(Math.sin(yaw)) * half.z,
+    y: half.y,
+    z: Math.abs(Math.sin(yaw)) * half.x + Math.abs(Math.cos(yaw)) * half.z,
+  };
+  return { min: sub(position, extent), max: add(position, extent) };
+};
+function localTriangle(
+  triangle: Triangle,
+  center: Vec3,
+  yaw: number,
+): Triangle {
+  return {
+    a: rotateYaw(sub(triangle.a, center), -yaw),
+    b: rotateYaw(sub(triangle.b, center), -yaw),
+    c: rotateYaw(sub(triangle.c, center), -yaw),
+    normal: rotateYaw(triangle.normal, -yaw),
+    colliderId: triangle.colliderId,
+  };
+}
 function axes(t: Triangle): Vec3[] {
   const base = [
     { x: 1, y: 0, z: 0 },
@@ -67,7 +89,11 @@ export function sweepPlatform(
   half: Vec3,
   delta: Vec3,
   triangle: Triangle,
+  yaw = 0,
 ): number | null {
+  triangle = localTriangle(triangle, center, yaw);
+  delta = rotateYaw(delta, -yaw);
+  center = { x: 0, y: 0, z: 0 };
   let enter = 0,
     exit = 1;
   for (const axis of axes(triangle)) {
@@ -103,7 +129,10 @@ export function platformOverlaps(
   center: Vec3,
   half: Vec3,
   triangle: Triangle,
+  yaw = 0,
 ): boolean {
+  triangle = localTriangle(triangle, center, yaw);
+  center = { x: 0, y: 0, z: 0 };
   return axes(triangle).every((axis) => {
     const values = [triangle.a, triangle.b, triangle.c].map((point) =>
       dot(point, axis),
@@ -125,7 +154,10 @@ export function platformOverlapsCapsule(
   half: Vec3,
   feet: Vec3,
   capsule: { readonly radius: number; readonly height: number },
+  yaw = 0,
 ): boolean {
+  feet = rotateYaw(sub(feet, center), -yaw);
+  center = { x: 0, y: 0, z: 0 };
   const dx = Math.max(0, Math.abs(feet.x - center.x) - half.x);
   const dz = Math.max(0, Math.abs(feet.z - center.z) - half.z);
   const dy = Math.max(

@@ -1,3 +1,12 @@
+import {
+  carryPoint,
+  interpolatePose,
+  rotationEnvelope,
+  envelopeOverlapsTriangle,
+  envelopeOverlapsCapsule,
+  validateYaw,
+} from './rotationGeometry.js';
+import type { PlatformPose3D } from './rotationGeometry.js';
 import { KinematicPlatform3D } from './KinematicPlatform3D.js';
 import {
   platformTriangles,
@@ -40,7 +49,14 @@ export interface CharacterParticipant3D {
   readonly committedTick: number;
   supportCollider(): string | null;
   beginStep(): void;
-  carry(delta: Readonly<Vec3>): void;
+  carry(
+    delta: Readonly<Vec3>,
+    yaw: number,
+    motion: {
+      readonly from: PlatformPose3D;
+      readonly to: PlatformPose3D;
+    } | null,
+  ): void;
 }
 interface PlatformState {
   readonly id: string;
@@ -51,6 +67,9 @@ interface PlatformState {
   target: Readonly<Vec3>;
   triangles: readonly Triangle[];
   blockedBy: string | null;
+  yaw: number;
+  previousYaw: number;
+  targetYaw: number;
 }
 interface Branch extends Bounds {
   readonly triangles: readonly Triangle[];
@@ -111,7 +130,7 @@ function tree(triangles: readonly Triangle[]): Branch | null {
     children: [tree(sorted.slice(0, half))!, tree(sorted.slice(half))!],
   };
 }
-/** Static snapshots and translating kinematic boxes, independent of rendering/visibility.
+/** Static snapshots and upright kinematic boxes, independent of rendering/visibility.
  * A local BVH narrows swept capsule candidates; no clock or graphics backend. */
 export class CollisionWorld3D {
   #colliders = new Map<string, readonly Triangle[]>();
@@ -199,7 +218,10 @@ export class CollisionWorld3D {
     for (const platform of this.#platforms.values())
       if (
         platform.id !== excludeColliderId &&
-        intersects(query, platformBounds(platform.position, platform.half))
+        intersects(
+          query,
+          platformBounds(platform.position, platform.half, platform.yaw),
+        )
       )
         result.push(...platform.triangles);
     return result;
@@ -210,7 +232,13 @@ export class CollisionWorld3D {
     this.live();
     for (const platform of this.#platforms.values())
       if (
-        platformOverlapsCapsule(platform.position, platform.half, feet, capsule)
+        platformOverlapsCapsule(
+          platform.position,
+          platform.half,
+          feet,
+          capsule,
+          platform.yaw,
+        )
       )
         return true;
     const bottom = add(feet, { x: 0, y: capsule.radius, z: 0 }),
@@ -308,10 +336,12 @@ export class CollisionWorld3D {
     id: string,
     size: Readonly<Vec3>,
     position: Readonly<Vec3>,
+    yaw = 0,
   ): KinematicPlatform3D {
     this.live();
     vector(size);
     vector(position);
+    validateYaw(yaw);
     if (!id.trim() || this.#colliders.has(id) || this.#platforms.has(id))
       throw new Error('Collider identity must be nonempty and unique');
     if ([size.x, size.y, size.z].some((n) => n <= 0))
@@ -320,8 +350,8 @@ export class CollisionWorld3D {
     vector(add(position, half));
     vector(sub(position, half));
     if (
-      this.candidates(platformBounds(position, half)).some((t) =>
-        platformOverlaps(position, half, t),
+      this.candidates(platformBounds(position, half, yaw)).some((t) =>
+        platformOverlaps(position, half, t, yaw),
       )
     )
       throw new Error('Platform spawn overlaps collision geometry');
@@ -332,8 +362,11 @@ export class CollisionWorld3D {
       position: vector(position),
       previous: vector(position),
       target: vector(position),
-      triangles: platformTriangles(id, position, half),
+      triangles: platformTriangles(id, position, half, yaw),
       blockedBy: null,
+      yaw,
+      previousYaw: yaw,
+      targetYaw: yaw,
     };
     for (const character of this.#characters)
       if (
@@ -342,6 +375,7 @@ export class CollisionWorld3D {
           half,
           character.feet,
           character.capsule,
+          yaw,
         )
       )
         throw new Error('Platform spawn overlaps a character');
@@ -350,6 +384,10 @@ export class CollisionWorld3D {
       () =>
         Object.freeze({
           id,
+          yaw: state.yaw,
+          previousYaw: state.previousYaw,
+          requestedYaw: state.targetYaw,
+          yawDelta: state.yaw - state.previousYaw,
           size: state.size,
           position: state.position,
           previousPosition: state.previous,
@@ -357,12 +395,18 @@ export class CollisionWorld3D {
           delta: vector(sub(state.position, state.previous)),
           blockedBy: state.blockedBy,
         }),
-      (target) => {
+      (target, targetYaw) => {
+        validateYaw(targetYaw);
+        if (Math.abs(targetYaw - state.yaw) > Math.PI * 2)
+          throw new Error(
+            'Platform yaw request exceeds one revolution per fixed step',
+          );
         this.live();
         vector(sub(target, state.position));
         vector(add(target, half));
         vector(sub(target, half));
         state.target = target;
+        state.targetYaw = targetYaw;
       },
       () => {
         this.#platforms.delete(id);
@@ -384,74 +428,169 @@ export class CollisionWorld3D {
     this.#dt = dt;
     for (const character of this.#characters) character.beginStep();
     for (const platform of this.#platforms.values()) {
-      const delta = sub(platform.target, platform.position);
       platform.previous = platform.position;
+      platform.previousYaw = platform.yaw;
       platform.blockedBy = null;
-      if (length(delta) < 1e-12) continue;
-      let fraction = 1;
-      const end = add(platform.position, delta);
-      const swept = bounds([
-        sub(platform.position, platform.half),
-        add(platform.position, platform.half),
-        sub(end, platform.half),
-        add(end, platform.half),
-      ]);
-      for (const triangle of this.candidates(swept, platform.id)) {
-        const hit = sweepPlatform(
-          platform.position,
-          platform.half,
-          delta,
-          triangle,
-        );
-        if (hit !== null && hit < fraction) {
-          fraction = hit;
-          platform.blockedBy = triangle.colliderId;
-        }
+      if (platform.targetYaw === platform.yaw) this.translatePlatform(platform);
+      else this.rotatePlatform(platform);
+    }
+  }
+  private translatePlatform(platform: PlatformState): void {
+    const delta = sub(platform.target, platform.position);
+    if (length(delta) < 1e-12) return;
+    let fraction = 1;
+    const end = add(platform.position, delta);
+    const a = platformBounds(platform.position, platform.half, platform.yaw),
+      b = platformBounds(end, platform.half, platform.yaw);
+    const swept = bounds([a.min, a.max, b.min, b.max]);
+    for (const triangle of this.candidates(swept, platform.id)) {
+      const hit = sweepPlatform(
+        platform.position,
+        platform.half,
+        delta,
+        triangle,
+        platform.yaw,
+      );
+      if (hit !== null && hit < fraction) {
+        fraction = hit;
+        platform.blockedBy = triangle.colliderId;
       }
-      const passengers: {
-        character: CharacterParticipant3D;
-        contact: number;
-      }[] = [];
+    }
+    const passengers: {
+      character: CharacterParticipant3D;
+      contact: number;
+    }[] = [];
+    for (const character of this.#characters) {
+      const rider = character.supportCollider() === platform.id;
+      const hit = rider
+        ? null
+        : this.castCapsule(
+            character.feet,
+            character.capsule,
+            scale(delta, -1),
+            character.skin,
+            platform.triangles,
+          );
+      if (!rider && !hit) continue;
+      const contact = rider ? 0 : hit!.fraction;
+      passengers.push({ character, contact });
+      const push = scale(delta, 1 - contact);
+      const blocked = this.sweep(
+        character.feet,
+        character.capsule,
+        push,
+        character.skin,
+        platform.id,
+      );
+      const allowed = blocked ? contact + (1 - contact) * blocked.fraction : 1;
+      if (allowed < fraction) {
+        fraction = allowed;
+        platform.blockedBy = blocked!.colliderId;
+      }
+    }
+    const committed = vector(scale(delta, Math.max(0, fraction)));
+    platform.position = vector(add(platform.position, committed));
+    platform.triangles = platformTriangles(
+      platform.id,
+      platform.position,
+      platform.half,
+      platform.yaw,
+    );
+    for (const { character, contact } of passengers)
+      if (fraction > contact)
+        character.carry(vector(scale(delta, fraction - contact)), 0, null);
+  }
+  private rotatePlatform(platform: PlatformState): void {
+    const from = { position: platform.position, yaw: platform.yaw },
+      target = { position: platform.target, yaw: platform.targetYaw };
+    const riders = new Set(
+      [...this.#characters].filter(
+        (character) => character.supportCollider() === platform.id,
+      ),
+    );
+    const pose = (t: number) => interpolatePose(from, target, t);
+    const collision = (a: number, b: number): string | null => {
+      const start = pose(a),
+        end = pose(b);
+      const envelope = rotationEnvelope(start, end, platform.half);
+      for (const triangle of this.candidates(envelope, platform.id))
+        if (envelopeOverlapsTriangle(envelope, triangle))
+          return triangle.colliderId;
       for (const character of this.#characters) {
-        const rider = character.supportCollider() === platform.id;
-        const hit = rider
-          ? null
-          : this.castCapsule(
+        if (!riders.has(character)) {
+          if (
+            envelopeOverlapsCapsule(
+              envelope,
               character.feet,
-              character.capsule,
-              scale(delta, -1),
+              character.capsule.radius,
+              character.capsule.height,
               character.skin,
-              platform.triangles,
-            );
-        if (!rider && !hit) continue;
-        const contact = rider ? 0 : hit!.fraction;
-        passengers.push({ character, contact });
-        const push = scale(delta, 1 - contact);
-        const blocked = this.sweep(
-          character.feet,
-          character.capsule,
-          push,
+            )
+          )
+            return 'character';
+          continue;
+        }
+        const first = carryPoint(character.feet, from, start),
+          last = carryPoint(character.feet, from, end);
+        const radius = Math.hypot(
+          character.feet.x - from.position.x,
+          character.feet.z - from.position.z,
+        );
+        const padding = (radius * (end.yaw - start.yaw) ** 2) / 8;
+        const hit = this.sweep(
+          { x: first.x, y: first.y - padding, z: first.z },
+          {
+            radius: character.capsule.radius + padding,
+            height: character.capsule.height + 2 * padding,
+          },
+          sub(last, first),
           character.skin,
           platform.id,
         );
-        const allowed = blocked
-          ? contact + (1 - contact) * blocked.fraction
-          : 1;
-        if (allowed < fraction) {
-          fraction = allowed;
-          platform.blockedBy = blocked!.colliderId;
-        }
+        if (hit) return hit.colliderId;
       }
-      const committed = vector(scale(delta, Math.max(0, fraction)));
-      platform.position = vector(add(platform.position, committed));
-      platform.triangles = platformTriangles(
-        platform.id,
-        platform.position,
-        platform.half,
+      return null;
+    };
+    // Accepted intervals are enclosed by the swept footprint/curvature bound.
+    // Refine possible contacts; retain the last safe pose at the query limit.
+    const search = (
+      a: number,
+      b: number,
+      depth: number,
+    ): { fraction: number; blockedBy: string | null } => {
+      const obstacle = collision(a, b);
+      if (!obstacle) return { fraction: b, blockedBy: null };
+      if (depth === 20) return { fraction: a, blockedBy: obstacle };
+      const middle = (a + b) / 2,
+        left = search(a, middle, depth + 1);
+      return left.fraction < middle ? left : search(middle, b, depth + 1);
+    };
+    const segments = Math.ceil(
+      Math.abs(target.yaw - from.yaw) / (Math.PI / 36),
+    );
+    let fraction = 0;
+    for (let i = 0; i < segments; i++) {
+      const result = search(i / segments, (i + 1) / segments, 0);
+      fraction = result.fraction;
+      if (result.blockedBy) {
+        platform.blockedBy = result.blockedBy;
+        break;
+      }
+    }
+    const committed = pose(fraction);
+    platform.position = vector(committed.position);
+    platform.yaw = committed.yaw;
+    platform.triangles = platformTriangles(
+      platform.id,
+      platform.position,
+      platform.half,
+      platform.yaw,
+    );
+    for (const character of riders) {
+      const delta = vector(
+        sub(carryPoint(character.feet, from, committed), character.feet),
       );
-      for (const { character, contact } of passengers)
-        if (fraction > contact)
-          character.carry(vector(scale(delta, fraction - contact)));
+      character.carry(delta, committed.yaw - from.yaw, { from, to: committed });
     }
   }
   get stats() {

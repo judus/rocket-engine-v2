@@ -46,6 +46,15 @@ function platformArtwork(size: Vec3, color: string): Node3D {
         scale: { x: size.x / 2, y: 0.003, z: 0.035 },
       },
     });
+  parts.push({
+    id: 'heading stripe',
+    color: '#e9e3ff',
+    transform: {
+      position: { x: 0, y: size.y / 2 + 0.004, z: 0.3 },
+      rotation: { x: 0, y: 0, z: 0 },
+      scale: { x: 0.06, y: 0.004, z: 0.55 },
+    },
+  });
   return createBoxAssembly(parts);
 }
 /** Demo path planning only. Targets are speed-limited from committed positions:
@@ -54,11 +63,21 @@ export class MovingCourse {
   readonly root = new Node3D('moving platforms');
   readonly lift: KinematicPlatform3D;
   readonly shuttle: KinematicPlatform3D;
+  readonly turntable: KinematicPlatform3D;
+  #turntableNode: Node3D;
   #routes: Route[];
   constructor(world: CollisionWorld3D) {
     const size = { x: 3, y: 0.2, z: 2.5 };
     this.lift = world.addPlatform('lift', size, { x: -0.4, y: 0.15, z: 14 });
     this.shuttle = world.addPlatform('shuttle', size, { x: 3, y: 0.15, z: -3 });
+    const turntableSize = { x: 4, y: 0.2, z: 3 };
+    this.turntable = world.addPlatform('turntable', turntableSize, {
+      x: 0,
+      y: 0.15,
+      z: 3.5,
+    });
+    this.#turntableNode = platformArtwork(turntableSize, '#bc9bff');
+    this.root.add(this.#turntableNode);
     this.#routes = [
       {
         platform: this.lift,
@@ -87,6 +106,9 @@ export class MovingCourse {
     this.present(1);
   }
   request(dt: number, running: boolean): void {
+    this.turntable.rotateTo(
+      this.turntable.telemetry.yaw + (running ? (Math.PI / 6) * dt : 0),
+    );
     for (const route of this.#routes) {
       const position = route.platform.telemetry.position;
       if (!running) {
@@ -115,20 +137,34 @@ export class MovingCourse {
     }
   }
   present(alpha: number): void {
-    for (const route of this.#routes)
-      route.node.transform = {
-        ...route.node.transform,
-        position: route.platform.sample(alpha),
+    for (const { platform, node } of [
+      ...this.#routes,
+      { platform: this.turntable, node: this.#turntableNode },
+    ]) {
+      const pose = platform.sample(alpha);
+      node.transform = {
+        ...node.transform,
+        position: pose.position,
+        rotation: { x: 0, y: pose.yaw, z: 0 },
       };
+    }
   }
-  location(id: 'lift' | 'shuttle') {
+  location(id: 'lift' | 'shuttle' | 'turntable') {
     const reading = this[id].telemetry;
     return {
-      feet: { ...reading.position, y: reading.position.y + reading.size.y / 2 },
-      yaw: id === 'lift' ? -Math.PI / 2 : 0,
+      feet: {
+        x:
+          reading.position.x +
+          (id === 'turntable' ? 0.8 * Math.cos(reading.yaw) : 0),
+        y: reading.position.y + reading.size.y / 2,
+        z:
+          reading.position.z -
+          (id === 'turntable' ? 0.8 * Math.sin(reading.yaw) : 0),
+      },
+      yaw: id === 'lift' ? -Math.PI / 2 : reading.yaw,
     };
   }
   isPlatform(id: string | null): boolean {
-    return id === 'lift' || id === 'shuttle';
+    return id === 'lift' || id === 'shuttle' || id === 'turntable';
   }
 }

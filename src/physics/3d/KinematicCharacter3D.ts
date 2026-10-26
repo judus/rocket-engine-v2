@@ -1,3 +1,5 @@
+import { carryPoint, interpolatePose } from './rotationGeometry.js';
+import type { PlatformPose3D } from './rotationGeometry.js';
 import type { Vec3 } from '../../3d/PerspectiveCamera.js';
 import { add, sub, scale, dot, length, vector } from './geometry.js';
 import { CollisionWorld3D, validateCapsule } from './CollisionWorld3D.js';
@@ -28,6 +30,7 @@ export const defaultCharacterProfile3D: Readonly<CharacterProfile3D> =
 export interface CharacterInput3D {
   readonly forward: number;
   readonly right: number;
+  /** Independent host look; accumulated carrier yaw is added by the character. */
   readonly yaw: number;
   readonly sprint: boolean;
   readonly jump: boolean;
@@ -39,6 +42,9 @@ export interface CharacterReading3D {
   readonly groundColliderId: string | null;
   readonly stepped: boolean;
   readonly carried: Readonly<Vec3>;
+  readonly carriedYaw: number;
+  readonly carrierYaw: number;
+  readonly yaw: number;
 }
 /** Upright local-space capsule. This is the sole movement authority; views sample
  * committed/interpolated feet. A host calls step once per Rocket fixed interval. */
@@ -52,6 +58,17 @@ export class KinematicCharacter3D {
   #stepped = false;
   #disposed = false;
   #committedTick: number;
+  #carrierYaw = 0;
+  #previousCarrierYaw = 0;
+  #carriedYaw = 0;
+  #lookYaw = 0;
+  #carrySegments: {
+    readonly delta: Vec3;
+    readonly motion: {
+      readonly from: PlatformPose3D;
+      readonly to: PlatformPose3D;
+    } | null;
+  }[] = [];
   #release: () => undefined;
   #carried: Readonly<Vec3> = Object.freeze({ x: 0, y: 0, z: 0 });
   constructor(
@@ -116,9 +133,15 @@ export class KinematicCharacter3D {
       },
       beginStep() {
         owner.#previous = owner.#feet;
+        owner.#previousCarrierYaw = owner.#carrierYaw;
+        owner.#carriedYaw = 0;
+        owner.#carrySegments = [];
         owner.#carried = vector({ x: 0, y: 0, z: 0 });
       },
-      carry(delta) {
+      carry(delta, yaw, motion) {
+        owner.#carrierYaw += yaw;
+        owner.#carriedYaw += yaw;
+        owner.#carrySegments.push({ delta, motion });
         owner.#feet = vector(add(owner.#feet, delta));
         owner.#carried = vector(add(owner.#carried, delta));
       },
@@ -158,6 +181,9 @@ export class KinematicCharacter3D {
     this.#grounded = false;
     this.#ground = null;
     this.#stepped = false;
+    this.#previousCarrierYaw = this.#carrierYaw;
+    this.#carriedYaw = 0;
+    this.#carrySegments = [];
     this.#carried = vector({ x: 0, y: 0, z: 0 });
   }
   private walkable(normal: Vec3): boolean {
@@ -225,16 +251,11 @@ export class KinematicCharacter3D {
     const speed = input.sprint ? this.profile.sprintSpeed : this.profile.speed;
     const factor =
       (speed * dt) / Math.max(1, Math.hypot(input.forward, input.right));
+    const yaw = input.yaw + this.#carrierYaw;
     const desired = {
-      x:
-        (Math.sin(input.yaw) * input.forward +
-          Math.cos(input.yaw) * input.right) *
-        factor,
+      x: (Math.sin(yaw) * input.forward + Math.cos(yaw) * input.right) * factor,
       y: 0,
-      z:
-        (Math.cos(input.yaw) * input.forward -
-          Math.sin(input.yaw) * input.right) *
-        factor,
+      z: (Math.cos(yaw) * input.forward - Math.sin(yaw) * input.right) * factor,
     };
     let position = this.slide(start, desired, true),
       stepped = false;
@@ -330,6 +351,7 @@ export class KinematicCharacter3D {
       if (vertical > 0 && moved.y < position.y + fall.y - 1e-7) vertical = 0;
       position = moved;
     }
+    this.#lookYaw = input.yaw;
     this.#committedTick = frame.tick;
     this.#feet = vector(position);
     this.#vertical = vertical;
@@ -337,12 +359,33 @@ export class KinematicCharacter3D {
     this.#ground = groundId;
     this.#stepped = stepped;
   }
-  sample(alpha: number): Readonly<Vec3> {
+  private interpolation(alpha: number): void {
     this.live();
     if (!Number.isFinite(alpha) || alpha < 0 || alpha > 1)
       throw new Error('Character interpolation alpha must be 0..1');
-    return vector(
-      add(this.#previous, scale(sub(this.#feet, this.#previous), alpha)),
+  }
+  sample(alpha: number): Readonly<Vec3> {
+    this.interpolation(alpha);
+    let point = this.#previous;
+    for (const segment of this.#carrySegments)
+      point = segment.motion
+        ? carryPoint(
+            point,
+            segment.motion.from,
+            interpolatePose(segment.motion.from, segment.motion.to, alpha),
+          )
+        : add(point, scale(segment.delta, alpha));
+    const ownMovement = sub(this.#feet, add(this.#previous, this.#carried));
+    return vector(add(point, scale(ownMovement, alpha)));
+  }
+  /** Host-owned free look plus interpolated passive platform rotation. */
+  sampleHeading(lookYaw: number, alpha: number): number {
+    this.interpolation(alpha);
+    if (!Number.isFinite(lookYaw)) throw new Error('Look yaw must be finite');
+    return (
+      lookYaw +
+      this.#previousCarrierYaw +
+      (this.#carrierYaw - this.#previousCarrierYaw) * alpha
     );
   }
   get telemetry(): CharacterReading3D {
@@ -354,6 +397,9 @@ export class KinematicCharacter3D {
       groundColliderId: this.#ground,
       stepped: this.#stepped,
       carried: this.#carried,
+      carriedYaw: this.#carriedYaw,
+      carrierYaw: this.#carrierYaw,
+      yaw: this.#lookYaw + this.#carrierYaw,
     });
   }
   dispose(): undefined {

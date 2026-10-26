@@ -65,7 +65,8 @@ void test('horizontal platforms carry a standing capsule at constant relative po
   assert.ok(Object.isFrozen(f.platform.telemetry.position));
   assert.ok(Object.isFrozen(f.character.telemetry.carried));
   assert.ok(
-    Math.abs(f.platform.sample(0.5).x - f.character.sample(0.5).x) < 1e-7,
+    Math.abs(f.platform.sample(0.5).position.x - f.character.sample(0.5).x) <
+      1e-7,
   );
 });
 void test('elevators carry riders up and down faster than ground snap without losing support', () => {
@@ -365,7 +366,7 @@ void test('moving-platform simulation and matching interpolation are independent
         f.step();
       }
       const actor = f.character.sample(clock.stats.alpha),
-        platform = f.platform.sample(clock.stats.alpha);
+        platform = f.platform.sample(clock.stats.alpha).position;
       assert.ok(Math.abs(actor.x - platform.x) < 1e-6);
       assert.ok(Math.abs(actor.y - platform.y - 0.102) < 1e-6);
     }

@@ -554,6 +554,11 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 90,
       "coveredFunctionPercent": 99.5
+    },
+    "physics/3d/rotationGeometry.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 90,
+      "coveredFunctionPercent": 99.5
     }
   }
 }

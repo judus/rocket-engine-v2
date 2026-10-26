@@ -12,3 +12,5 @@ export type {
 
 export { KinematicPlatform3D } from './KinematicPlatform3D.js';
 export type { PlatformReading3D } from './KinematicPlatform3D.js';
+
+export type { PlatformPose3D } from './rotationGeometry.js';
