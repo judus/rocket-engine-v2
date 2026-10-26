@@ -315,6 +315,26 @@ surface.manage((gl) => {
     },
   };
 });
+const profilePort = element<HTMLInputElement>('profile-port');
+const profileLights = element<HTMLInputElement>('profile-lights');
+const profileSkirts = element<HTMLInputElement>('profile-skirts');
+const skirtNodes: Node3D[] = [];
+station.lift.root.traverse((node) => {
+  if (node.name === 'TerrainSkirt') skirtNodes.push(node);
+});
+let renderMs = 0,
+  renderSamples = 0;
+for (const input of [profilePort, profileLights, profileSkirts])
+  input.addEventListener(
+    'change',
+    () => {
+      station.lift.root.visible = profilePort.checked;
+      for (const node of skirtNodes) node.visible = profileSkirts.checked;
+      renderMs = 0;
+      renderSamples = 0;
+    },
+    { signal },
+  );
 let nextReadout = 0;
 app.presentation({
   scene,
@@ -329,6 +349,7 @@ app.presentation({
       ...stars.transform,
       position: { x: camera.x, y: camera.y, z: camera.z },
     };
+    const renderStart = performance.now();
     const result = bloom.render(
       surface.canvas.width,
       surface.canvas.height,
@@ -342,12 +363,16 @@ app.presentation({
             target,
             clearColor: [0.001, 0.002, 0.004],
             lightsForNode: (node) =>
-              station.lift.lightsForNode(node, worldLights),
+              profileLights.checked
+                ? station.lift.lightsForNode(node, worldLights)
+                : undefined,
             lights: worldLights,
           },
         ),
       { threshold: 0.8, strength: 0.16, radius: 1, midtoneLift: 0.12 },
     );
+    renderMs += performance.now() - renderStart;
+    renderSamples++;
     const label = element('port-label'),
       point = camera.segment(
         targetPort(),
@@ -364,6 +389,12 @@ app.presentation({
     if (now < nextReadout) return;
     nextReadout = now + 500;
     const fps = app.performance?.fps;
+    element('profile-metrics').textContent =
+      `${(renderMs / renderSamples).toFixed(2)} ms mean CPU render submission · ${renderSamples} samples (includes driver calls; not GPU execution time)`;
+    if (renderSamples >= 120) {
+      renderMs = 0;
+      renderSamples = 0;
+    }
     element('station-metrics').textContent =
       `${result.triangles.toLocaleString()} submitted triangles · ${result.drawCalls} draw calls · ${surface.canvas.width} × ${surface.canvas.height} pixels · ${fps?.toFixed(0) ?? '—'} callback FPS`;
   },
