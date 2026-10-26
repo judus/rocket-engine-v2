@@ -24,6 +24,22 @@ export function portAtmosphereLights(
   );
 }
 
+/** Broad soft-edged floods. The distance floor prevents a grazing point source
+ * from clipping a white patch onto the nearby apron. No extra lights or blur pass. */
+export function softPortFloods(lights: readonly Light3D[]): readonly Light3D[] {
+  return lights.map((light) =>
+    light.kind === 'spot'
+      ? {
+          ...light,
+          intensity: light.intensity * 0.55,
+          minimumDistance: 55,
+          innerConeAngle: 0,
+          outerConeAngle: Math.max(light.outerConeAngle, 0.75),
+        }
+      : light,
+  );
+}
+
 /** Four soft horizontal dust wisps, independent of the authored meshes. Shared
  * immutable RGBA mask; eight triangles, no new lights or simulation clock. */
 export function portDust(surface: Vec3) {

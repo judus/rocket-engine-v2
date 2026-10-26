@@ -1,4 +1,8 @@
-import { portAtmosphereLights, portDust } from './PortAtmosphere.js';
+import {
+  portAtmosphereLights,
+  portDust,
+  softPortFloods,
+} from './PortAtmosphere.js';
 import {
   Node3D,
   Mesh3D,
@@ -293,7 +297,7 @@ export function modularPort(kit: PortKit, surfaceY: number) {
       if (!group) {
         group = [
           ...(atmospheric ? portAtmosphereLights(base) : base),
-          ...glbWorldLights(instance.lights),
+          ...softPortFloods(glbWorldLights(instance.lights)),
         ];
         lights.set(instance, group);
       }

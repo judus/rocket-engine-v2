@@ -8,7 +8,12 @@ import {
   readPortLayout,
 } from '../games/farwake/visuals/PortKit.js';
 import { asteroidStation } from '../games/farwake/visuals/AsteroidStation.js';
-import { matrixPoint, PerspectiveCamera, pickMesh3D } from '../src/3d/index.js';
+import {
+  glbWorldLights,
+  matrixPoint,
+  PerspectiveCamera,
+  pickMesh3D,
+} from '../src/3d/index.js';
 
 void test('complete modular port uses 15 reusable assets for 22 placements, eight pads and all 36 authored lights', () => {
   assert.equal(portKit.models.size, 15);
@@ -259,4 +264,26 @@ void test('port atmosphere stays separate from authored geometry and preserves t
   port.setAtmosphere(true);
   assert.equal(port.dust.visible, true);
   assert.deepEqual(port.lightsForNode(meshNode, base), lit);
+});
+
+void test('port floods use broad soft cones and capped near-source intensity without changing fixture placement', () => {
+  const port = modularPort(portKit, 100);
+  const module = port.modules.find((m) => m.tile.root === 'PadS')!;
+  const node = module.root.children.find(
+    (n) => n.name === 'Static port batches',
+  )!.children[0]!;
+  const lights = port.lightsForNode(node, [])!;
+  const authored = glbWorldLights(module.instance.lights);
+  assert.equal(lights.length, authored.length);
+  for (const [i, light] of lights.entries()) {
+    const source = authored[i]!;
+    assert.ok(light.kind === 'spot' && source.kind === 'spot');
+    assert.ok(light.intensity < source.intensity);
+    assert.ok(light.minimumDistance! > (source.minimumDistance ?? 0.1));
+    assert.ok(light.innerConeAngle < source.innerConeAngle);
+    assert.ok(light.outerConeAngle > source.outerConeAngle);
+    assert.deepEqual(light.position, source.position);
+    assert.deepEqual(light.direction, source.direction);
+    assert.equal(light.range, source.range);
+  }
 });

@@ -138,3 +138,9 @@ the game's existing shadow volume fits the port plus cockpit rather than the
 whole asteroid field; farther away it retains its field fit. No additional shadow
 map is introduced in the game. The study's Rendering diagnostics includes a
 **Port atmosphere** switch for comparison.
+
+Flood diffusion tuning is also applied in the port's light adapter: authored spot
+intensity is multiplied by 0.55, the near-source inverse-square denominator is
+capped at 55 m, and the cone fades from its axis to at least 0.75 radians half-angle
+(about 43°). Fixture position, aim and range remain authored. This softens the
+clipped apron hotspots without additional lights, shadow maps or blur passes.
