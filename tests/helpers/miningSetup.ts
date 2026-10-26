@@ -3,6 +3,7 @@ import { FarwakeSession } from '../../games/farwake/application/FarwakeSession.j
 import type { SessionMode } from '../../games/farwake/application/FarwakeSession.js';
 import type { ShipProfile } from '../../games/farwake/ship/ShipProfiles.js';
 import { FlightWorld } from '../../games/farwake/world/FlightWorld.js';
+import { LooseCargo } from '../../games/farwake/cargo/LooseCargo.js';
 import { MiningField } from '../../games/farwake/mining/MiningField.js';
 import { gunshipSetup } from './shipSetup.js';
 
@@ -78,7 +79,11 @@ export function miningFixture({
       }
     },
     field() {
-      return new MiningField(world, session.economy.simulation);
+      return new MiningField(
+        world,
+        session.economy.simulation,
+        new LooseCargo(session.economy.simulation),
+      );
     },
   };
 }

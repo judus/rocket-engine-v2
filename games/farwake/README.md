@@ -115,13 +115,17 @@ or real-device acceptance.
 
 ## Placeholder sound and weapon families
 
-The gunship uses immediate rapid guns on mounts 1–2, a continuous blue mining laser on mount 3, a plasma cannon on mount 4, paired pulse lasers on 5–6 and a paired heavy cannon on 7. Nominal cadence is
+The gunship uses immediate rapid guns on mounts 1–2, a continuous blue mining laser on mount 3, a plasma cannon on mount 4, a paired pulse laser on 5, an independent tractor beam on 6 and a paired heavy cannon on 7. Nominal cadence is
 24 / 4 / 8 volleys per second and one heavy volley per two seconds, respectively.
 Every volley spends funded capacitor energy, including its first shot. Capacitors
 charge while enabled and keep charge between trigger presses/group changes.
 No spool-up or recoil is implemented. Projectile flight/targeting values remain shared.
 
-Group 2 is mining-only: select it with the configured group-2 binding (default **2**) and hold Fire (default **Space/left mouse**). Its steady beam spends current funded output, with no capacitor or idle mining. It reaches at most 2 km and stops at the first asteroid/station surface. Asteroids have finite ore deposits keyed by stable IDs; each 100 MJ of delivered work releases one ore unit into a world fragment backed by the session Workshop ledger. No ore is teleported into Cargo. The powered Cargo Link automatically attracts unobstructed loose ore within 750 m at up to 100 m/s, transferring real stock at its 15 m intake radius. Damage slows the pull; power/heat/link failure stops it. Tractor status and Cargo ore have their own HUD line. Use the Cargo inventory grid to transfer collected ore into the Refinery. Collection continues aboard and pauses in menus; docking/berthing suspends it. Power, health, heat, release and non-piloted session modes govern the tool; pause advances no work.
+Group 2 (default **2**) selects mining laser plus tractor; group 5 (**5**) selects the tractor alone. Hold Fire (**Space/left mouse**) to operate the selected tools. Mining uses current funded output without a capacitor, reaches 2 km and stops at the first asteroid/station surface. Stable asteroid IDs have finite ore deposits; each 100 MJ of work releases one ore unit into a world inventory. No ore is teleported into Cargo.
+
+The tractor has its own 5 MW baseline, 40 MW active load, health and thermal gates. Its translucent forward cone has a 25° half-angle and 750 m axial reach. It draws every unobstructed loose cargo object in that cone toward its mount at up to 100 m/s, scaled by actual delivered output. At 15 m, an atomic Workshop transfer moves available goods into the existing cargo pocket. Cargo Link access gates unloading, not tractor power. Bulk supplies and individual equipment items share this path, with item identities/attributes preserved. Loose objects outside the cone stay put. Release, deselection, switch-off or a tool fault stops the cone. Rooms clear firing; menus pause the shared clock.
+
+The displaced pulse laser remains in the equipment catalogue and firing code, with its original paired hardpoint geometry. The existing mount API can reinstall it; equipment swapping UI remains future work. Use the Cargo grid to transfer collected ore into the Refinery.
 See `docs/WEAPON-REFERENCE.md` for the provisional tuning.
 
 The right dashboard has SYSTEMS and WEAPONS pages. Systems use paginated button

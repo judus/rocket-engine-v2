@@ -2,8 +2,8 @@ import { stationLocation } from '../stations/StationDocking.js';
 import { aimProjection } from '../combat/AimProjection.js';
 import { miningLaser } from '../mining/MiningDefinition.js';
 import { miningView } from '../visuals/MiningView.js';
-import { tractorDefinition } from '../mining/ShipTractor.js';
-import type { ShipTractor } from '../mining/ShipTractor.js';
+import { tractorDefinition } from '../cargo/TractorDefinition.js';
+import type { ShipTractor } from '../cargo/ShipTractor.js';
 import type { ShipMining } from '../mining/ShipMining.js';
 import { gunfireView } from '../visuals/GunfireView.js';
 import type { ShipGunfire } from '../combat/ShipGunfire.js';
@@ -247,8 +247,8 @@ export function createCockpitScene(
       const miningReading = mining?.telemetry;
       const collection = tractor?.telemetry;
       hud.setCollectionMessage(
-        collection && (miningReading?.selected || collection.status !== 'ready')
-          ? `TRACTOR ${collection.status.toUpperCase()} · ${tractorDefinition.rangeM} m · CARGO ORE ${collection.cargoOre}`
+        collection && (collection.selected || collection.pulling.length > 0)
+          ? `TRACTOR ${collection.status.toUpperCase()} · ${tractorDefinition.rangeM} m · CARGO ${collection.cargoUnits}`
           : '',
       );
       const status = miningReading?.selected
@@ -256,7 +256,7 @@ export function createCockpitScene(
             ...instruments.status,
             weapons: `${ship.mounts.telemetry.selectedGroupId.toUpperCase()} · MINING LASER · ${miningReading.status.toUpperCase()}`,
             target: miningReading.targetId
-              ? `${world.label(miningReading.targetId)} · ${(miningReading.distanceM / 1000).toFixed(2)} km · ORE ${miningReading.oreRemaining} · LOOSE ${(collection?.fragments ?? miningReading.fragments).reduce((sum, fragment) => sum + fragment.ore, 0)}`
+              ? `${world.label(miningReading.targetId)} · ${(miningReading.distanceM / 1000).toFixed(2)} km · ORE ${miningReading.oreRemaining} · LOOSE ${collection ? collection.objects.reduce((sum, object) => sum + (object.quantities.ore ?? 0), 0) : miningReading.fragments.reduce((sum, fragment) => sum + fragment.ore, 0)}`
               : `MINING RANGE ${(miningLaser.rangeM / 1000).toFixed(1)} km · NO TARGET`,
           }
         : instruments.status;

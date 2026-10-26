@@ -163,7 +163,7 @@ void test('funded output supplies shots once, preserves ship velocity, and stops
     /FIRING/,
   );
   const reading = f.guns.telemetry;
-  assert.ok(reading.shotsFired >= 88 && reading.shotsFired <= 104);
+  assert.ok(reading.shotsFired >= 70 && reading.shotsFired <= 86);
   const spent = reading.bolts.reduce((sum, b) => sum + b.energyJ, 0);
   assert.ok(spent <= output + 0.01 && spent > output * 0.5);
   const bolt = reading.bolts[0]!,

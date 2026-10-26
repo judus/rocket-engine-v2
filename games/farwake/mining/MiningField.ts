@@ -1,3 +1,4 @@
+import type { LooseCargo } from '../cargo/LooseCargo.js';
 import type { Vec3 } from '../../../src/3d/index.js';
 import type { FlightWorld } from '../world/FlightWorld.js';
 import type { ProductionPort } from '../production/ProductionPort.js';
@@ -22,11 +23,12 @@ export interface OreFragment {
 export class MiningField {
   readonly trace: GunTrace;
   #deposits = new Map<string, Deposit>();
-  #fragments: Omit<OreFragment, 'ore'>[] = [];
+  #fragments: Pick<OreFragment, 'id' | 'asteroidId' | 'inventoryId'>[] = [];
   #nextFragment = 1;
   constructor(
     readonly world: FlightWorld,
     private readonly production: ProductionPort,
+    readonly cargo: LooseCargo,
   ) {
     const ore = production.registry.resource('ore');
     if (ore.kind !== 'material' || ore.storage === 'individual')
@@ -69,16 +71,6 @@ export class MiningField {
   }
   isDeposit(id: string): boolean {
     return this.#deposits.has(id);
-  }
-  moveFragment(id: string, position: Readonly<Vec3>): void {
-    if (![position.x, position.y, position.z].every(Number.isFinite))
-      throw new Error('Invalid fragment position');
-    const index = this.#fragments.findIndex((fragment) => fragment.id === id);
-    if (index < 0) throw new Error(`Unknown ore fragment ${id}`);
-    this.#fragments[index] = Object.freeze({
-      ...this.#fragments[index]!,
-      position: Object.freeze({ ...position }),
-    });
   }
   extract(id: string, energyJ: number, position: Readonly<Vec3>): number {
     const deposit = this.#deposits.get(id);
@@ -135,18 +127,17 @@ export class MiningField {
         ? Math.max(0, work - units * miningLaser.joulesPerOre)
         : 0;
     this.#nextFragment++;
+    const positionInSpace = {
+      x: position.x + Math.cos(this.#nextFragment * 2.399963229728653) * 1.5,
+      y: position.y + Math.sin(this.#nextFragment * 2.399963229728653) * 1.5,
+      z: position.z,
+    };
+    this.cargo.register(fragmentId, 'Ore fragment', positionInSpace);
     this.#fragments.push(
       Object.freeze({
         id: fragmentId,
         asteroidId: id,
         inventoryId: fragmentId,
-        position: Object.freeze({
-          x:
-            position.x + Math.cos(this.#nextFragment * 2.399963229728653) * 1.5,
-          y:
-            position.y + Math.sin(this.#nextFragment * 2.399963229728653) * 1.5,
-          z: position.z,
-        }),
       }),
     );
     if (reportingError)
@@ -157,19 +148,24 @@ export class MiningField {
     return units;
   }
   get fragments(): readonly OreFragment[] {
-    return Object.freeze(
-      this.#fragments
-        .map((fragment) =>
+    const live = new Map(
+      this.cargo.objects.map((object) => [object.id, object]),
+    );
+    const fragments: OreFragment[] = [];
+    for (const fragment of this.#fragments) {
+      const object = live.get(fragment.id);
+      if (object && object.quantities.ore! > 0)
+        fragments.push(
           Object.freeze({
             ...fragment,
-            ore: this.production
-              .inventory(fragment.inventoryId)
-              .quantity('ore'),
+            position: object.position,
+            ore: object.quantities.ore!,
           }),
-        )
-        .filter((fragment) => fragment.ore > 0),
-    );
+        );
+    }
+    return Object.freeze(fragments);
   }
+
   get extractedUnits(): number {
     return [...this.#deposits.values()].reduce(
       (sum, d) => sum + d.total - d.remaining,

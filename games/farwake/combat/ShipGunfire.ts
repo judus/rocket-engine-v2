@@ -1,3 +1,4 @@
+import { tractorDefinition } from '../cargo/TractorDefinition.js';
 import { miningLaser } from '../mining/MiningDefinition.js';
 import { weaponDefinitions, pulseLaser } from './WeaponDefinitions.js';
 import type { WeaponKind } from './WeaponDefinitions.js';
@@ -112,7 +113,8 @@ export class ShipGunfire implements Behavior {
         equipment.kind === 'weapon' &&
         (!gunHardpoints[installation.slotId] ||
           (!weaponDefinitions[equipment.id] &&
-            equipment.id !== miningLaser.equipmentId))
+            equipment.id !== miningLaser.equipmentId &&
+            equipment.id !== tractorDefinition.equipmentId))
       )
         throw new Error(
           `No gun firing definition for ${installation.slotId}/${equipment.id}`,
@@ -294,7 +296,12 @@ export class ShipGunfire implements Behavior {
     const i = this.ship.mounts.telemetry.installations.find(
       (i) => i.installationId === installationId,
     );
-    if (i?.equipmentId === miningLaser.equipmentId) return null;
+    if (
+      i &&
+      (i.equipmentId === miningLaser.equipmentId ||
+        i.equipmentId === tractorDefinition.equipmentId)
+    )
+      return null;
     if (!i || !weaponDefinitions[i.equipmentId])
       throw new Error('Unknown gun installation');
     return Math.min(

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Node3D, matrixPoint } from '../src/3d/index.js';
 import { FlightWorld } from '../games/farwake/world/FlightWorld.js';
+import { LooseCargo } from '../games/farwake/cargo/LooseCargo.js';
 import { MiningField } from '../games/farwake/mining/MiningField.js';
 import { miningLaser } from '../games/farwake/mining/MiningDefinition.js';
 import {
@@ -29,7 +30,7 @@ void test('one plasma hardpoint becomes an isolated, continuously funded mining 
     assert.deepEqual(
       f.session.ship.mounts.profile.groups.find((g) => g.id === 'group-2')!
         .mountIds,
-      ['mount-3'],
+      ['mount-3', 'mount-6'],
     );
     assert.equal(
       f.session.ship.mounts.profile.groups[0]!.mountIds.includes('mount-3'),
@@ -345,6 +346,7 @@ void test('deposit amounts follow stable asteroid IDs rather than mesh order or 
       return new MiningField(
         new FlightWorld(field, null, bodies, [], ids, () => {}),
         f.session.economy.simulation,
+        new LooseCargo(f.session.economy.simulation),
       );
     };
     const first = make(['a', 'b']),
@@ -373,7 +375,11 @@ void test('an asteroid in front occludes a locked asteroid and only the first su
       ['near', 'far'],
       () => {},
     );
-    const mining = new MiningField(world, f.session.economy.simulation);
+    const mining = new MiningField(
+      world,
+      f.session.economy.simulation,
+      new LooseCargo(f.session.economy.simulation),
+    );
     const hit = mining.trace({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 500 })!;
     assert.equal(hit.targetId, 'near');
     const far = mining.deposit('far');

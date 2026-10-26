@@ -1,5 +1,6 @@
+import { LooseCargo } from '../cargo/LooseCargo.js';
 import { ShipMining } from '../mining/ShipMining.js';
-import { ShipTractor } from '../mining/ShipTractor.js';
+import { ShipTractor } from '../cargo/ShipTractor.js';
 import { MiningField } from '../mining/MiningField.js';
 import type { Configuration } from 'production-workshop';
 import type { FixedFrame } from '../../../src/index.js';
@@ -27,6 +28,7 @@ export class FarwakeSession {
   readonly ship: Ship;
   readonly gunfire: ShipGunfire;
   readonly mining: ShipMining;
+  readonly looseCargo: LooseCargo;
   readonly tractor: ShipTractor;
   #world: FlightWorld | null = null;
   #projection: AimProjection | null = null;
@@ -40,6 +42,7 @@ export class FarwakeSession {
     production: Readonly<Configuration>,
   ) {
     this.economy = new ProductionRuntime(production);
+    this.looseCargo = new LooseCargo(this.economy.simulation);
     this.ship = new Ship(profile, initial, this.economy.simulation);
     try {
       // The pocket is session stock. CargoLink retains only its identity/access state.
@@ -55,7 +58,7 @@ export class FarwakeSession {
       });
       this.gunfire = this.ship.attach(new ShipGunfire(this.ship));
       this.mining = this.ship.attach(new ShipMining(this.ship, this.gunfire));
-      this.tractor = this.ship.attach(new ShipTractor(this.ship, this.mining));
+      this.tractor = this.ship.attach(new ShipTractor(this.ship));
       this.#unregister = this.economy.register('player-ship', {
         productionCommitted: () => this.ship.internals.productionCommitted(),
         publishProduction: () => this.ship.publishProduction(),
@@ -70,9 +73,13 @@ export class FarwakeSession {
       throw new Error('Session world already installed or disposed');
     if (!world.contacts.length)
       throw new Error('Session world needs a navigation contact');
-    const miningField = new MiningField(world, this.economy.simulation);
+    const miningField = new MiningField(
+      world,
+      this.economy.simulation,
+      this.looseCargo,
+    );
     this.mining.setField(miningField);
-    this.tractor.setField(miningField);
+    this.tractor.setWorld(this.looseCargo, miningField.trace);
     this.#world = world;
     this.#releaseWorld = release;
     this.gunfire.setWorld(world.combat, (point) => {

@@ -1,6 +1,7 @@
 import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
 import type { Matrix4, Vec3 } from '../../../src/3d/index.js';
-import type { TractorReading } from '../mining/ShipTractor.js';
+import { tractorDefinition } from '../cargo/TractorDefinition.js';
+import type { TractorReading } from '../cargo/ShipTractor.js';
 import type { MiningReading } from '../mining/ShipMining.js';
 
 export const miningBeamStyle = Object.freeze({
@@ -67,6 +68,49 @@ export function miningView() {
   const markerMesh = new Mesh3D(nuggetGeometry, [
     { color: '#68bdff', unlit: true, opacity: 0.18 },
   ]);
+  const segments = 32;
+  const coneVertices: Vec3[] = [
+    { x: 0, y: 0, z: 0 },
+    ...Array.from({ length: segments }, (_, i) => ({
+      x: Math.cos((i * 2 * Math.PI) / segments),
+      y: Math.sin((i * 2 * Math.PI) / segments),
+      z: 1,
+    })),
+  ];
+  const coneMesh = new Mesh3D(
+    new MeshGeometry(
+      coneVertices,
+      Array.from({ length: segments }, (_, i) => ({
+        id: String(i),
+        indices: [0, i + 1, ((i + 1) % segments) + 1],
+        material: 0,
+      })),
+    ),
+    [{ color: '#70e4d1', unlit: true, opacity: 0.035 }],
+  );
+  const rimVertices = [0.997, 1.003].flatMap((radius) =>
+    Array.from({ length: segments }, (_, i) => ({
+      x: Math.cos((i * 2 * Math.PI) / segments) * radius,
+      y: Math.sin((i * 2 * Math.PI) / segments) * radius,
+      z: 1,
+    })),
+  );
+  const rimMesh = new Mesh3D(
+    new MeshGeometry(
+      rimVertices,
+      Array.from({ length: segments }, (_, i) => ({
+        id: String(i),
+        indices: [
+          i,
+          (i + 1) % segments,
+          ((i + 1) % segments) + segments,
+          i + segments,
+        ],
+        material: 0,
+      })),
+    ),
+    [{ color: '#7df6df', unlit: true, opacity: 0.16 }],
+  );
   const nodes = new Map<string, Node3D>();
   return {
     root,
@@ -84,19 +128,48 @@ export function miningView() {
         }
         return node;
       };
-      const fragments = collection ? collection.fragments : reading.fragments;
-      const beams = [...reading.beams];
-      if (collection)
-        for (const fragment of fragments) {
-          if (collection.pulling.includes(fragment.id))
-            beams.push({
-              installationId: `tractor-${fragment.id}`,
-              from: collection.intake,
-              to: fragment.position,
-              contact: false,
-              intensity: 0.2,
-            });
+      const fragments = collection ? collection.objects : reading.fragments;
+      const beams = reading.beams;
+      for (const cone of collection?.cones ?? []) {
+        const f = cone.forward,
+          rl = Math.hypot(f.z, f.x);
+        const r =
+          rl > 1e-8
+            ? { x: f.z / rl, y: 0, z: -f.x / rl }
+            : { x: 1, y: 0, z: 0 };
+        const u = {
+          x: f.y * r.z - f.z * r.y,
+          y: f.z * r.x - f.x * r.z,
+          z: f.x * r.y - f.y * r.x,
+        };
+        const radius =
+          tractorDefinition.rangeM * Math.tan(tractorDefinition.halfAngleRad);
+        for (const [kind, mesh] of [
+          ['volume', coneMesh],
+          ['rim', rimMesh],
+        ] as const) {
+          const node = get(`tractor-cone-${cone.installationId}-${kind}`, mesh);
+          node.matrix = [
+            r.x * radius,
+            r.y * radius,
+            r.z * radius,
+            0,
+            u.x * radius,
+            u.y * radius,
+            u.z * radius,
+            0,
+            f.x * tractorDefinition.rangeM,
+            f.y * tractorDefinition.rangeM,
+            f.z * tractorDefinition.rangeM,
+            0,
+            cone.origin.x,
+            cone.origin.y,
+            cone.origin.z,
+            1,
+          ] as Matrix4;
+          node.opacity = cone.intensity;
         }
+      }
       for (const [index, beam] of beams.entries()) {
         const delta = {
           x: beam.to.x - beam.from.x,

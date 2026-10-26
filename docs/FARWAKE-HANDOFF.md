@@ -7,7 +7,7 @@
 - Repo: `/home/maduser/workspace/rocket-engine-v2`, branch **dev**, onboard production baseline commit **849ba7d** (inspect `git log` for follow-up corrections).
 - Local commits are encouraged. **No PR, push, merge or deployment for now**; Julien wants a combined PR later. Previous deployment requests do not authorize another deployment.
 - Game: <http://127.0.0.1:8092/games/farwake/>. Demos live under `demos/`; old `/games/ship/` paths are obsolete. Production sites are `farwake.maduser.net` and `rocket.maduser.net`, but are not proof of the current local state.
-- Gate: `npm run check` — **970 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
+- Gate: `npm run check` — **974 tests and coverage gate passed** on the latest implementation. It also builds the `dist/` modules served by the game. Browser checks establish presentation/navigation, not full physical-device acceptance.
 - If Node is missing: `export PATH=/home/maduser/.nvm/versions/node/v24.14.0/bin:$PATH`. Dev server: `python3 -u scripts/dev-server.py --port 8092 --bind 127.0.0.1` from the repo. Inspect existing listeners before restarting; another LAN server previously served an older snapshot on the same port.
 - Preserve unrelated untracked `games/farwake/assets/cockpit-bright-test/` and `cockpit-medium-test/`.
 
@@ -56,21 +56,23 @@ The accepted state passes `npm run check`: **953 tests and coverage gate**. Brow
 
 ## Continuous mining laser
 
-One left plasma cannon (mount 3) is now a mining laser; mount 4 remains plasma. Default **2** selects only the mining laser; hold **Space** to fire a continuous blue beam with a **2 km** range. Group 1 excludes the mining tool. Other combat groups remain available.
+One left plasma cannon (mount 3) is now a mining laser; mount 4 remains plasma. Default **2** selects mining plus the tractor; **5** selects the tractor alone; hold **Space** to fire a continuous blue beam with a **2 km** range. Group 1 excludes the mining tool. Other combat groups remain available.
 
 `ShipMining` consumes committed useful mount output on the existing fixed ship clock, with power, heat and module health governing operation. It shares the gunfire target lock but uses an instantaneous ray rather than projectile lead; the first asteroid or station surface stops the beam. The HUD shows tool status, target distance, remaining ore and loose stock.
 
-`MiningField` owns finite deposits derived from stable asteroid IDs. Extraction creates visible loose ore fragments backed by real shared Workshop inventories; it never grants cargo or destroys the asteroid. Views render retained beams/fragments and committed telemetry. The separate automatic collector below follows this slice; no offline progression or new simulation framework was added.
+`MiningField` owns finite deposits derived from stable asteroid IDs. Extraction creates visible loose ore fragments backed by real shared Workshop inventories; it never grants cargo or destroys the asteroid. Views render retained beams/fragments and committed telemetry. The independent mounted collector below follows this slice; no offline progression or new simulation framework was added.
 
 `npm run check` passes: **963 tests and coverage gate**, including energy/material conservation, finite deposits, selection/release/pause, timestep equivalence, moving-ship aim, power/heat/health blockers, occlusion and committed-inventory observer failures. Browser checks confirmed the continuous blue beam and HUD without console warnings/errors. The subsequent tractor browser check below also verified real extraction and pickup.
 
-## Automatic tractor collection
+## Independent tractor cone
 
-`ShipTractor` now pulls nearby loose ore into the existing cargo pocket. It uses the Cargo Link as its powered service (existing 20 MW load), with a **750 m** acquisition range, **100 m/s** healthy pull speed and **15 m** capture radius. Damage derates motion; off/unpowered/overheated/failed or disconnected/lost Cargo Link suspends it. Station/asteroid surfaces block the pull. Rooms retain operation, docking/berthing suspend it and menus pause the shared clock.
+Julien revised the collector to be independent equipment. Mount 6 now installs **tractor-starboard**, replacing the second pulse laser. **5 + hold Fire** operates the tractor alone; **2 + hold Fire** operates mining plus tractor. Combat groups 1 and 3 exclude both tools. The pulse-laser definition, firing code and mount-6 paired geometry are preserved; the test suite reinstalls and fires it through the existing mount API. Equipment swapping UI is future work.
 
-Workshop alone owns the source/destination stock. Atomic arrival transfers respect reservations and destination admission; refused pickup retains the fragment. Committed observer failures acknowledge stock exactly once before raising an error. `MiningField` owns fragment positions; presentation draws committed pull beams and fragments. The HUD has a separate collection line to avoid crowding weapons or alerts. Cargo grid transfer to Refinery remains the existing game-owned command.
+`cargo/ShipTractor.ts` uses its own powered mount: **5 MW baseline, 40 MW active input, 50% useful output**, with independent health/thermal gates. Its visible cone follows ship forward from the muzzle centre: **25° half-angle, 750 m axial reach, 100 m/s nominal pull and 15 m capture radius**. Actual delivered output derates speed/intensity. Every candidate must be inside the cone and unobstructed. Releasing/deselecting stops suction; rooms clear firing, docking/berthing suspend operation and menus pause the clock.
 
-The current gate passes **970 tests and coverage**. Automated checks verify mining → fragment → Cargo → Refinery → alloy, pause/room transitions, restoration, rate equivalence, health/heat/power and inventory failures. Live browser flight extracted and collected six ore units in two runs: Cargo 24 → 28 → 30, asteroid ore 14 → 10 → 8, and loose ore returned to zero. No browser warnings/errors. No push, PR or deployment.
+The session owns `cargo/LooseCargo.ts`, which registers world positions for existing shared Workshop inventories without creating stock. Mining registers ore there; other sources can register loose supplies or individual equipment. Atomic mixed arrival exchange respects reservations/admission and preserves item identity/attributes. Verified committed observer errors acknowledge once and then surface the failure. Cargo Link access is required to unload, but no longer powers tractor motion. Views render cone/rim and committed cargo objects.
+
+The current gate passes **974 tests and coverage**. Tests include pulse reinstalls, cone boundary/rotation, generic mixed salvage/items, independent mount gates, link interruption, atomic pickup and mining → cargo → refinery → alloy. Live browser flight mined five ore and collected all five with tractor-only group 5: total Cargo 68 → 73; no warnings/errors. No push, PR or deployment.
 
 ## Next work and scope decisions
 

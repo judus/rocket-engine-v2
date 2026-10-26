@@ -162,6 +162,28 @@
       "operatingW": 100000000,
       "outputEfficiency": 0.5,
       "restartEnergyJ": 0
+    },
+    {
+      "id": "tractor-beam",
+      "label": "Tractor beam",
+      "kind": "weapon",
+      "health": {
+        "maxPoints": 100,
+        "outputExponent": 1
+      },
+      "thermal": {
+        "heatCapacityJPerK": 200000000,
+        "wasteHeatFraction": 0.1,
+        "tripTemperatureK": 490,
+        "restartTemperatureK": 380,
+        "manualStartSeconds": 0.25,
+        "rebootSeconds": 6
+      },
+      "initialTemperatureK": 290,
+      "baselineW": 5000000,
+      "operatingW": 40000000,
+      "outputEfficiency": 0.5,
+      "restartEnergyJ": 0
     }
   ],
   "loadout": [
@@ -192,8 +214,8 @@
     },
     {
       "slotId": "mount-6",
-      "equipmentId": "pulse-laser",
-      "installationId": "gun-6"
+      "equipmentId": "tractor-beam",
+      "installationId": "tractor-starboard"
     },
     {
       "slotId": "mount-7",
@@ -204,22 +226,15 @@
   "groups": [
     {
       "id": "group-1",
-      "mountIds": [
-        "mount-1",
-        "mount-2",
-        "mount-4",
-        "mount-5",
-        "mount-6",
-        "mount-7"
-      ]
+      "mountIds": ["mount-1", "mount-2", "mount-4", "mount-5", "mount-7"]
     },
     {
       "id": "group-2",
-      "mountIds": ["mount-3"]
+      "mountIds": ["mount-3", "mount-6"]
     },
     {
       "id": "group-3",
-      "mountIds": ["mount-2", "mount-4", "mount-6"]
+      "mountIds": ["mount-2", "mount-4"]
     },
     {
       "id": "group-4",
@@ -227,7 +242,7 @@
     },
     {
       "id": "group-5",
-      "mountIds": ["mount-5", "mount-6"]
+      "mountIds": ["mount-6"]
     },
     {
       "id": "group-6",
