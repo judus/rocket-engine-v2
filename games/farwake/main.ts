@@ -1,6 +1,9 @@
 import { HotasInput } from './input/HotasInput.js';
-import { readHotas } from './input/HotasSettings.js';
-import { saveFlightControls } from './input/FlightControlSettings.js';
+import { hotasKey, validateHotas, readHotas } from './input/HotasSettings.js';
+import {
+  saveFlightControls,
+  migrateTargetingBindings,
+} from './input/FlightControlSettings.js';
 import { HotasPanel } from './presentation/HotasPanel.js';
 import { FarwakeSession, sessionMode } from './application/FarwakeSession.js';
 import { loadSessionWorld } from './application/loadSessionWorld.js';
@@ -21,6 +24,8 @@ import {
   virtualMode,
   defaultControls,
   readControls,
+  settingsKey,
+  validateControls,
   bindingLabel,
 } from './input/ControlSettings.js';
 import { VideoPanel } from './presentation/VideoPanel.js';
@@ -82,6 +87,17 @@ async function start(): Promise<void> {
   const preferenceError = () =>
     [controlPreferenceError, videoPreferenceError].filter(Boolean).join(' ');
   try {
+    migrateTargetingBindings(
+      localStorage,
+      settingsKey,
+      'bindings',
+      {
+        'target-ahead': 'KeyT',
+        'next-target': 'BracketRight',
+        'previous-target': 'BracketLeft',
+      },
+      validateControls,
+    );
     preferences = readControls(localStorage);
   } catch (error) {
     controlPreferenceError = `Saved controls could not be loaded: ${error instanceof Error ? error.message : String(error)}. Restore defaults in Settings to replace them.`;
@@ -165,6 +181,16 @@ async function start(): Promise<void> {
   const hotas = engine.use(HotasInput);
   let hotasLoadError = '';
   try {
+    migrateTargetingBindings(
+      localStorage,
+      hotasKey,
+      'buttons',
+      {
+        'target-ahead': null,
+        'previous-target': null,
+      },
+      validateHotas,
+    );
     hotas.settings = readHotas(localStorage);
   } catch (error) {
     hotasLoadError = `HOTAS settings could not be loaded: ${error instanceof Error ? error.message : String(error)}`;
@@ -335,12 +361,17 @@ async function start(): Promise<void> {
         return undefined;
       })
       .map('dampers', preferences.bindings.dampers!);
-    actions
-      .register('next-target', 'press', () => {
-        if (!usingSystems) gunfire.nextTarget();
-        return undefined;
-      })
-      .map('next-target', 'KeyT');
+    for (const [action, selection] of [
+      ['target-ahead', 'ahead'],
+      ['next-target', 'next'],
+      ['previous-target', 'previous'],
+    ] as const)
+      actions
+        .register(action, 'press', () => {
+          if (!usingSystems) gunfire.selectTarget(selection);
+          return undefined;
+        })
+        .map(action, preferences.bindings[action]!);
     for (let i = 1; i <= 6; i++)
       actions
         .register(`group${i}`, 'press', () => {

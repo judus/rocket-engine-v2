@@ -16,7 +16,7 @@ export interface TargetingReading {
 /** One fixed-clock lock and aim solution, consumed by both guns and HUD. */
 export class ShipTargeting {
   #locked: string | null = null;
-  #cycle = false;
+  #selection: 'ahead' | 'next' | 'previous' | null = null;
   #aim: Vec3 | null = null;
   constructor(
     private readonly ship: Ship,
@@ -24,7 +24,13 @@ export class ShipTargeting {
     private readonly project: AimProjection,
   ) {}
   next(): void {
-    this.#cycle = true;
+    this.#selection = 'next';
+  }
+  previous(): void {
+    this.#selection = 'previous';
+  }
+  ahead(): void {
+    this.#selection = 'ahead';
   }
   update(
     dt: number,
@@ -51,25 +57,34 @@ export class ShipTargeting {
       return p && Math.hypot(p.x, p.y) <= acquisitionRadius;
     };
     if (!targets.some((t) => t.id === this.#locked)) this.#locked = null;
-    if (this.#cycle || !this.#locked) {
+    if (this.#selection || !this.#locked) {
+      const cycling =
+        this.#selection === 'next' || this.#selection === 'previous';
       const eligible = targets
-        .filter(visible)
+        .filter((t) => cycling || visible(t))
+        .filter((t) => this.world.trace(eye, t.position)?.targetId === t.id)
         .sort((a, b) => {
+          if (cycling) return a.id.localeCompare(b.id);
           const pa = this.project(local(a.position))!,
             pb = this.project(local(b.position))!;
           return (
             Math.hypot(pa.x, pa.y) - Math.hypot(pb.x, pb.y) ||
             a.id.localeCompare(b.id)
           );
-        })
-        .filter((t) => this.world.trace(eye, t.position)?.targetId === t.id);
-      const index = this.#cycle
-        ? eligible.findIndex((t) => t.id === this.#locked) + 1
+        });
+      const current = eligible.findIndex((t) => t.id === this.#locked);
+      const index = cycling
+        ? current < 0
+          ? this.#selection === 'previous'
+            ? eligible.length - 1
+            : 0
+          : (current +
+              (this.#selection === 'previous' ? -1 : 1) +
+              eligible.length) %
+            eligible.length
         : 0;
-      this.#locked = eligible.length
-        ? eligible[index % eligible.length]!.id
-        : this.#locked;
-      this.#cycle = false;
+      if (eligible.length) this.#locked = eligible[index]!.id;
+      this.#selection = null;
     }
     const target = targets.find((t) => t.id === this.#locked);
     const targetPoint = target ? this.project(local(target.position)) : null;

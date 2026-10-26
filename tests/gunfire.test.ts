@@ -763,3 +763,60 @@ void test('muzzle-flash events no longer create visible geometry while impact ef
     'presentation must not mutate shot events',
   );
 });
+
+void test('explicit ahead selection reacquires centre; next/previous wrap outside the acquisition ring without enabling tracking', () => {
+  const f = fixture();
+  const targets = [
+    { id: 'a', position: { x: 0, y: 1.48, z: 100 } },
+    { id: 'b', position: { x: 100, y: 1.48, z: 100 } },
+    { id: 'c', position: { x: 0, y: 1.48, z: -100 } },
+    { id: 'hidden', position: { x: 1, y: 1.48, z: 100 } },
+  ];
+  const targeter = new ShipTargeting(
+    f.ship,
+    {
+      targets: () => [...targets].reverse(),
+      trace: (_from, to) => ({
+        targetId:
+          targets.find((t) => t.position === to)!.id === 'hidden'
+            ? 'a'
+            : targets.find((t) => t.position === to)!.id,
+        fraction: 1,
+        point: to,
+      }),
+      damage: () => null,
+    },
+    projection,
+  );
+  const step = () => targeter.update(1 / 60, 2400, 2.5, 2000);
+  assert.equal(step().targetId, 'a');
+  targeter.next();
+  let reading = step();
+  assert.equal(reading.targetId, 'b');
+  assert.equal(reading.tracking, false);
+  targeter.next();
+  reading = step();
+  assert.equal(reading.targetId, 'c');
+  assert.equal(reading.targetPoint, null);
+  targeter.next();
+  assert.equal(step().targetId, 'a');
+  targeter.previous();
+  assert.equal(step().targetId, 'c');
+  targeter.previous();
+  assert.equal(step().targetId, 'b');
+  targeter.ahead();
+  reading = step();
+  assert.equal(reading.targetId, 'a');
+  assert.equal(reading.tracking, true);
+  targets[0]!.position.x = 200;
+  targeter.ahead();
+  assert.equal(
+    step().targetId,
+    'a',
+    'no eligible target leaves the existing lock intact',
+  );
+  targets.length = 0;
+  targeter.previous();
+  assert.equal(step().targetId, null);
+  f.stage.dispose();
+});

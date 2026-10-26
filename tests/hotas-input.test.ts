@@ -1,4 +1,7 @@
-import { saveFlightControls } from '../games/farwake/input/FlightControlSettings.js';
+import {
+  saveFlightControls,
+  migrateTargetingBindings,
+} from '../games/farwake/input/FlightControlSettings.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Rocket, Scene2D, Input } from '../src/index.js';
@@ -11,6 +14,8 @@ import {
 import type { ControllerState } from '../games/farwake/input/HotasInput.js';
 import {
   defaultHotas,
+  hotasKey,
+  hotasButtons,
   validateHotas,
   saveHotas,
   readHotas,
@@ -133,7 +138,9 @@ void test('real ActionSource integration retains keys, neutralizes disconnect an
     for (const name of [
       'dampers',
       'systems',
+      'target-ahead',
       'next-target',
+      'previous-target',
       'release',
       'group1',
       'group2',
@@ -231,7 +238,9 @@ void test('HOTAS drives actual ship rotation and thrust through the fixed flight
     for (const name of [
       'dampers',
       'systems',
+      'target-ahead',
       'next-target',
+      'previous-target',
       'release',
       'group1',
       'group2',
@@ -303,3 +312,101 @@ void test('one Apply saves HOTAS enablement and keyboard settings; invalid draft
   );
   assert.deepEqual([...entries], before);
 });
+
+void test('targeting binding migration preserves calibrated devices and existing next-target button, and writes once', () => {
+  const hotas = defaultHotas();
+  hotas.enabled = true;
+  hotas.axes.yaw = axis;
+  hotas.buttons['next-target'] = { id: 'X55 stick', pad: 0, index: 4 };
+  const old = JSON.parse(JSON.stringify(hotas)) as {
+    buttons: Record<string, unknown>;
+  };
+  delete old.buttons['target-ahead'];
+  delete old.buttons['previous-target'];
+  let saved = JSON.stringify(old),
+    writes = 0;
+  const storage = {
+    getItem: () => saved,
+    setItem: (_key: string, value: string) => {
+      saved = value;
+      writes++;
+    },
+  };
+  const migrate = () =>
+    migrateTargetingBindings(
+      storage,
+      hotasKey,
+      'buttons',
+      { 'target-ahead': null, 'previous-target': null },
+      validateHotas,
+    );
+  migrate();
+  assert.deepEqual(readHotas(storage), hotas);
+  migrate();
+  assert.equal(writes, 1);
+  const malformed = structuredClone(old);
+  delete malformed.buttons.fire;
+  saved = JSON.stringify(malformed);
+  assert.throws(migrate, /Invalid HOTAS/);
+  assert.equal(writes, 1);
+});
+
+void test('all three targeting actions dispatch once per HOTAS press and also accept keyboard bindings', () =>
+  withHost(async (host) => {
+    const app = new Rocket(),
+      scene = app.scene(new Scene2D());
+    const hotas = app.use(HotasInput),
+      input = app.use(Input);
+    const preferences = defaultControls();
+    preferences.steering = 'keyboard';
+    preferences.virtual = 'off';
+    const actions = input.actions(scene).use(controlPreset(preferences));
+    const names = ['target-ahead', 'next-target', 'previous-target'] as const;
+    for (const name of hotasButtons)
+      if (name !== 'fire' && !names.includes(name as (typeof names)[number]))
+        actions.register(name, 'press');
+    const received: string[] = [];
+    for (const name of names)
+      actions
+        .register(name, 'press', () => {
+          received.push(name);
+          return undefined;
+        })
+        .map(name, preferences.bindings[name]!);
+    const view = app.view({ target: host.target, scene });
+    actions.bind(view);
+    hotas.settings = defaultHotas();
+    hotas.settings.enabled = true;
+    names.forEach((name, index) => {
+      hotas.settings.buttons[name] = { id: 'X55 stick', pad: 0, index };
+    });
+    hotas.bind(actions);
+    let pressed = -1;
+    hotas.read = () => [
+      {
+        ...controller('X55 stick'),
+        buttons: names.map((_, index) => ({ pressed: index === pressed })),
+      },
+    ];
+    hotas.active = () => true;
+    await app.start();
+    let time = 0;
+    host.frame(time);
+    for (let index = 0; index < names.length; index++) {
+      pressed = index;
+      host.frame((time += 16));
+      host.frame((time += 16));
+      pressed = -1;
+      host.frame((time += 16));
+    }
+    assert.deepEqual(received, names);
+    view.canvas.focus();
+    for (const code of ['KeyT', 'BracketRight', 'BracketLeft']) {
+      view.canvas.dispatchEvent(new Key('keydown', code));
+      host.frame((time += 16));
+      view.canvas.dispatchEvent(new Key('keyup', code));
+      host.frame((time += 16));
+    }
+    assert.deepEqual(received, [...names, ...names]);
+    await app.dispose();
+  }));

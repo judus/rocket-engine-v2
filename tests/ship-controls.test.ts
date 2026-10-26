@@ -1,3 +1,4 @@
+import { migrateTargetingBindings } from '../games/farwake/input/FlightControlSettings.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -166,10 +167,42 @@ void test('C stays reserved independently of configurable cockpit display bindin
   );
 });
 
-void test('Bare T is reserved for cycling combat targets while modified T remains bindable', () => {
+void test('Target ahead is configurable and conflicts are rejected while modified T remains bindable', () => {
   const settings = defaultControls();
   settings.bindings.forward = 'KeyT';
-  assert.throws(() => validateControls(settings), /T cycles targets/);
+  assert.throws(
+    () => validateControls(settings),
+    /Target ahead conflicts with Forward/,
+  );
   settings.bindings.forward = { code: 'KeyT', modifiers: ['Shift'] };
   assert.doesNotThrow(() => validateControls(settings));
+});
+
+void test('keyboard targeting migration retains user settings and exposes all three editable bindings', () => {
+  const expected = defaultControls();
+  expected.sensitivity = 2;
+  const previous = structuredClone(expected);
+  for (const name of ['target-ahead', 'next-target', 'previous-target'])
+    delete previous.bindings[name];
+  let saved = JSON.stringify(previous);
+  const storage = {
+    getItem: () => saved,
+    setItem: (_key: string, value: string) => {
+      saved = value;
+    },
+  };
+  migrateTargetingBindings(
+    storage,
+    settingsKey,
+    'bindings',
+    {
+      'target-ahead': 'KeyT',
+      'next-target': 'BracketRight',
+      'previous-target': 'BracketLeft',
+    },
+    validateControls,
+  );
+  assert.deepEqual(readControls(storage), expected);
+  expected.bindings['target-ahead'] = 'KeyY';
+  assert.doesNotThrow(() => validateControls(expected));
 });

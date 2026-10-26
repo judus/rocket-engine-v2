@@ -111,3 +111,9 @@ paths. HUD upper-right temperature telemetry has been removed; temperatures rema
 on the instruments. The upper-right comms line is blank in normal flight, accepts
 explicit messages and displays the assigned pad during docking/departure. Existing
 prioritized alerts retain the separate line below it.
+
+### Target selection controls
+
+Target ahead (default **T**), next target (**]**) and previous target (**[**) are editable keyboard controls and independent HOTAS button actions. Target ahead selects the unobstructed target nearest the fixed crosshair inside the acquisition ring. Cycling traverses unobstructed targets in stable ID order, including outside the ring, and wraps in both directions. Selection does not grant weapon tracking outside the ring or firing range. A failed selection preserves the existing lock. The existing automatic initial acquisition remains.
+
+A one-time settings migration adds the keyboard bindings and unassigned HOTAS actions while preserving calibration and the existing next-target button. Runtime settings validation remains strict.

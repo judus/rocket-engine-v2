@@ -123,10 +123,10 @@ export class ShipGunfire implements Behavior {
     this.#world = world;
     this.#targeting = new ShipTargeting(this.ship, world, projection);
   }
-  nextTarget(): void {
+  selectTarget(selection: 'ahead' | 'next' | 'previous'): void {
     if (!this.#targeting)
       throw new Error('Gun targeting world is not installed');
-    this.#targeting.next();
+    this.#targeting[selection]();
   }
   fixedUpdate(dt: number): undefined {
     if (!Number.isFinite(dt) || dt <= 0 || dt > 1)

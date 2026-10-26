@@ -19,6 +19,9 @@ export const controls = [
   ['fire', 'Fire', ['Space', 'Mouse0']],
   ['dampers', 'Inertia dampers', 'KeyX'],
   ['systems', 'Cockpit displays', 'KeyI'],
+  ['target-ahead', 'Target ahead', 'KeyT'],
+  ['next-target', 'Next target', 'BracketRight'],
+  ['previous-target', 'Previous target', 'BracketLeft'],
   ...Array.from(
     { length: 6 },
     (_, i) =>
@@ -79,14 +82,13 @@ export function validateControls(value: unknown): ControlSettings {
     for (const button of normalizeInputBinding(bindings[id]!)) {
       if (
         button.code === 'KeyC' ||
-        (button.code === 'KeyT' && button.modifiers.length === 0) ||
         button.code === 'Mouse2' ||
         !/^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Tab|Enter|Backspace|Delete|Insert|Home|End|PageUp|PageDown|CapsLock|Shift(Left|Right)|Control(Left|Right)|Alt(Left|Right)|Intl(Backslash|Ro|Yen)|F([1-9]|1[0-9]|2[0-4])|Numpad\w+|Bracket(Left|Right)|Semicolon|Quote|Comma|Period|Slash|Backslash|Minus|Equal|Backquote|Mouse[0-4])$/.test(
           button.code,
         )
       )
         throw new Error(
-          `${label}: unsupported key. Escape is reserved for the menu; C and right mouse toggle mouse steering; T cycles targets.`,
+          `${label}: unsupported key. Escape is reserved for the menu; C and right mouse toggle mouse steering.`,
         );
       const key = `${button.code}:${[...button.modifiers].sort().join('+')}`;
       const previous = assigned.get(key);
