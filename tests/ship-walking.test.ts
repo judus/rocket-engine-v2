@@ -26,6 +26,7 @@ import {
   shipLighting,
   shipLampScale,
 } from '../examples/walking/ShipLighting.js';
+import { shipIndirectLight } from '../examples/walking/ShipIndirect.js';
 import { shipShadowCasters } from '../examples/walking/ShipShadows.js';
 import { lightUniforms, maxGpuLights } from '../src/webgl/LightUniforms.js';
 const shipAssetHash = shipVersions.v32.sha256;
@@ -809,5 +810,30 @@ void test('v41 clears all26 emitting fixtures without changing colliders, lights
   assert.deepEqual(
     after.nodes.map((n) => [n.name, n.extras.shadowCaster]),
     before.nodes.map((n) => [n.name, n.extras.shadowCaster]),
+  );
+});
+
+void test('indirect ship fill reuses a bounded prefiltered interior map across scene rebuilds', () => {
+  const fill = shipIndirectLight();
+  assert.equal(shipIndirectLight(), fill);
+  assert.ok(
+    fill.intensity > 0 && fill.intensity < 0.5,
+    'preserve the deliberately dark interior',
+  );
+  const images = [
+    ...fill.map.specular.flat(),
+    ...fill.map.diffuse,
+    fill.map.brdf,
+  ];
+  assert.ok(images.every((image) => image.colorSpace === 'linear'));
+  assert.ok(
+    images.reduce((sum, image) => sum + image.width * image.height * 4, 0) <=
+      4096,
+    'tiny static map, not a scene capture',
+  );
+  assert.ok(
+    fill.map.diffuse.some((image) =>
+      image.copyPixels().some((n, i) => i % 4 !== 3 && n > 0),
+    ),
   );
 });

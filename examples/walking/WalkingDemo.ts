@@ -12,6 +12,7 @@ import type {
   Node3D,
   Vec3,
   PointShadows3D,
+  EnvironmentLight3D,
 } from '../../src/3d/index.js';
 export interface WalkingLocation {
   readonly id: string;
@@ -31,6 +32,7 @@ export interface WalkingDemoCourse {
     readonly pointShadowsEnabled?: boolean;
     readonly toneMapping?: ToneMapping3D;
     readonly exposure?: number;
+    readonly environment?: EnvironmentLight3D;
     readonly lights: readonly Light3D[];
     readonly lightsForNode: (node: Node3D) => readonly Light3D[];
   };
@@ -171,6 +173,7 @@ export function runWalkingDemo(
                 materialMaps: true,
                 normalMapping: true,
                 pointShadows: !!presentation.pointShadows,
+                environment: !!presentation.environment,
               }
             : {}),
         });
@@ -281,6 +284,9 @@ export function runWalkingDemo(
                   : {}),
                 ...(presentation?.exposure !== undefined
                   ? { exposure: presentation.exposure }
+                  : {}),
+                ...(presentation?.environment
+                  ? { environment: presentation.environment }
                   : {}),
                 frustumCulling: true,
                 ...(presentation

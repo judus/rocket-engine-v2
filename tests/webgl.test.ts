@@ -2548,6 +2548,7 @@ void test('point material shader composes with texture, normal and material maps
     materialMaps: true,
     normalMapping: true,
     pointShadows: true,
+    environment: true,
   });
   const source = { lights: [shadowLamp], revision: 0 };
   renderer.drawFrame([], true, {
@@ -2556,6 +2557,15 @@ void test('point material shader composes with texture, normal and material maps
     exposure: 1,
     toneMapping: 'aces',
     cameraPosition: { x: 0, y: 0, z: 0 },
+    environment: {
+      map: bakeEnvironment(() => [0.3, 0.3, 0.3], {
+        size: 2,
+        samples: 16,
+        diffuseSize: 1,
+        lutSize: 2,
+      }),
+      intensity: 0.25,
+    },
   });
   renderer.dispose();
   assert.equal(f.programs.size, 0);
