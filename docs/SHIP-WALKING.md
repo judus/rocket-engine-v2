@@ -5,9 +5,9 @@ textured/lit two-deck blockout running inside Rocket's existing walking controll
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
 
-Choose **V40 · downward spotlights** (default), **V35 · materials & lights**, **V34 · enlarged** or
+Choose **V41 · clear ceiling & spots** (default), **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
 **V32 · original** in Layout to compare the ships. A layout change reloads the demo at its authored start; `?model=v32` and
-`?model=v34` / `?model=v35` / `?model=v40` provide direct links. Unknown versions reject explicitly.
+`?model=v34` / `?model=v35` / `?model=v40` / `?model=v41` provide direct links. Unknown versions reject explicitly.
 
 Choose **Lower corridor** or **Upper corridor**, click the view, use WASD to walk,
 mouse/arrows to look, Shift to run and Space to jump. Uncheck Mouse capture for
@@ -213,3 +213,27 @@ shell panel is below the fixtures and occludes their light. The upper corridor
 shows visible fixtures and downward illumination. Exact lower-deck ray evidence
 was sent to Bart for correction; the engine does not disable real occlusion to
 hide this defect. These observations are not final ship-lighting acceptance.
+
+## Corrected ceiling clearance
+
+[V41](../examples/walking/assets/ship-v41/README.md) is the default spotlight
+comparison. Its walking GLB SHA256 is
+`dba13724aade6eab1e93d6aa5fa97573b6f30578fb67a7056e87b5f30fd398f5`.
+Bart corrected the v40 obstruction by raising six non-colliding exterior shell
+owners' lower band 270 mm into the existing interdeck structure. The lower
+fixtures and spot sources now open into the room. No lamp was converted back to
+a point, no real obstruction was hidden by disabling shadows, and the accepted
+walking collision/layout remains unchanged. V40 stays frozen for comparison.
+
+The full gate passed **1,028 tests and coverage**. New regressions compare exact
+world collision triangles, light definitions and caster flags against v40, and
+trace a 200 mm ray below each of the 26 emitters against all actual shadow-casting
+geometry. V40 reproduces 14 blocked emitters; v41 has zero. The full walking route
+passes for both spotlight versions. Browser checks show lower-deck visible strips
+and downward illumination with shadows on; cabin 04 entry reached
+(1.80, 0.00, -7.04) grounded. Upper-deck v40 movement reached
+(0.00, 2.35, -9.55), with pause retaining that position and resume restoring input.
+
+Direct-light shadows and cone falloff are implemented; indirect bounce and reflected
+surroundings remain outside this slice. This is a local renderer/integration proof,
+not acceptance of every room's art or all existing hull/layout defects.

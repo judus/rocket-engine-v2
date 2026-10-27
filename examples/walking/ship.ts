@@ -45,7 +45,7 @@ runWalkingDemo(async () => {
   document.querySelector<HTMLElement>('.walk-subtitle')!.textContent =
     `Bart’s two-deck ship · ${version.label} · walk the actual interior.`;
   const instance = model.instantiate();
-  if (version.id === 'v40') shipShadowCasters(instance);
+  if (version.id === 'v40' || version.id === 'v41') shipShadowCasters(instance);
   const ship = installWalkingShip(instance);
   reviewNodes = instance.nodes.filter(
     (node) =>
@@ -62,17 +62,18 @@ runWalkingDemo(async () => {
     }),
   );
   shadows.parentElement!.hidden = tone.parentElement!.hidden =
-    version.id !== 'v35' && version.id !== 'v40';
+    version.id !== 'v35' && version.id !== 'v40' && version.id !== 'v41';
   function classifyCaster(node: Node3D, inherited: unknown): void {
     const policy = node.extras.collision ?? inherited;
     node.castsShadow = policy === 'static';
     for (const child of node.children) classifyCaster(child, policy);
   }
-  if (version.id !== 'v40') classifyCaster(instance.root, undefined);
+  if (version.id !== 'v40' && version.id !== 'v41')
+    classifyCaster(instance.root, undefined);
   const presentation =
-    version.id === 'v35' || version.id === 'v40'
+    version.id === 'v35' || version.id === 'v40' || version.id === 'v41'
       ? {
-          ...shipLighting(instance, version.id === 'v40' ? 'spot' : 'point'),
+          ...shipLighting(instance, version.id === 'v35' ? 'point' : 'spot'),
           get pointShadowsEnabled() {
             return shadows.checked;
           },

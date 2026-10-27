@@ -361,11 +361,12 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v40);
+  assert.equal(resolveShipVersion(null), shipVersions.v41);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
   assert.equal(resolveShipVersion('v40'), shipVersions.v40);
+  assert.equal(resolveShipVersion('v41'), shipVersions.v41);
   assert.throws(() => resolveShipVersion('v33'), /Unknown ship layout/);
 });
 
@@ -538,72 +539,73 @@ void test('local ship lighting rejects irrelevant/back-facing sources, ranks nea
   );
 });
 
-void test('v40 preserves spot cones, explicit caster ownership and the full grounded walking route', async () => {
-  const bytes = await readFile(
-    new URL(
-      '../../examples/walking/assets/ship-v40/ship-walking.glb',
-      import.meta.url,
-    ),
-  );
-  assert.equal(
-    createHash('sha256').update(bytes).digest('hex'),
-    shipVersions.v40.sha256,
-  );
-  const buffer = bytes.buffer.slice(
-    bytes.byteOffset,
-    bytes.byteOffset + bytes.byteLength,
-  );
-  assert.equal(embeddedGlbImages(buffer).length, 25);
-  const instance = parseGlb(buffer, {
-    resolveImage: (_i, colorSpace) =>
-      new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
-        colorSpace,
-      }),
-  }).instantiate();
-  const original = glbWorldLights(instance.lights);
-  assert.equal(shipShadowCasters(instance), 634);
-  const owners = instance.nodes.filter(
-    (n) => typeof n.extras.shadowCaster === 'boolean',
-  );
-  assert.equal(owners.filter((n) => n.castsShadow).length, 477);
-  assert.equal(owners.filter((n) => !n.castsShadow).length, 157);
-  const housing = owners.find(
-    (n) => n.name === 'Lower_corridor_light_8_housing',
-  )!;
-  assert.equal(housing.extras.collision, 'none');
-  assert.equal(housing.castsShadow, true);
-  const ship = installWalkingShip(instance);
-  assert.equal(ship.staticNodes, 356);
-  assert.equal(ship.visualNodes, 278);
-  assert.equal(ship.world.stats.triangles, 5282);
-  assert.throws(() => shipLighting(instance), /authored point/);
-  const presentation = shipLighting(instance, 'spot');
-  assert.equal(presentation.pointShadows.lights.length, 26);
-  const used = new Set();
-  for (const [i, lamp] of presentation.lamps.entries()) {
-    assert.equal(lamp.kind, 'spot');
-    const source = original[i]!;
-    assert.equal(source.kind, 'spot');
-    if (lamp.kind !== 'spot' || source.kind !== 'spot')
-      throw Error('expected spots');
-    assert.deepEqual(lamp.position, shipToRocket(source.position));
-    assert.deepEqual(lamp.direction, shipToRocket(source.direction));
-    assert.ok(lamp.direction.y < -0.999);
-    assert.equal(lamp.innerConeAngle, source.innerConeAngle);
-    assert.equal(lamp.outerConeAngle, source.outerConeAngle);
-    assert.equal(lamp.range, 5);
-    assert.equal(lamp.intensity, source.intensity * shipLampScale);
-  }
-  instance.root.traverse((node) => {
-    if (!node.mesh) return;
-    const chosen = presentation.lightsForNode(node);
-    assert.ok(chosen.length <= maxGpuLights);
-    assert.doesNotThrow(() => lightUniforms(chosen));
-    for (const light of chosen) if (light.kind === 'spot') used.add(light);
+for (const version of ['v40', 'v41'] as const)
+  void test(`${version} preserves spot cones, explicit caster ownership and the full grounded walking route`, async () => {
+    const bytes = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/ship-walking.glb`,
+        import.meta.url,
+      ),
+    );
+    assert.equal(
+      createHash('sha256').update(bytes).digest('hex'),
+      shipVersions[version].sha256,
+    );
+    const buffer = bytes.buffer.slice(
+      bytes.byteOffset,
+      bytes.byteOffset + bytes.byteLength,
+    );
+    assert.equal(embeddedGlbImages(buffer).length, 25);
+    const instance = parseGlb(buffer, {
+      resolveImage: (_i, colorSpace) =>
+        new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+          colorSpace,
+        }),
+    }).instantiate();
+    const original = glbWorldLights(instance.lights);
+    assert.equal(shipShadowCasters(instance), 634);
+    const owners = instance.nodes.filter(
+      (n) => typeof n.extras.shadowCaster === 'boolean',
+    );
+    assert.equal(owners.filter((n) => n.castsShadow).length, 477);
+    assert.equal(owners.filter((n) => !n.castsShadow).length, 157);
+    const housing = owners.find(
+      (n) => n.name === 'Lower_corridor_light_8_housing',
+    )!;
+    assert.equal(housing.extras.collision, 'none');
+    assert.equal(housing.castsShadow, true);
+    const ship = installWalkingShip(instance);
+    assert.equal(ship.staticNodes, 356);
+    assert.equal(ship.visualNodes, 278);
+    assert.equal(ship.world.stats.triangles, 5282);
+    assert.throws(() => shipLighting(instance), /authored point/);
+    const presentation = shipLighting(instance, 'spot');
+    assert.equal(presentation.pointShadows.lights.length, 26);
+    const used = new Set();
+    for (const [i, lamp] of presentation.lamps.entries()) {
+      assert.equal(lamp.kind, 'spot');
+      const source = original[i]!;
+      assert.equal(source.kind, 'spot');
+      if (lamp.kind !== 'spot' || source.kind !== 'spot')
+        throw Error('expected spots');
+      assert.deepEqual(lamp.position, shipToRocket(source.position));
+      assert.deepEqual(lamp.direction, shipToRocket(source.direction));
+      assert.ok(lamp.direction.y < -0.999);
+      assert.equal(lamp.innerConeAngle, source.innerConeAngle);
+      assert.equal(lamp.outerConeAngle, source.outerConeAngle);
+      assert.equal(lamp.range, 5);
+      assert.equal(lamp.intensity, source.intensity * shipLampScale);
+    }
+    instance.root.traverse((node) => {
+      if (!node.mesh) return;
+      const chosen = presentation.lightsForNode(node);
+      assert.ok(chosen.length <= maxGpuLights);
+      assert.doesNotThrow(() => lightUniforms(chosen));
+      for (const light of chosen) if (light.kind === 'spot') used.add(light);
+    });
+    assert.equal(used.size, 26);
+    walkInspectionRoute(ship);
   });
-  assert.equal(used.size, 26);
-  walkInspectionRoute(ship);
-});
 void test('explicit ship casters validate atomically and never inherit across authored children', () => {
   const root = new Node3D(),
     owner = new Node3D('owner'),
@@ -698,4 +700,114 @@ void test('spot selection rejects an away-facing cone without discarding interse
   );
   const wide = shipLighting(instance, 'spot');
   assert.ok(wide.lightsForNode(root).includes(wide.lamps[0]!));
+});
+
+/** Check actual shadow geometry, including non-colliding hull. Short downward
+ * rays below each emitter must reach the room before hitting a ceiling/fixture. */
+function obstructedLamps(instance: ReturnType<typeof model.instantiate>) {
+  type V = { x: number; y: number; z: number };
+  const sub = (a: V, b: V): V => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
+  const dot = (a: V, b: V) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const cross = (a: V, b: V): V => ({
+    x: a.y * b.z - a.z * b.y,
+    y: a.z * b.x - a.x * b.z,
+    z: a.x * b.y - a.y * b.x,
+  });
+  const triangles: [V, V, V][] = [];
+  instance.root.traverse((node) => {
+    if (!node.mesh || !node.castsShadow) return;
+    const world = node.worldMatrix(),
+      vertices = node.mesh.geometry.vertices.map((v) => matrixPoint(world, v));
+    for (const f of node.mesh.geometry.faces)
+      for (let k = 1; k < f.indices.length - 1; k++)
+        triangles.push([
+          vertices[f.indices[0]!]!,
+          vertices[f.indices[k]!]!,
+          vertices[f.indices[k + 1]!]!,
+        ]);
+  });
+  return glbWorldLights(instance.lights).filter((lamp) => {
+    if (lamp.kind !== 'spot') throw Error('expected spot fixture');
+    const ray = { x: 0, y: -0.2, z: 0 },
+      origin = lamp.position;
+    return triangles.some(([a, b, c]) => {
+      const e1 = sub(b, a),
+        e2 = sub(c, a),
+        h = cross(ray, e2),
+        det = dot(e1, h);
+      if (Math.abs(det) < 1e-9) return false;
+      const s = sub(origin, a),
+        u = dot(s, h) / det;
+      if (u < 0 || u > 1) return false;
+      const q = cross(s, e1),
+        v = dot(ray, q) / det;
+      if (v < 0 || u + v > 1) return false;
+      const t = dot(e2, q) / det;
+      return t > 1e-5 && t < 0.99999;
+    });
+  });
+}
+
+void test('v41 clears all26 emitting fixtures without changing colliders, lights or caster flags', async () => {
+  async function load(version: 'v40' | 'v41') {
+    const b = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/ship-walking.glb`,
+        import.meta.url,
+      ),
+    );
+    const i = parseGlb(
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+      {
+        resolveImage: (_n, colorSpace) =>
+          new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+            colorSpace,
+          }),
+      },
+    ).instantiate();
+    shipShadowCasters(i);
+    return i;
+  }
+  const before = await load('v40'),
+    after = await load('v41');
+  assert.equal(
+    obstructedLamps(before).length,
+    14,
+    'frozen comparison reproduces the reported obstruction',
+  );
+  assert.equal(
+    obstructedLamps(after).length,
+    0,
+    'each spotlight must emit into clear room space',
+  );
+  function solids(i: ReturnType<typeof model.instantiate>) {
+    const authored = new Set(i.nodes),
+      parts: unknown[] = [];
+    for (const owner of i.nodes)
+      if (owner.extras.collision === 'static') {
+        for (const node of [
+          owner,
+          ...owner.children.filter((n) => !authored.has(n)),
+        ])
+          if (node.mesh)
+            parts.push([
+              node.name,
+              node.mesh.geometry.faces,
+              node.mesh.geometry.vertices.map((v) =>
+                matrixPoint(node.worldMatrix(), v),
+              ),
+            ]);
+      }
+    return parts;
+  }
+  assert.deepEqual(
+    solids(after),
+    solids(before),
+    'world collision triangles must stay exact',
+  );
+  assert.deepEqual(glbWorldLights(after.lights), glbWorldLights(before.lights));
+  assert.deepEqual(
+    after.nodes.map((n) => [n.name, n.extras.shadowCaster]),
+    before.nodes.map((n) => [n.name, n.extras.shadowCaster]),
+  );
 });
