@@ -4,6 +4,8 @@ import { TextureImage } from '../3d/TextureImage.js';
 import { decodeTextureImage } from './TextureLoader.js';
 export interface GlbDecodeOptions {
   readonly signal?: AbortSignal;
+  /** Embedded-image count budget, 1..128; defaults to 32. */
+  readonly maxImages?: number;
   readonly maxImagePixels?: number;
   readonly maxTotalPixels?: number;
 }
@@ -23,8 +25,12 @@ export async function decodeTexturedGlb(
     maxTotalPixels > 134217728
   )
     throw new Error('Invalid GLB total image pixel budget');
+  const maxImages = options.maxImages ?? 32;
+  if (!Number.isSafeInteger(maxImages) || maxImages < 1 || maxImages > 128)
+    throw new Error('Invalid GLB image count budget');
   const sources = embeddedGlbImages(buffer);
-  if (sources.length > 32) throw new Error('GLB exceeds 32 image budget');
+  if (sources.length > maxImages)
+    throw new Error(`GLB exceeds ${maxImages} image budget`);
   const pixels: TextureImage[] = [];
   let totalPixels = 0;
   for (const source of sources) {

@@ -182,6 +182,26 @@ void test('browser model decode budgets pass through isolated asset pools withou
     view.setUint32(24 + padded, 0x004e4942, true);
     raw.set(binary, 28 + padded);
     await assert.rejects(decodeTexturedGlb(packed), /32 image budget/);
+    for (const maxImages of [0, -1, 0.5, NaN, Infinity, 129])
+      await assert.rejects(
+        decodeTexturedGlb(packed, { maxImages }),
+        /image count budget/,
+      );
+    await assert.rejects(
+      decodeTexturedGlb(packed, { maxImages: 33, maxTotalPixels: 1 }),
+      /decoded image pixel budget/,
+    );
+    const expanded = await decodeTexturedGlb(packed, { maxImages: 33 });
+    assert.ok(expanded.vertices > 0);
+    const countedPool = new WebGLAssets({ maxImages: 0 });
+    try {
+      await assert.rejects(
+        countedPool.acquireModel('/test.glb'),
+        /image count budget/,
+      );
+    } finally {
+      countedPool.dispose();
+    }
     const fittedPool = new WebGLAssets({ maxTextureDimension: 1 });
     const defaultPool = new WebGLAssets(),
       restricted = new WebGLAssets({ maxImagePixels: 3, maxTexturePixels: 3 }),

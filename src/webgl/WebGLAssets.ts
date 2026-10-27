@@ -6,6 +6,7 @@ import { loadTextureImage } from './TextureLoader.js';
 export class WebGLAssets {
   readonly #models: AssetPool<Awaited<ReturnType<typeof loadTexturedGlb>>>;
   constructor({
+    maxImages,
     maxImagePixels,
     maxTotalPixels,
     maxTexturePixels,
@@ -37,6 +38,7 @@ export class WebGLAssets {
     this.#models = new AssetPool((url, signal) =>
       loadTexturedGlb(url, {
         signal,
+        ...(maxImages === undefined ? {} : { maxImages }),
         ...(maxImagePixels === undefined ? {} : { maxImagePixels }),
         ...(maxTotalPixels === undefined ? {} : { maxTotalPixels }),
       }),
