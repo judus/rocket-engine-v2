@@ -1,0 +1,47 @@
+{
+  "Galley": {
+    "prefix": "Galley",
+    "cells": [
+      {
+        "areaM2": 22.608280162810566,
+        "sourceShipM": [3.5243261364366623, 4.443, 6.06395608926847]
+      },
+      {
+        "areaM2": 22.608280162811916,
+        "sourceShipM": [3.6937497854232793, 4.443, 10.078683562422153]
+      }
+    ],
+    "splitStationM": 8.08236731557917,
+    "scope": "Full room floor"
+  },
+  "Engineering": {
+    "prefix": "Engineering",
+    "cells": [
+      {
+        "areaM2": 32.788124999999994,
+        "sourceShipM": [-2.5125, 4.443, 26.0625]
+      },
+      {
+        "areaM2": 32.788124999999994,
+        "sourceShipM": [2.5125, 4.443, 26.0625]
+      }
+    ],
+    "splitStationM": null,
+    "scope": "Full-width open aft room behind reactor; forward side passages retain existing route lights"
+  },
+  "Cargo": {
+    "prefix": "Cargo",
+    "cells": [
+      {
+        "areaM2": 21.481874999999995,
+        "sourceShipM": [-2.5125, 2.053, 24.9375]
+      },
+      {
+        "areaM2": 21.481874999999995,
+        "sourceShipM": [2.5125, 2.053, 24.9375]
+      }
+    ],
+    "splitStationM": null,
+    "scope": "Full-width open aft room behind reactor; forward side passages retain existing route lights"
+  }
+}

@@ -363,7 +363,7 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v46);
+  assert.equal(resolveShipVersion(null), shipVersions.v47);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
@@ -584,8 +584,25 @@ const spotDeliveries = {
     triangles: 5726,
     lamps: 28,
   },
+  v47: {
+    images: 55,
+    owners: 633,
+    casting: 481,
+    static: 393,
+    visual: 240,
+    triangles: 5726,
+    lamps: 31,
+  },
 };
-for (const version of ['v40', 'v41', 'v42', 'v43', 'v45', 'v46'] as const)
+for (const version of [
+  'v40',
+  'v41',
+  'v42',
+  'v43',
+  'v45',
+  'v46',
+  'v47',
+] as const)
   void test(`${version} preserves spot cones, explicit caster ownership and the full grounded walking route`, async () => {
     const expected = spotDeliveries[version];
     const bytes = await readFile(
@@ -1225,4 +1242,71 @@ void test('v46 reactor glass blocks walking without casting opaque shadows, stai
   }
   assert.equal(ship.primitives, 394);
   ship.world.dispose();
+});
+
+void test('v47 exports both matched room lamps and retains all v46 walking geometry', async () => {
+  async function load(version: 'v46' | 'v47') {
+    const b = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/ship-walking.glb`,
+        import.meta.url,
+      ),
+    );
+    return parseGlb(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), {
+      resolveImage: (_i, colorSpace) =>
+        new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+          colorSpace,
+        }),
+    }).instantiate();
+  }
+  const before = await load('v46'),
+    after = await load('v47');
+  for (const room of ['Galley', 'Engineering', 'Cargo']) {
+    const first = after.lights.find(
+        (l) => l.node.name === `${room}_light_source`,
+      )!,
+      second = after.lights.find(
+        (l) => l.node.name === `${room}_light_2_source`,
+      )!;
+    assert.ok(first && second, room);
+    assert.equal(first.intensity, second.intensity);
+    assert.deepEqual(first.color, second.color);
+    assert.equal(first.range, second.range);
+    assert.equal(first.innerConeAngle, second.innerConeAngle);
+    assert.equal(first.outerConeAngle, second.outerConeAngle);
+    for (const [lamp, suffix] of [
+      [first, ''],
+      [second, '_2'],
+    ] as const) {
+      assert.equal(
+        lamp.node.extras.emitterNode,
+        `${room}_light${suffix}_diffuser`,
+      );
+      assert.equal(
+        lamp.node.extras.backingNode,
+        `${room}_light${suffix}_housing`,
+      );
+      assert.ok(
+        after.nodes.some((n) => n.name === lamp.node.extras.emitterNode),
+      );
+    }
+  }
+  function staticPoints(instance: typeof before) {
+    const authored = new Set(instance.nodes);
+    return new Map(
+      instance.nodes
+        .filter((n) => n.extras.collision === 'static')
+        .map((n) => [
+          n.name,
+          [n, ...n.children.filter((c) => !authored.has(c))].flatMap((p) =>
+            p.mesh
+              ? p.mesh.geometry.vertices.map((v) =>
+                  matrixPoint(p.worldMatrix(), v),
+                )
+              : [],
+          ),
+        ]),
+    );
+  }
+  assert.deepEqual(staticPoints(after), staticPoints(before));
 });

@@ -1,0 +1,4438 @@
+{
+  "source": "../balanced-lamps-v47/decks-layout.glb",
+  "sourceRevision": "V47 paired equal-area galley, engineering and cargo fixtures; V46 structure retained",
+  "sourceSha256": "27dc5ba964c34b9c0eedbdfea1837f28e2d1be5ceb8665b921b39be29e675b89",
+  "meshes": [
+    {
+      "node": 0,
+      "name": "Engine_exhaust",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 1,
+      "name": "Engine_exhaust.001",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 2,
+      "name": "Port_aux_exhaust_lower",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 3,
+      "name": "Port_aux_exhaust_upper",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 4,
+      "name": "Port_aux_thruster_lower",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 5,
+      "name": "Port_aux_thruster_upper",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 6,
+      "name": "Port_engine",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 7,
+      "name": "Starboard_aux_exhaust_lower",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 8,
+      "name": "Starboard_aux_exhaust_upper",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 9,
+      "name": "Starboard_aux_thruster_lower",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 10,
+      "name": "Starboard_aux_thruster_upper",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 11,
+      "name": "Starboard_engine",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "External engine envelope; interior walls own the interior barrier."
+    },
+    {
+      "node": 13,
+      "name": "Armory_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 14,
+      "name": "Armory_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 16,
+      "name": "Cabin03_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 17,
+      "name": "Cabin03_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 19,
+      "name": "Cabin04_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 20,
+      "name": "Cabin04_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 22,
+      "name": "Cabin05_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 23,
+      "name": "Cabin05_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 25,
+      "name": "Cabin06_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 26,
+      "name": "Cabin06_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 28,
+      "name": "Captain_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 29,
+      "name": "Captain_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 31,
+      "name": "Cargo_light_2_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 32,
+      "name": "Cargo_light_2_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 34,
+      "name": "Cargo_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 35,
+      "name": "Cargo_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 37,
+      "name": "Engineering_light_2_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 38,
+      "name": "Engineering_light_2_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 40,
+      "name": "Engineering_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 41,
+      "name": "Engineering_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 43,
+      "name": "Fitting_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 44,
+      "name": "Fitting_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 46,
+      "name": "Galley_light_2_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 47,
+      "name": "Galley_light_2_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 49,
+      "name": "Galley_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 50,
+      "name": "Galley_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 52,
+      "name": "Guest_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 53,
+      "name": "Guest_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 55,
+      "name": "Infirmary_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 56,
+      "name": "Infirmary_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 58,
+      "name": "Lift_shaft_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    },
+    {
+      "node": 59,
+      "name": "Lift_shaft_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    },
+    {
+      "node": 61,
+      "name": "Lower_corridor_light_4_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 62,
+      "name": "Lower_corridor_light_4_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 64,
+      "name": "Lower_corridor_light_8_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 65,
+      "name": "Lower_corridor_light_8_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 67,
+      "name": "Lower_corridor_light_11_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 68,
+      "name": "Lower_corridor_light_11_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 70,
+      "name": "Lower_corridor_light_14_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 71,
+      "name": "Lower_corridor_light_14_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 73,
+      "name": "Lower_corridor_light_24_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 74,
+      "name": "Lower_corridor_light_24_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 76,
+      "name": "lower_guide_4.8_1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 77,
+      "name": "lower_guide_4.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 78,
+      "name": "lower_guide_7.8_1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 79,
+      "name": "lower_guide_7.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 80,
+      "name": "lower_guide_10.8_1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 81,
+      "name": "lower_guide_10.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 82,
+      "name": "Production_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 83,
+      "name": "Production_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 85,
+      "name": "Science_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 86,
+      "name": "Science_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 88,
+      "name": "Situation_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 89,
+      "name": "Situation_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 91,
+      "name": "Stair_landing_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    },
+    {
+      "node": 92,
+      "name": "Stair_landing_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    },
+    {
+      "node": 94,
+      "name": "Upper_corridor_light_5.5_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 95,
+      "name": "Upper_corridor_light_5.5_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 97,
+      "name": "Upper_corridor_light_10_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 98,
+      "name": "Upper_corridor_light_10_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 100,
+      "name": "Upper_corridor_light_14.1_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 101,
+      "name": "Upper_corridor_light_14.1_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 103,
+      "name": "Upper_corridor_light_17.9_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 104,
+      "name": "Upper_corridor_light_17.9_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 106,
+      "name": "Upper_corridor_light_24.5_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 107,
+      "name": "Upper_corridor_light_24.5_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 109,
+      "name": "upper_guide_4.8_1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 110,
+      "name": "upper_guide_4.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 111,
+      "name": "upper_guide_7.8_1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 112,
+      "name": "upper_guide_7.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 113,
+      "name": "upper_guide_10.8_1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 114,
+      "name": "upper_guide_10.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 115,
+      "name": "Washroom_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 116,
+      "name": "Washroom_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Decorative ceiling luminaire or route trim; no walking collision"
+    },
+    {
+      "node": 119,
+      "name": "Armory_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 120,
+      "name": "Armory_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 121,
+      "name": "Armory_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 122,
+      "name": "Armory_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 123,
+      "name": "Armory_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 124,
+      "name": "Armory_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 125,
+      "name": "Armory_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 126,
+      "name": "Armory_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 127,
+      "name": "Armory_Partition.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 128,
+      "name": "Armory_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 129,
+      "name": "Armory_storage_rack",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 130,
+      "name": "Armory_storage_rack.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 131,
+      "name": "Armory_worktop",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 132,
+      "name": "Armory_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 134,
+      "name": "Cargo_opening_rim",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 135,
+      "name": "Cargo_opening_rim.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 136,
+      "name": "Fitting_aft_door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 137,
+      "name": "Fitting_aft_door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 138,
+      "name": "Fitting_aft_door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 139,
+      "name": "Fitting_aft_door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 140,
+      "name": "Fitting_aft_wall",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 141,
+      "name": "Fitting_aft_wall.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 142,
+      "name": "Fitting_bench",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 143,
+      "name": "Fitting_room_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 144,
+      "name": "Fitting_room_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 145,
+      "name": "Fitting_room_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 146,
+      "name": "Fitting_room_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 147,
+      "name": "Fitting_room_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 148,
+      "name": "Fitting_room_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 149,
+      "name": "Fitting_room_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 150,
+      "name": "Fitting_room_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 151,
+      "name": "Fitting_room_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 152,
+      "name": "Fitting_room_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 153,
+      "name": "Suit_lockers",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 155,
+      "name": "Fore_access_rim",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 156,
+      "name": "Fore_access_rim.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 157,
+      "name": "Forward_ladder_rail",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 158,
+      "name": "Forward_ladder_rail.001",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 159,
+      "name": "Forward_ladder_rung",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 160,
+      "name": "Forward_ladder_rung.001",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 161,
+      "name": "Forward_ladder_rung.002",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 162,
+      "name": "Forward_ladder_rung.003",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 163,
+      "name": "Forward_ladder_rung.004",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 164,
+      "name": "Forward_ladder_rung.005",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 165,
+      "name": "Forward_ladder_rung.006",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 166,
+      "name": "Forward_ladder_rung.007",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 167,
+      "name": "Forward_ladder_rung.008",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 169,
+      "name": "Forward_ladder_vestibule_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 170,
+      "name": "Forward_ladder_vestibule_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 172,
+      "name": "Lift_reservation_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 174,
+      "name": "Lower_cabin_01_Angled_window_1",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 175,
+      "name": "Lower_cabin_01_Angled_window_1_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 176,
+      "name": "Lower_cabin_01_Angled_window_2",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 177,
+      "name": "Lower_cabin_01_Angled_window_2_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 178,
+      "name": "Lower_cabin_01_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 179,
+      "name": "Lower_cabin_01_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 180,
+      "name": "Lower_cabin_01_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 181,
+      "name": "Lower_cabin_01_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 182,
+      "name": "Lower_cabin_01_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 183,
+      "name": "Lower_cabin_01_Locker",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 184,
+      "name": "Lower_cabin_01_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 185,
+      "name": "Lower_cabin_01_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 186,
+      "name": "Lower_cabin_01_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 187,
+      "name": "Lower_cabin_01_Partition.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 188,
+      "name": "Lower_cabin_01_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 189,
+      "name": "Lower_cabin_01_Partition.005",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 190,
+      "name": "Lower_cabin_01_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 191,
+      "name": "Medical_work_desk",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 192,
+      "name": "Treatment_bed",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 194,
+      "name": "Guest_chair_back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 195,
+      "name": "Guest_chair_base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 196,
+      "name": "Guest_chair_cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 197,
+      "name": "Guest_desk_display",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 198,
+      "name": "Guest_desk_support",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 199,
+      "name": "Guest_desk_support.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 200,
+      "name": "Guest_desk_top",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 201,
+      "name": "Lower_cabin_02_Angled_window_1",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 202,
+      "name": "Lower_cabin_02_Angled_window_1_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 203,
+      "name": "Lower_cabin_02_Angled_window_2",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 204,
+      "name": "Lower_cabin_02_Angled_window_2_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 205,
+      "name": "Lower_cabin_02_Berth_1",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 206,
+      "name": "Lower_cabin_02_Bunk_post",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 207,
+      "name": "Lower_cabin_02_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 208,
+      "name": "Lower_cabin_02_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 209,
+      "name": "Lower_cabin_02_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 210,
+      "name": "Lower_cabin_02_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 211,
+      "name": "Lower_cabin_02_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 212,
+      "name": "Lower_cabin_02_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 213,
+      "name": "Lower_cabin_02_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 214,
+      "name": "Lower_cabin_02_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 215,
+      "name": "Lower_cabin_02_Locker",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 216,
+      "name": "Lower_cabin_02_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 217,
+      "name": "Lower_cabin_02_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 218,
+      "name": "Lower_cabin_02_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 219,
+      "name": "Lower_cabin_02_Partition.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 220,
+      "name": "Lower_cabin_02_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 221,
+      "name": "Lower_cabin_02_Partition.005",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 222,
+      "name": "Lower_cabin_02_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 224,
+      "name": "Lower_cabin_03_Berth_1",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 225,
+      "name": "Lower_cabin_03_Berth_2",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 226,
+      "name": "Lower_cabin_03_Bunk_post",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 227,
+      "name": "Lower_cabin_03_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 228,
+      "name": "Lower_cabin_03_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 229,
+      "name": "Lower_cabin_03_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 230,
+      "name": "Lower_cabin_03_Bunk_rung",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 231,
+      "name": "Lower_cabin_03_Bunk_rung.001",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 232,
+      "name": "Lower_cabin_03_Bunk_rung.002",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 233,
+      "name": "Lower_cabin_03_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 234,
+      "name": "Lower_cabin_03_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 235,
+      "name": "Lower_cabin_03_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 236,
+      "name": "Lower_cabin_03_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 237,
+      "name": "Lower_cabin_03_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 238,
+      "name": "Lower_cabin_03_Locker",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 239,
+      "name": "Lower_cabin_03_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 240,
+      "name": "Lower_cabin_03_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 241,
+      "name": "Lower_cabin_03_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 242,
+      "name": "Lower_cabin_03_Partition.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 243,
+      "name": "Lower_cabin_03_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 244,
+      "name": "Lower_cabin_03_Window",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 245,
+      "name": "Lower_cabin_03_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 246,
+      "name": "Lower_cabin_03_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 248,
+      "name": "Lower_cabin_04_Berth_1",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 249,
+      "name": "Lower_cabin_04_Bunk_post",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 250,
+      "name": "Lower_cabin_04_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 251,
+      "name": "Lower_cabin_04_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 252,
+      "name": "Lower_cabin_04_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 253,
+      "name": "Lower_cabin_04_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 254,
+      "name": "Lower_cabin_04_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 255,
+      "name": "Lower_cabin_04_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 256,
+      "name": "Lower_cabin_04_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 257,
+      "name": "Lower_cabin_04_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 258,
+      "name": "Lower_cabin_04_Locker",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 259,
+      "name": "Lower_cabin_04_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 260,
+      "name": "Lower_cabin_04_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 261,
+      "name": "Lower_cabin_04_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 262,
+      "name": "Lower_cabin_04_Partition.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 263,
+      "name": "Lower_cabin_04_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 264,
+      "name": "Lower_cabin_04_Window",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 265,
+      "name": "Lower_cabin_04_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 266,
+      "name": "Lower_cabin_04_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 268,
+      "name": "Lower_cabin_05_Berth_1",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 269,
+      "name": "Lower_cabin_05_Berth_2",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 270,
+      "name": "Lower_cabin_05_Bunk_post",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 271,
+      "name": "Lower_cabin_05_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 272,
+      "name": "Lower_cabin_05_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 273,
+      "name": "Lower_cabin_05_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 274,
+      "name": "Lower_cabin_05_Bunk_rung",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 275,
+      "name": "Lower_cabin_05_Bunk_rung.001",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 276,
+      "name": "Lower_cabin_05_Bunk_rung.002",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 277,
+      "name": "Lower_cabin_05_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 278,
+      "name": "Lower_cabin_05_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 279,
+      "name": "Lower_cabin_05_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 280,
+      "name": "Lower_cabin_05_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 281,
+      "name": "Lower_cabin_05_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 282,
+      "name": "Lower_cabin_05_Locker",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 283,
+      "name": "Lower_cabin_05_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 284,
+      "name": "Lower_cabin_05_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 285,
+      "name": "Lower_cabin_05_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 286,
+      "name": "Lower_cabin_05_Partition.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 287,
+      "name": "Lower_cabin_05_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 288,
+      "name": "Lower_cabin_05_Window",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 289,
+      "name": "Lower_cabin_05_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 290,
+      "name": "Lower_cabin_05_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 292,
+      "name": "Lower_cabin_06_Berth_1",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 293,
+      "name": "Lower_cabin_06_Berth_2",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 294,
+      "name": "Lower_cabin_06_Bunk_post",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 295,
+      "name": "Lower_cabin_06_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 296,
+      "name": "Lower_cabin_06_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 297,
+      "name": "Lower_cabin_06_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 298,
+      "name": "Lower_cabin_06_Bunk_rung",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 299,
+      "name": "Lower_cabin_06_Bunk_rung.001",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 300,
+      "name": "Lower_cabin_06_Bunk_rung.002",
+      "collision": "none",
+      "role": "ladder-reservation",
+      "reason": "Visible nonfunctional climbing reservation; no route connection."
+    },
+    {
+      "node": 301,
+      "name": "Lower_cabin_06_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 302,
+      "name": "Lower_cabin_06_Door_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 303,
+      "name": "Lower_cabin_06_Door_header_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 304,
+      "name": "Lower_cabin_06_Door_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 305,
+      "name": "Lower_cabin_06_Door_jamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 306,
+      "name": "Lower_cabin_06_Locker",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 307,
+      "name": "Lower_cabin_06_Partition",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 308,
+      "name": "Lower_cabin_06_Partition.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 309,
+      "name": "Lower_cabin_06_Partition.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 310,
+      "name": "Lower_cabin_06_Partition.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 311,
+      "name": "Lower_cabin_06_Partition.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 312,
+      "name": "Lower_cabin_06_Window",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 313,
+      "name": "Lower_cabin_06_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 314,
+      "name": "Lower_cabin_06_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 316,
+      "name": "Cargo_sample_crate",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 317,
+      "name": "Cargo_sample_crate.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 318,
+      "name": "Lower_cargo_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 319,
+      "name": "Lower_cargo_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 321,
+      "name": "Lower_corridor_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 322,
+      "name": "Lower_corridor_zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 323,
+      "name": "Lower_deck_floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 324,
+      "name": "Lower_human_Head",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 325,
+      "name": "Lower_human_Leg",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 326,
+      "name": "Lower_human_Leg.001",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 327,
+      "name": "Lower_human_Torso",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 329,
+      "name": "Lower_perimeter.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 330,
+      "name": "Lower_perimeter.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 331,
+      "name": "Lower_perimeter.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 332,
+      "name": "Lower_perimeter.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 333,
+      "name": "Lower_perimeter.006",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 334,
+      "name": "Lower_perimeter.007",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 335,
+      "name": "Lower_perimeter.008",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 336,
+      "name": "Lower_perimeter.009",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 337,
+      "name": "Reactor_reservation_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 339,
+      "name": "Basin_bowl",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 340,
+      "name": "Basin_cabinet",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 341,
+      "name": "Basin_tap",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 342,
+      "name": "Shower_post",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 343,
+      "name": "Shower_post.001",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 344,
+      "name": "Shower_post.002",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 345,
+      "name": "Shower_post.003",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 346,
+      "name": "Shower_tray",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 347,
+      "name": "Washroom_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish",
+      "reason": "Duplicate 5mm ceiling finish; structural upper slabs own overhead collision."
+    },
+    {
+      "node": 348,
+      "name": "Washroom_DoorHeader",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 349,
+      "name": "Washroom_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 350,
+      "name": "Washroom_DoorJamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 351,
+      "name": "Washroom_DoorJamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 352,
+      "name": "Washroom_DoorSide",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 353,
+      "name": "Washroom_DoorSide.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 354,
+      "name": "Washroom_EndBoundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 355,
+      "name": "Washroom_EndBoundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 356,
+      "name": "Washroom_SideBoundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 357,
+      "name": "Washroom_Zone",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 358,
+      "name": "WC_base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 359,
+      "name": "WC_cistern",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 360,
+      "name": "WC_seat",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 363,
+      "name": "Armory_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 364,
+      "name": "Cargo_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 365,
+      "name": "Fitting_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 366,
+      "name": "Ladder_access_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 367,
+      "name": "Landing_access_guide",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 368,
+      "name": "Landing_access_guide.001",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 369,
+      "name": "Landing_access_guide.002",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 370,
+      "name": "Landing_access_guide.003",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 371,
+      "name": "Lower_cabin_01_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 372,
+      "name": "Lower_cabin_02_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 373,
+      "name": "Lower_cabin_03_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 374,
+      "name": "Lower_cabin_04_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 375,
+      "name": "Lower_cabin_05_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 376,
+      "name": "Lower_cabin_06_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 377,
+      "name": "Lower_corridor_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 378,
+      "name": "Lower_landing_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 379,
+      "name": "Rear_loading_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 380,
+      "name": "Washroom_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 382,
+      "name": "Canopy_roof",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Actual cockpit canopy surface; blocks without depending on review visibility."
+    },
+    {
+      "node": 383,
+      "name": "Canopy_side_1",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Actual cockpit canopy surface; blocks without depending on review visibility."
+    },
+    {
+      "node": 384,
+      "name": "Canopy_side_-1",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Actual cockpit canopy surface; blocks without depending on review visibility."
+    },
+    {
+      "node": 385,
+      "name": "Canopy_windshield",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Actual cockpit canopy surface; blocks without depending on review visibility."
+    },
+    {
+      "node": 386,
+      "name": "Canted_fin_1",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 387,
+      "name": "Canted_fin_-1",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 388,
+      "name": "Cockpit_neck_adapter",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical collar between fixed cockpit and enlarged body; central cockpit opening stays clear."
+    },
+    {
+      "node": 389,
+      "name": "Lower_shell_front",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 390,
+      "name": "Lower_shell_panel_0",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 391,
+      "name": "Lower_shell_panel_1",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 392,
+      "name": "Lower_shell_panel_2",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 393,
+      "name": "Lower_shell_panel_3",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 394,
+      "name": "Lower_shell_panel_4",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 395,
+      "name": "Lower_shell_panel_5",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 396,
+      "name": "Lower_shell_panel_6",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 397,
+      "name": "Lower_shell_panel_7",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 398,
+      "name": "Nose_shell_front",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 399,
+      "name": "Nose_shell_panel_0",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 400,
+      "name": "Nose_shell_panel_1",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 401,
+      "name": "Nose_shell_panel_2",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 402,
+      "name": "Nose_shell_panel_3",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 403,
+      "name": "Nose_shell_panel_4",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 404,
+      "name": "Nose_shell_panel_5",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 405,
+      "name": "Nose_shell_panel_6",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 406,
+      "name": "Nose_shell_panel_7",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 407,
+      "name": "Stern_slope",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 408,
+      "name": "Upper_shell_aft",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 409,
+      "name": "Upper_shell_panel_0",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 410,
+      "name": "Upper_shell_panel_1",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 411,
+      "name": "Upper_shell_panel_2",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 412,
+      "name": "Upper_shell_panel_3",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 413,
+      "name": "Upper_shell_panel_4",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 414,
+      "name": "Upper_shell_panel_5",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 415,
+      "name": "Upper_shell_panel_6",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 416,
+      "name": "Upper_shell_panel_7",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 417,
+      "name": "Wing_1",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 418,
+      "name": "Wing_-1",
+      "collision": "none",
+      "role": "exterior",
+      "reason": "Exterior shape study; exterior traversal is outside this proof."
+    },
+    {
+      "node": 420,
+      "name": "Lift_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 421,
+      "name": "Lift_reactor_side_wall",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid lift partition facing reactor; aft entrance stays open"
+    },
+    {
+      "node": 422,
+      "name": "Lift_Roof",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 423,
+      "name": "Reactor_Roof",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 424,
+      "name": "Lift_guide_rail",
+      "collision": "static",
+      "role": "fixed-lift",
+      "reason": "Fixed lower platform/shaft hardware; not an operating interdeck connection."
+    },
+    {
+      "node": 425,
+      "name": "Lift_guide_rail.001",
+      "collision": "static",
+      "role": "fixed-lift",
+      "reason": "Fixed lower platform/shaft hardware; not an operating interdeck connection."
+    },
+    {
+      "node": 426,
+      "name": "Lift_guide_rail.002",
+      "collision": "static",
+      "role": "fixed-lift",
+      "reason": "Fixed lower platform/shaft hardware; not an operating interdeck connection."
+    },
+    {
+      "node": 427,
+      "name": "Lift_guide_rail.003",
+      "collision": "static",
+      "role": "fixed-lift",
+      "reason": "Fixed lower platform/shaft hardware; not an operating interdeck connection."
+    },
+    {
+      "node": 428,
+      "name": "Lift_platform",
+      "collision": "static",
+      "role": "fixed-lift",
+      "reason": "Fixed lower platform/shaft hardware; not an operating interdeck connection."
+    },
+    {
+      "node": 430,
+      "name": "Reactor_aft_control_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "node": 431,
+      "name": "Reactor_aft_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "node": 432,
+      "name": "Reactor_aft_midbeam",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "node": 433,
+      "name": "Reactor_aft_port_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "node": 434,
+      "name": "Reactor_aft_sill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "node": 435,
+      "name": "Reactor_band",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 436,
+      "name": "Reactor_band.001",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 437,
+      "name": "Reactor_band.002",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 438,
+      "name": "Reactor_base",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 439,
+      "name": "Reactor_control_face",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 440,
+      "name": "Reactor_control_housing",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 441,
+      "name": "Reactor_core",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 442,
+      "name": "Reactor_frame",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 443,
+      "name": "Reactor_frame.001",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 444,
+      "name": "Reactor_frame.002",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 445,
+      "name": "Reactor_frame.003",
+      "collision": "static",
+      "role": "machinery",
+      "reason": "Existing simplified reactor solid; no additional proxy."
+    },
+    {
+      "node": 446,
+      "name": "Reactor_front_casing",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "node": 447,
+      "name": "Reactor_left_bulkhead",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 448,
+      "name": "Reactor_right_casing",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "node": 449,
+      "name": "Reactor_viewing_glass_lower",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "V46 authored glazing; physical walking barrier/support"
+    },
+    {
+      "node": 450,
+      "name": "Reactor_viewing_glass_upper",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "V46 authored glazing; physical walking barrier/support"
+    },
+    {
+      "node": 452,
+      "name": "Shared_reactor_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 454,
+      "name": "Lower_stair_guard_post_0",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 455,
+      "name": "Lower_stair_guard_post_1",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 456,
+      "name": "Lower_stair_guard_post_2",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 457,
+      "name": "Lower_stair_guard_post_3",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 458,
+      "name": "Lower_stair_guard_post_4",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 459,
+      "name": "Lower_stair_inner_handrail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 460,
+      "name": "Lower_U_stair_tread",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 461,
+      "name": "Lower_U_stair_tread.001",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 462,
+      "name": "Lower_U_stair_tread.002",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 463,
+      "name": "Lower_U_stair_tread.003",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 464,
+      "name": "Lower_U_stair_tread.004",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 465,
+      "name": "Lower_U_stair_tread.005",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 466,
+      "name": "Lower_U_stair_tread.006",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 467,
+      "name": "Lower_U_stair_tread.007",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 468,
+      "name": "Stair_corner_toprail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "node": 469,
+      "name": "Stair_side_guard_post_0",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "node": 470,
+      "name": "Stair_side_guard_post_1",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "node": 471,
+      "name": "Stair_side_guard_post_2",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "node": 472,
+      "name": "Stair_side_guard_post_3",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "node": 473,
+      "name": "Stair_side_midrail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "node": 474,
+      "name": "Stair_side_toprail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "node": 475,
+      "name": "U_stair_half_landing",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 476,
+      "name": "Upper_stair_guard_post_0",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 477,
+      "name": "Upper_stair_guard_post_1",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 478,
+      "name": "Upper_stair_guard_post_2",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 479,
+      "name": "Upper_stair_guard_post_3",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 480,
+      "name": "Upper_stair_guard_post_4",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 481,
+      "name": "Upper_stair_inner_handrail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "node": 482,
+      "name": "Upper_U_stair_tread",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 483,
+      "name": "Upper_U_stair_tread.001",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 484,
+      "name": "Upper_U_stair_tread.002",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 485,
+      "name": "Upper_U_stair_tread.003",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 486,
+      "name": "Upper_U_stair_tread.004",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 487,
+      "name": "Upper_U_stair_tread.005",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 488,
+      "name": "Upper_U_stair_tread.006",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 489,
+      "name": "Upper_U_stair_tread.007",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 491,
+      "name": "Captain_bed",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 492,
+      "name": "Captain_cabin_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 493,
+      "name": "Captain_cabin_DoorHeader",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 494,
+      "name": "Captain_cabin_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 495,
+      "name": "Captain_cabin_DoorJamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 496,
+      "name": "Captain_cabin_DoorJamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 497,
+      "name": "Captain_cabin_DoorSide",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 498,
+      "name": "Captain_cabin_DoorSide.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 499,
+      "name": "Captain_cabin_EndBoundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 500,
+      "name": "Captain_cabin_EndBoundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 501,
+      "name": "Captain_cabin_Floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 502,
+      "name": "Captain_cabin_SideBoundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 503,
+      "name": "Captain_storage",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 504,
+      "name": "Captain_work_desk",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 506,
+      "name": "Cockpit_Boundary.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 507,
+      "name": "Cockpit_Boundary.005",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 508,
+      "name": "Cockpit_DoorHeader",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 509,
+      "name": "Cockpit_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Close cockpit doorway above retained header"
+    },
+    {
+      "node": 510,
+      "name": "Cockpit_DoorJamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 511,
+      "name": "Cockpit_DoorJamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 512,
+      "name": "Cockpit_Floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 513,
+      "name": "Cockpit_hatch_guard",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 514,
+      "name": "Cockpit_hatch_guard.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 515,
+      "name": "Dashboard_structure",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 516,
+      "name": "Display_bezel",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 517,
+      "name": "Live_display_surface",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 519,
+      "name": "Display_bezel.001",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 520,
+      "name": "Live_display_surface.001",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 522,
+      "name": "Pilot_access_step",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 523,
+      "name": "Pilot_access_step.001",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 524,
+      "name": "Pilot_access_step.002",
+      "collision": "static",
+      "role": "stair",
+      "reason": "Actual static tread or landing solid."
+    },
+    {
+      "node": 525,
+      "name": "Pilot_seat_Armrest",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 526,
+      "name": "Pilot_seat_Armrest.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 527,
+      "name": "Pilot_seat_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 528,
+      "name": "Pilot_seat_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 529,
+      "name": "Pilot_seat_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 530,
+      "name": "Seated_pilot_head",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 531,
+      "name": "Seated_pilot_lower_leg",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 532,
+      "name": "Seated_pilot_lower_leg.001",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 533,
+      "name": "Seated_pilot_thigh",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 534,
+      "name": "Seated_pilot_thigh.001",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 535,
+      "name": "Seated_pilot_torso",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 537,
+      "name": "Pilot_well_boundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 538,
+      "name": "Pilot_well_boundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 539,
+      "name": "Pilot_well_boundary.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 540,
+      "name": "Pilot_well_boundary.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 541,
+      "name": "Pilot_well_boundary.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 542,
+      "name": "Pilot_well_boundary.005",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 543,
+      "name": "Pilot_well_boundary.006",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 544,
+      "name": "Pilot_well_boundary.007",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 545,
+      "name": "Pilot_well_boundary.008",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 546,
+      "name": "Pilot_well_floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 547,
+      "name": "Pilot_well_side_riser",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 548,
+      "name": "Pilot_well_side_riser.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 549,
+      "name": "Rear_seat_left_Armrest",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 550,
+      "name": "Rear_seat_left_Armrest.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 551,
+      "name": "Rear_seat_left_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 552,
+      "name": "Rear_seat_left_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 553,
+      "name": "Rear_seat_left_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 555,
+      "name": "Rear_seat_right_Armrest",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 556,
+      "name": "Rear_seat_right_Armrest.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 557,
+      "name": "Rear_seat_right_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 558,
+      "name": "Rear_seat_right_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 559,
+      "name": "Rear_seat_right_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 562,
+      "name": "Engine_service_hatch_marker",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 563,
+      "name": "Engine_service_hatch_marker.001",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 564,
+      "name": "Engineering_access_Boundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 565,
+      "name": "Engineering_access_Boundary.005",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 566,
+      "name": "Engineering_access_Boundary.006",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 567,
+      "name": "Engineering_access_Boundary.007",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 568,
+      "name": "Engineering_access_Boundary.008",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 569,
+      "name": "Engineering_access_Boundary.009",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 570,
+      "name": "Engineering_access_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 571,
+      "name": "Engineering_access_Floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 573,
+      "name": "Dining_bench",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 574,
+      "name": "Dining_bench.001",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 575,
+      "name": "Fridge",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 576,
+      "name": "Galley_common_Boundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 577,
+      "name": "Galley_common_Boundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 578,
+      "name": "Galley_common_Boundary.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 579,
+      "name": "Galley_common_Boundary.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 580,
+      "name": "Galley_common_Boundary.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 581,
+      "name": "Galley_common_Boundary.005",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 582,
+      "name": "Galley_common_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 583,
+      "name": "Galley_common_DoorHeader",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 584,
+      "name": "Galley_common_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 585,
+      "name": "Galley_common_DoorJamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 586,
+      "name": "Galley_common_DoorJamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 587,
+      "name": "Galley_common_Floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 588,
+      "name": "Galley_front_storage",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 589,
+      "name": "Galley_L_aft_run",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 590,
+      "name": "Galley_L_inner_run",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 591,
+      "name": "Shared_table",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 592,
+      "name": "Sofa_back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 593,
+      "name": "Sofa_base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 594,
+      "name": "Sofa_cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 597,
+      "name": "Lift_outer_wall",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 598,
+      "name": "Fabricator_Control_housing",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 599,
+      "name": "Fabricator_envelope",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 600,
+      "name": "Fabricator_Lower_plinth",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 601,
+      "name": "Fabricator_work_face",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 602,
+      "name": "Production_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 603,
+      "name": "Production_DoorHeader",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 604,
+      "name": "Production_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 605,
+      "name": "Production_DoorJamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 606,
+      "name": "Production_DoorJamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 607,
+      "name": "Production_DoorSide",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 608,
+      "name": "Production_DoorSide.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 609,
+      "name": "Production_EndBoundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 610,
+      "name": "Production_EndBoundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 611,
+      "name": "Production_Floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 612,
+      "name": "Production_SideBoundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 613,
+      "name": "Production_workbench",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 614,
+      "name": "Refinery_Control_housing",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 615,
+      "name": "Refinery_envelope",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 616,
+      "name": "Refinery_Lower_plinth",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 617,
+      "name": "Refinery_service_face",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 619,
+      "name": "Science_instrument_A",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 620,
+      "name": "Science_instrument_B",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 621,
+      "name": "Science_L_aft_run",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 622,
+      "name": "Science_L_outer_run",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 623,
+      "name": "Science_lab_Boundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 624,
+      "name": "Science_lab_Boundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 625,
+      "name": "Science_lab_Boundary.002",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 626,
+      "name": "Science_lab_Boundary.003",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 627,
+      "name": "Science_lab_Boundary.004",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 628,
+      "name": "Science_lab_Boundary.005",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 629,
+      "name": "Science_lab_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 630,
+      "name": "Science_lab_DoorHeader",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 631,
+      "name": "Science_lab_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 632,
+      "name": "Science_lab_DoorJamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 633,
+      "name": "Science_lab_DoorJamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 634,
+      "name": "Science_lab_Floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 635,
+      "name": "Science_storage",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 637,
+      "name": "Briefing_seat_port_1_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 638,
+      "name": "Briefing_seat_port_1_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 639,
+      "name": "Briefing_seat_port_1_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 640,
+      "name": "Briefing_seat_port_2_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 641,
+      "name": "Briefing_seat_port_2_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 642,
+      "name": "Briefing_seat_port_2_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 643,
+      "name": "Briefing_seat_port_3_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 644,
+      "name": "Briefing_seat_port_3_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 645,
+      "name": "Briefing_seat_port_3_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 646,
+      "name": "Briefing_seat_starboard_1_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 647,
+      "name": "Briefing_seat_starboard_1_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 648,
+      "name": "Briefing_seat_starboard_1_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 649,
+      "name": "Briefing_seat_starboard_2_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 650,
+      "name": "Briefing_seat_starboard_2_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 651,
+      "name": "Briefing_seat_starboard_2_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 652,
+      "name": "Briefing_seat_starboard_3_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 653,
+      "name": "Briefing_seat_starboard_3_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 654,
+      "name": "Briefing_seat_starboard_3_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "node": 655,
+      "name": "Briefing_table",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 656,
+      "name": "Briefing_table_pedestal",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "Existing simple furniture/equipment solid; no duplicate collision proxy."
+    },
+    {
+      "node": 657,
+      "name": "Situation_room_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 658,
+      "name": "Situation_room_DoorHeader",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 659,
+      "name": "Situation_room_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 660,
+      "name": "Situation_room_DoorJamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 661,
+      "name": "Situation_room_DoorJamb.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 662,
+      "name": "Situation_room_DoorSide",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 663,
+      "name": "Situation_room_DoorSide.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 664,
+      "name": "Situation_room_EndBoundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 665,
+      "name": "Situation_room_EndBoundary.001",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 666,
+      "name": "Situation_room_Floor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 667,
+      "name": "Situation_room_SideBoundary",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 668,
+      "name": "Situation_wall_display",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Small frame, marker or flush surface detail; parent bulk solid supplies its obstacle."
+    },
+    {
+      "node": 670,
+      "name": "Stair_entry_threshold",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 671,
+      "name": "Stairwell_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 672,
+      "name": "Stairwell_outer_wall",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid wall, door frame, guard or boundary; actual openings remain clear."
+    },
+    {
+      "node": 673,
+      "name": "Upper_corridor",
+      "collision": "static",
+      "role": "slab",
+      "reason": "Physical slab volume, including top, sides and underside."
+    },
+    {
+      "node": 674,
+      "name": "Upper_corridor_Ceiling",
+      "collision": "static",
+      "role": "roof",
+      "reason": "Physical upper roof barrier; visibility independent."
+    },
+    {
+      "node": 675,
+      "name": "Upper_human_Head",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 676,
+      "name": "Upper_human_Leg",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 677,
+      "name": "Upper_human_Leg.001",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 678,
+      "name": "Upper_human_Torso",
+      "collision": "none",
+      "role": "review",
+      "reason": "Human scale figure; not a crew collider."
+    },
+    {
+      "node": 680,
+      "name": "Upper_S_corridor",
+      "collision": "none",
+      "role": "review",
+      "reason": "Coplanar coloured reservation/route overlay, not a second slab."
+    },
+    {
+      "node": 682,
+      "name": "Captain_cabin_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 683,
+      "name": "Cockpit_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 684,
+      "name": "Corridor_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 685,
+      "name": "Engine_service_route_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 686,
+      "name": "Engineering_access_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 687,
+      "name": "Galley_common_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 688,
+      "name": "Pilot_step_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 689,
+      "name": "Production_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 690,
+      "name": "S_corridor_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 691,
+      "name": "Science_lab_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 692,
+      "name": "Situation_capacity_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 693,
+      "name": "Situation_room_Label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 694,
+      "name": "Stair_label",
+      "collision": "none",
+      "role": "review",
+      "reason": "Annotation or route guide; not a physical object."
+    },
+    {
+      "node": 696,
+      "name": "Captain_window",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 697,
+      "name": "Captain_window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 698,
+      "name": "Galley_side_window",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 699,
+      "name": "Galley_side_window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 700,
+      "name": "Shoulder_window",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 701,
+      "name": "Shoulder_window.001",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Closed physical room window."
+    },
+    {
+      "node": 702,
+      "name": "Shoulder_window.001_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "node": 703,
+      "name": "Shoulder_window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    }
+  ]
+}

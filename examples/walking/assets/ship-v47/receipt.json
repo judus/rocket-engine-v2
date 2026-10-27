@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "V47 paired equal-area galley, engineering and cargo fixtures; V46 structure retained",
+  "sourceSha256": "27dc5ba964c34b9c0eedbdfea1837f28e2d1be5ceb8665b921b39be29e675b89",
+  "exportSha256": "4eda65233b116c6d39cf1ff1bb66886931bfc1124932b0e223de644724a43561",
+  "meshNodes": 633,
+  "counts": {
+    "none": 240,
+    "static": 393
+  },
+  "roles": {
+    "exterior": 44,
+    "lighting-fixture": 74,
+    "ceiling-finish": 12,
+    "structure": 203,
+    "furniture": 117,
+    "review": 62,
+    "ladder-reservation": 20,
+    "glazing": 18,
+    "detail": 28,
+    "slab": 11,
+    "roof": 10,
+    "fixed-lift": 5,
+    "machinery": 9,
+    "stair": 20
+  }
+}

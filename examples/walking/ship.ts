@@ -44,7 +44,12 @@ const asset = (async () => {
       `Ship asset does not match the ${version.id} delivery hash`,
     );
   let seatAnchors;
-  if (version.id === 'v43' || version.id === 'v45' || version.id === 'v46') {
+  if (
+    version.id === 'v43' ||
+    version.id === 'v45' ||
+    version.id === 'v46' ||
+    version.id === 'v47'
+  ) {
     const response = await fetch(
       new URL(
         `../../../examples/walking/assets/ship-${version.id}/pilot-seat.json`,
@@ -56,7 +61,10 @@ const asset = (async () => {
   }
   return {
     model: await decodeTexturedGlb(bytes, {
-      maxImages: version.id === 'v45' || version.id === 'v46' ? 64 : 32,
+      maxImages:
+        version.id === 'v45' || version.id === 'v46' || version.id === 'v47'
+          ? 64
+          : 32,
     }),
     version,
     seatAnchors,
@@ -98,16 +106,17 @@ runWalkingDemo(async () => {
     for (const child of node.children) classifyCaster(child, policy);
   }
   if (version.lighting !== 'spot') classifyCaster(instance.root, undefined);
-  // V46 mood pass: retain authored assets and older comparison lighting.
+  // V46/V47 mood pass: retain authored assets and older comparison lighting.
   // Corridors at 30%; galley, engineering and cargo at 160%.
   // Direct lighting and shadow sources share this calibration.
-  const brighterRooms = new Set([
-    'Galley_light_source',
-    'Engineering_light_source',
-    'Cargo_light_source',
-  ]);
+  const brighterRooms = new Set(
+    ['Galley', 'Engineering', 'Cargo'].flatMap((room) => [
+      `${room}_light_source`,
+      `${room}_light_2_source`,
+    ]),
+  );
   const lightingInstance =
-    version.id === 'v46'
+    version.id === 'v46' || version.id === 'v47'
       ? {
           ...instance,
           lights: instance.lights.map((light) => ({
