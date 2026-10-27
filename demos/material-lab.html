@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rocket · Material lab</title>
+    <link rel="stylesheet" href="../examples/material-lab/lab.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="eyebrow">ROCKET / LOOK DEVELOPMENT</span>
+        <h1>Material lab</h1>
+      </div>
+      <nav>
+        <a href="ship-walking.html?model=v49">Walk V49 ↗</a
+        ><button id="export">Export selection</button>
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <div class="library-head">
+          <h2>Your bookmarks</h2>
+          <p id="count">Loading library…</p>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search materials"
+            aria-label="Search materials"
+          /><label class="check"
+            ><input id="ready" type="checkbox" checked />Ready to preview</label
+          >
+        </div>
+        <div id="library" aria-label="Material library"></div>
+      </aside>
+      <section class="workspace" aria-label="Material preview">
+        <div class="toolbar">
+          <label
+            >Object<select id="object">
+              <option value="reactor">V49 reactor</option>
+              <option value="wall">Wall panel</option>
+              <option value="floor">Floor tile</option>
+              <option value="ceiling">Ceiling panel</option>
+              <option value="sphere">Curved sample</option>
+            </select></label
+          ><label id="target-label"
+            >Apply to<select id="target">
+              <option value="shell">Shell, bands & supports</option>
+              <option value="core">Core</option>
+              <option value="controls">Control unit</option>
+              <option value="all">Whole reactor</option>
+            </select></label
+          ><label
+            >Lighting<select id="lighting">
+              <option value="studio">Neutral studio</option>
+              <option value="ship">Ship mood</option>
+            </select></label
+          ><button id="reset">Reset view</button>
+        </div>
+        <div id="view">
+          <div class="compare-labels">
+            <span>A <b id="name-a">Authored reactor</b></span
+            ><span>B <b id="name-b">Authored reactor</b></span>
+          </div>
+        </div>
+        <div class="edit-bar">
+          <strong>Assign material to</strong
+          ><button id="slot-a" aria-pressed="true">A</button
+          ><button id="slot-b" aria-pressed="false">B</button
+          ><button id="original">Restore authored material</button
+          ><span>Drag to orbit · wheel to zoom</span>
+        </div>
+        <div class="settings">
+          <label
+            >Tile size <output id="tile-value">1.00 m</output
+            ><input
+              id="tile"
+              type="range"
+              min="0.25"
+              max="4"
+              step="0.05"
+              value="1" /></label
+          ><label
+            >Texture rotation<select id="rotation">
+              <option value="0">0°</option>
+              <option value="90">90°</option>
+              <option value="180">180°</option>
+              <option value="270">270°</option>
+            </select></label
+          ><label
+            >Normal strength <output id="normal-value">1.0</output
+            ><input
+              id="normal"
+              type="range"
+              min="0"
+              max="2"
+              step="0.1"
+              value="1" /></label
+          ><label class="check"
+            ><input id="emission" type="checkbox" checked />Authored core
+            emission</label
+          >
+        </div>
+        <output id="status" aria-live="polite">Preparing preview…</output>
+        <p class="note">
+          Select a material on the left to assign it to A or B. Both samples
+          share the same lighting and camera. Reactor geometry comes from V49;
+          room casing and windows are omitted for inspection. Preview mapping is
+          metric planar projection, not final production UVs. Ship mood is a lab
+          lighting preset, not the full ship’s shadow solution.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="../dist/examples/material-lab/lab.js"></script>
+  </body>
+</html>

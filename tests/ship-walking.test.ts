@@ -1446,3 +1446,70 @@ void test('v48 imports all four floor regions, retains the room pairs and remove
   assert.ok(Math.abs(Math.max(...p.map((v) => v.z)) + 19.34) < 1e-5);
   ship.world.dispose();
 });
+
+void test('v49 has physical corridor glazing and equal clear widths between all room jambs', async () => {
+  const bytes = await readFile(
+    new URL(
+      '../../examples/walking/assets/ship-v49/ship-walking.glb',
+      import.meta.url,
+    ),
+  );
+  const instance = parseGlb(
+    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+    {
+      resolveImage: (_, colorSpace) =>
+        new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+          colorSpace,
+        }),
+    },
+  ).instantiate();
+  shipShadowCasters(instance);
+  for (const name of [
+    'Reactor_corridor_glass_lower',
+    'Reactor_corridor_glass_upper',
+  ]) {
+    const pane = instance.nodes.find((n) => n.name === name)!;
+    assert.equal(pane.extras.collision, 'static');
+    assert.equal(pane.castsShadow, false);
+    assert.ok(Math.abs(pane.mesh!.materials[0]!.opacity! - 0.16) < 1e-7);
+  }
+  const report = JSON.parse(
+    await readFile(
+      new URL(
+        '../../examples/walking/assets/ship-v49/access-report.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  ) as { doors: { jambs: string[] }[] };
+  assert.equal(report.doors.length, 15);
+  for (const door of report.doors) {
+    const bounds = door.jambs.map((name) => {
+      const node = instance.nodes.find((n) => n.name === name)!;
+      assert.ok(node.mesh, name);
+      const points = node.mesh.geometry.vertices.map((p) =>
+        matrixPoint(node.worldMatrix(), p),
+      );
+      return {
+        min: ['x', 'y', 'z'].map((axis) =>
+          Math.min(...points.map((p) => p[axis as 'x' | 'y' | 'z'])),
+        ),
+        max: ['x', 'y', 'z'].map((axis) =>
+          Math.max(...points.map((p) => p[axis as 'x' | 'y' | 'z'])),
+        ),
+      };
+    });
+    const gap = Math.max(
+      ...[0, 1, 2].map((axis) =>
+        Math.max(
+          bounds[0]!.min[axis]! - bounds[1]!.max[axis]!,
+          bounds[1]!.min[axis]! - bounds[0]!.max[axis]!,
+        ),
+      ),
+    );
+    assert.ok(
+      Math.abs(gap - 1.15) < 1e-5,
+      `${door.jambs.join('/')} has ${gap}m clear`,
+    );
+  }
+});

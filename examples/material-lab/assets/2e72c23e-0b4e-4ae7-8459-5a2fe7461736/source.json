@@ -1,0 +1,7 @@
+{
+  "id": "2e72c23e-0b4e-4ae7-8459-5a2fe7461736",
+  "name": "Rubber Floor",
+  "license": "royalty_free",
+  "sourceSha256": "3352083c35fabd4899684d67b6a6454cbf2f6ba2ab8d4bccef028d333e2b3d5a",
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+}

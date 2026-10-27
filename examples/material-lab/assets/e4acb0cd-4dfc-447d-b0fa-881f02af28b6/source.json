@@ -1,0 +1,7 @@
+{
+  "id": "e4acb0cd-4dfc-447d-b0fa-881f02af28b6",
+  "name": "Sci-Fi Circuit Plating",
+  "license": "royalty_free",
+  "sourceSha256": "a2507836cfec0a60a63df683604d6f6e92a148b2796e7a8d1ca1c8de6dd80e3a",
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+}

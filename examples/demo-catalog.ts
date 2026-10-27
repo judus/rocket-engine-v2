@@ -280,6 +280,10 @@ export const demoGroups: readonly {
         href: './demos/webgl-material-maps.html',
       },
       {
+        title: 'Material lab · BlenderKit bookmarks',
+        href: './demos/material-lab.html',
+      },
+      {
         title: 'Normal mapping',
         href: './demos/webgl-normals.html',
       },

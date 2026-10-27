@@ -1,0 +1,7 @@
+{
+  "id": "ac39f94c-e3bb-4c21-b51a-49a9fdfe797d",
+  "name": "Sci-Fi Panel 02",
+  "license": "royalty_free",
+  "sourceSha256": "c685fd5b6ff4f5ae2d0acc6935c561aa90b37b0a969278a12c3c08054e93faea",
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+}

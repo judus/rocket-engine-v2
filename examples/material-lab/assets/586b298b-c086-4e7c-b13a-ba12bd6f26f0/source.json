@@ -1,0 +1,7 @@
+{
+  "id": "586b298b-c086-4e7c-b13a-ba12bd6f26f0",
+  "name": "Rubber Floor Unfinished",
+  "license": "royalty_free",
+  "sourceSha256": "4ea0b588cab5cb3771c14f5b98fc6476077dea909ebfa543adbf8c9e32e16b6c",
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+}
