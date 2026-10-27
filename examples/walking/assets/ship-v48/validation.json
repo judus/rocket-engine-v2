@@ -1,0 +1,8 @@
+{
+  "meshOwners": 630,
+  "authoredSpots": 30,
+  "floorMaterialProbes": 40,
+  "unrelatedGeometryUnchanged": true,
+  "buriedTreadRemoved": true,
+  "reactorAftFacesSeparateFromDeckEdge": true
+}

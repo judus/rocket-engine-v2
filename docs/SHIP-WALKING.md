@@ -5,7 +5,7 @@ textured/lit two-deck blockout running inside Rocket's existing walking controll
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
 
-Choose **V47 · balanced room lamps** (default), **V46 · interior detail & reactor glass**, **V45 · interior fit & materials**, **V43 · structural repairs**, **V42 · broader lights & indirect fill**, **V41 · clear ceiling & spots**, **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
+Choose **V48 · floor regions & seam repairs** (default), **V47 · balanced room lamps**, **V46 · interior detail & reactor glass**, **V45 · interior fit & materials**, **V43 · structural repairs**, **V42 · broader lights & indirect fill**, **V41 · clear ceiling & spots**, **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
 **V32 · original** in Layout to compare the ships. A layout change reloads the demo at its authored start; `?model=v32` and
 `?model=v34` / `?model=v35` / `?model=v40` / `?model=v41` / `?model=v42` provide direct links. Unknown versions reject explicitly.
 
@@ -335,3 +335,13 @@ Engineering and Cargo, for 31 sources. Each of the six room lamps receives the
 160% runtime boost; corridor lamps retain the 30% mood calibration. The source
 assets remain exact. Old comparisons, shared collision/clock and seat behavior
 are preserved; the seat sidecar explicitly binds the unchanged poses to V47.
+
+## V48 floor regions and seam repairs
+
+[V48](../examples/walking/assets/ship-v48/README.md) is the default. All four lower
+floor material primitives are retained under their single static owner. The
+redundant reactor-side corridor lamp and buried coplanar stair tread are removed;
+recessed reactor-base/casing geometry fixes the source seams. All six boosted room
+lamps, corridor dimming, selective ceiling fill and seat behavior remain in place.
+The importer, material regions, full walking route and seat cycle are checked on
+this version. Older versions remain selectable.

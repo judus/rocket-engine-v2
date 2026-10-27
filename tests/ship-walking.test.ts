@@ -363,7 +363,7 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v47);
+  assert.equal(resolveShipVersion(null), shipVersions.v48);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
@@ -593,6 +593,15 @@ const spotDeliveries = {
     triangles: 5726,
     lamps: 31,
   },
+  v48: {
+    images: 52,
+    owners: 630,
+    casting: 479,
+    static: 392,
+    visual: 238,
+    triangles: 5882,
+    lamps: 30,
+  },
 };
 for (const version of [
   'v40',
@@ -602,6 +611,7 @@ for (const version of [
   'v45',
   'v46',
   'v47',
+  'v48',
 ] as const)
   void test(`${version} preserves spot cones, explicit caster ownership and the full grounded walking route`, async () => {
     const expected = spotDeliveries[version];
@@ -1309,4 +1319,120 @@ void test('v47 exports both matched room lamps and retains all v46 walking geome
     );
   }
   assert.deepEqual(staticPoints(after), staticPoints(before));
+});
+
+void test('v48 imports all four floor regions, retains the room pairs and removes coplanar/redundant parts', async () => {
+  async function load(version: 'v47' | 'v48') {
+    const b = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/ship-walking.glb`,
+        import.meta.url,
+      ),
+    );
+    return parseGlb(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), {
+      resolveImage: (_i, colorSpace) =>
+        new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+          colorSpace,
+        }),
+    }).instantiate();
+  }
+  const previous = await load('v47'),
+    instance = await load('v48');
+  assert.deepEqual(
+    glbWorldLights(instance.lights),
+    glbWorldLights(
+      previous.lights.filter(
+        (l) => l.node.name !== 'Upper_corridor_light_24.5_source',
+      ),
+    ),
+  );
+  for (const name of [
+    'Upper_corridor_light_24.5_source',
+    'Upper_corridor_light_24.5_housing',
+    'Upper_corridor_light_24.5_diffuser',
+    'Lower_U_stair_tread.007',
+  ])
+    assert.equal(
+      instance.nodes.some((n) => n.name === name),
+      false,
+      name,
+    );
+  for (const room of ['Galley', 'Engineering', 'Cargo'])
+    for (const suffix of ['', '_2'])
+      assert.ok(
+        instance.lights.some(
+          (l) => l.node.name === `${room}_light${suffix}_source`,
+        ),
+      );
+  const ship = installWalkingShip(instance),
+    owner = instance.nodes.find((n) => n.name === 'Lower_deck_floor')!;
+  assert.equal(owner.extras.collision, 'static');
+  assert.equal(owner.mesh, null);
+  const parts = owner.children.filter((n) => n.mesh);
+  assert.equal(parts.length, 4);
+  assert.equal(ship.primitives, 396);
+  const names = new Set(
+    parts.flatMap((n) => n.mesh!.materials.map((m) => m.name)),
+  );
+  assert.deepEqual(
+    names,
+    new Set([
+      'V44 finished stud rubber',
+      'V44 warm synthetic floor',
+      'V44 clinical seamless floor',
+      'V44 service composite',
+    ]),
+  );
+  for (const part of parts)
+    assert.equal(
+      part.mesh!.geometry.texCoords.length,
+      part.mesh!.geometry.vertices.length,
+    );
+  const cases: [number, number, string][] = [
+    [0, 1.8, 'V44 finished stud rubber'],
+    [0, 10.6, 'V44 finished stud rubber'],
+    [-0.65, 16, 'V44 finished stud rubber'],
+    [-2, 4, 'V44 clinical seamless floor'],
+    [2, 7, 'V44 warm synthetic floor'],
+    [0, 24.7, 'V44 service composite'],
+  ];
+  for (const [x, sourceZ, expected] of cases) {
+    const z = -sourceZ,
+      hits = new Set<string>();
+    for (const part of parts) {
+      const mesh = part.mesh!,
+        points = mesh.geometry.vertices.map((p) =>
+          matrixPoint(part.worldMatrix(), p),
+        );
+      for (const face of mesh.geometry.faces)
+        for (let j = 1; j < face.indices.length - 1; j++) {
+          const a = points[face.indices[0]!]!,
+            b = points[face.indices[j]!]!,
+            c = points[face.indices[j + 1]!]!;
+          if ([a, b, c].some((p) => Math.abs(p.y) > 0.00001)) continue;
+          const bx = b.x - a.x,
+            bz = b.z - a.z,
+            cx = c.x - a.x,
+            cz = c.z - a.z,
+            det = bx * cz - bz * cx;
+          if (Math.abs(det) < 1e-9) continue;
+          const u = ((x - a.x) * cz - (z - a.z) * cx) / det,
+            v = (bx * (z - a.z) - bz * (x - a.x)) / det;
+          if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6)
+            hits.add(mesh.materials[face.material]!.name!);
+        }
+    }
+    assert.deepEqual(
+      hits,
+      new Set([expected]),
+      `floor at ship ${x},${sourceZ}`,
+    );
+  }
+  const base = instance.nodes.find((n) => n.name === 'Reactor_base')!,
+    p = base.mesh!.geometry.vertices.map((v) =>
+      matrixPoint(base.worldMatrix(), v),
+    );
+  assert.ok(Math.abs(Math.min(...p.map((v) => v.z)) + 22.68) < 1e-5);
+  assert.ok(Math.abs(Math.max(...p.map((v) => v.z)) + 19.34) < 1e-5);
+  ship.world.dispose();
 });

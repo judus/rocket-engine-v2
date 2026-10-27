@@ -1,0 +1,77 @@
+{
+  "schema": "farwake.ship-seat-anchors/1",
+  "units": "metres",
+  "basis": {
+    "handedness": "right",
+    "right": [1, 0, 0],
+    "up": [0, 1, 0],
+    "forward": [0, 0, -1],
+    "space": "authored ship root, before consumer mount/depth conversion"
+  },
+  "source": {
+    "visual": "decks-layout.glb",
+    "visualSha256": "26d41f8dead63aca6d17b278dc93a58209cb531831ba56e9c275331a1668f054",
+    "walking": "ship-walking.glb",
+    "walkingSha256": "a43296c1882f6c98cdcbe86ec19267663b39aa34399d9950adce3b007e482207"
+  },
+  "seatId": "pilot",
+  "anchors": {
+    "approach": {
+      "name": "PilotSeat_Approach",
+      "role": "interaction-feet",
+      "position": [0, 1.812, 0.73],
+      "forward": [0, 0, -1],
+      "up": [0, 1, 0]
+    },
+    "interactionFocus": {
+      "name": "PilotSeat_InteractionFocus",
+      "role": "interaction-focus",
+      "position": [0, 2.85, 0.33]
+    },
+    "seatedEye": {
+      "name": "PilotSeat_Eye",
+      "role": "seated-eye",
+      "position": [0, 3.01, 0.05],
+      "forward": [0, 0, -1],
+      "up": [0, 1, 0]
+    },
+    "stand": {
+      "name": "PilotSeat_Stand",
+      "role": "safe-stand-feet",
+      "position": [0, 1.812, 0.73],
+      "forward": [0, 0, -1],
+      "up": [0, 1, 0]
+    }
+  },
+  "interaction": {
+    "maxEyeToFocusDistanceM": 1.0
+  },
+  "standing": {
+    "capsuleRadiusM": 0.3,
+    "capsuleHeightM": 1.8,
+    "eyeAboveFeetM": 1.62
+  },
+  "cameraTransition": {
+    "positionInterpolation": "piecewise-linear; easing may change time along each segment, not its spatial curve",
+    "cameraEnvelopeRadiusM": 0.1,
+    "suggestedDurationSeconds": 0.7,
+    "enterEyeWaypoints": [
+      [0, 3.432, 0.73],
+      [0, 3.48, 0.46],
+      [0, 3.48, 0.05],
+      [0, 3.01, 0.05]
+    ],
+    "exit": "reverse enterEyeWaypoints after validating stand pose and reverse camera path",
+    "orientation": "reference heading is forward -Z/up +Y; seated look may rotate independently at the fixed eye"
+  },
+  "blockedExit": {
+    "validate": "full standing capsule overlap and ground support at stand anchor before transition; recheck camera sweep against current world",
+    "ifBlocked": "remain seated; do not teleport into overlap",
+    "maxGroundSupportGapM": 0.06
+  },
+  "scope": "Pilot seat anchors only. No ship geometry, cockpit remodel, flight integration or runtime code changes. No seated full-body collision simulation is implied.",
+  "validationGeometryPolicy": {
+    "standing": "authored static-collision owners",
+    "camera": "all authored non-review mesh owners, including hull, glazing, fixtures and ladder reservations"
+  }
+}

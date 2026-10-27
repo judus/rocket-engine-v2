@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "V48 lower floor regions, coplanar seam repairs and redundant lamp removal",
+  "sourceSha256": "26d41f8dead63aca6d17b278dc93a58209cb531831ba56e9c275331a1668f054",
+  "exportSha256": "a43296c1882f6c98cdcbe86ec19267663b39aa34399d9950adce3b007e482207",
+  "meshNodes": 630,
+  "counts": {
+    "none": 238,
+    "static": 392
+  },
+  "roles": {
+    "exterior": 44,
+    "lighting-fixture": 72,
+    "ceiling-finish": 12,
+    "structure": 203,
+    "furniture": 117,
+    "review": 62,
+    "ladder-reservation": 20,
+    "glazing": 18,
+    "detail": 28,
+    "slab": 11,
+    "roof": 10,
+    "fixed-lift": 5,
+    "machinery": 9,
+    "stair": 19
+  }
+}

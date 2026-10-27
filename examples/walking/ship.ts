@@ -49,7 +49,8 @@ const asset = (async () => {
     version.id === 'v43' ||
     version.id === 'v45' ||
     version.id === 'v46' ||
-    version.id === 'v47'
+    version.id === 'v47' ||
+    version.id === 'v48'
   ) {
     const response = await fetch(
       new URL(
@@ -63,7 +64,10 @@ const asset = (async () => {
   return {
     model: await decodeTexturedGlb(bytes, {
       maxImages:
-        version.id === 'v45' || version.id === 'v46' || version.id === 'v47'
+        version.id === 'v45' ||
+        version.id === 'v46' ||
+        version.id === 'v47' ||
+        version.id === 'v48'
           ? 64
           : 32,
     }),
@@ -107,7 +111,7 @@ runWalkingDemo(async () => {
     for (const child of node.children) classifyCaster(child, policy);
   }
   if (version.lighting !== 'spot') classifyCaster(instance.root, undefined);
-  // V46/V47 mood pass: retain authored assets and older comparison lighting.
+  // V46 onward mood pass: retain authored assets and older comparison lighting.
   // Corridors at 30%; galley, engineering and cargo at 160%.
   // Direct lighting and shadow sources share this calibration.
   const brighterRooms = new Set(
@@ -117,7 +121,7 @@ runWalkingDemo(async () => {
     ]),
   );
   const lightingInstance =
-    version.id === 'v46' || version.id === 'v47'
+    version.id === 'v46' || version.id === 'v47' || version.id === 'v48'
       ? {
           ...instance,
           lights: instance.lights.map((light) => ({
@@ -132,7 +136,7 @@ runWalkingDemo(async () => {
           })),
         }
       : instance;
-  if (version.id === 'v47') {
+  if (version.id === 'v47' || version.id === 'v48') {
     // Restore ceiling IBL to its readable 0.25 response, retaining 0.08 elsewhere.
     // Clone material bindings only; geometry, textures and collision stay shared.
     const authored = new Set(instance.nodes);
@@ -164,7 +168,7 @@ runWalkingDemo(async () => {
           version.lighting,
           { shadows, tone, indirect, glow, antialias, contact, profile },
           version.indirectFill,
-          version.id === 'v47' ? 0.08 : 0.25,
+          version.id === 'v47' || version.id === 'v48' ? 0.08 : 0.25,
         )
       : undefined;
   return {

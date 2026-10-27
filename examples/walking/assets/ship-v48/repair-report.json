@@ -1,0 +1,29 @@
+{
+  "baselineSha256": "27dc5ba964c34b9c0eedbdfea1837f28e2d1be5ceb8665b921b39be29e675b89",
+  "changedMeshes": [
+    "Lower_deck_floor",
+    "Reactor_aft_sill",
+    "Reactor_aft_midbeam",
+    "Reactor_aft_header",
+    "Reactor_aft_port_jamb",
+    "Reactor_aft_control_jamb",
+    "Reactor_base",
+    "Reactor_front_casing",
+    "Reactor_left_bulkhead"
+  ],
+  "removedNodes": [
+    "Upper_corridor_light_24.5_source",
+    "Upper_corridor_light_24.5_housing",
+    "Upper_corridor_light_24.5_diffuser",
+    "Lower_U_stair_tread.007"
+  ],
+  "floorMaterialNames": [
+    "V44 finished stud rubber",
+    "V44 warm synthetic floor",
+    "V44 clinical seamless floor",
+    "V44 service composite"
+  ],
+  "floorPolicy": "Single original slab. Surface split at architectural boundaries; no floor overlays or atlas. Height and exterior footprint unchanged.",
+  "reactorAftFaceStationM": 22.82,
+  "reactorBaseAftStationM": 22.68
+}
