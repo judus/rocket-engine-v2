@@ -2287,6 +2287,34 @@ void test('point shadow contracts validate budgets and all six cube views share 
     { ...source, lights: [{ ...shadowLamp, intensity: -1 }] },
   ])
     assert.throws(() => validatePointShadows(bad as unknown as PointShadows3D));
+  const spot = {
+    ...shadowLamp,
+    kind: 'spot' as const,
+    direction: { x: 0, y: -1, z: 0 },
+    innerConeAngle: 0.3,
+    outerConeAngle: 1.1,
+  };
+  validatePointShadows({ lights: [spot], revision: 0 });
+  assert.deepEqual(
+    pointShadowMatrices(spot, 0.03),
+    pointShadowMatrices(shadowLamp, 0.03),
+  );
+  assert.throws(
+    () =>
+      validatePointShadows({
+        lights: [{ ...spot, outerConeAngle: 0.1 }],
+        revision: 0,
+      }),
+    /spot light cone/,
+  );
+  assert.throws(
+    () =>
+      validatePointShadows({
+        lights: [{ ...spot, direction: { x: 0, y: 0, z: 0 } }],
+        revision: 0,
+      }),
+    /spot light cone/,
+  );
   const matrices = pointShadowMatrices(shadowLamp, 0.03);
   for (const [i, p] of [
     { x: 1, y: 0, z: 0 },
@@ -2439,7 +2467,14 @@ void test('point shadows include off-camera casters, map reordered local lamp se
   front.castsShadow = false;
   back.transform = { ...back.transform, position: { x: 0, y: 0, z: -1 } };
   root.add(front).add(back);
-  const other = { ...shadowLamp, position: { x: 1, y: 0, z: -2 } };
+  const other = {
+    ...shadowLamp,
+    kind: 'spot' as const,
+    direction: { x: 0, y: 0, z: 1 },
+    innerConeAngle: 0.3,
+    outerConeAngle: 0.8,
+    position: { x: 1, y: 0, z: -2 },
+  };
   const ambient = {
     kind: 'ambient' as const,
     color: [1, 1, 1] as const,

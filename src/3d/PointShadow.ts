@@ -1,11 +1,12 @@
 import { PerspectiveCamera } from './PerspectiveCamera.js';
 import type { Matrix4 } from './Matrix4.js';
-import type { PointLight3D } from './Lighting3D.js';
+import type { PointLight3D, SpotLight3D } from './Lighting3D.js';
 import { prepareLights } from './Lighting3D.js';
-/** Explicit static-capture contract. Replace the set or increment revision after
+/** Positional point/spot shadow capture. Spot cone attenuation remains in lighting.
+ * Explicit static-capture contract. Replace the set or increment revision after
  * changing any caster transform/geometry or lamp. No camera-dependent fitting. */
 export interface PointShadows3D {
-  readonly lights: readonly PointLight3D[];
+  readonly lights: readonly (PointLight3D | SpotLight3D)[];
   readonly revision: number;
   readonly resolution?: number;
   readonly near?: number;
@@ -36,7 +37,7 @@ export function validatePointShadows(source: PointShadows3D): void {
   if (
     source.lights.some(
       (light) =>
-        light.kind !== 'point' ||
+        (light.kind !== 'point' && light.kind !== 'spot') ||
         light.range === undefined ||
         light.range <= near,
     )
@@ -59,7 +60,7 @@ export function validatePointShadows(source: PointShadows3D): void {
 }
 /** Six +Z-forward views, ordered +X,-X,+Y,-Y,+Z,-Z. Shader UVs use this basis. */
 export function pointShadowMatrices(
-  light: PointLight3D,
+  light: PointLight3D | SpotLight3D,
   near: number,
 ): readonly Matrix4[] {
   const camera = new PerspectiveCamera();
