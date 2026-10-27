@@ -121,3 +121,7 @@ main {
   width: auto;
   margin: 0;
 }
+
+.walk-toolbar [hidden] {
+  display: none;
+}

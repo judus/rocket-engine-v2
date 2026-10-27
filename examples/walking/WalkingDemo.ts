@@ -5,8 +5,14 @@ import {
   CollisionWorld3D,
   KinematicCharacter3D,
 } from '../../src/physics/3d/index.js';
+import type { ToneMapping3D } from '../../src/webgl/index.js';
 import { MovingCourse } from './MovingCourse.js';
-import type { Light3D, Node3D, Vec3 } from '../../src/3d/index.js';
+import type {
+  Light3D,
+  Node3D,
+  Vec3,
+  PointShadows3D,
+} from '../../src/3d/index.js';
 export interface WalkingLocation {
   readonly id: string;
   readonly label: string;
@@ -21,6 +27,10 @@ export interface WalkingDemoCourse {
   readonly summary: string;
   readonly presentation?: {
     readonly textured: boolean;
+    readonly pointShadows?: PointShadows3D;
+    readonly pointShadowsEnabled?: boolean;
+    readonly toneMapping?: ToneMapping3D;
+    readonly exposure?: number;
     readonly lights: readonly Light3D[];
     readonly lightsForNode: (node: Node3D) => readonly Light3D[];
   };
@@ -160,6 +170,7 @@ export function runWalkingDemo(
                 materialResponse: true,
                 materialMaps: true,
                 normalMapping: true,
+                pointShadows: !!presentation.pointShadows,
               }
             : {}),
         });
@@ -258,6 +269,19 @@ export function runWalkingDemo(
               surface.canvas.height,
               {
                 clearColor: [0.035, 0.05, 0.075],
+                ...(presentation?.pointShadows
+                  ? {
+                      pointShadows: presentation.pointShadows,
+                      pointShadowsEnabled:
+                        presentation.pointShadowsEnabled ?? true,
+                    }
+                  : {}),
+                ...(presentation?.toneMapping
+                  ? { toneMapping: presentation.toneMapping }
+                  : {}),
+                ...(presentation?.exposure !== undefined
+                  ? { exposure: presentation.exposure }
+                  : {}),
                 frustumCulling: true,
                 ...(presentation
                   ? { lightsForNode: presentation.lightsForNode }

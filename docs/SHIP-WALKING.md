@@ -137,7 +137,7 @@ spaces. V35 enables the existing texture, normal-map, material-map and material
 response pipelines; older versions retain their original presentation. After the
 coordinate adapter, `glbWorldLights` resolves all 26 point lights through that same
 hierarchy. Source intensities remain intact. Host calibration uses intensity scale
-0.004 and ambient fill 0.045 for Rocket's unitless non-tonemapped preview shader.
+0.004 and ambient fill 0.045. V35 now enables optional ACES tone mapping at exposure 1.
 
 Static per-primitive light sets use cached world bounds/normals, reject out-of-range
 and entirely back-facing candidates, rank potential contribution and retain up to
@@ -145,11 +145,18 @@ and entirely back-facing candidates, rank potential contribution and retain up t
 globally discarding lamps. Tests verify that every authored lamp contributes to
 some primitive. This is approximate selection, not light occlusion or room cells.
 
-Interior lamps cast no shadows in this demo and can leak through partitions. No
-environment-reflection pipeline is enabled: shiny surfaces show direct specular
-highlights without reflected surroundings. Calibration/clamping and missing
-occlusion limit visual parity with the native Blender reference. This is not
-accepted as final lighting quality, nor proof of a mesh defect.
+V35 now enables [cached point-light shadows](POINT-SHADOWS.md) for all 26 lamps.
+Static collision owners cast opaque shadows; visual-only fixtures and guides do
+not. This is an explicit demo selection, not an engine requirement tying shadows
+to collision. Off-camera walls remain in shadow captures. Shadows and Tone mapping
+checkboxes allow comparison at the same pose. V32/v34 retain their presentation.
+
+No environment-reflection pipeline is enabled: shiny surfaces show direct specular
+highlights without reflected surroundings. There is no ambient occlusion or indirect
+lighting. The authored lights are omnidirectional point sources about 17 cm below
+their diffusers; excluded decorative housings do not shield their upward emission.
+Consequently ceiling hotspots remain a fixture/source-design issue as well as a
+rendering consideration. This is not final lighting acceptance or Blender parity.
 
 Tests pin the asset and image/material/light contracts, unchanged collision,
 transformed light positions and intensity preservation, range/back-facing
@@ -166,3 +173,11 @@ all three assets. Julien's initial browser feedback confirms walking and identif
 odd highlights/reflections and light leaks; those remain look-development and
 renderer work, not final visual acceptance. No shadow/reflection improvement is
 claimed by this integration.
+
+Point-shadow validation on 27 October 2026: `npm run check` passed **1,023 tests
+and coverage**. Browser comparison verified the real textured ship with both
+switches. A real WebGL2 pixel probe placed a caster behind the camera between a
+point light and a receiver: receiver RGB changed from 145 to 39 with shadows,
+then returned to 145 after removing the caster and incrementing the revision.
+The cached atlas built once, then rebuilt once after invalidation; GL error was 0.
+Source GLB, collision, lamp positions and physical intensities remain unchanged.

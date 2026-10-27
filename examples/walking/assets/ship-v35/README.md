@@ -18,9 +18,15 @@ calibration, not a physical unit conversion or the Three preview's 0.012 scale.
 
 Cached per-primitive sets use source ranges, potential normal orientations and
 contribution ranking, up to 13 point lights plus fill per draw. All 26 authored
-lamps remain available across draws. No interior lamp shadows or environment
-reflections are enabled: light can leak through partitions; metallic response
-contains direct highlights without a reflected surrounding scene. There is no
-claim of parity with the native occluded Blender reference.
+lamps remain available across draws. The host enables cached point shadows for
+all 26 lamps at 256 pixels per face and ACES tone mapping at exposure 1. Shadows
+and Tone mapping switches allow comparison. Static owners cast; decorative
+non-colliding fixtures do not, so their housings currently do not shield the
+omnidirectional sources situated below the diffusers. See
+[the shadow contract](../../../../docs/POINT-SHADOWS.md).
+
+No environment reflections, ambient occlusion or indirect lighting are enabled.
+Metallic response contains direct highlights without reflected surroundings.
+There is no claim of parity with the native occluded Blender reference.
 
 V32 and v34 remain selectable unchanged. No source artwork is edited here.

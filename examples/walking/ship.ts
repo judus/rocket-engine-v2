@@ -4,6 +4,8 @@ import { runWalkingDemo } from './WalkingDemo.js';
 import { installWalkingShip } from './ShipAsset.js';
 import { shipLighting } from './ShipLighting.js';
 import { resolveShipVersion } from './ShipVersions.js';
+const shadows = document.querySelector<HTMLInputElement>('#ship-shadows')!;
+const tone = document.querySelector<HTMLInputElement>('#ship-tone')!;
 const layout = document.querySelector<HTMLSelectElement>('#ship-version')!;
 layout.addEventListener('change', () => {
   const target = new URL(window.location.href);
@@ -57,8 +59,27 @@ runWalkingDemo(async () => {
       return item;
     }),
   );
+  shadows.parentElement!.hidden = tone.parentElement!.hidden =
+    version.id !== 'v35';
+  function classifyCaster(node: Node3D, inherited: unknown): void {
+    const policy = node.extras.collision ?? inherited;
+    node.castsShadow = policy === 'static';
+    for (const child of node.children) classifyCaster(child, policy);
+  }
+  classifyCaster(instance.root, undefined);
   const presentation =
-    version.id === 'v35' ? shipLighting(instance) : undefined;
+    version.id === 'v35'
+      ? {
+          ...shipLighting(instance),
+          get pointShadowsEnabled() {
+            return shadows.checked;
+          },
+          get toneMapping() {
+            return tone.checked ? ('aces' as const) : ('none' as const);
+          },
+          exposure: 1,
+        }
+      : undefined;
   return {
     ...ship,
     ...(presentation ? { presentation } : {}),

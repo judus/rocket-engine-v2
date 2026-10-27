@@ -3,7 +3,13 @@ import {
   matrixPoint,
   normalMatrix,
 } from '../../src/3d/index.js';
-import type { GlbInstance, Light3D, Node3D, Vec3 } from '../../src/3d/index.js';
+import type {
+  GlbInstance,
+  Light3D,
+  Node3D,
+  Vec3,
+  PointShadows3D,
+} from '../../src/3d/index.js';
 import { maxGpuLights } from '../../src/webgl/LightUniforms.js';
 // Presentation calibration for Rocket's unitless, non-tonemapped preview shader.
 // Keep the exported physical intensities intact; this is not a unit conversion.
@@ -18,6 +24,15 @@ export function shipLighting(instance: GlbInstance) {
     if (l.kind !== 'point')
       throw new Error('Ship lookdev expects point lights');
     return Object.freeze({ ...l, intensity: l.intensity * shipLampScale });
+  });
+  const pointShadows: PointShadows3D = Object.freeze({
+    lights: Object.freeze(lamps),
+    revision: 0,
+    resolution: 256,
+    near: 0.03,
+    bias: 0.002,
+    slopeBias: 0.004,
+    filter: 'pcf',
   });
   const fill: Light3D = Object.freeze({
     kind: 'ambient',
@@ -87,5 +102,11 @@ export function shipLighting(instance: GlbInstance) {
     cache.set(node, selected);
     return selected;
   }
-  return { textured: true, lights, lightsForNode, lamps: Object.freeze(lamps) };
+  return {
+    textured: true,
+    lights,
+    lightsForNode,
+    lamps: Object.freeze(lamps),
+    pointShadows,
+  };
 }
