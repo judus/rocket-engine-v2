@@ -363,7 +363,7 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v42);
+  assert.equal(resolveShipVersion(null), shipVersions.v43);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
@@ -544,7 +544,7 @@ void test('local ship lighting rejects irrelevant/back-facing sources, ranks nea
   );
 });
 
-for (const version of ['v40', 'v41', 'v42'] as const)
+for (const version of ['v40', 'v41', 'v42', 'v43'] as const)
   void test(`${version} preserves spot cones, explicit caster ownership and the full grounded walking route`, async () => {
     const bytes = await readFile(
       new URL(
@@ -568,24 +568,33 @@ for (const version of ['v40', 'v41', 'v42'] as const)
         }),
     }).instantiate();
     const original = glbWorldLights(instance.lights);
-    assert.equal(shipShadowCasters(instance), 634);
+    assert.equal(shipShadowCasters(instance), version === 'v43' ? 645 : 634);
     const owners = instance.nodes.filter(
       (n) => typeof n.extras.shadowCaster === 'boolean',
     );
-    assert.equal(owners.filter((n) => n.castsShadow).length, 477);
-    assert.equal(owners.filter((n) => !n.castsShadow).length, 157);
+    assert.equal(
+      owners.filter((n) => n.castsShadow).length,
+      version === 'v43' ? 486 : 477,
+    );
+    assert.equal(
+      owners.filter((n) => !n.castsShadow).length,
+      version === 'v43' ? 159 : 157,
+    );
     const housing = owners.find(
       (n) => n.name === 'Lower_corridor_light_8_housing',
     )!;
     assert.equal(housing.extras.collision, 'none');
     assert.equal(housing.castsShadow, true);
     const ship = installWalkingShip(instance);
-    assert.equal(ship.staticNodes, 356);
-    assert.equal(ship.visualNodes, 278);
-    assert.equal(ship.world.stats.triangles, 5282);
+    assert.equal(ship.staticNodes, version === 'v43' ? 363 : 356);
+    assert.equal(ship.visualNodes, version === 'v43' ? 282 : 278);
+    assert.equal(ship.world.stats.triangles, version === 'v43' ? 5350 : 5282);
     assert.throws(() => shipLighting(instance), /authored point/);
     const presentation = shipLighting(instance, 'spot');
-    assert.equal(presentation.pointShadows.lights.length, 26);
+    assert.equal(
+      presentation.pointShadows.lights.length,
+      version === 'v43' ? 28 : 26,
+    );
     const used = new Set();
     for (const [i, lamp] of presentation.lamps.entries()) {
       assert.equal(lamp.kind, 'spot');
@@ -608,7 +617,7 @@ for (const version of ['v40', 'v41', 'v42'] as const)
       assert.doesNotThrow(() => lightUniforms(chosen));
       for (const light of chosen) if (light.kind === 'spot') used.add(light);
     });
-    assert.equal(used.size, 26);
+    assert.equal(used.size, version === 'v43' ? 28 : 26);
     walkInspectionRoute(ship);
   });
 void test('explicit ship casters validate atomically and never inherit across authored children', () => {
@@ -1021,4 +1030,91 @@ void test('ship comparison controls stay live without rebuilding maps or losing 
   assert.equal(older.profileEnabled, false);
   assert.equal(older.bloom, undefined);
   assert.equal(older.environment, undefined);
+});
+
+void test('v43 changes only manifested owners, preserves original lamps and clears the lift interdeck cap', async () => {
+  async function load(version: 'v42' | 'v43') {
+    const b = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/ship-walking.glb`,
+        import.meta.url,
+      ),
+    );
+    return parseGlb(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), {
+      resolveImage: (_i, colorSpace) =>
+        new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+          colorSpace,
+        }),
+    }).instantiate();
+  }
+  const before = await load('v42'),
+    after = await load('v43');
+  const manifest = JSON.parse(
+    await readFile(
+      new URL(
+        '../../examples/walking/assets/ship-v43/structural-repairs.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  ) as {
+    changedMeshes: string[];
+    removedMeshes: string[];
+    addedMeshes: { name: string }[];
+  };
+  const changed = new Set(manifest.changedMeshes),
+    removed = new Set(manifest.removedMeshes),
+    added = new Set(manifest.addedMeshes.map((n) => n.name));
+  function owners(instance: typeof before) {
+    const authored = new Set(instance.nodes);
+    return new Map(
+      instance.nodes
+        .filter((n) => typeof n.extras.shadowCaster === 'boolean')
+        .map((n) => [
+          n.name,
+          {
+            policy: n.extras,
+            positions: [
+              n,
+              ...n.children.filter((c) => !authored.has(c)),
+            ].flatMap((part) =>
+              part.mesh
+                ? part.mesh.geometry.vertices.map((p) =>
+                    matrixPoint(part.worldMatrix(), p),
+                  )
+                : [],
+            ),
+          },
+        ]),
+    );
+  }
+  const old = owners(before),
+    next = owners(after);
+  for (const [name, value] of old) {
+    if (removed.has(name)) {
+      assert.equal(next.has(name), false);
+      continue;
+    }
+    assert.ok(next.has(name), name);
+    if (!changed.has(name)) assert.deepEqual(next.get(name), value, name);
+  }
+  assert.deepEqual(new Set([...next.keys()].filter((n) => !old.has(n))), added);
+  const previousLights = new Map(before.lights.map((l) => [l.node.name, l]));
+  for (const [name, lamp] of previousLights) {
+    const nextLamp = after.lights.find((l) => l.node.name === name)!;
+    assert.deepEqual(glbWorldLights([nextLamp]), glbWorldLights([lamp]));
+  }
+  const ship = installWalkingShip(after),
+    actor = new KinematicCharacter3D(
+      ship.world,
+      shipToRocket({ x: 3.88, y: 2.5, z: 21 }),
+    );
+  for (let i = 0; i < 180; i++) {
+    ship.world.step(dt);
+    actor.step(dt, idle);
+  }
+  assert.equal(actor.telemetry.grounded, true);
+  assert.ok(actor.telemetry.feet.y < 0.1 && actor.telemetry.feet.y >= 0);
+  actor.dispose();
+  ship.world.dispose();
 });

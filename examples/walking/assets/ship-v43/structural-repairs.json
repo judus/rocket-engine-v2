@@ -1,0 +1,368 @@
+{
+  "baseline": "../longitudinal-lights-v42/decks-layout.glb",
+  "baselineSha256": "a9a516a05c0294429a768baecdd65209f66940c3db4bab10a4055433d460fea0",
+  "changedMeshes": [
+    "Cockpit_Boundary.004",
+    "Cockpit_Boundary.005",
+    "Engine_exhaust",
+    "Engine_exhaust.001",
+    "Engineering_access_Boundary.001",
+    "Fridge",
+    "Galley_L_aft_run",
+    "Galley_L_inner_run",
+    "Galley_common_Boundary.003",
+    "Lower_cabin_06_Partition.002",
+    "Lower_corridor_Ceiling",
+    "Lower_shell_panel_0",
+    "Nose_shell_panel_0",
+    "Nose_shell_panel_1",
+    "Nose_shell_panel_2",
+    "Nose_shell_panel_3",
+    "Nose_shell_panel_4",
+    "Nose_shell_panel_5",
+    "Nose_shell_panel_6",
+    "Nose_shell_panel_7",
+    "Port_aux_exhaust_lower",
+    "Port_aux_exhaust_upper",
+    "Port_aux_thruster_lower",
+    "Port_aux_thruster_upper",
+    "Port_engine",
+    "Starboard_aux_exhaust_lower",
+    "Starboard_aux_exhaust_upper",
+    "Starboard_aux_thruster_lower",
+    "Starboard_aux_thruster_upper",
+    "Starboard_engine",
+    "Upper_shell_panel_4"
+  ],
+  "addedMeshes": [
+    {
+      "name": "Cockpit_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Close cockpit doorway above retained header"
+    },
+    {
+      "name": "Lift_reactor_side_wall",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Solid lift partition facing reactor; aft entrance stays open"
+    },
+    {
+      "name": "Upper_stair_inner_handrail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Lower_stair_inner_handrail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Upper_stair_guard_post_0",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Lower_stair_guard_post_0",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Upper_stair_guard_post_1",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Lower_stair_guard_post_1",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Upper_stair_guard_post_2",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Lower_stair_guard_post_2",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Upper_stair_guard_post_3",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Lower_stair_guard_post_3",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Upper_stair_guard_post_4",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Lower_stair_guard_post_4",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Safety rail between stair flights; preserves existing access lanes"
+    },
+    {
+      "name": "Stair_landing_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    },
+    {
+      "name": "Stair_landing_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    },
+    {
+      "name": "Lift_shaft_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    },
+    {
+      "name": "Lift_shaft_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture",
+      "reason": "Ceiling-mounted shaft light; outside walking clearance"
+    }
+  ],
+  "removedMeshes": [
+    "Lift_aft_door_header",
+    "Lift_aft_door_jamb",
+    "Lift_aft_door_jamb.001",
+    "Lift_aft_door_header.001",
+    "Lift_aft_door_jamb.002",
+    "Lift_aft_door_jamb.003",
+    "Engineering_access_Boundary.004"
+  ],
+  "cuts": [
+    {
+      "label": "Open stairwell through overlapping hull skins",
+      "boundsShip": [1.4625, 4.965, 1.9, 2.46, 12.075, 14.625],
+      "owners": ["Upper_shell_panel_4", "Lower_shell_panel_0"]
+    },
+    {
+      "label": "Open lift shaft through overlapping hull skins",
+      "boundsShip": [2.85, 4.965, 1.9, 2.46, 19.2, 22.86],
+      "owners": ["Upper_shell_panel_4", "Lower_shell_panel_0"]
+    },
+    {
+      "label": "Clear pilot well above real floor",
+      "boundsShip": [-1.46, 1.46, 1.81, 4.9, -1.03, 1.2],
+      "owners": [
+        "Nose_shell_panel_0",
+        "Nose_shell_panel_1",
+        "Nose_shell_panel_2",
+        "Nose_shell_panel_3",
+        "Nose_shell_panel_4",
+        "Nose_shell_panel_5",
+        "Nose_shell_panel_6",
+        "Nose_shell_panel_7"
+      ]
+    },
+    {
+      "label": "Remove nose shell inside occupied aft cockpit and lower entry",
+      "boundsShip": [-1.46, 1.46, 0.2, 4.9, 1.2, 3.62],
+      "owners": [
+        "Nose_shell_panel_0",
+        "Nose_shell_panel_1",
+        "Nose_shell_panel_2",
+        "Nose_shell_panel_3",
+        "Nose_shell_panel_4",
+        "Nose_shell_panel_5",
+        "Nose_shell_panel_6",
+        "Nose_shell_panel_7"
+      ]
+    },
+    {
+      "label": "Clear front ladder through duplicated ceiling",
+      "boundsShip": [-1.35, -0.6, -0.05, 2.9, 2.2, 3.05],
+      "owners": ["Lower_shell_panel_0", "Lower_corridor_Ceiling"]
+    },
+    {
+      "label": "Remove leftover stair doorway lip",
+      "boundsShip": [0.84, 1.4625, 2.35, 4.38, 11.94, 12.15],
+      "owners": ["Galley_common_Boundary.003"]
+    },
+    {
+      "label": "Open stair entrance without doorway header",
+      "boundsShip": [0.84, 1.05, 2.35, 4.53, 12.075, 13.275],
+      "owners": ["Engineering_access_Boundary.001"]
+    }
+  ],
+  "transforms": [
+    {
+      "name": "Galley_common_Boundary.003",
+      "kind": "translationShipZ",
+      "metres": -0.06,
+      "flushStairPlaneShipZ": 12.075
+    },
+    {
+      "name": "Lower_cabin_06_Partition.002",
+      "kind": "translationShipZ",
+      "metres": -0.0525,
+      "flushStairPlaneShipZ": 12.075
+    },
+    {
+      "name": "Fridge",
+      "kind": "translationShipX",
+      "metres": -1.81
+    },
+    {
+      "name": "Galley_L_inner_run",
+      "kind": "translationShipX",
+      "metres": -1.81
+    },
+    {
+      "name": "Port_engine",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": -7.350000381469727,
+      "newCentreX": -6.625,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Starboard_engine",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": 7.350000381469727,
+      "newCentreX": 6.625,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Engine_exhaust",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": -7.3500001430511475,
+      "newCentreX": -6.625,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Engine_exhaust.001",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": 7.3500001430511475,
+      "newCentreX": 6.625,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Port_aux_thruster_lower",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": -5.925000190734863,
+      "newCentreX": -5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Port_aux_thruster_upper",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": -5.925000190734863,
+      "newCentreX": -5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Starboard_aux_thruster_lower",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": 5.925000190734863,
+      "newCentreX": 5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Starboard_aux_thruster_upper",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": 5.925000190734863,
+      "newCentreX": 5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Port_aux_exhaust_lower",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": -5.925000190734863,
+      "newCentreX": -5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Port_aux_exhaust_upper",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": -5.925000190734863,
+      "newCentreX": -5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Starboard_aux_exhaust_lower",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": 5.925000190734863,
+      "newCentreX": 5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    },
+    {
+      "name": "Starboard_aux_exhaust_upper",
+      "kind": "restoreCircularCrossSection",
+      "oldCentreX": 5.925000190734863,
+      "newCentreX": 5.665,
+      "factorX": 0.6666666666666666,
+      "factorY": 1,
+      "factorZ": 1
+    }
+  ],
+  "addedLights": [
+    {
+      "names": [
+        "Stair_landing_light_housing",
+        "Stair_landing_light_diffuser",
+        "Stair_landing_light_source"
+      ],
+      "sourceShip": [4.25, 4.443, 13.35],
+      "innerHalfAngleDegrees": 70,
+      "outerHalfAngleDegrees": 85,
+      "rangeM": 5
+    },
+    {
+      "names": [
+        "Lift_shaft_light_housing",
+        "Lift_shaft_light_diffuser",
+        "Lift_shaft_light_source"
+      ],
+      "sourceShip": [3.88, 4.443, 21],
+      "innerHalfAngleDegrees": 70,
+      "outerHalfAngleDegrees": 85,
+      "rangeM": 5
+    }
+  ],
+  "scope": "Structural fit repairs only. V42 existing26spots unchanged plus stairwell and lift shaft spots. No separate cockpit remodel files or engine code edited."
+}

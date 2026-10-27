@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "V43 structural fit/open shaft corrections and2shaftlights; V42 existing26lights preserved",
+  "sourceSha256": "91903a0433dbd0e7950763d01b163f616eb306e5a64b5cc68ffe3c67e2fdadd3",
+  "exportSha256": "457386610e1e5bc85c03184ca643b2298633800431d6c0b785589d1dd3ddd1ed",
+  "meshNodes": 645,
+  "counts": {
+    "none": 282,
+    "static": 363
+  },
+  "roles": {
+    "exterior": 44,
+    "lighting-fixture": 80,
+    "ceiling-finish": 12,
+    "structure": 189,
+    "furniture": 103,
+    "review": 62,
+    "ladder-reservation": 20,
+    "glazing": 16,
+    "detail": 64,
+    "slab": 11,
+    "roof": 10,
+    "fixed-lift": 5,
+    "machinery": 9,
+    "stair": 20
+  }
+}

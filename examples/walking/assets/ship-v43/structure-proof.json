@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "meshOwners": 645,
+  "collisionCounts": {
+    "none": 282,
+    "static": 363
+  },
+  "originalLightsUnchanged": 26,
+  "addedShaftLights": 2,
+  "railParts": 12,
+  "openings": [
+    "stairwell",
+    "lift",
+    "front-ladder",
+    "cockpit-door",
+    "upper-engineering"
+  ],
+  "lamps": [
+    {
+      "source": "Armory_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Cabin03_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Cabin04_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Cabin05_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Cabin06_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Captain_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Cargo_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Engineering_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Fitting_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Galley_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Guest_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Infirmary_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Lift_shaft_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Lower_corridor_light_4_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Lower_corridor_light_8_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Lower_corridor_light_11_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Lower_corridor_light_14_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Lower_corridor_light_24_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Production_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Science_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Situation_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Stair_landing_light_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Upper_corridor_light_5.5_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Upper_corridor_light_10_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Upper_corridor_light_14.1_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Upper_corridor_light_17.9_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Upper_corridor_light_24.5_source",
+      "coneShellRaysClear": 84
+    },
+    {
+      "source": "Washroom_light_source",
+      "coneShellRaysClear": 84
+    }
+  ]
+}
