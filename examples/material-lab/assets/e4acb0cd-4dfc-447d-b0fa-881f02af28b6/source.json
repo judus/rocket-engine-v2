@@ -3,5 +3,11 @@
   "name": "Sci-Fi Circuit Plating",
   "license": "royalty_free",
   "sourceSha256": "a2507836cfec0a60a63df683604d6f6e92a148b2796e7a8d1ca1c8de6dd80e3a",
-  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "67b1a63e61ffaf17b7fb54d3f86c523a320d5974952022a14ce94619bc35276f",
+    "roughness": "89604ff0a9d4dac00233b4abf180aa2b3cb7578c27a800873f2f92c780d4f89c",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "3f16d248b62a2394e0195950d636353026dc36477bf1bd6df9ce7fb51aa4fc12"
+  }
 }

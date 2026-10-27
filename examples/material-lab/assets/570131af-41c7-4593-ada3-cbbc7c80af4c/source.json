@@ -1,0 +1,14 @@
+{
+  "id": "570131af-41c7-4593-ada3-cbbc7c80af4c",
+  "name": "Sci-Fi Panel dark",
+  "license": "royalty_free",
+  "sourceSha256": "9e818f8964363282a71a28232088fbfa3c83d259253cf181ec5aac6ee765b7a4",
+  "sourceAssetVersion": "1d080e9b-4889-4c14-9be6-efa7a879d221",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "9a84c4cd8bb7c9348b0ee5f05e6380c9eae9e671a7410143090a96f26c3b640e",
+    "roughness": "59bf6518351b56714e69b139def223a0af5bebedd36d88d5d2a4d5257b1a5bfe",
+    "metallic": "cc35ab5dd8302104bcee720a41e962d5a94707500afd64682f01474a32632843",
+    "normal": "ab8d67492d070f7390510ab20b36818a22fa4061f689c51bd8b1f4064844d04e"
+  }
+}

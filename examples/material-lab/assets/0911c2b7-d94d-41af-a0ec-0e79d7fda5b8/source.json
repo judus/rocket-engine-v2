@@ -1,0 +1,14 @@
+{
+  "id": "0911c2b7-d94d-41af-a0ec-0e79d7fda5b8",
+  "name": "Sci-Fi Panel 08",
+  "license": "royalty_free",
+  "sourceSha256": "f684da235b00947d1d1dd5231ba08d336e4bc661e55bfca6a03990173b7e3c72",
+  "sourceAssetVersion": "c88794dc-8e5f-4d5c-8329-d13f55968a75",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "ae535a6967be2755e7237ae8f3ac9b5c040f6e740684e9a633a83c135efcdcc9",
+    "roughness": "0ddd22131a0e46a6dcdd9082c8c8be0868f983c87736b72eeff23c9ca44695b7",
+    "metallic": "6d2c6e9e3de62892f2681c475af107ef5a9aefbccc0170c1f2d451a25393315c",
+    "normal": "58815e43747869d12254e4667163f1d755315170f3157e2ea63a9be199b4c35e"
+  }
+}

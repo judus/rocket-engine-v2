@@ -1,0 +1,14 @@
+{
+  "id": "bce207e7-7a7a-4d9e-91a3-50fd651e2f7c",
+  "name": "Hexagonal Tiled Floor",
+  "license": "royalty_free",
+  "sourceSha256": "2cad558681b689e49b8d2ea9aa183d64d61c677c790d9eaf8f77aa8075ea9fb9",
+  "sourceAssetVersion": "11388460-76f8-4ec0-9dbf-452c2c9fd64b",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d726b87fb9d77e185ee9816dd37cac0ac3e09c4410002e2cc9aa46156c44e025",
+    "roughness": "1ed4eb1e9029ef4ca09b0fd946a5c0fd304ef1c0c2a4300b838a1a4bfb470c47",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "07d0f142cb988c181857325813faa281a036aab9fb1b9ac9fdbee9067ed225c6"
+  }
+}

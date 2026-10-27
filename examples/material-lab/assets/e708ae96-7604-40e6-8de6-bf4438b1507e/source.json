@@ -1,0 +1,14 @@
+{
+  "id": "e708ae96-7604-40e6-8de6-bf4438b1507e",
+  "name": "Black Steel",
+  "license": "royalty_free",
+  "sourceSha256": "f57187c21c6bc79aaaa8212514a49a76ee06968315ab135aea1059af7b81503e",
+  "sourceAssetVersion": "71514e78-f35c-4418-b186-41d01b163191",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "4e5a035cf1fd9146ef2078fdfdfcf53e6f87662a282c2db048820ac042a5b0f4",
+    "roughness": "dd4fc2524d2c3465e5d211a29e7611ff3465e16df8ca0199c00605d2c87a15b2",
+    "metallic": "0da32f61603a69dda51367035dd0bfb64d30142e1bc312c5297c048e33c404d3",
+    "normal": "4ab02c2f0d40305643413616db943968cd3127cf4950afa39998c1c539c87db1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "290fa924-427d-4aed-936f-a3cbc1892c58",
+  "name": "Sci-Fi Panel 17",
+  "license": "royalty_free",
+  "sourceSha256": "65d9dd7e5286a725248f5cf70d5ed000bb118a18e7e4ac1b954d2b744d691a9c",
+  "sourceAssetVersion": "b1b9ba33-f51a-45f4-ac3e-10055f33589c",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "b02431a18a3bd16d8acd803dc79d347fbf9adb19f0880603fff0acee813a39f3",
+    "roughness": "693b073da72883df8f2e9e7a7f084e0df294f2b2638f7b45701f1d5d292c0de4",
+    "metallic": "7f17aa739e6aab9f9a49034bca1aedb3bd0ee55454af2e2f60df0ed37174b75c",
+    "normal": "88f44fcc22401cac35c563842cbb29c1137537b25a2746eb00de3b2a29c0d463"
+  }
+}

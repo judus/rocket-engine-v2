@@ -1,0 +1,14 @@
+{
+  "id": "f34433e2-8b7f-4565-a364-d485f740ba2f",
+  "name": "Penny Round Tile",
+  "license": "royalty_free",
+  "sourceSha256": "9f0ab48aaabcdd03351659a3530ed0bf34259406800455873d257a8909d6cbf6",
+  "sourceAssetVersion": "55b78313-8273-4411-81e3-d3c2fb7ad34a",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d29b3ea123ffe952236dd98991376c837823749ce188ce288c38b3af26e475c3",
+    "roughness": "13c89f786dd677cfd3a94917fef0160f960cea452e058543acb08cb56673c8f9",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "3e887b43e10fde0e9c06173464d7c4d216e77e7a6d20748dc3ac7c66aa8141d8"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "e39ee5e3-54b6-4ba7-9c09-79d3eaa835cc",
+  "name": "Procedural Old Metal",
+  "license": "royalty_free",
+  "sourceSha256": "7c79688f01298cdc2cf94f940e3c3e5596ac0b7f06f7e964bed52d3185d75c89",
+  "sourceAssetVersion": "1c232d8b-e81f-4847-a2dc-6ec542392f62",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "dae6add80e49bdca310f1eccef8a6a584529810f1b4f8f51b0e5a3d25a696aba",
+    "roughness": "b43c72d4a5559b483add2cfce3358467b7f120328772c75ce3664f102c47141c",
+    "metallic": "a35e311764957eda62bbef0a173942eca789c6f8a5c5bf46ed016d48560d5615",
+    "normal": "5a994da3ea4b333d5cbe8c77229591adc7fc3573411ab0aed0e9cdfa73871992"
+  }
+}

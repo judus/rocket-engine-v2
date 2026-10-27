@@ -1,0 +1,14 @@
+{
+  "id": "d7e011f3-c587-4b14-863d-fdd38c30377f",
+  "name": "Wood Painted Iron Night",
+  "license": "royalty_free",
+  "sourceSha256": "51fbb33e0dcbc3aa311d6711b6ea4b4d622a9178daaf9d378118e30f3b5ac039",
+  "sourceAssetVersion": "4d9bd076-2e0e-4469-b15c-527de1d9490f",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d4764ba118661907de023aff27cec13bce4dc1777a5cbd5fff87a422d7cc597d",
+    "roughness": "a0aa1ec269943b62cc9b665a74d23efba105c01051c3446046e4b6c8decd772e",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "f0705995d471bff0786af6e9ad488a32d8d59b8182f90c244da906136cdfdc40"
+  }
+}

@@ -3,5 +3,11 @@
   "name": "Rubber Floor",
   "license": "royalty_free",
   "sourceSha256": "3352083c35fabd4899684d67b6a6454cbf2f6ba2ab8d4bccef028d333e2b3d5a",
-  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "34dd078a3d58763d7d056a7f0580040f19965da845dfcb2a7be4c0dd80208cc0",
+    "roughness": "986b6d4d0468ff5a8940c273a3f6144502a8f53ed63d426d8ee092aef35a1ec8",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "d17e6f6ab3f2e6d0f1072c8334234b2091d749b48a52385bbb78ce582ce69d97"
+  }
 }

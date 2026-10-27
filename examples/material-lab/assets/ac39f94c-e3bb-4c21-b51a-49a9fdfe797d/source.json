@@ -3,5 +3,11 @@
   "name": "Sci-Fi Panel 02",
   "license": "royalty_free",
   "sourceSha256": "c685fd5b6ff4f5ae2d0acc6935c561aa90b37b0a969278a12c3c08054e93faea",
-  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "7c8064ad2b64dee7b0eaa9c5e3115bb5a53fc0ad73dab9ac8a84db9c8c8855a6",
+    "roughness": "7a2dbaacfb86926478a1e5a5be9feabc603ffff6891f0fa37ca42374d8f07402",
+    "metallic": "73e2c613fc4e6020b7d581ad5be6f8dec753665dcd3500a19e58236d31ebb795",
+    "normal": "b43fb9229b509dbbd79be15dcfec1bf13bc5df4b79a8d745a7f1b41449b66839"
+  }
 }

@@ -1,0 +1,14 @@
+{
+  "id": "727473b8-324e-4e00-8369-2eb80d783d5a",
+  "name": "Metal Grate Floor",
+  "license": "royalty_free",
+  "sourceSha256": "e62a2b39aa09785f5f5786d10bb9259e4e0b14754035a94fa7b9b306cf154f8e",
+  "sourceAssetVersion": "1d27a308-367d-4f3b-bec3-8c26bde21d52",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "967b5c884b3f5a0fa794700778681a5aab5893e41eadc00e524d03b5223ebd74",
+    "roughness": "d773e3229ebf7130246e804cf2b05aeb1f68610e2a1903ea1df870724345d0a0",
+    "metallic": "8aac30baf7bced5acbaeef43b33aa4ec1d10c42e644694fabd21a8b7e66263a5",
+    "normal": "03e39639a40763cbdf65da7b8ccaae9b7d0f5ff5113fede2ec7886f2b7ed7a27"
+  }
+}

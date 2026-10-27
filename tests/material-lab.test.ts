@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { inflateSync } from 'node:zlib';
 import { MeshGeometry, parseGlb, TextureImage } from '../src/3d/index.js';
 import {
   metricGeometry,
@@ -14,25 +16,59 @@ import {
 } from '../examples/material-lab/Room.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 
-void test('material lab catalog separates prepared runtime maps from bookmarked thumbnails', async () => {
+void test('every bookmarked material has a complete, traceable runtime bake', async () => {
   const url = new URL('../../examples/material-lab/assets/', import.meta.url);
   // Compiled tests resolve source assets explicitly, as the other asset integration tests do.
   const catalog = readCatalog(
     JSON.parse(await readFile(new URL('catalog.json', url), 'utf8')) as unknown,
   );
   assert.equal(catalog.length, 81);
-  assert.equal(catalog.filter((m) => m.ready).length, 5);
+  assert.deepEqual(
+    JSON.parse(
+      await readFile(new URL('preparation-report.json', url), 'utf8'),
+    ) as unknown,
+    { total: 81, ready: 81, failures: [] },
+  );
+  assert.equal(catalog.filter((m) => m.ready).length, catalog.length);
   for (const material of catalog) {
     assert.ok(material.thumbnail);
     assert.ok((await readFile(new URL(material.thumbnail!, url))).length > 100);
-    if (material.ready)
-      for (const channel of ['basecolor', 'roughness', 'metallic', 'normal']) {
-        const bytes = await readFile(
-          new URL(`${material.id}/${channel}.png`, url),
-        );
-        assert.equal(bytes.readUInt32BE(16), 512);
-        assert.equal(bytes.readUInt32BE(20), 512);
+    const receipt = JSON.parse(
+      await readFile(new URL(`${material.id}/source.json`, url), 'utf8'),
+    ) as {
+      id: string;
+      license: string;
+      sourceSha256: string;
+      mapsSha256: Record<string, string>;
+    };
+    assert.equal(receipt.id, material.id);
+    assert.equal(receipt.license, material.license);
+    assert.match(receipt.sourceSha256, /^[a-f0-9]{64}$/);
+    for (const channel of ['basecolor', 'roughness', 'metallic', 'normal']) {
+      const bytes = await readFile(
+        new URL(`${material.id}/${channel}.png`, url),
+      );
+      assert.equal(bytes.readUInt32BE(16), 512);
+      assert.equal(bytes.readUInt32BE(20), 512);
+      assert.equal(
+        createHash('sha256').update(bytes).digest('hex'),
+        receipt.mapsSha256[channel],
+      );
+      assert.equal(bytes[24], 8);
+      assert.ok(bytes[25] === 2 || bytes[25] === 6);
+      const data: Buffer[] = [];
+      for (let offset = 8; offset < bytes.length;) {
+        const length = bytes.readUInt32BE(offset),
+          type = bytes.toString('ascii', offset + 4, offset + 8);
+        if (type === 'IDAT')
+          data.push(bytes.subarray(offset + 8, offset + 8 + length));
+        offset += length + 12;
       }
+      assert.equal(
+        inflateSync(Buffer.concat(data)).length,
+        512 * (1 + 512 * (bytes[25] === 2 ? 3 : 4)),
+      );
+    }
   }
   assert.throws(() => readCatalog([...catalog, catalog[0]]), /duplicate/);
   assert.throws(

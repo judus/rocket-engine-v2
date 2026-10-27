@@ -1,0 +1,14 @@
+{
+  "id": "de0860da-0341-4bc9-ae62-4c28b08e8430",
+  "name": "Metal scifi trimsheet",
+  "license": "royalty_free",
+  "sourceSha256": "dcf23e56bd7907b4268fde6095d93615df9c3450e1f1d89067e414c4d049df25",
+  "sourceAssetVersion": "f17c3d6d-b0a1-4cba-b85d-7484255af46d",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "380ac0e9ef47ba88f616fd94c9d81a3b5f0f8092f492ec83db7ffde7c3934c57",
+    "roughness": "7f2f743f8e479160808feab54c302b6c7a586b8790265c44ae796683f4cea7bc",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "f5f8e2ab4ae113ab3dfc7c31fdc55f02a9f72c72877fefaf657e9071e7d4a478"
+  }
+}

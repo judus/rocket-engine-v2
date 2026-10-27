@@ -1,0 +1,14 @@
+{
+  "id": "306aced7-9a1e-4902-b925-3572790293d6",
+  "name": "Black Rubber with Deep Round Dimples",
+  "license": "royalty_free",
+  "sourceSha256": "6eae6087d3d10298c7c878eaa76a200a6cb12e63f7186ee6364a9cf68e1e3984",
+  "sourceAssetVersion": "7665cdf9-35d0-42b6-bed1-dc5968c6d23e",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "e5f3ad0a2caaecb57df54dc7606c69924afa8dc45989059f539ada1ea6cf3c1f",
+    "roughness": "c018a9c9ae8da4aa09917ffa82b40f386b9f866e45b5cabf0b7bf85eb749117a",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "248ce9d2755dbc44f448e1b23ceb735e12533e025615213e5f49c2a80dcff9b6"
+  }
+}

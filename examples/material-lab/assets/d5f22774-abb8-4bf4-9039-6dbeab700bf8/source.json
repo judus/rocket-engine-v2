@@ -1,0 +1,14 @@
+{
+  "id": "d5f22774-abb8-4bf4-9039-6dbeab700bf8",
+  "name": "Red Gold Scifi",
+  "license": "royalty_free",
+  "sourceSha256": "911fec54b3bb9261b5d6f9b51c39be9e6ae41ec5cb86bd59a78736a5549fc6b4",
+  "sourceAssetVersion": "61cac51c-d349-4419-8e3f-50ad5f2569a1",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "a4f4f3eaf507f3082f5e05224b3d9fc0fa08ac32eeda99976278235fe1a7b5dd",
+    "roughness": "95d08eda215e3baa64ea581618163808a1c4340dcf02b24618136843febdee66",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "65a96229ab20a44448d803f744df9675e8d102b8f51b52b357e06ab2219e78cc"
+  }
+}

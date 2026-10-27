@@ -1,0 +1,14 @@
+{
+  "id": "c37c2861-8658-41a9-8da3-0e45a6a18165",
+  "name": "Procedural Sci-Fi Metal Greeble",
+  "license": "royalty_free",
+  "sourceSha256": "a2f3cad7d61bb6205c1a48e84758728103887646a1553b1d31bdc7faed95b098",
+  "sourceAssetVersion": "b232f597-5c22-4439-ad34-8bd5eac593f0",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "0c0c0065cdd9aa83f63f7f475fcadb3b2d89528dbe6bac81162cc2b9c1f9ec52",
+    "roughness": "efb6293096a2c33138a611e82a50878d8775ae0b8d04ee4e86bc0c6f38192898",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "975330e7ec46011ef1bfb51105ff743b83d9f0372162314a3cde91a1f2e7ee47"
+  }
+}

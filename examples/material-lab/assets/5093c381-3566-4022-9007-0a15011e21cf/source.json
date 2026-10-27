@@ -1,0 +1,14 @@
+{
+  "id": "5093c381-3566-4022-9007-0a15011e21cf",
+  "name": "SciFi Structural Panelling",
+  "license": "cc_zero",
+  "sourceSha256": "3c4eb747ab9e1cc086d4cd98d397d9548c7bd9b17bd5831de2df9c4984c475d9",
+  "sourceAssetVersion": "895d85ab-441b-4721-a9f8-6b6be932b14a",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "7359cff476743ea8460882c60340ec6ea88a9f1ad9b0cefe07c7aad95dd6e7cc",
+    "roughness": "098096f449c68d0f1d3043d23084c5543ae7e06370389891033a089b93a6ec1f",
+    "metallic": "41ae79033f452e1b0bf275af586dda844c58f9d245eac014fd179886eb259ddc",
+    "normal": "9fe135aff6ed4a01c3a7f0129080ba86b986e4961b452fa6fdbe473a89afcdbc"
+  }
+}

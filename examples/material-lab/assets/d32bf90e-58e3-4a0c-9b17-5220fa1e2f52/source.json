@@ -1,0 +1,14 @@
+{
+  "id": "d32bf90e-58e3-4a0c-9b17-5220fa1e2f52",
+  "name": "Wood (Natural wood)",
+  "license": "royalty_free",
+  "sourceSha256": "e0eb81bc28b493433441efb1d1178bc8e3a3455b7fd36213d5d6ca04e1d16526",
+  "sourceAssetVersion": "7dcb45e5-dbd6-4a21-8384-5f4b5c3c6c23",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "36a793cb2d238df94a45521dfe216bc96f28b54061ad939afbea183d661221cb",
+    "roughness": "e2ec7105fbbd50cf8feb80fc971a521c7a9fc580ff579af7cbc9ab7baa15ac81",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "84f01e4fb8f62dcc89b385d0c335ea59b2d2b765d12e9254d21c503617907ded"
+  }
+}

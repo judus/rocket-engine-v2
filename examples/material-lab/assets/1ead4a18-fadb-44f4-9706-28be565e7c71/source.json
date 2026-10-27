@@ -3,5 +3,11 @@
   "name": "Sci-Fi Circuit Plating Rust",
   "license": "royalty_free",
   "sourceSha256": "6c39f2f0a05ecd5ce8a5d74242a64d2e9c4c423e42c9f31fe35d041cefd376e9",
-  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "3c58bac2e8c3635351e04b65f5d109d98957be14719bdd291a71107e17353797",
+    "roughness": "89604ff0a9d4dac00233b4abf180aa2b3cb7578c27a800873f2f92c780d4f89c",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "3f16d248b62a2394e0195950d636353026dc36477bf1bd6df9ce7fb51aa4fc12"
+  }
 }

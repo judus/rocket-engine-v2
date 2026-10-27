@@ -1,0 +1,14 @@
+{
+  "id": "787bacfe-fbec-4181-a500-e3d652ce8a86",
+  "name": "Scifi wall",
+  "license": "cc_zero",
+  "sourceSha256": "386eada98c78dd35b70ab491c5d03b9d5a0a62aef5ae543378bb6e9ac04a6c6a",
+  "sourceAssetVersion": "b15a6845-45eb-4f73-a279-efa13e9123ba",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "304f288b02567944dfe4614df86672eda215f3f9435d1b8e67d8d85bd8b41b33",
+    "roughness": "bb6d30cb403da05724d839af2d00c3c95f89d7b996c437d9a052b4399122761f",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "95314a1093cbd1fe74cf9c33916ebaa916bcc5ae889bb033c354114d821f6978"
+  }
+}

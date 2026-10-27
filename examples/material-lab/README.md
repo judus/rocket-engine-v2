@@ -10,15 +10,15 @@ Click the viewport, then use WASD to walk; drag or use arrow keys to look. Shift
 
 Four visible ceiling fixtures provide downward spot lighting and cast shadows. **Working lights** is the brighter inspection preset; **Ship mood** dims and warms the same fixtures. Bounded indirect environment fill and stronger ceiling response keep dark finishes readable. This is a local test-room lighting setup, not a full global-illumination solution.
 
-The frozen catalog contains all 81 BlenderKit material bookmarks read from Julien's account. All thumbnails are local. Five locally cached bookmarked assets are baked to 512 px base color, roughness, metallic and tangent-space normal maps. Other entries explicitly show **Awaiting conversion**. Toggle **Ready to preview** to browse them. Asset IDs, licenses, hashes and bake settings are preserved beside each prepared material.
+The frozen catalog contains all 81 BlenderKit material bookmarks read from Julien's account. All thumbnails are local. All 81 bookmarked assets are baked to 512 px base color, roughness, metallic and tangent-space normal maps. All are selectable from the library and its name search. Readiness remains explicit during later preparation runs. Asset IDs, licenses, hashes and bake settings are preserved beside each prepared material.
 
 Material changes replace rendering bindings only; collision snapshots, the player, lighting, furniture and other groups remain committed. Replacement materials use metric dominant-axis planar projection; this is preview mapping rather than production UV authoring. Ceiling replacements retain the room's stronger indirect response.
 
 Rebuild assets with the installed Blender:
 
 ```sh
-flatpak run org.blender.Blender --background --python /home/maduser/workspace/rocket-engine-v2/scripts/material-lab/build-room.py
-flatpak run org.blender.Blender --background --python /home/maduser/workspace/rocket-engine-v2/scripts/material-lab/prepare.py
+flatpak run org.blender.Blender --background --python-exit-code 1 --python /home/maduser/workspace/rocket-engine-v2/scripts/material-lab/build-room.py
+flatpak run org.blender.Blender --background --python-exit-code 1 --python /home/maduser/workspace/rocket-engine-v2/scripts/material-lab/prepare.py
 ```
 
-The room builder reads the frozen V49 source and exports a derivative; it never edits Bart's source. Material preparation reads the existing BlenderKit login/cache and bookmark thumbnails. It bakes the five matching cached materials without changing bookmarks or downloading the full library. Channel bakes exclude illumination; displacement geometry and a separate AO map are not supplied. There is no second simulation or external 3D framework: Rocket owns the fixed clock, character, collision world, rendering and resource lifecycle.
+The room builder reads the frozen V49 source and exports a derivative; it never edits Bart's source. Material preparation reads the existing BlenderKit login and bookmarks. It chooses 1K source variants when available (then 2K or the original declared variant), downloads missing bookmarked source materials into ignored `build/material-lab-sources/`, expands shader groups, and bakes each material without changing bookmarks. A failed material is reported by name and ID and is not marked ready; independent conversions continue, and the batch fails overall. Completed conversions are retained for restart. Use `-- --only UUID ...` for a targeted repair. Channel bakes exclude illumination; displacement geometry and a separate AO map are not supplied. Procedural Generated/Object coordinates are evaluated over a UV tile for this preview. There is no second simulation or external 3D framework: Rocket owns the fixed clock, character, collision world, rendering and resource lifecycle.

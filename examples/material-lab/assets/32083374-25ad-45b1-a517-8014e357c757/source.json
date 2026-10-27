@@ -1,0 +1,14 @@
+{
+  "id": "32083374-25ad-45b1-a517-8014e357c757",
+  "name": "Scifi metalic foil",
+  "license": "royalty_free",
+  "sourceSha256": "17d10ae364b709c1d37bf08dda8711ecad0e8f01c48fc297dd644d19251a7e88",
+  "sourceAssetVersion": "6576119d-3b7c-4648-98bf-d4d6217da861",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d35bbc62d98bfa76ebf43ea61414782cf7b0f53534c1db0b2ad6041243dcb67c",
+    "roughness": "08160bf29c9a9d4542f97ad024de2b3d9a76518e535f53b97ded66893448e564",
+    "metallic": "ef8cd9bba8ac0f6c476a58bf433cf53e51808a360b4fae0846005db44cf0c6ac",
+    "normal": "b28b151acc70c3b98156a7f0d88f131c2629e2c20e3a06491d1d5aca3b0fed57"
+  }
+}

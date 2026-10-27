@@ -1,0 +1,14 @@
+{
+  "id": "786b0666-d6fe-44c2-8ddf-2642f4b45458",
+  "name": "Sci-Fi Hull Plating Dark",
+  "license": "royalty_free",
+  "sourceSha256": "1d92e81a06e8bbf1ed75974fe6f5a1d604ff37280338f6401a5bd1ebb053a3fb",
+  "sourceAssetVersion": "2cd03878-84b9-4b63-a8b6-67c3143c5e50",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "5bc5b4e29efa093e32910609b5813de7e9596d809082933f872def0896c53336",
+    "roughness": "94a16ed2a22394cc8b9baa608bbd8a1bd56e25b185536921c5161c95b6a87d39",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "73458152e49700c9eee9dc934b54bf93ae7af8b91b70026a561611b52209d785"
+  }
+}

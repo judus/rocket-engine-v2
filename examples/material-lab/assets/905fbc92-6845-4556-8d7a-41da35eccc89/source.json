@@ -1,0 +1,14 @@
+{
+  "id": "905fbc92-6845-4556-8d7a-41da35eccc89",
+  "name": "Sci-Fi Circuit Board Material",
+  "license": "royalty_free",
+  "sourceSha256": "c1184c5577f44829f84a82300f937744c3a5188d7ca79fe1f68e961799eb3628",
+  "sourceAssetVersion": "ec45b810-6283-44c1-a49d-729535b7e78f",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d72e946c4b1b7c1ef26fc9a7a8e511294cc23575b1906b5afbd48c5c85b01f6b",
+    "roughness": "ea7ac7e3d47b86739127b2a68d37f9304d76d873e5d900d845bddcc07390bd92",
+    "metallic": "7d5eac84856f409b19f46405f79908c7330898c7ea8b57fd52d811d758b0234e",
+    "normal": "af9eeb31983244f7e7a578a27e60abf2af1aedcc8f2e242abc067916b5cb01c4"
+  }
+}

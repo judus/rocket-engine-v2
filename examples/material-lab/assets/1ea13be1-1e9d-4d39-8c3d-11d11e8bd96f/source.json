@@ -1,0 +1,14 @@
+{
+  "id": "1ea13be1-1e9d-4d39-8c3d-11d11e8bd96f",
+  "name": "Clean Angled Rib Sport Tire Rubber",
+  "license": "royalty_free",
+  "sourceSha256": "e06b487d9877b483282db385f066d494520dd821baf974627ae4904eefdb4dfc",
+  "sourceAssetVersion": "d95179b2-3826-470b-b179-49d818df24f3",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "1ae1fe19bd0e24363859be960fe3123252a67e5dfc9e1daa7eea209201b1c12a",
+    "roughness": "a7f90e0b7b3a965105317aae9ff311feaf93f4b530564c7734ca6e638f11a77a",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "46822f3a05910610f0c8640829dfbd43411979768cb9dabd3b88fd886ad36326"
+  }
+}

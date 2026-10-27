@@ -1,0 +1,14 @@
+{
+  "id": "bb0ee8f1-5f4e-422e-9853-731d064af6c8",
+  "name": "Scifi Space Panel Black",
+  "license": "royalty_free",
+  "sourceSha256": "f22cecd0de2ecf8517028662b10823c2aa6aea6e5cc0ef92e58ede4d660453a6",
+  "sourceAssetVersion": "617a784f-801a-44ac-852d-920c3a277e9a",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "705bc42799fb1d2a3f9354ef8ee248bc33b7534a9a563620e846173e434f8d19",
+    "roughness": "61ede87d91c0d224dccc1238f8e4e4bd2756e09ee84ad5ba5191042d03bc7a92",
+    "metallic": "9916eec6f45ead11090d8ce9d1c6b45a02dabc8f635594c82d79bfb263f738ea",
+    "normal": "c0cce6fd39326178459550b1b818b15099763c47bdece020510f4e5a3e47ee31"
+  }
+}

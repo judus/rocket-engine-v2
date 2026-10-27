@@ -1,0 +1,14 @@
+{
+  "id": "2199b5fa-9b6c-433f-a48e-47746cdd1d9b",
+  "name": "Procedural Concrete Panels",
+  "license": "royalty_free",
+  "sourceSha256": "0a323042e4781116e0c5b704bd29da8781e7b8fd0ce37052394985d1d6043267",
+  "sourceAssetVersion": "253f9b72-6c33-4839-ad17-b089de9b0407",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "96986d52895ef145914745afbaaff211473ee7971e1fd8542a3f90535286e300",
+    "roughness": "4ca8bd4225c186d6f90db42e3fa2dd54d922a83dd80e14882ce8525c45a09cdf",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "dda930899084185a8ef12f6f7e781aa2ff00149f0ae38787ae837b82134f28e4"
+  }
+}

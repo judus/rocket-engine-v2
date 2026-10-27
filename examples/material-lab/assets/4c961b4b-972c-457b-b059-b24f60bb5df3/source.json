@@ -1,0 +1,14 @@
+{
+  "id": "4c961b4b-972c-457b-b059-b24f60bb5df3",
+  "name": "Fine Grain Dark Calfskin Leather",
+  "license": "royalty_free",
+  "sourceSha256": "ea71ddd40ffca68e3fc8baa09f40286f4c109977652fb7bb10cabf0384045ed3",
+  "sourceAssetVersion": "738b11eb-a898-4a61-bd5a-e2180e6e10bf",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "176df8f832acd0bce1f5406b3d65ade20f2eacafcd926babf3854f0805529b8e",
+    "roughness": "11aa10251de595095c33796cc76901598ded68b20c51a1644efbfa34c0681a5c",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "e915b2adf4ed3a3f94c1bd1c02c6a706520f76c6be23cf6f581ea08daf156f08"
+  }
+}

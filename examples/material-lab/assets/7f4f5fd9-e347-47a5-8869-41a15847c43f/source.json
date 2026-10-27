@@ -1,0 +1,14 @@
+{
+  "id": "7f4f5fd9-e347-47a5-8869-41a15847c43f",
+  "name": "Blue Denim Jeans",
+  "license": "royalty_free",
+  "sourceSha256": "9f15bd9e7c56fad0386bb72ecb856b7c7bef9c26c62043e608d5e27bf1de9051",
+  "sourceAssetVersion": "9d9bd580-dfc8-4639-a052-d9683d0f549f",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "76107f3d147962cd9b4355e7150bd8f4c34511658a032650dec9fa59002962b1",
+    "roughness": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "0c57e773322e449601958dd16233723b87835f170ef34c34468e77af5c2bdb1b"
+  }
+}

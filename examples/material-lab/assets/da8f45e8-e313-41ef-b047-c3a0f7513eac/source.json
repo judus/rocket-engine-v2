@@ -1,0 +1,14 @@
+{
+  "id": "da8f45e8-e313-41ef-b047-c3a0f7513eac",
+  "name": "Metal oxidized",
+  "license": "royalty_free",
+  "sourceSha256": "f613a123b7efbbe18dc3beadf26778fe0bf6e5084f4756c36fdd0123df133707",
+  "sourceAssetVersion": "ed3051b8-42b2-4884-b3e0-2977d723a859",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "4ce9d856c6e00e37fccb1e49f09275b2a1c076dc387cd147128bf359c55f4661",
+    "roughness": "0e5265164171f2de0b2857c50f5708eb4272960cf170d19130a2433c08bb0453",
+    "metallic": "353401c672c19bf5c9937c6c46158d1050e72b1e85beb3e89c4c5e06d62ab1e3",
+    "normal": "c6f3119d721403cf5a2185e0bc49e6ee8e4d81b69c120255a9d4ed28ce32cd8f"
+  }
+}

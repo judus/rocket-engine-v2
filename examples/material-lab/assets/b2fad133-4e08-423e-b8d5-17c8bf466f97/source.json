@@ -1,0 +1,14 @@
+{
+  "id": "b2fad133-4e08-423e-b8d5-17c8bf466f97",
+  "name": "Scifi",
+  "license": "royalty_free",
+  "sourceSha256": "12456f16103d6b2e3b0389b28793d432ac34b280466e99afb6e855bed1876aba",
+  "sourceAssetVersion": "a321e2fa-b307-4c25-91d3-1675c1fd4fed",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "7b743e15fcc7812fc05f71f1905711a65128f82e6994b32ccbc12e1b48e2ade3",
+    "roughness": "9729040625d0f373879d4cf514e269e3c37e4711f5db017c4f3e4c4d2da04e71",
+    "metallic": "0b7a21e3ad5a633f42a5d6c698347da12ed675e46cd819ab24068de55a2c9884",
+    "normal": "6e03bc82219dcaea171012ab7f58449ade9e1988bb81d68b27149e229456b8e8"
+  }
+}

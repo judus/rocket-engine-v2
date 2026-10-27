@@ -1,0 +1,14 @@
+{
+  "id": "29acaca7-fa2d-4f4b-88aa-1ffdee9c7ecd",
+  "name": "Rubber Tiles",
+  "license": "cc_zero",
+  "sourceSha256": "b249b04024e24e7d0a6470965bb4d018b7dad1fb022fcdbf9183c9a963da389d",
+  "sourceAssetVersion": "eca77456-81b6-49c9-afba-ea9a642b7140",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "853aac65474f46d3fc227a908bfc09a9b153a01b46c128c0f1b1a467fd789f52",
+    "roughness": "acad1137842324a4bf8fa2a110c5bee98a16535449a176b57a17ce4be30976a9",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "c57cc4bf5f223680f54b2dd964fd069bbb2617f6e12958476bdad4f3088fce96"
+  }
+}

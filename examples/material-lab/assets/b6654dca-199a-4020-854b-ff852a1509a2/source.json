@@ -1,0 +1,14 @@
+{
+  "id": "b6654dca-199a-4020-854b-ff852a1509a2",
+  "name": "Black Rubber with Soft Round Dimples",
+  "license": "royalty_free",
+  "sourceSha256": "1c1462a5af72ef7522bcae7289651509bfdc4c7d01b8b693e603437c403834e3",
+  "sourceAssetVersion": "c79f0bfb-dd0e-4570-96fd-fb9cac79e866",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "e5f3ad0a2caaecb57df54dc7606c69924afa8dc45989059f539ada1ea6cf3c1f",
+    "roughness": "7e6a2eae1c20b549377cc7b37d135751cb19bb317a53dba0275f44a85d260eec",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "a8bd938e2a7ee33793b949489e650217218365a58755abbf28651bec86fad96b"
+  }
+}

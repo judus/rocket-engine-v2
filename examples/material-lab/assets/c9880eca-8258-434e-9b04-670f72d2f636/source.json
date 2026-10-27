@@ -1,0 +1,14 @@
+{
+  "id": "c9880eca-8258-434e-9b04-670f72d2f636",
+  "name": "Procedural Rolled Welded Plates",
+  "license": "royalty_free",
+  "sourceSha256": "697087d7204c088e84f942c6fc09acd45e42078e6a2b207013954568606710b5",
+  "sourceAssetVersion": "79b8f9e8-c21e-43b4-9eb8-386a33c1d004",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "a12647ea43865cc9c6a83a9803a6d6c4d9a707b86933c9a177b0e39ea65a3858",
+    "roughness": "08bb70bcd64b2be98ba2515a408380d5b45fe287a9c84c9bf8c057e0247761d6",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "6fa6ebea7283a7cf208d47a602fed6fb3777e195ecc1627486e666873e3017a9"
+  }
+}

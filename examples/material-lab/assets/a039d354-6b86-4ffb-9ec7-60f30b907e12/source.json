@@ -1,0 +1,14 @@
+{
+  "id": "a039d354-6b86-4ffb-9ec7-60f30b907e12",
+  "name": "Sci-fi Armor Panel",
+  "license": "royalty_free",
+  "sourceSha256": "e6bdb47b75a71c67f4c65975e586684a4d275053058441daeacd0c918dfd402b",
+  "sourceAssetVersion": "29dae137-0fd4-498a-b576-0092aa9ded87",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "0674f437ad6a84b7b582da80790a89fb5582857337e9f1836c221745fe001632",
+    "roughness": "bedb6da1d0be5e04849e0746148cc6f0b95c0efce60a41172308ff13c3aeed7c",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "571e61b15294effdb6cacab2e162a4247ca1287e4da1dc058f3b802a66fad34c"
+  }
+}

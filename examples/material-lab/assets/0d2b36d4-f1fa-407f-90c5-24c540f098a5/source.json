@@ -1,0 +1,14 @@
+{
+  "id": "0d2b36d4-f1fa-407f-90c5-24c540f098a5",
+  "name": "Interior Rubber",
+  "license": "royalty_free",
+  "sourceSha256": "d1ac6a2d5bc99e0b49ef2d4b48e8d9eacc237757ff3b381e764a62411e88db12",
+  "sourceAssetVersion": "0ff68754-8923-48f0-a1d9-ff9af5f26f56",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; authored Mix Shader weights applied to Principled channels; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "10e82c74a6a0a124801a57d28540b4a570914c37eaaba6bc2229be3f699dde09",
+    "roughness": "d18a8e68a577e2a9244c82122453103e904578773e61893439ad86dfcf53b45d",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "6c79bc99c18d11eeb52e82aa2e253dbe4ad36b59a7aeaf7cba73b0a3977b531d"
+  }
+}

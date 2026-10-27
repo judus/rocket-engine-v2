@@ -1,0 +1,14 @@
+{
+  "id": "d817ad91-259e-43e5-bb0b-01d6487f4480",
+  "name": "Sci-Fi Circuit Plating Dark",
+  "license": "royalty_free",
+  "sourceSha256": "ce4b51f8c152117c90b38b58bbb38f8077adb985a235aab0db88928da504e732",
+  "sourceAssetVersion": "3132d412-8934-4d47-b65b-fc4dc4078f24",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d92d4aec9ff2229f8ab24091f38a431b689fcac59d9c1c693795db740603cd18",
+    "roughness": "4f34ed469cc0b1c5c1194681db861e6010c03f3e70bfebfa5381ae6b4cb35832",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "116ebf501efdd2f8e1460a62b787dcfa66ac8fb9c55baa2cca125ad51ad70388"
+  }
+}

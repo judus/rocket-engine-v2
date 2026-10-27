@@ -3,5 +3,11 @@
   "name": "Rubber Floor Unfinished",
   "license": "royalty_free",
   "sourceSha256": "4ea0b588cab5cb3771c14f5b98fc6476077dea909ebfa543adbf8c9e32e16b6c",
-  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry"
+  "method": "Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "62250393cc874b32048bdff4be99ea2c01c0bb1e2af0dd8961f94c2915e30a3a",
+    "roughness": "767d03512d198e38c307b75475b16ea3efeb48e583d0fff604b850b3f20e0c8b",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "e85f2dddd69c8d534277b8ab61ecf372ce8243a6ee71397625c8c01c79b8e1fb"
+  }
 }

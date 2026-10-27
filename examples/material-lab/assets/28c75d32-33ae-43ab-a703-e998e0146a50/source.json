@@ -1,0 +1,14 @@
+{
+  "id": "28c75d32-33ae-43ab-a703-e998e0146a50",
+  "name": "Dark sci-fi wall",
+  "license": "royalty_free",
+  "sourceSha256": "78bfb1ee1da4e73e5beff1fe2b90dddf0e0f1c28d815cd2934156bb77e235992",
+  "sourceAssetVersion": "6c7e0c52-debf-47ae-9f01-ae840a41d2b8",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "489b2c3897bb48d9e04941f1e1377d01717c2efb2569effa8a9e4c81855b562d",
+    "roughness": "38f520af5f71bf946b2d66fa9b6705e3204058488f8010ca745cf57e691fcea1",
+    "metallic": "127e23d2263f3bca49861248075f0ccd7c4e817713c46e44941f58e0b8b94d9b",
+    "normal": "1facc0b4c41ad76271f2230d2b469a8043d0fad0a083cb4fffa9f7b865b0fa38"
+  }
+}

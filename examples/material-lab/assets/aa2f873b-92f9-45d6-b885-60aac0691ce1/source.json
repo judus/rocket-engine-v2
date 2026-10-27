@@ -1,0 +1,14 @@
+{
+  "id": "aa2f873b-92f9-45d6-b885-60aac0691ce1",
+  "name": "Fine Grain Light Calfskin Leather",
+  "license": "royalty_free",
+  "sourceSha256": "74c074e5d9e8d922e7fb7cce6bbf8abc21f6e8259e49cb2c8f64393b5882fdc9",
+  "sourceAssetVersion": "f0371b47-0da2-4cd1-9c60-1af396f92062",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "ffd7dff2411516d4163aadf9372ee53dba77deb55de4c25dfc3e8b3455fa46a3",
+    "roughness": "c0a8c4d5ae2562e19a190b5c1c115fb6fcd29a2fc8afa33c78e618193a4a3c90",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "8f04ab0fc602dafa61dfc09865d6e8e2f123b7cc48c5562e02c2d09723b9cd12"
+  }
+}

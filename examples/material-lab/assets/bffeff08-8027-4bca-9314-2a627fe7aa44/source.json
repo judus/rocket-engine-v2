@@ -1,0 +1,14 @@
+{
+  "id": "bffeff08-8027-4bca-9314-2a627fe7aa44",
+  "name": "Scifi Panels 05",
+  "license": "royalty_free",
+  "sourceSha256": "179b28cde8e2a4203c6bc406ca684131d47f2b847d5c555eb25d37ed2fc8d833",
+  "sourceAssetVersion": "228d39bc-09b0-4f0b-8d9b-c620f1f1911b",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "b15fffa5ef011a6f2a34dba513279426a32b480e729a93bfef3a9332558f9f29",
+    "roughness": "d8a53659f9196574a95fda1689d4e6b6ff6c64221c1b52ad9af5eb40d2a10b44",
+    "metallic": "eec2fbf23c80834d237f65c6ebfdefd7b98dcd4abb0a061d9bd74e422e6f8744",
+    "normal": "b0fdf489acfbb75a210bb048ede2c67c298d5913f974500f0f73402391679fb6"
+  }
+}

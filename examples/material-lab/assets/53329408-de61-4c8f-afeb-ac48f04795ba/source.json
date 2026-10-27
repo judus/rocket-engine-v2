@@ -1,0 +1,14 @@
+{
+  "id": "53329408-de61-4c8f-afeb-ac48f04795ba",
+  "name": "Scifi Space Panel Dark",
+  "license": "royalty_free",
+  "sourceSha256": "b3af9bfe2145315a0a16d02cc9f0f0743cc55ad1354c552803ecf83c46e5e8de",
+  "sourceAssetVersion": "d9e2f0fe-5597-4f00-b2c8-6113ae852aa9",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; authored Mix Shader weights applied to Principled channels; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "c9a1cc0a15c83649199163a26656b1c785012411afa195ed7832b431d4c65a19",
+    "roughness": "1ff14ccdba288a93c00eab83d4fe99b9124400da9986d520fe8c83bd30717570",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "f9ac6d5e6c32788960cb21c9eae64780e691500cceb0a0a3c70eb269840e9deb"
+  }
+}

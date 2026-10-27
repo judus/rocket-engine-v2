@@ -1,0 +1,14 @@
+{
+  "id": "08f27906-e6e6-4495-b3d1-fd4f86ab61cb",
+  "name": "Acoustic Foam Material",
+  "license": "royalty_free",
+  "sourceSha256": "e44442dcce9a25a4e6c9a4c654df4c60877531fb7bc0039282939da6d8e39d58",
+  "sourceAssetVersion": "817fba93-2c7c-4c90-8485-23f94911c269",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "e3cf832bec2b2d3b5db9c475e8aa6e82c9c7dd856181bfedc94e9d29f9b059da",
+    "roughness": "6d5db3fd9eedbe3bc87be713cae620eb0457b4d1198626ad034aabf5fc0e5807",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "f43a3f372359a72630d9fc8ea3b99dc56fa8151bbfccc692b50ea8c89eaa0ca5"
+  }
+}

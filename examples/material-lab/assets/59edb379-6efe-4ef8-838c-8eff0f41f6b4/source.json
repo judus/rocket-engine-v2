@@ -1,0 +1,14 @@
+{
+  "id": "59edb379-6efe-4ef8-838c-8eff0f41f6b4",
+  "name": "Dirty Angled Rib Sport Tire Rubber",
+  "license": "royalty_free",
+  "sourceSha256": "59a9e3a024284de8125860f054ecfff1d4670d3a1afcb396fe1c1b7be05a949f",
+  "sourceAssetVersion": "ae4bd670-ebb5-46a4-adf7-55436e4556c5",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "c313d4a7f77f8f49b6b4c242c1fb22e95de4bd91755a1dc875a019c3fca2dc74",
+    "roughness": "10a9658bd02d4bf7e285182c0c65358a7c63563387ad9714558c5fed6929b370",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "d767d3e13128f4870e546503c3c39aadb2a218e62a7d25f1ac30f1d0f9d9ba4d"
+  }
+}

@@ -3,182 +3,234 @@
     "id": "905fbc92-6845-4556-8d7a-41da35eccc89",
     "name": "Sci-Fi Circuit Board Material",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "c1184c5577f44829f84a82300f937744c3a5188d7ca79fe1f68e961799eb3628",
+    "resolution": 512,
     "thumbnail": "905fbc92-6845-4556-8d7a-41da35eccc89.jpg"
   },
   {
     "id": "787bacfe-fbec-4181-a500-e3d652ce8a86",
     "name": "Scifi wall",
     "license": "cc_zero",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "386eada98c78dd35b70ab491c5d03b9d5a0a62aef5ae543378bb6e9ac04a6c6a",
+    "resolution": 512,
     "thumbnail": "787bacfe-fbec-4181-a500-e3d652ce8a86.jpg"
   },
   {
     "id": "d6737656-446e-4e2a-9766-3843b07c3e63",
     "name": "Sci-fi metal panels",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "3b0d701f6d08c0e6337c5c7dad02ce242757cf5fcab2e873ee9aedc541b80f37",
+    "resolution": 512,
     "thumbnail": "d6737656-446e-4e2a-9766-3843b07c3e63.jpg"
   },
   {
     "id": "32083374-25ad-45b1-a517-8014e357c757",
     "name": "Scifi metalic foil",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "17d10ae364b709c1d37bf08dda8711ecad0e8f01c48fc297dd644d19251a7e88",
+    "resolution": 512,
     "thumbnail": "32083374-25ad-45b1-a517-8014e357c757.jpg"
   },
   {
     "id": "28c75d32-33ae-43ab-a703-e998e0146a50",
     "name": "Dark sci-fi wall",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "78bfb1ee1da4e73e5beff1fe2b90dddf0e0f1c28d815cd2934156bb77e235992",
+    "resolution": 512,
     "thumbnail": "28c75d32-33ae-43ab-a703-e998e0146a50.jpg"
   },
   {
     "id": "2d3d1f7c-5918-4138-be40-333b9eef17ff",
     "name": "Sci-Fi Metal Panels",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "bec51ecab5dbc3080c1b86b0440efe22a57d19119c8f88b610de0ab58e5792b8",
+    "resolution": 512,
     "thumbnail": "2d3d1f7c-5918-4138-be40-333b9eef17ff.jpg"
   },
   {
     "id": "60cd6983-b32b-4b9a-8aa4-b18f1efa8a61",
     "name": "Sci-Fi Panel",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "f00496d7a75d20d63083d15acd5441af66e02aa298ee2ba891d0c23d0ab40733",
+    "resolution": 512,
     "thumbnail": "60cd6983-b32b-4b9a-8aa4-b18f1efa8a61.jpg"
   },
   {
     "id": "a039d354-6b86-4ffb-9ec7-60f30b907e12",
     "name": "Sci-fi Armor Panel",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "e6bdb47b75a71c67f4c65975e586684a4d275053058441daeacd0c918dfd402b",
+    "resolution": 512,
     "thumbnail": "a039d354-6b86-4ffb-9ec7-60f30b907e12.jpg"
   },
   {
     "id": "9656035d-42e8-4b89-a365-e0a1e36c846d",
     "name": "Dark Tech SciFi Panel",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "d879a38c64e2d15088caa5892bb220a04a7c35e8bde98881e6f4be532c255bd5",
+    "resolution": 512,
     "thumbnail": "9656035d-42e8-4b89-a365-e0a1e36c846d.jpg"
   },
   {
     "id": "727473b8-324e-4e00-8369-2eb80d783d5a",
     "name": "Metal Grate Floor",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "e62a2b39aa09785f5f5786d10bb9259e4e0b14754035a94fa7b9b306cf154f8e",
+    "resolution": 512,
     "thumbnail": "727473b8-324e-4e00-8369-2eb80d783d5a.jpg"
   },
   {
     "id": "de0860da-0341-4bc9-ae62-4c28b08e8430",
     "name": "Metal scifi trimsheet",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "dcf23e56bd7907b4268fde6095d93615df9c3450e1f1d89067e414c4d049df25",
+    "resolution": 512,
     "thumbnail": "de0860da-0341-4bc9-ae62-4c28b08e8430.jpg"
   },
   {
     "id": "0e405aa2-87f0-4b81-8550-28e04886039c",
     "name": "Clean Road",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "8bfb36293a3da72f408067243388cea74c78ae0de0d0f92a4334a0042a2e2440",
+    "resolution": 512,
     "thumbnail": "0e405aa2-87f0-4b81-8550-28e04886039c.jpg"
   },
   {
     "id": "8f4ba75a-da24-4b75-af35-b33ca265cf70",
     "name": "Sci-fi tiles",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "463ceace2441684b2a82d08bf5efbacef19dbcb6ac9cf4799649a9b905533a10",
+    "resolution": 512,
     "thumbnail": "8f4ba75a-da24-4b75-af35-b33ca265cf70.jpg"
   },
   {
     "id": "8b7307c2-f788-4d76-9d4e-e8521ec4cc4a",
     "name": "Sci-Fi Panel 15",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "895b12a40e886a91a564a4130d2bb77bc7f31b4bf4a09031ae3d8138383be83f",
+    "resolution": 512,
     "thumbnail": "8b7307c2-f788-4d76-9d4e-e8521ec4cc4a.jpg"
   },
   {
     "id": "69412c21-2013-45c2-b2ff-76e203944a8e",
     "name": "Sci-Fi Panel 01",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "212741c9943a6e802c315e3ffd572734f7584a8dcd5daf7f27c412b5ec13816a",
+    "resolution": 512,
     "thumbnail": "69412c21-2013-45c2-b2ff-76e203944a8e.jpg"
   },
   {
     "id": "5315cf76-173f-4f30-9126-aa3bb7bc1b2b",
     "name": "Sci-Fi Panel 11",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "9c15be1ee043a1ac9b04f8a10854d4f433b950eed21676877116d233c24783c1",
+    "resolution": 512,
     "thumbnail": "5315cf76-173f-4f30-9126-aa3bb7bc1b2b.jpg"
   },
   {
     "id": "8e665f62-bda4-4e88-bb16-0d9f7fff0bc9",
     "name": "Sci-Fi Panel 16",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "ce7328d672dc11398fdbb0a8dafe6eab9b49d9bedd16e6af853353f8e4dc90bf",
+    "resolution": 512,
     "thumbnail": "8e665f62-bda4-4e88-bb16-0d9f7fff0bc9.jpg"
   },
   {
     "id": "0dfed145-57d2-4abf-8ba5-fe91a4cf2fc3",
     "name": "Sci-Fi Panel 14",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "f8347142eccc9ac1338974a6366512c1a3d4eb1b710aa43d6f029b84f6bedbd4",
+    "resolution": 512,
     "thumbnail": "0dfed145-57d2-4abf-8ba5-fe91a4cf2fc3.jpg"
   },
   {
     "id": "bcfa7bcd-cca6-47ac-8d3a-1eb7d4c77ad6",
     "name": "Sci-Fi Panel 09",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "7ef9142180a19fb051766e0790f2302ae510294af8b9c953d229ff4af3c75874",
+    "resolution": 512,
     "thumbnail": "bcfa7bcd-cca6-47ac-8d3a-1eb7d4c77ad6.jpg"
   },
   {
     "id": "0911c2b7-d94d-41af-a0ec-0e79d7fda5b8",
     "name": "Sci-Fi Panel 08",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "f684da235b00947d1d1dd5231ba08d336e4bc661e55bfca6a03990173b7e3c72",
+    "resolution": 512,
     "thumbnail": "0911c2b7-d94d-41af-a0ec-0e79d7fda5b8.jpg"
   },
   {
     "id": "290fa924-427d-4aed-936f-a3cbc1892c58",
     "name": "Sci-Fi Panel 17",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "65d9dd7e5286a725248f5cf70d5ed000bb118a18e7e4ac1b954d2b744d691a9c",
+    "resolution": 512,
     "thumbnail": "290fa924-427d-4aed-936f-a3cbc1892c58.jpg"
   },
   {
     "id": "ecfe6794-4e72-4382-a52c-1520e91ef3db",
     "name": "Sci-Fi Panel 18",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "78e4eee001e2bca9c6fff08419ea3b85ad6652b3fc43f1fa4308c9fdcedba345",
+    "resolution": 512,
     "thumbnail": "ecfe6794-4e72-4382-a52c-1520e91ef3db.jpg"
   },
   {
     "id": "c2fc9cab-4d81-4ff8-ac14-18250262cf40",
     "name": "Sci-Fi Panel 20",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "b49758cf7c6a2dbf6d5160b8fd7eb0e64a1c3397c496a5de00e7d0212db34887",
+    "resolution": 512,
     "thumbnail": "c2fc9cab-4d81-4ff8-ac14-18250262cf40.jpg"
   },
   {
     "id": "53329408-de61-4c8f-afeb-ac48f04795ba",
     "name": "Scifi Space Panel Dark",
     "license": "royalty_free",
-    "ready": false,
-    "thumbnail": "53329408-de61-4c8f-afeb-ac48f04795ba.jpg"
+    "ready": true,
+    "thumbnail": "53329408-de61-4c8f-afeb-ac48f04795ba.jpg",
+    "sourceSha256": "b3af9bfe2145315a0a16d02cc9f0f0743cc55ad1354c552803ecf83c46e5e8de",
+    "resolution": 512
   },
   {
     "id": "c28dbb14-bb41-411c-8e6f-bb392dd01243",
     "name": "Sci-Fi Panel 05",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "b1a7872fae0a7d3ea5204a6b514da65d4e0f1a8605c67b03efe59e3cdd3794da",
+    "resolution": 512,
     "thumbnail": "c28dbb14-bb41-411c-8e6f-bb392dd01243.jpg"
   },
   {
     "id": "570131af-41c7-4593-ada3-cbbc7c80af4c",
     "name": "Sci-Fi Panel dark",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "9e818f8964363282a71a28232088fbfa3c83d259253cf181ec5aac6ee765b7a4",
+    "resolution": 512,
     "thumbnail": "570131af-41c7-4593-ada3-cbbc7c80af4c.jpg"
   },
   {
@@ -186,43 +238,53 @@
     "name": "Sci-Fi Panel 02",
     "license": "royalty_free",
     "ready": true,
-    "thumbnail": "ac39f94c-e3bb-4c21-b51a-49a9fdfe797d.jpg",
     "sourceSha256": "c685fd5b6ff4f5ae2d0acc6935c561aa90b37b0a969278a12c3c08054e93faea",
-    "resolution": 512
+    "resolution": 512,
+    "thumbnail": "ac39f94c-e3bb-4c21-b51a-49a9fdfe797d.jpg"
   },
   {
     "id": "018daa67-877a-4b73-a823-799ca0e45d67",
     "name": "Sci-Fi Panel 03",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "b08dcd7a62a64acc5b137fa42dc68e71ac87160e7209d37314cf458dce04587d",
+    "resolution": 512,
     "thumbnail": "018daa67-877a-4b73-a823-799ca0e45d67.jpg"
   },
   {
     "id": "e39ee5e3-54b6-4ba7-9c09-79d3eaa835cc",
     "name": "Procedural Old Metal",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "7c79688f01298cdc2cf94f940e3c3e5596ac0b7f06f7e964bed52d3185d75c89",
+    "resolution": 512,
     "thumbnail": "e39ee5e3-54b6-4ba7-9c09-79d3eaa835cc.jpg"
   },
   {
     "id": "c85af7ac-8de7-425a-9cc2-03f0977159e0",
     "name": "Sci-Fi Panel 10",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "bccfc25c2a75ba3f1b747671f47583fa70d77ebad2e063882f5e770a549d8c26",
+    "resolution": 512,
     "thumbnail": "c85af7ac-8de7-425a-9cc2-03f0977159e0.jpg"
   },
   {
     "id": "1162ec39-85cf-4966-962a-fbffc1225214",
     "name": "Sci-Fi Panel 12",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "4e4c62976c6090c60002d5525ade362053a287bd973da313e89315658e99ac03",
+    "resolution": 512,
     "thumbnail": "1162ec39-85cf-4966-962a-fbffc1225214.jpg"
   },
   {
     "id": "b2fad133-4e08-423e-b8d5-17c8bf466f97",
     "name": "Scifi",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "12456f16103d6b2e3b0389b28793d432ac34b280466e99afb6e855bed1876aba",
+    "resolution": 512,
     "thumbnail": "b2fad133-4e08-423e-b8d5-17c8bf466f97.jpg"
   },
   {
@@ -230,290 +292,368 @@
     "name": "Rubber Floor",
     "license": "royalty_free",
     "ready": true,
-    "thumbnail": "2e72c23e-0b4e-4ae7-8459-5a2fe7461736.jpg",
     "sourceSha256": "3352083c35fabd4899684d67b6a6454cbf2f6ba2ab8d4bccef028d333e2b3d5a",
-    "resolution": 512
+    "resolution": 512,
+    "thumbnail": "2e72c23e-0b4e-4ae7-8459-5a2fe7461736.jpg"
   },
   {
     "id": "1c7f5b7c-56a1-46c7-84b4-8e5ee451f69c",
     "name": "Sci-Fi Panel 04",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "cd33dfc54cfb2c196d0462b8fc91f59f71d6064de90c187af6ab03c1a791e334",
+    "resolution": 512,
     "thumbnail": "1c7f5b7c-56a1-46c7-84b4-8e5ee451f69c.jpg"
   },
   {
     "id": "613f168b-4d91-4281-a515-74eb33e23ba2",
     "name": "Pine Needles Forest Floor",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "b3386a4f07bab33ea8248aa733239ea3e1f2e63a6e58eb0c51e1203841ce207a",
+    "resolution": 512,
     "thumbnail": "613f168b-4d91-4281-a515-74eb33e23ba2.jpg"
   },
   {
     "id": "d2386510-ee23-44e1-ae4a-9b7b64826e3b",
     "name": "Sci Fi Metallic Material",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "db13447e4c46284918219d5d0e822d0fe678991dd6a63879dd32b4271eca747e",
+    "resolution": 512,
     "thumbnail": "d2386510-ee23-44e1-ae4a-9b7b64826e3b.jpg"
   },
   {
     "id": "52897b54-b585-4111-bbb4-db752712ff96",
     "name": "Metal Floor Plate Dark",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "f54f78417a88bec9726e666a6c9fb9c49b7672e3c8d0afecb6204ceeeff3d917",
+    "resolution": 512,
     "thumbnail": "52897b54-b585-4111-bbb4-db752712ff96.jpg"
   },
   {
     "id": "29acaca7-fa2d-4f4b-88aa-1ffdee9c7ecd",
     "name": "Rubber Tiles",
     "license": "cc_zero",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "b249b04024e24e7d0a6470965bb4d018b7dad1fb022fcdbf9183c9a963da389d",
+    "resolution": 512,
     "thumbnail": "29acaca7-fa2d-4f4b-88aa-1ffdee9c7ecd.jpg"
   },
   {
     "id": "bb0ee8f1-5f4e-422e-9853-731d064af6c8",
     "name": "Scifi Space Panel Black",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "f22cecd0de2ecf8517028662b10823c2aa6aea6e5cc0ef92e58ede4d660453a6",
+    "resolution": 512,
     "thumbnail": "bb0ee8f1-5f4e-422e-9853-731d064af6c8.jpg"
   },
   {
     "id": "d7e011f3-c587-4b14-863d-fdd38c30377f",
     "name": "Wood Painted Iron Night",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "51fbb33e0dcbc3aa311d6711b6ea4b4d622a9178daaf9d378118e30f3b5ac039",
+    "resolution": 512,
     "thumbnail": "d7e011f3-c587-4b14-863d-fdd38c30377f.jpg"
   },
   {
     "id": "bce207e7-7a7a-4d9e-91a3-50fd651e2f7c",
     "name": "Hexagonal Tiled Floor",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "2cad558681b689e49b8d2ea9aa183d64d61c677c790d9eaf8f77aa8075ea9fb9",
+    "resolution": 512,
     "thumbnail": "bce207e7-7a7a-4d9e-91a3-50fd651e2f7c.jpg"
   },
   {
     "id": "e5fe8bd1-a11f-4335-a5ba-61ae6aacbaed",
     "name": "SciFi Structural Panelling",
     "license": "cc_zero",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "fad9c5d97e66b3d0bca806a8c5b58a29ed045198067cd5afea73d1e44e32c965",
+    "resolution": 512,
     "thumbnail": "e5fe8bd1-a11f-4335-a5ba-61ae6aacbaed.jpg"
   },
   {
     "id": "a6dfa8ec-f4cf-42f9-b4e6-c43a50ee37ad",
     "name": "SciFi Structural Panelling",
     "license": "cc_zero",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "d4938fab950c24517983ce4d01fe70ce4241217f92bf74d0e0df8c86c275af34",
+    "resolution": 512,
     "thumbnail": "a6dfa8ec-f4cf-42f9-b4e6-c43a50ee37ad.jpg"
   },
   {
     "id": "bffeff08-8027-4bca-9314-2a627fe7aa44",
     "name": "Scifi Panels 05",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "179b28cde8e2a4203c6bc406ca684131d47f2b847d5c555eb25d37ed2fc8d833",
+    "resolution": 512,
     "thumbnail": "bffeff08-8027-4bca-9314-2a627fe7aa44.jpg"
   },
   {
     "id": "57f05dbf-9a00-4f6d-ae94-801e55ce7c34",
     "name": "Sci-Fi Greeble Procedural",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "02857c035d166c734e70aebdb378589b9005119f410e09d110d093a82f0eadc6",
+    "resolution": 512,
     "thumbnail": "57f05dbf-9a00-4f6d-ae94-801e55ce7c34.jpg"
   },
   {
     "id": "0d2b36d4-f1fa-407f-90c5-24c540f098a5",
     "name": "Interior Rubber",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "d1ac6a2d5bc99e0b49ef2d4b48e8d9eacc237757ff3b381e764a62411e88db12",
+    "resolution": 512,
     "thumbnail": "0d2b36d4-f1fa-407f-90c5-24c540f098a5.jpg"
   },
   {
     "id": "f34433e2-8b7f-4565-a364-d485f740ba2f",
     "name": "Penny Round Tile",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "9f0ab48aaabcdd03351659a3530ed0bf34259406800455873d257a8909d6cbf6",
+    "resolution": 512,
     "thumbnail": "f34433e2-8b7f-4565-a364-d485f740ba2f.jpg"
   },
   {
     "id": "61c8ef2c-0802-486e-870e-a5d66e7f2192",
     "name": "Metal floor",
     "license": "royalty_free",
-    "ready": false,
-    "thumbnail": "61c8ef2c-0802-486e-870e-a5d66e7f2192.jpg"
+    "ready": true,
+    "thumbnail": "61c8ef2c-0802-486e-870e-a5d66e7f2192.jpg",
+    "sourceSha256": "1198be735845866096405445e6b145492e28fb96969565d05e20bab7ddf93ea6",
+    "resolution": 512
   },
   {
     "id": "586b298b-c086-4e7c-b13a-ba12bd6f26f0",
     "name": "Rubber Floor Unfinished",
     "license": "royalty_free",
     "ready": true,
-    "thumbnail": "586b298b-c086-4e7c-b13a-ba12bd6f26f0.jpg",
     "sourceSha256": "4ea0b588cab5cb3771c14f5b98fc6476077dea909ebfa543adbf8c9e32e16b6c",
-    "resolution": 512
+    "resolution": 512,
+    "thumbnail": "586b298b-c086-4e7c-b13a-ba12bd6f26f0.jpg"
   },
   {
     "id": "d5f22774-abb8-4bf4-9039-6dbeab700bf8",
     "name": "Red Gold Scifi",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "911fec54b3bb9261b5d6f9b51c39be9e6ae41ec5cb86bd59a78736a5549fc6b4",
+    "resolution": 512,
     "thumbnail": "d5f22774-abb8-4bf4-9039-6dbeab700bf8.jpg"
   },
   {
     "id": "1374f54a-a5d5-4d58-919c-546896ca6f3d",
     "name": "SciFi Structural Panelling",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "22714d71d2f32511dee3fc5dfd9563afeabfeb32a8c5d4feb008ba39df8e497b",
+    "resolution": 512,
     "thumbnail": "1374f54a-a5d5-4d58-919c-546896ca6f3d.jpg"
   },
   {
     "id": "1118969f-35cb-4933-aefa-b076d24be770",
     "name": "SciFi Structural Panelling",
     "license": "cc_zero",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "6d31791cc5d867f418455894989fe9a5a01e417c0621c85da157ee5cc4ca80fe",
+    "resolution": 512,
     "thumbnail": "1118969f-35cb-4933-aefa-b076d24be770.jpg"
   },
   {
     "id": "c37c2861-8658-41a9-8da3-0e45a6a18165",
     "name": "Procedural Sci-Fi Metal Greeble",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "a2f3cad7d61bb6205c1a48e84758728103887646a1553b1d31bdc7faed95b098",
+    "resolution": 512,
     "thumbnail": "c37c2861-8658-41a9-8da3-0e45a6a18165.jpg"
   },
   {
     "id": "aa2f873b-92f9-45d6-b885-60aac0691ce1",
     "name": "Fine Grain Light Calfskin Leather",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "74c074e5d9e8d922e7fb7cce6bbf8abc21f6e8259e49cb2c8f64393b5882fdc9",
+    "resolution": 512,
     "thumbnail": "aa2f873b-92f9-45d6-b885-60aac0691ce1.jpg"
   },
   {
     "id": "5093c381-3566-4022-9007-0a15011e21cf",
     "name": "SciFi Structural Panelling",
     "license": "cc_zero",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "3c4eb747ab9e1cc086d4cd98d397d9548c7bd9b17bd5831de2df9c4984c475d9",
+    "resolution": 512,
     "thumbnail": "5093c381-3566-4022-9007-0a15011e21cf.jpg"
   },
   {
     "id": "c9880eca-8258-434e-9b04-670f72d2f636",
     "name": "Procedural Rolled Welded Plates",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "697087d7204c088e84f942c6fc09acd45e42078e6a2b207013954568606710b5",
+    "resolution": 512,
     "thumbnail": "c9880eca-8258-434e-9b04-670f72d2f636.jpg"
   },
   {
     "id": "3e451fc7-e1df-4072-a5e7-becba79922bd",
     "name": "Wood (Natural wood)",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "047a646866ebd22eaa6b830ece4a4563f4d2b7ee13bb03eeafddb4332eee923f",
+    "resolution": 512,
     "thumbnail": "3e451fc7-e1df-4072-a5e7-becba79922bd.jpg"
   },
   {
     "id": "c2a6fa6c-858d-48db-8f07-628340d9faa5",
     "name": "Metal floor",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "d11fa5fd822d4338981059c9cf0fe83ce8668c293009e6e1f8f4ac5c4372a29b",
+    "resolution": 512,
     "thumbnail": "c2a6fa6c-858d-48db-8f07-628340d9faa5.jpg"
   },
   {
     "id": "2199b5fa-9b6c-433f-a48e-47746cdd1d9b",
     "name": "Procedural Concrete Panels",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "0a323042e4781116e0c5b704bd29da8781e7b8fd0ce37052394985d1d6043267",
+    "resolution": 512,
     "thumbnail": "2199b5fa-9b6c-433f-a48e-47746cdd1d9b.jpg"
   },
   {
     "id": "0fd4e4c0-e961-47b3-ae85-15158f55052d",
     "name": "Fine Grain Black Calfskin Leather",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "4a3e10908ea85651d6f4f466bc1a4125487d5160b6bba51a784fdc40cc673745",
+    "resolution": 512,
     "thumbnail": "0fd4e4c0-e961-47b3-ae85-15158f55052d.jpg"
   },
   {
     "id": "1ea13be1-1e9d-4d39-8c3d-11d11e8bd96f",
     "name": "Clean Angled Rib Sport Tire Rubber",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "e06b487d9877b483282db385f066d494520dd821baf974627ae4904eefdb4dfc",
+    "resolution": 512,
     "thumbnail": "1ea13be1-1e9d-4d39-8c3d-11d11e8bd96f.jpg"
   },
   {
     "id": "59edb379-6efe-4ef8-838c-8eff0f41f6b4",
     "name": "Dirty Angled Rib Sport Tire Rubber",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "59a9e3a024284de8125860f054ecfff1d4670d3a1afcb396fe1c1b7be05a949f",
+    "resolution": 512,
     "thumbnail": "59edb379-6efe-4ef8-838c-8eff0f41f6b4.jpg"
   },
   {
     "id": "bd9e3d0b-6616-42f4-bc27-9a08248b666c",
     "name": "Sci-Fi Hull Plating",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "f4bb4030ab900b863a5ba1d153e547aedb777684cdc5f738972648818c522993",
+    "resolution": 512,
     "thumbnail": "bd9e3d0b-6616-42f4-bc27-9a08248b666c.jpg"
   },
   {
     "id": "d817ad91-259e-43e5-bb0b-01d6487f4480",
     "name": "Sci-Fi Circuit Plating Dark",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "ce4b51f8c152117c90b38b58bbb38f8077adb985a235aab0db88928da504e732",
+    "resolution": 512,
     "thumbnail": "d817ad91-259e-43e5-bb0b-01d6487f4480.jpg"
   },
   {
     "id": "a217454c-eab6-49d1-80ef-fea7ffa52033",
     "name": "Scifi pcb planting",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "7b266e57ef3c204d9608c0dc97a7a3f4fa85242a301e36882d24b4a25de58f00",
+    "resolution": 512,
     "thumbnail": "a217454c-eab6-49d1-80ef-fea7ffa52033.jpg"
   },
   {
     "id": "a7041a03-3d0e-4484-bb99-f3a92a24cda3",
     "name": "Iron oxidized",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "717c02d93560180dfc1e89d48da11ae6ec25538b3840fd575e9ae961aa06aefe",
+    "resolution": 512,
     "thumbnail": "a7041a03-3d0e-4484-bb99-f3a92a24cda3.jpg"
   },
   {
     "id": "4c961b4b-972c-457b-b059-b24f60bb5df3",
     "name": "Fine Grain Dark Calfskin Leather",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "ea71ddd40ffca68e3fc8baa09f40286f4c109977652fb7bb10cabf0384045ed3",
+    "resolution": 512,
     "thumbnail": "4c961b4b-972c-457b-b059-b24f60bb5df3.jpg"
-  },
-  {
-    "id": "da8f45e8-e313-41ef-b047-c3a0f7513eac",
-    "name": "Metal oxidized",
-    "license": "royalty_free",
-    "ready": false,
-    "thumbnail": "da8f45e8-e313-41ef-b047-c3a0f7513eac.jpg"
   },
   {
     "id": "e708ae96-7604-40e6-8de6-bf4438b1507e",
     "name": "Black Steel",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "f57187c21c6bc79aaaa8212514a49a76ee06968315ab135aea1059af7b81503e",
+    "resolution": 512,
     "thumbnail": "e708ae96-7604-40e6-8de6-bf4438b1507e.jpg"
+  },
+  {
+    "id": "da8f45e8-e313-41ef-b047-c3a0f7513eac",
+    "name": "Metal oxidized",
+    "license": "royalty_free",
+    "ready": true,
+    "sourceSha256": "f613a123b7efbbe18dc3beadf26778fe0bf6e5084f4756c36fdd0123df133707",
+    "resolution": 512,
+    "thumbnail": "da8f45e8-e313-41ef-b047-c3a0f7513eac.jpg"
   },
   {
     "id": "d32bf90e-58e3-4a0c-9b17-5220fa1e2f52",
     "name": "Wood (Natural wood)",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "e0eb81bc28b493433441efb1d1178bc8e3a3455b7fd36213d5d6ca04e1d16526",
+    "resolution": 512,
     "thumbnail": "d32bf90e-58e3-4a0c-9b17-5220fa1e2f52.jpg"
   },
   {
     "id": "1080ee7b-fd95-4306-b15e-25c45d7b5604",
     "name": "Sci-Fi Hull Plating Rust",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "b14b2feba180225e52d1981e3218c6948907c9ea98eb318f14497f004d364a07",
+    "resolution": 512,
     "thumbnail": "1080ee7b-fd95-4306-b15e-25c45d7b5604.jpg"
   },
   {
     "id": "2a145819-41e8-4e04-ac4f-44a86c46d5a5",
     "name": "Sci-Fi Hull Plating Rusted",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "3c7bf68c1bfee797f8c6d4442a3eb29c868c7df512bc934dfc3a017e04e47774",
+    "resolution": 512,
     "thumbnail": "2a145819-41e8-4e04-ac4f-44a86c46d5a5.jpg"
   },
   {
     "id": "786b0666-d6fe-44c2-8ddf-2642f4b45458",
     "name": "Sci-Fi Hull Plating Dark",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "1d92e81a06e8bbf1ed75974fe6f5a1d604ff37280338f6401a5bd1ebb053a3fb",
+    "resolution": 512,
     "thumbnail": "786b0666-d6fe-44c2-8ddf-2642f4b45458.jpg"
   },
   {
@@ -521,59 +661,71 @@
     "name": "Sci-Fi Circuit Plating",
     "license": "royalty_free",
     "ready": true,
-    "thumbnail": "e4acb0cd-4dfc-447d-b0fa-881f02af28b6.jpg",
     "sourceSha256": "a2507836cfec0a60a63df683604d6f6e92a148b2796e7a8d1ca1c8de6dd80e3a",
-    "resolution": 512
+    "resolution": 512,
+    "thumbnail": "e4acb0cd-4dfc-447d-b0fa-881f02af28b6.jpg"
   },
   {
     "id": "1ead4a18-fadb-44f4-9706-28be565e7c71",
     "name": "Sci-Fi Circuit Plating Rust",
     "license": "royalty_free",
     "ready": true,
-    "thumbnail": "1ead4a18-fadb-44f4-9706-28be565e7c71.jpg",
     "sourceSha256": "6c39f2f0a05ecd5ce8a5d74242a64d2e9c4c423e42c9f31fe35d041cefd376e9",
-    "resolution": 512
+    "resolution": 512,
+    "thumbnail": "1ead4a18-fadb-44f4-9706-28be565e7c71.jpg"
   },
   {
     "id": "08f27906-e6e6-4495-b3d1-fd4f86ab61cb",
     "name": "Acoustic Foam Material",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "e44442dcce9a25a4e6c9a4c654df4c60877531fb7bc0039282939da6d8e39d58",
+    "resolution": 512,
     "thumbnail": "08f27906-e6e6-4495-b3d1-fd4f86ab61cb.jpg"
   },
   {
     "id": "7f4f5fd9-e347-47a5-8869-41a15847c43f",
     "name": "Blue Denim Jeans",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "9f15bd9e7c56fad0386bb72ecb856b7c7bef9c26c62043e608d5e27bf1de9051",
+    "resolution": 512,
     "thumbnail": "7f4f5fd9-e347-47a5-8869-41a15847c43f.jpg"
   },
   {
     "id": "b6654dca-199a-4020-854b-ff852a1509a2",
     "name": "Black Rubber with Soft Round Dimples",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "1c1462a5af72ef7522bcae7289651509bfdc4c7d01b8b693e603437c403834e3",
+    "resolution": 512,
     "thumbnail": "b6654dca-199a-4020-854b-ff852a1509a2.jpg"
   },
   {
     "id": "306aced7-9a1e-4902-b925-3572790293d6",
     "name": "Black Rubber with Deep Round Dimples",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "6eae6087d3d10298c7c878eaa76a200a6cb12e63f7186ee6364a9cf68e1e3984",
+    "resolution": 512,
     "thumbnail": "306aced7-9a1e-4902-b925-3572790293d6.jpg"
   },
   {
     "id": "d5a5fcf4-ce89-423c-8e73-afd349372e54",
     "name": "Fine Charcoal Aggregate Gravel",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "b46a014547be9e8629cc52be99b0c25e0ee83c50081398bb3366d6ac37191efd",
+    "resolution": 512,
     "thumbnail": "d5a5fcf4-ce89-423c-8e73-afd349372e54.jpg"
   },
   {
     "id": "768e4bd3-a869-4d02-89e7-990ecd780958",
     "name": "Customisable Asteroid",
     "license": "royalty_free",
-    "ready": false,
+    "ready": true,
+    "sourceSha256": "662829038f87f65f5e8d74b2d71a75df325db915a5f85187a7c53aefe111e297",
+    "resolution": 512,
     "thumbnail": "768e4bd3-a869-4d02-89e7-990ecd780958.jpg"
   }
 ]

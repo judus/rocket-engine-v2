@@ -1,0 +1,14 @@
+{
+  "id": "0e405aa2-87f0-4b81-8550-28e04886039c",
+  "name": "Clean Road",
+  "license": "royalty_free",
+  "sourceSha256": "8bfb36293a3da72f408067243388cea74c78ae0de0d0f92a4334a0042a2e2440",
+  "sourceAssetVersion": "695799d2-b8d1-4a6a-9af8-d8e7b9ea3d15",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "1aea0840bded37916cff41fedb866cff82257a434fcc82ace3e450a42cc7c2bb",
+    "roughness": "8842f6b5f9033c28d7a137ce8c8b3682e13f0ca92ab469b263d7d2a78056a746",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "15f73dedaad38d7c871319b37f43d32147d114767a2d1f2345701cac2209456f"
+  }
+}

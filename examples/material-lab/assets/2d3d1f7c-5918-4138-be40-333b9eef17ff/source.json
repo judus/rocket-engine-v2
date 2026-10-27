@@ -1,0 +1,14 @@
+{
+  "id": "2d3d1f7c-5918-4138-be40-333b9eef17ff",
+  "name": "Sci-Fi Metal Panels",
+  "license": "royalty_free",
+  "sourceSha256": "bec51ecab5dbc3080c1b86b0440efe22a57d19119c8f88b610de0ab58e5792b8",
+  "sourceAssetVersion": "710bf4b7-50c1-471f-93f8-7d2a96149e5f",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "1f6297281b6212696408bce4a2147e0fc3eac552bd0e2875e56619827e8ee781",
+    "roughness": "ca15c2e2beb437ea9701f5b1f5def312faec0be5262fbfcce5a5ab0bf728f8a5",
+    "metallic": "36eb25b8d2ab545c4c79d3d628092133b0e057a59c8293d71a0edcde4b2bc423",
+    "normal": "f32c0bb05c2bde73d96732b5d71370234469c94e135444e955c8043ff243d58c"
+  }
+}

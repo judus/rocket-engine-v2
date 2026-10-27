@@ -1,0 +1,14 @@
+{
+  "id": "2a145819-41e8-4e04-ac4f-44a86c46d5a5",
+  "name": "Sci-Fi Hull Plating Rusted",
+  "license": "royalty_free",
+  "sourceSha256": "3c7bf68c1bfee797f8c6d4442a3eb29c868c7df512bc934dfc3a017e04e47774",
+  "sourceAssetVersion": "96ca4323-aff3-495b-9523-db90f8bf8ddb",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "8b6fe9a2e268ac4f896470f672ce2375a757473846ada93b65d5db327ad31e09",
+    "roughness": "94a16ed2a22394cc8b9baa608bbd8a1bd56e25b185536921c5161c95b6a87d39",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "73458152e49700c9eee9dc934b54bf93ae7af8b91b70026a561611b52209d785"
+  }
+}

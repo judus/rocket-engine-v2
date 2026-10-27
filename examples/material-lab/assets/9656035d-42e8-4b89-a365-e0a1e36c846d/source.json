@@ -1,0 +1,14 @@
+{
+  "id": "9656035d-42e8-4b89-a365-e0a1e36c846d",
+  "name": "Dark Tech SciFi Panel",
+  "license": "royalty_free",
+  "sourceSha256": "d879a38c64e2d15088caa5892bb220a04a7c35e8bde98881e6f4be532c255bd5",
+  "sourceAssetVersion": "bcbe96c3-9dd4-4571-a8d8-98119a7810c1",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "35c644cca75f9270f7a2985518f77b01759d8474ad1d3b062974b69a609ecd11",
+    "roughness": "1ad49d4e353e4ab9930daec7a213926743b6f979eb03f37b1759b38827a12934",
+    "metallic": "e213185f2b2e6811871c5fe2829c43a8e8d5dcb97aa527c0590af1055ded5481",
+    "normal": "0ab904607e0d5e89e0309de55e32abdd61e093c56f28259de629965d1cf4c7ff"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "d2386510-ee23-44e1-ae4a-9b7b64826e3b",
+  "name": "Sci Fi Metallic Material",
+  "license": "royalty_free",
+  "sourceSha256": "db13447e4c46284918219d5d0e822d0fe678991dd6a63879dd32b4271eca747e",
+  "sourceAssetVersion": "d4d3be52-1b8c-4547-91c0-300e263cca67",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "ad6862d0a16d91be0a7b4190d1a863ef758a61ee3f97773098846d84a1285756",
+    "roughness": "13723d667b44c5de43bbbcf9c851fc9ad6477401739ad59655b42671ead681f4",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "5e6afc4d796744fb5a50f3f4612a9751fab71fba883fa8a3fc3abf072cd458ff"
+  }
+}

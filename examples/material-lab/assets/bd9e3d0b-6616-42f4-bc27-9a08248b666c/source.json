@@ -1,0 +1,14 @@
+{
+  "id": "bd9e3d0b-6616-42f4-bc27-9a08248b666c",
+  "name": "Sci-Fi Hull Plating",
+  "license": "royalty_free",
+  "sourceSha256": "f4bb4030ab900b863a5ba1d153e547aedb777684cdc5f738972648818c522993",
+  "sourceAssetVersion": "9d8f25bb-ca50-4308-b2f3-9e2d247f62e5",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "e508e3efe02a946eb725252432ec1e00dafcf762bf6a0f1c06b7f2413dbbb8b7",
+    "roughness": "94a16ed2a22394cc8b9baa608bbd8a1bd56e25b185536921c5161c95b6a87d39",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "73458152e49700c9eee9dc934b54bf93ae7af8b91b70026a561611b52209d785"
+  }
+}

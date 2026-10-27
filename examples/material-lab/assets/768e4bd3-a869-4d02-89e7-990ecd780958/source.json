@@ -1,0 +1,14 @@
+{
+  "id": "768e4bd3-a869-4d02-89e7-990ecd780958",
+  "name": "Customisable Asteroid",
+  "license": "royalty_free",
+  "sourceSha256": "662829038f87f65f5e8d74b2d71a75df325db915a5f85187a7c53aefe111e297",
+  "sourceAssetVersion": "79c30a7a-bc5e-4aa7-9998-5debcb7c1a72",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "ddf00f00eb7e56faa4b4c0fb37999cabf57216ab028f39382eb82ccb4d6ddb31",
+    "roughness": "aefcd170da17b9ca101d3d5eba803501b7c5be4507a00c7df6996ccb27a299fb",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "dcc63c1a7333567f636d17242dd649154855e9fa30ab9d09aefa6ecb5d5c4a5c"
+  }
+}

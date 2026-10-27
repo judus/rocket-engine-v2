@@ -1,0 +1,14 @@
+{
+  "id": "613f168b-4d91-4281-a515-74eb33e23ba2",
+  "name": "Pine Needles Forest Floor",
+  "license": "royalty_free",
+  "sourceSha256": "b3386a4f07bab33ea8248aa733239ea3e1f2e63a6e58eb0c51e1203841ce207a",
+  "sourceAssetVersion": "810477d7-bf44-418e-b2e6-15b452b1381b",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "c26f440c847225685c4a5e3db97973d7b3a38522a78c503c9667a593d8a59d59",
+    "roughness": "0ce27f248e6999d92a897416fc347c660b17b77eb67133438b9a6d0c745b296f",
+    "metallic": "bad87b751065b918bd6dbf43770dbfe53ace3d4b818a515b24e94436e5f502ee",
+    "normal": "254da7defc97136e9fa2d705b32d2d55a37b6e083e979d6a5d917f2f74d81649"
+  }
+}

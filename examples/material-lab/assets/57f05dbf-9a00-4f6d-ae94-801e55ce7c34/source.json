@@ -1,0 +1,14 @@
+{
+  "id": "57f05dbf-9a00-4f6d-ae94-801e55ce7c34",
+  "name": "Sci-Fi Greeble Procedural",
+  "license": "royalty_free",
+  "sourceSha256": "02857c035d166c734e70aebdb378589b9005119f410e09d110d093a82f0eadc6",
+  "sourceAssetVersion": "96435e68-c9f2-4109-832b-07460452f244",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d7b7bf325a8aee25104614a809a7b8496d267670c15bd41fb1d1106086aa8b18",
+    "roughness": "86a0b343bd3d6c039c7b00943a661409979ccbef79027ca30a51a23a3232a18e",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "c25136f095715954320f6478bb9e6bb0d8ead701cfddc0b60f82eacbc0ba45a7"
+  }
+}

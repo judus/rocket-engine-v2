@@ -1,0 +1,14 @@
+{
+  "id": "52897b54-b585-4111-bbb4-db752712ff96",
+  "name": "Metal Floor Plate Dark",
+  "license": "royalty_free",
+  "sourceSha256": "f54f78417a88bec9726e666a6c9fb9c49b7672e3c8d0afecb6204ceeeff3d917",
+  "sourceAssetVersion": "c56420e1-6153-4b16-b145-0d9333c403f8",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "e016b41a284b6fad5d0e239ccdc2aaf9c622014a1079cdba6fe6934bc6113865",
+    "roughness": "9af91411834b6ed53d5aa84bb8db8432a14fa9f77a169e8ab2c9b65300ac30ee",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "6004e02fcbd40f18aff5c7677502282907fde81e0c396ed2f222972779872ccd"
+  }
+}

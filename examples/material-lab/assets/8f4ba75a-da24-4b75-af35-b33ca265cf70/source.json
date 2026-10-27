@@ -1,0 +1,14 @@
+{
+  "id": "8f4ba75a-da24-4b75-af35-b33ca265cf70",
+  "name": "Sci-fi tiles",
+  "license": "royalty_free",
+  "sourceSha256": "463ceace2441684b2a82d08bf5efbacef19dbcb6ac9cf4799649a9b905533a10",
+  "sourceAssetVersion": "5479130e-cc9a-4e1e-83e2-e7bf8060814a",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "5c3b1c934d1345a9b882882aa86f978de40e7ffe8d77c997efa87edc94438f3f",
+    "roughness": "7b5156a25f15952354df95acabd536d96c4b6495c21b56fa4a6a0e184d2a1d76",
+    "metallic": "6a0cd2f5245b2b2c493cd01e9a45b3c6de55af9db553fd28944d758c76f68572",
+    "normal": "c4c6856cda692c6261f24046f7a479866c6dababc757be2353c60a8eb309b898"
+  }
+}

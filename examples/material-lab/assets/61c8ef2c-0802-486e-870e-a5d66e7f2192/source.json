@@ -1,0 +1,14 @@
+{
+  "id": "61c8ef2c-0802-486e-870e-a5d66e7f2192",
+  "name": "Metal floor",
+  "license": "royalty_free",
+  "sourceSha256": "1198be735845866096405445e6b145492e28fb96969565d05e20bab7ddf93ea6",
+  "sourceAssetVersion": "6ec48ebd-b517-4580-a6f0-7f80a8950dd2",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; authored Mix Shader weights applied to Principled channels; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "26895f0a3122e0a84c8962acb4c07b0c8c5b8ad07395e663a0f95c4d0c01012f",
+    "roughness": "0cc95474af3b885620155ade340d811c0adc5692253b1e07a5d1cf06ffe0c2b2",
+    "metallic": "2c9385192da8b62cc7cd1224828fc8990edfaf5b531bfa40e46ac16600d04ac8",
+    "normal": "3b8dfb8c3b14effa2ec38e69ef1a4882de1fa69c367859e73cbedef159afbe90"
+  }
+}

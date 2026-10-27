@@ -1,0 +1,14 @@
+{
+  "id": "d5a5fcf4-ce89-423c-8e73-afd349372e54",
+  "name": "Fine Charcoal Aggregate Gravel",
+  "license": "royalty_free",
+  "sourceSha256": "b46a014547be9e8629cc52be99b0c25e0ee83c50081398bb3366d6ac37191efd",
+  "sourceAssetVersion": "ff7792b9-9345-4077-9bea-5cd44e04de1d",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "d9c0ce9080000de59d7689ec8eb983e886f7f43476b891708b778c80a5c56a3c",
+    "roughness": "7d2c3e1f4b79d5e2da9d82a119789761ba485fa048be49aa6ad80593a99f1478",
+    "metallic": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c",
+    "normal": "c8b1dde3f3012dda0f6994b4845e60696293634ed8da607d02404791bd4f6da7"
+  }
+}

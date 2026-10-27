@@ -1,0 +1,14 @@
+{
+  "id": "a217454c-eab6-49d1-80ef-fea7ffa52033",
+  "name": "Scifi pcb planting",
+  "license": "royalty_free",
+  "sourceSha256": "7b266e57ef3c204d9608c0dc97a7a3f4fa85242a301e36882d24b4a25de58f00",
+  "sourceAssetVersion": "849391eb-62d3-49fe-b9e1-09f3b25e8f93",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "6c2bee6eb2df6adc290425b35e008c9479697e4da0d7e2465dad922940be27a5",
+    "roughness": "c8c07b2caa3bcb56475088fa7841196b3467c09d810559354fa06bcd74efc750",
+    "metallic": "62cce1b2ed6411537ffea6f94d3ac66d564c4e24b068ff9f5f0134ed2db28ea8",
+    "normal": "d2cddbedc0e88e997ce7be1faf2cae0f0193ce6ff4368564261182b9fba5b67b"
+  }
+}

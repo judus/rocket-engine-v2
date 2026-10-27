@@ -1,0 +1,14 @@
+{
+  "id": "a7041a03-3d0e-4484-bb99-f3a92a24cda3",
+  "name": "Iron oxidized",
+  "license": "royalty_free",
+  "sourceSha256": "717c02d93560180dfc1e89d48da11ae6ec25538b3840fd575e9ae961aa06aefe",
+  "sourceAssetVersion": "9574b087-081f-4bcc-88ea-1992e2edeb42",
+  "method": "Cycles 8 samples, UV tile, unlit colour and scalar channels; tangent normals; expanded shader groups; procedural Generated/Object mapped to UV; no displacement geometry",
+  "mapsSha256": {
+    "basecolor": "00b52c7ba956fc49a48e35cbceaa75e561435673c7d27b048892946f988adacf",
+    "roughness": "18c51d9762e6ef62a9013a9a1b6d0360a7e87fb5af4b96910612e6ed5a0879a8",
+    "metallic": "3126662e33ec7147e6d65e94e59719ec129dfbc3779730b465d8c0343e2ea79a",
+    "normal": "3510f9d049667370b311452e8059e45d06cd6b82c23f0c1146e02a7e44f1d4a0"
+  }
+}
