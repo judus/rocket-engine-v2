@@ -26,6 +26,7 @@ import {
   shipLighting,
   shipLampScale,
 } from '../examples/walking/ShipLighting.js';
+import { shipShadowCasters } from '../examples/walking/ShipShadows.js';
 import { lightUniforms, maxGpuLights } from '../src/webgl/LightUniforms.js';
 const shipAssetHash = shipVersions.v32.sha256;
 const bytes = await readFile(
@@ -360,10 +361,11 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v35);
+  assert.equal(resolveShipVersion(null), shipVersions.v40);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
+  assert.equal(resolveShipVersion('v40'), shipVersions.v40);
   assert.throws(() => resolveShipVersion('v33'), /Unknown ship layout/);
 });
 
@@ -534,4 +536,166 @@ void test('local ship lighting rejects irrelevant/back-facing sources, ranks nea
     () => shipLighting({ root, nodes: [root], lights: [], cameras: [] }),
     /authored point lights/,
   );
+});
+
+void test('v40 preserves spot cones, explicit caster ownership and the full grounded walking route', async () => {
+  const bytes = await readFile(
+    new URL(
+      '../../examples/walking/assets/ship-v40/ship-walking.glb',
+      import.meta.url,
+    ),
+  );
+  assert.equal(
+    createHash('sha256').update(bytes).digest('hex'),
+    shipVersions.v40.sha256,
+  );
+  const buffer = bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength,
+  );
+  assert.equal(embeddedGlbImages(buffer).length, 25);
+  const instance = parseGlb(buffer, {
+    resolveImage: (_i, colorSpace) =>
+      new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+        colorSpace,
+      }),
+  }).instantiate();
+  const original = glbWorldLights(instance.lights);
+  assert.equal(shipShadowCasters(instance), 634);
+  const owners = instance.nodes.filter(
+    (n) => typeof n.extras.shadowCaster === 'boolean',
+  );
+  assert.equal(owners.filter((n) => n.castsShadow).length, 477);
+  assert.equal(owners.filter((n) => !n.castsShadow).length, 157);
+  const housing = owners.find(
+    (n) => n.name === 'Lower_corridor_light_8_housing',
+  )!;
+  assert.equal(housing.extras.collision, 'none');
+  assert.equal(housing.castsShadow, true);
+  const ship = installWalkingShip(instance);
+  assert.equal(ship.staticNodes, 356);
+  assert.equal(ship.visualNodes, 278);
+  assert.equal(ship.world.stats.triangles, 5282);
+  assert.throws(() => shipLighting(instance), /authored point/);
+  const presentation = shipLighting(instance, 'spot');
+  assert.equal(presentation.pointShadows.lights.length, 26);
+  const used = new Set();
+  for (const [i, lamp] of presentation.lamps.entries()) {
+    assert.equal(lamp.kind, 'spot');
+    const source = original[i]!;
+    assert.equal(source.kind, 'spot');
+    if (lamp.kind !== 'spot' || source.kind !== 'spot')
+      throw Error('expected spots');
+    assert.deepEqual(lamp.position, shipToRocket(source.position));
+    assert.deepEqual(lamp.direction, shipToRocket(source.direction));
+    assert.ok(lamp.direction.y < -0.999);
+    assert.equal(lamp.innerConeAngle, source.innerConeAngle);
+    assert.equal(lamp.outerConeAngle, source.outerConeAngle);
+    assert.equal(lamp.range, 5);
+    assert.equal(lamp.intensity, source.intensity * shipLampScale);
+  }
+  instance.root.traverse((node) => {
+    if (!node.mesh) return;
+    const chosen = presentation.lightsForNode(node);
+    assert.ok(chosen.length <= maxGpuLights);
+    assert.doesNotThrow(() => lightUniforms(chosen));
+    for (const light of chosen) if (light.kind === 'spot') used.add(light);
+  });
+  assert.equal(used.size, 26);
+  walkInspectionRoute(ship);
+});
+void test('explicit ship casters validate atomically and never inherit across authored children', () => {
+  const root = new Node3D(),
+    owner = new Node3D('owner'),
+    primitive = new Node3D('generated'),
+    child = new Node3D('authored child');
+  const mesh = new Mesh3D(
+    new MeshGeometry(
+      [
+        { x: 0, y: 0, z: 0 },
+        { x: 1, y: 0, z: 0 },
+        { x: 0, y: 1, z: 0 },
+      ],
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#fff' }],
+  );
+  primitive.mesh = child.mesh = mesh;
+  root.add(owner);
+  owner.add(primitive).add(child);
+  owner.extras = { shadowCaster: false };
+  const instance = { root, nodes: [owner, child], lights: [], cameras: [] };
+  assert.throws(() => shipShadowCasters(instance), /authored child/);
+  assert.equal(
+    primitive.castsShadow,
+    true,
+    'validation must precede all assignments',
+  );
+  child.extras = { shadowCaster: true };
+  assert.equal(shipShadowCasters(instance), 2);
+  assert.equal(primitive.castsShadow, false);
+  assert.equal(child.castsShadow, true);
+  for (const value of [undefined, 0, 'false', null]) {
+    child.extras = { shadowCaster: value };
+    assert.throws(() => shipShadowCasters(instance), /shadowCaster/);
+  }
+  child.extras = { shadowCaster: true };
+  const unowned = new Node3D('unowned');
+  unowned.mesh = mesh;
+  root.add(unowned);
+  assert.throws(() => shipShadowCasters(instance), /unowned/);
+});
+void test('spot selection rejects an away-facing cone without discarding intersecting broad primitives', () => {
+  const root = new Node3D('floor');
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      [
+        { x: -0.1, y: 0, z: -0.1 },
+        { x: 0.1, y: 0, z: -0.1 },
+        { x: 0, y: 0, z: 0.1 },
+      ],
+      [{ id: 'floor', indices: [0, 2, 1], material: 0 }],
+      [],
+      { normals: Array.from({ length: 3 }, () => ({ x: 0, y: 1, z: 0 })) },
+    ),
+    [{ color: '#ffffff' }],
+  );
+  const nodes = [new Node3D('down'), new Node3D('up')];
+  nodes.forEach((node, i) => {
+    node.transform = {
+      position: { x: 0, y: 2, z: 0 },
+      rotation: { x: i === 0 ? -Math.PI / 2 : Math.PI / 2, y: 0, z: 0 },
+      scale: { x: 1, y: 1, z: 1 },
+    };
+  });
+  const lights = nodes.map((node) => ({
+    node,
+    type: 'spot' as const,
+    color: [1, 1, 1] as const,
+    intensity: 10,
+    range: 5,
+    innerConeAngle: 0.2,
+    outerConeAngle: 0.4,
+  }));
+  const instance = { root, nodes: [root, ...nodes], lights, cameras: [] };
+  const presentation = shipLighting(instance, 'spot');
+  assert.deepEqual(presentation.lightsForNode(root).slice(1), [
+    presentation.lamps[0],
+  ]);
+  // A wide receiver overlaps the cone although its centre falls outside it.
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      [
+        { x: 0, y: 0, z: 0 },
+        { x: 4, y: 0, z: 0 },
+        { x: 4, y: 0, z: 1 },
+      ],
+      [{ id: 'wide', indices: [0, 2, 1], material: 0 }],
+      [],
+      { normals: Array.from({ length: 3 }, () => ({ x: 0, y: 1, z: 0 })) },
+    ),
+    [{ color: '#ffffff' }],
+  );
+  const wide = shipLighting(instance, 'spot');
+  assert.ok(wide.lightsForNode(root).includes(wide.lamps[0]!));
 });

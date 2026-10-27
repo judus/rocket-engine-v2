@@ -11,18 +11,21 @@ import type {
   PointShadows3D,
 } from '../../src/3d/index.js';
 import { maxGpuLights } from '../../src/webgl/LightUniforms.js';
-// Presentation calibration for Rocket's unitless, non-tonemapped preview shader.
+// Presentation calibration for Rocket's unitless preview before its display transform.
 // Keep the exported physical intensities intact; this is not a unit conversion.
 export const shipLampScale = 0.004;
 /** Static ship: resolve authored lights AFTER the placement/reflection and cache
  * per-primitive light sets. Visibility never decides which lamps exist. */
-export function shipLighting(instance: GlbInstance) {
+export function shipLighting(
+  instance: GlbInstance,
+  kind: 'point' | 'spot' = 'point',
+) {
   const authored = glbWorldLights(instance.lights);
-  if (!authored.length || authored.some((l) => l.kind !== 'point'))
-    throw new Error('Ship lookdev expects authored point lights');
+  if (!authored.length || authored.some((l) => l.kind !== kind))
+    throw new Error(`Ship lookdev expects authored ${kind} lights`);
   const lamps = authored.map((l) => {
-    if (l.kind !== 'point')
-      throw new Error('Ship lookdev expects point lights');
+    if (l.kind !== 'point' && l.kind !== 'spot')
+      throw new Error('Ship lookdev expects positional lights');
     return Object.freeze({ ...l, intensity: l.intensity * shipLampScale });
   });
   const pointShadows: PointShadows3D = Object.freeze({
@@ -80,6 +83,32 @@ export function shipLighting(instance: GlbInstance) {
           normals.some(
             (n) => n.x * delta.x + n.y * delta.y + n.z * delta.z > 0,
           );
+        // Conservative sphere/cone intersection: a broad primitive can cross
+        // the cone even when its centre is outside. Never cull on centre alone.
+        let cone = 1;
+        if (lamp.kind === 'spot') {
+          const v = {
+            x: (min.x + max.x) / 2 - lamp.position.x,
+            y: (min.y + max.y) / 2 - lamp.position.y,
+            z: (min.z + max.z) / 2 - lamp.position.z,
+          };
+          const length = Math.hypot(v.x, v.y, v.z);
+          const radius =
+            Math.hypot(max.x - min.x, max.y - min.y, max.z - min.z) / 2;
+          if (length > radius) {
+            const cosine =
+              (v.x * lamp.direction.x +
+                v.y * lamp.direction.y +
+                v.z * lamp.direction.z) /
+              length;
+            const angle = Math.max(
+              0,
+              Math.acos(Math.max(-1, Math.min(1, cosine))) -
+                Math.asin(radius / length),
+            );
+            cone = angle >= lamp.outerConeAngle ? 0 : 1;
+          }
+        }
         const fade =
           lamp.range === undefined
             ? 1
@@ -88,7 +117,7 @@ export function shipLighting(instance: GlbInstance) {
           lamp,
           index,
           score:
-            inRange && facing
+            inRange && facing && cone > 0
               ? (lamp.intensity * fade) / Math.max(distance * distance, 0.01)
               : 0,
         };

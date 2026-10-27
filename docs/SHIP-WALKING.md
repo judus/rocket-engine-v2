@@ -1,13 +1,13 @@
 # Imported ship walking proof
 
 Open [the ship walkthrough](../demos/ship-walking.html). This is Bart and Julien's
-v35 textured/lit two-deck blockout running inside Rocket's existing walking controller. It is a
+textured/lit two-deck blockout running inside Rocket's existing walking controller. It is a
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
 
-Choose **V35 · materials & lights** (default), **V34 · enlarged** or
+Choose **V40 · downward spotlights** (default), **V35 · materials & lights**, **V34 · enlarged** or
 **V32 · original** in Layout to compare the ships. A layout change reloads the demo at its authored start; `?model=v32` and
-`?model=v34` / `?model=v35` provide direct links. Unknown versions reject explicitly.
+`?model=v34` / `?model=v35` / `?model=v40` provide direct links. Unknown versions reject explicitly.
 
 Choose **Lower corridor** or **Upper corridor**, click the view, use WASD to walk,
 mouse/arrows to look, Shift to run and Space to jump. Uncheck Mouse capture for
@@ -181,3 +181,35 @@ point light and a receiver: receiver RGB changed from 145 to 39 with shadows,
 then returned to 145 after removing the caster and incrementing the revision.
 The cached atlas built once, then rebuilt once after invalidation; GL error was 0.
 Source GLB, collision, lamp positions and physical intensities remain unchanged.
+
+## Downward spotlight comparison
+
+[V40](../examples/walking/assets/ship-v40/README.md) preserves the accepted
+geometry and uses 26 real downward spotlights with 45/65-degree inner/outer cone
+half angles and 5 m ranges. The source/hash is pinned independently of older
+versions. Host light selection conservatively intersects each spot cone with a
+primitive's bounding sphere before distance/contribution ranking. Broad primitives
+that cross a cone remain eligible; the shader applies exact per-fragment cone
+attenuation. Spots retain their authored kind and transformed emission direction.
+
+V40 requires `extras.shadowCaster` as a boolean on every authored mesh owner.
+The consumer validates the complete set before mutating flags; generated material
+primitives inherit only their direct owner's policy. Authored descendants never
+inherit another authored owner's policy. Collision is independent. Lamp housings
+can therefore occlude light while remaining non-colliding. Older frozen assets
+retain their explicitly selected presentation and do not use metadata fallbacks.
+
+The shared positional shadow atlas now accepts spots as well as point lamps.
+Six depth faces per lamp are retained; cone attenuation remains a lighting concern.
+This is correct occlusion with a static cache, not a cone-map performance
+optimization. Source/caster changes invalidate the capture; camera motion does not.
+
+Validation: **1,026 tests and coverage** passed, including the full v40 grounded
+walking itinerary and explicit-owner boundary/failure cases. A real GPU probe
+verified spotlight wall occlusion (RGB 92 → 0), restoration after removing the
+caster (92), and darkness when pointing the cone away (0), with GL error 0.
+Browser checking found an asset obstruction in v40's lower corridor: an exterior
+shell panel is below the fixtures and occludes their light. The upper corridor
+shows visible fixtures and downward illumination. Exact lower-deck ray evidence
+was sent to Bart for correction; the engine does not disable real occlusion to
+hide this defect. These observations are not final ship-lighting acceptance.
