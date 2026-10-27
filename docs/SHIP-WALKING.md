@@ -243,10 +243,12 @@ not acceptance of every room's art or all existing hull/layout defects.
 
 [V42](../examples/walking/assets/ship-v42/README.md) is the new default. Its frozen
 walking SHA256 is
-`dc600f47f67e5191fc36cd2339fece219474e317447a32faeac755fa6d1333e4`.
+`7359c93c8778bd35585be029177c76f38c087dcb21d116d2704a3bd4bddd45f0`.
 Eight fore/aft corridor fixture pairs turn 90 degrees so their long axes follow the
 passage; two upper fixtures remain aligned with their lateral corridor legs.
-Room fixtures remain unchanged. True spot half-angle cones widen to 70/85 degrees,
+Room fixtures remain unchanged. The first lower pair shortens to 0.74/0.66 m
+(housing/diffuser) to clear the sloped nose skin, preserving centre/source.
+True spot half-angle cones widen to 70/85 degrees,
 preserving peak candela, source positions and downward direction. Wider cones
 increase integrated direct output, explicitly without a constant-flux claim.
 

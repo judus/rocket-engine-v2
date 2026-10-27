@@ -40,7 +40,7 @@ export const shipVersions = {
     lighting: 'spot',
     indirectFill: true,
     label: 'V42 · broader lights & indirect fill',
-    sha256: 'dc600f47f67e5191fc36cd2339fece219474e317447a32faeac755fa6d1333e4',
+    sha256: '7359c93c8778bd35585be029177c76f38c087dcb21d116d2704a3bd4bddd45f0',
   },
 } as const;
 export function resolveShipVersion(value: string | null) {

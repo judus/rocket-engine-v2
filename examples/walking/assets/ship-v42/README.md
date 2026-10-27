@@ -3,13 +3,16 @@
 Frozen from Bart's `ship/walking-test-v42/ship-walking.glb`, matched to
 `receipt.json` before copying.
 
-- Walking SHA256: `dc600f47f67e5191fc36cd2339fece219474e317447a32faeac755fa6d1333e4`.
-- Source SHA256: `e301e192d76433373afa0e8c1c84e1033b4eba646ea5fdff17d2a14655f67b90`.
+- Walking SHA256: `7359c93c8778bd35585be029177c76f38c087dcb21d116d2704a3bd4bddd45f0`.
+- Source SHA256: `a9a516a05c0294429a768baecdd65209f66940c3db4bab10a4055433d460fea0`.
 - Source: `ship/longitudinal-lights-v42/`; file snapshot, not an artwork commit claim.
 
 Eight corridor fixture pairs rotate rigidly about their centres: five lower and
 upper 5.5/10/14.1. Housings and diffusers now run along ship Z. Upper 17.9/24.5
-retain X alignment on the two lateral corridor legs. Room fixtures stay unchanged.
+retain X alignment on the two lateral corridor legs. Room fixtures stay unchanged. The foremost lower pair is the measured exception:
+housing/diffuser lengths shorten from 1.18/1.10 m to 0.74/0.66 m so their front
+edges clear the sloped nose skin. Their centre and source remain fixed. This final
+handoff supersedes an earlier preliminary v42 receipt used during integration.
 All 26 downward spots broaden from 45/65 to 70/85-degree inner/outer half angles.
 Positions, directions, ranges, colours and peak candela remain unchanged. Total
 integrated direct output increases: Bart's squared-cone solid-angle ratio is

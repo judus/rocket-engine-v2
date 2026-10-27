@@ -914,13 +914,25 @@ void test('v42 rotates only the eight fore/aft corridor fixtures and broadens sp
     const aa = bounds(a),
       bb = bounds(b);
     assert.ok(
-      aa.max.z - aa.min.z > 5 * (aa.max.x - aa.min.x),
+      aa.max.z - aa.min.z > 3 * (aa.max.x - aa.min.x),
       'new long axis follows corridor Z',
     );
     assert.ok(
       bb.max.x - bb.min.x > 5 * (bb.max.z - bb.min.z),
       'comparison is crosswise',
     );
+    const expectedLength =
+      node.name === 'Lower_corridor_light_4_housing'
+        ? 0.74
+        : node.name === 'Lower_corridor_light_4_diffuser'
+          ? 0.66
+          : bb.max.x - bb.min.x;
+    assert.ok(
+      Math.abs(aa.max.z - aa.min.z - expectedLength) < 1e-5,
+      'only the nose-adjacent pair shortens',
+    );
+    if (node.name.startsWith('Lower_corridor_light_4_'))
+      assert.ok(aa.min.z > 3.62, 'front edge clears the nose skin');
     for (const key of ['x', 'y', 'z'] as const)
       assert.ok(
         Math.abs(aa.min[key] + aa.max[key] - (bb.min[key] + bb.max[key])) <
