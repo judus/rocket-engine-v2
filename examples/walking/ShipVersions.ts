@@ -1,0 +1,19 @@
+/** Frozen comparison deliveries, not runtime scaling of ship geometry. */
+export const shipVersions = {
+  v32: {
+    id: 'v32',
+    label: 'V32 · original',
+    sha256: 'aaab87052dd6afe0cb11f5adabb644a30cfa25abe1bdeb894dd035df0cdfdd1a',
+  },
+  v34: {
+    id: 'v34',
+    label: 'V34 · enlarged',
+    sha256: '86211897a031dbb637210cc6d87e76dd520143279744e26103a317a6aca6ef01',
+  },
+} as const;
+export function resolveShipVersion(value: string | null) {
+  const id = value ?? 'v34';
+  if (id !== 'v32' && id !== 'v34')
+    throw new Error(`Unknown ship layout: ${id}`);
+  return shipVersions[id];
+}

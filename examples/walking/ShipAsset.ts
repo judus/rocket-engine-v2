@@ -5,8 +5,6 @@ import {
   KinematicCharacter3D,
 } from '../../src/physics/3d/index.js';
 import type { WalkingLocation } from './WalkingDemo.js';
-export const shipAssetHash =
-  'aaab87052dd6afe0cb11f5adabb644a30cfa25abe1bdeb894dd035df0cdfdd1a';
 // glTF is right-handed. Rocket's +Z-forward camera is left-handed.
 // Reflect depth once at this asset boundary; points/headings and geometry agree.
 export function shipToRocket(point: Readonly<Vec3>): Readonly<Vec3> {

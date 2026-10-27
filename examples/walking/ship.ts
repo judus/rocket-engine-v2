@@ -1,16 +1,26 @@
 import { decodeTexturedGlb } from '../../src/webgl/index.js';
 import type { Node3D } from '../../src/3d/index.js';
 import { runWalkingDemo } from './WalkingDemo.js';
-import { installWalkingShip, shipAssetHash } from './ShipAsset.js';
+import { installWalkingShip } from './ShipAsset.js';
+import { resolveShipVersion } from './ShipVersions.js';
+const layout = document.querySelector<HTMLSelectElement>('#ship-version')!;
+layout.addEventListener('change', () => {
+  const target = new URL(window.location.href);
+  target.searchParams.set('model', layout.value);
+  window.location.assign(target);
+});
 const markers = document.querySelector<HTMLInputElement>('#ship-markers')!;
 let reviewNodes: readonly Node3D[] = [];
 markers.addEventListener('change', () => {
   for (const node of reviewNodes) node.visible = markers.checked;
 });
 const asset = (async () => {
+  const version = resolveShipVersion(
+    new URL(window.location.href).searchParams.get('model'),
+  );
   const response = await fetch(
     new URL(
-      '../../../examples/walking/assets/ship-v32/ship-walking.glb',
+      `../../../examples/walking/assets/ship-${version.id}/ship-walking.glb`,
       import.meta.url,
     ),
   );
@@ -19,12 +29,17 @@ const asset = (async () => {
   const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
     .map((n) => n.toString(16).padStart(2, '0'))
     .join('');
-  if (hash !== shipAssetHash)
-    throw new Error('Ship asset does not match the v32 delivery hash');
-  return decodeTexturedGlb(bytes);
+  if (hash !== version.sha256)
+    throw new Error(
+      `Ship asset does not match the ${version.id} delivery hash`,
+    );
+  return { model: await decodeTexturedGlb(bytes), version };
 })();
 runWalkingDemo(async () => {
-  const model = await asset;
+  const { model, version } = await asset;
+  layout.value = version.id;
+  document.querySelector<HTMLElement>('.walk-subtitle')!.textContent =
+    `Bart’s two-deck ship · ${version.label} · walk the actual interior.`;
   const instance = model.instantiate();
   const ship = installWalkingShip(instance);
   reviewNodes = instance.nodes.filter(
@@ -42,6 +57,6 @@ runWalkingDemo(async () => {
   return {
     ...ship,
     platforms: null,
-    summary: `V32 · ${ship.staticNodes} solid / ${ship.visualNodes} visual nodes · ${model.vertices.toLocaleString()} asset vertices`,
+    summary: `${version.label} · ${ship.staticNodes} solid / ${ship.visualNodes} visual nodes · ${model.vertices.toLocaleString()} asset vertices`,
   };
 });

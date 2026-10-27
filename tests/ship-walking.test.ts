@@ -6,9 +6,13 @@ import { parseGlb, PerspectiveCamera, matrixPoint } from '../src/3d/index.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 import {
   installWalkingShip,
-  shipAssetHash,
   shipToRocket,
 } from '../examples/walking/ShipAsset.js';
+import {
+  shipVersions,
+  resolveShipVersion,
+} from '../examples/walking/ShipVersions.js';
+const shipAssetHash = shipVersions.v32.sha256;
 const bytes = await readFile(
   new URL(
     '../../examples/walking/assets/ship-v32/ship-walking.glb',
@@ -84,8 +88,9 @@ void test('the pinned v32 ship has explicit policies, valid starts and collision
   );
   ship.world.dispose();
 });
-void test('the actual ship route walks cabin, both U flights, upper rooms and pilot steps, then descends back to the lower deck', () => {
-  const ship = installWalkingShip(model.instantiate());
+function walkInspectionRoute(
+  ship: ReturnType<typeof installWalkingShip>,
+): void {
   const route = new Map(ship.route.map((p) => [p.id, p.feet]));
   const point = (id: string) => route.get(id)!;
   const bottom = point('stair-bottom'),
@@ -179,7 +184,11 @@ void test('the actual ship route walks cabin, both U flights, upper rooms and pi
   }
   actor.dispose();
   ship.world.dispose();
+}
+void test('the actual v32 ship route walks cabin, U stairs, upper rooms and pilot steps in both directions', () => {
+  walkInspectionRoute(installWalkingShip(model.instantiate()));
 });
+
 void test('ship metadata rejects missing policies, unsupported schemas, bad poses and incomplete ownership', () => {
   for (const mutation of [
     (i: ReturnType<typeof model.instantiate>) => {
@@ -286,4 +295,58 @@ void test('right-handed ship geometry, camera heading, collision and walking sha
   assert.equal(actor.telemetry.grounded, true);
   actor.dispose();
   ship.world.dispose();
+});
+
+void test('the enlarged v34 delivery retains the capsule and deck heights and completes the full walking itinerary', async () => {
+  const data = await readFile(
+    new URL(
+      '../../examples/walking/assets/ship-v34/ship-walking.glb',
+      import.meta.url,
+    ),
+  );
+  assert.equal(
+    createHash('sha256').update(data).digest('hex'),
+    shipVersions.v34.sha256,
+  );
+  const enlargedModel = parseGlb(
+    data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength),
+  );
+  const ship = installWalkingShip(enlargedModel.instantiate());
+  assert.equal(ship.staticNodes, 356);
+  assert.equal(ship.visualNodes, 202);
+  assert.equal(ship.route.length, 14);
+  assert.ok(Math.abs(ship.spawns[0]!.feet.z + 7.95) < 1e-10);
+  assert.equal(ship.spawns[1]!.feet.y, 2.35);
+  const pilot = ship.route.find((p) => p.id === 'pilot-well')!;
+  assert.deepEqual(pilot.feet, { x: 0, y: 1.812, z: -0.73 });
+  for (const p of ship.route)
+    assert.equal(
+      ship.world.overlaps(p.feet, { radius: 0.3, height: 1.8 }),
+      false,
+      p.id,
+    );
+  const corridor = ship.spawns[0]!.feet;
+  assert.ok(
+    ship.world.sweep(
+      { ...corridor, y: 0.002 },
+      { radius: 0.3, height: 1.8 },
+      { x: 2, y: 0, z: 0 },
+    ),
+    'corridor wall still blocks',
+  );
+  assert.ok(
+    ship.world.sweep(
+      { ...corridor, y: 0.002 },
+      { radius: 0.3, height: 1.8 },
+      { x: 0, y: 0.6, z: 0 },
+    ),
+    'upper slab still blocks',
+  );
+  walkInspectionRoute(ship);
+});
+void test('the demo defaults to the enlarged layout, preserves original comparison and rejects unknown versions', () => {
+  assert.equal(resolveShipVersion(null), shipVersions.v34);
+  assert.equal(resolveShipVersion('v32'), shipVersions.v32);
+  assert.equal(resolveShipVersion('v34'), shipVersions.v34);
+  assert.throws(() => resolveShipVersion('v33'), /Unknown ship layout/);
 });

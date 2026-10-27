@@ -1,9 +1,13 @@
 # Imported ship walking proof
 
 Open [the ship walkthrough](../demos/ship-walking.html). This is Bart and Julien's
-v32 two-deck blockout running inside Rocket's existing walking controller. It is a
+v34 enlarged two-deck blockout running inside Rocket's existing walking controller. It is a
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
+
+Choose **V34 · enlarged** (default) or **V32 · original** in Layout to compare the
+ships. A layout change reloads the demo at its authored start; `?model=v32` and
+`?model=v34` provide direct links. Unknown versions reject explicitly.
 
 Choose **Lower corridor** or **Upper corridor**, click the view, use WASD to walk,
 mouse/arrows to look, Shift to run and Space to jump. Uncheck Mouse capture for
@@ -20,8 +24,8 @@ walls and overhead surfaces are real barriers.
 
 ## Asset boundary
 
-The copied [asset receipt](../examples/walking/assets/ship-v32/README.md) pins Bart's
-`df2e50b` artwork delivery by SHA256. Browser loading and tests check the exact
+The original [v32 receipt](../examples/walking/assets/ship-v32/README.md) pins Bart's
+`df2e50b` artwork delivery by SHA256. For that original comparison, browser loading and tests check the exact
 `aaab87052dd6afe0cb11f5adabb644a30cfa25abe1bdeb894dd035df0cdfdd1a` artifact.
 The GLB remains unchanged. Authored names, geometry, materials and transforms are
 preserved in the source; render presentation may hide review markers without changing solidity.
@@ -44,7 +48,7 @@ private world. It snapshots each static primitive with its exact composed matrix
 so no render subtree accidentally registers visual-only descendants. Rejected
 geometry/starts dispose the new world; invalid assets are never partly installed.
 
-There are 355 solid and 202 visual-only authored nodes, 357 solid material
+The original v32 has 355 solid and 202 visual-only authored nodes, 357 solid material
 primitives and 5,226 collision triangles. Duplicate lower ceiling dressing is
 visual only, while actual upper slabs own the physical underside. Upper roofs and
 actual cockpit canopy remain solid. Review flags, materials, names, visibility and
@@ -93,3 +97,29 @@ together. A projection/movement regression plus the full route tests pass;
 `npm run check` passed **1,014 tests and coverage**. Browser testing re-entered the
 cabin on its corrected side at (1.25, 0.00, -5.85), then climbed both U flights to
 (0.80, 2.35, -9.65). The source GLB/hash and engine-wide camera remain unchanged.
+
+## Enlarged comparison
+
+The [v34 delivery receipt](../examples/walking/assets/ship-v34/README.md) pins the
+new artifact by SHA256 `86211897a031dbb637210cc6d87e76dd520143279744e26103a317a6aca6ef01`.
+It is Bart's authored horizontal 1.5x trial with exceptions for the fixed cockpit,
+furniture/door sizes and unchanged heights, not a global runtime scale. Corridor
+width is 1.725 m and stair width is 1.20 m. Source GLB, collision policies and route
+metadata are imported unchanged; the same coordinate adapter is used for both
+versions. V34 has 356 solid and 202 visual-only mesh owners. The browser checks the
+selected delivery's hash before decoding, and the selector changes only which
+frozen asset is loaded. Neither source artwork nor the capsule is resized by Rocket.
+
+The complete deterministic walking itinerary passes for both versions, including
+upper rooms, pilot descent/ascent and U-stair descent back to the lower deck.
+The enlarged starts remain on the same physical deck heights; pilot-well coordinates
+remain unchanged. This proves the bounded route, not the subjective scale feel or
+all remaining room clearances.
+
+V34 local acceptance on 27 October 2026: `npm run check` passed **1,016 tests and
+coverage**. Browser checks switched v34 → v32 → v34 using Layout, entered the
+wider cabin at (1.90, 0.00, -6.95), climbed to the U landing at (4.45, 1.18,
+-14.00), turned and reached the upper exit at (1.15, 2.35, -12.65), then continued
+through the new cockpit connection and descended to (0.00, 1.81, -0.75).
+All observed stops remained grounded. The current default is the enlarged trial;
+final proportions remain Julien's decision.
