@@ -983,6 +983,9 @@ void test('ship comparison controls stay live without rebuilding maps or losing 
     tone: { checked: true },
     indirect: { checked: false },
     glow: { checked: false },
+    antialias: { checked: true },
+    contact: { checked: true },
+    profile: { checked: false },
   };
   const p = shipPresentation(instance, 'spot', controls, true);
   assert.ok(
@@ -990,6 +993,9 @@ void test('ship comparison controls stay live without rebuilding maps or losing 
     'pipeline capability does not depend on initial checkbox value',
   );
   assert.equal(p.bloomEnabled, false);
+  assert.equal(p.antialiasEnabled, true);
+  assert.equal(p.contactShadingEnabled, true);
+  assert.equal(p.profileEnabled, false);
   assert.equal(p.environment!.intensity, 0);
   const map = p.environment!.map,
     shadow = p.pointShadows;
@@ -1004,7 +1010,15 @@ void test('ship comparison controls stay live without rebuilding maps or losing 
   controls.indirect.checked = controls.glow.checked = false;
   assert.equal(p.bloomEnabled, false);
   assert.equal(p.environment!.intensity, 0);
+  controls.antialias.checked = controls.contact.checked = false;
+  controls.profile.checked = true;
+  assert.equal(p.antialiasEnabled, false);
+  assert.equal(p.contactShadingEnabled, false);
+  assert.equal(p.profileEnabled, true);
   const older = shipPresentation(instance, 'spot', controls, false);
+  assert.equal(older.antialiasEnabled, false);
+  assert.equal(older.contactShadingEnabled, false);
+  assert.equal(older.profileEnabled, false);
   assert.equal(older.bloom, undefined);
   assert.equal(older.environment, undefined);
 });

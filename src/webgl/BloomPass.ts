@@ -8,7 +8,19 @@ export interface ColorGrade {
   readonly highlights: readonly [number, number, number];
   readonly strength: number;
 }
+export interface ContactShading {
+  readonly source: WebGLRenderTarget;
+  readonly near: number;
+  readonly far: number;
+  readonly tanHalfFov: number;
+  readonly radius?: number;
+  readonly strength?: number;
+}
 export interface BloomOptions {
+  /** Edge-adaptive post AA in display space; no temporal history. */
+  readonly antialias?: boolean;
+  /** Short-range screen-space contact approximation, with emissive protection. */
+  readonly contact?: ContactShading;
   /** Optional sRGB extraction input (for example an emissive-only scene).
    * Must share the scene's context and dimensions. Caller retains ownership. */
   readonly glowSource?: WebGLRenderTarget;
@@ -32,6 +44,12 @@ precision highp float;
 in vec2 uv;
 uniform sampler2D sourceMap;
 uniform sampler2D sceneMap;
+uniform highp sampler2D contactDepth;
+uniform sampler2D emissionMap;
+uniform bool antialiasEnabled;
+uniform bool contactEnabled;
+uniform vec4 contactProjection;
+uniform vec2 contactParameters;
 uniform int mode;
 uniform int view;
 uniform vec2 direction;
@@ -45,6 +63,49 @@ uniform vec3 highlightTint;
 out vec4 pixel;
 vec3 decode(vec3 c){return mix(pow((c+0.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(0.04045)));}
 vec3 encode(vec3 c){c=clamp(c,0.0,1.0);return mix(1.055*pow(c,vec3(1.0/2.4))-0.055,12.92*c,lessThanEqual(c,vec3(0.0031308)));}
+vec3 sceneColor(vec2 at){
+  vec3 m=texture(sceneMap,at).rgb;
+  if(!antialiasEnabled)return m;
+  vec2 t=1.0/vec2(textureSize(sceneMap,0));
+  vec3 nw=texture(sceneMap,at+vec2(-1,1)*t).rgb,ne=texture(sceneMap,at+vec2(1,1)*t).rgb;
+  vec3 sw=texture(sceneMap,at+vec2(-1,-1)*t).rgb,se=texture(sceneMap,at+vec2(1,-1)*t).rgb;
+  vec3 luma=vec3(.299,.587,.114);
+  float a=dot(nw,luma),b=dot(ne,luma),c=dot(sw,luma),d=dot(se,luma),e=dot(m,luma);
+  float lo=min(e,min(min(a,b),min(c,d))),hi=max(e,max(max(a,b),max(c,d)));
+  if(hi-lo<max(.0312,hi*.125))return m;
+  vec2 direction=vec2(-((a+b)-(c+d)),(b+d)-(a+c));
+  float reduce=max((a+b+c+d)*.03125,.0078125);
+  direction=clamp(direction/(min(abs(direction.x),abs(direction.y))+reduce),vec2(-8),vec2(8))*t;
+  vec3 aa=.5*(texture(sceneMap,at+direction*(-1.0/6.0)).rgb+texture(sceneMap,at+direction*(1.0/6.0)).rgb);
+  vec3 bb=aa*.5+.25*(texture(sceneMap,at-direction*.5).rgb+texture(sceneMap,at+direction*.5).rgb);
+  float lb=dot(bb,luma);return lb<lo||lb>hi?aa:bb;
+}
+vec3 contactPosition(vec2 at){
+  float depth=texture(contactDepth,at).r;
+  float z=contactProjection.x*contactProjection.y/(contactProjection.y-depth*(contactProjection.y-contactProjection.x));
+  return vec3((at*2.0-1.0)*vec2(contactProjection.w,1.0)*contactProjection.z*z,z);
+}
+float contactVisibility(vec2 at){
+  if(!contactEnabled || texture(contactDepth,at).r>=.999999)return 1.0;
+  vec2 size=vec2(textureSize(contactDepth,0)),t=1.0/size;
+  vec3 p=contactPosition(at);
+  vec3 xf=contactPosition(at+vec2(t.x,0))-p,xb=p-contactPosition(at-vec2(t.x,0));
+  vec3 yf=contactPosition(at+vec2(0,t.y))-p,yb=p-contactPosition(at-vec2(0,t.y));
+  vec3 x=dot(xf,xf)<dot(xb,xb)?xf:xb,y=dot(yf,yf)<dot(yb,yb)?yf:yb;
+  vec3 n=cross(x,y);float nl=length(n);if(nl<1e-9)return 1.0;n/=nl;if(dot(n,-p)<0.0)n=-n;
+  float radius=contactParameters.x,occlusion=0.0;
+  float pixels=min(32.0,radius*size.y/(2.0*contactProjection.z*p.z));
+  for(int i=0;i<16;i++){
+    float angle=float(i)*.7853981634,ring=i<8?.35:.85;
+    vec2 qUv=at+vec2(cos(angle),sin(angle))*pixels*ring/size;
+    if(any(lessThan(qUv,t*.5))||any(greaterThan(qUv,vec2(1.0)-t*.5))||texture(contactDepth,qUv).r>=.999999)continue;
+    vec3 delta=contactPosition(qUv)-p;float distance=length(delta);
+    if(distance<.001||distance>radius)continue;
+    float horizon=dot(n,delta)/distance;
+    occlusion+=smoothstep(.06,.35,horizon)*(1.0-smoothstep(radius*.25,radius,distance));
+  }
+  return 1.0-contactParameters.y*min(occlusion/8.0,1.0);
+}
 void main(){
   if(mode==0){
     // Decode/extract each source tap before averaging into the half-size target.
@@ -62,10 +123,12 @@ void main(){
     for(int i=1;i<=4;i++)c+=(texture(sourceMap,uv+direction*float(i)).rgb+texture(sourceMap,uv-direction*float(i)).rgb)*weights[i-1];
     pixel=vec4(c,1.0);return;
   }
-  vec3 scene=texture(sceneMap,uv).rgb;
-  if(view==1 || (view==0 && strength==0.0 && midtoneLift==0.0 && gradeStrength==0.0)){pixel=vec4(scene,1.0);return;}
+  vec3 scene=view==0?sceneColor(uv):texture(sceneMap,uv).rgb;
+  if(view==1 || (view==0 && strength==0.0 && midtoneLift==0.0 && gradeStrength==0.0 && !antialiasEnabled && !contactEnabled)){pixel=vec4(scene,1.0);return;}
   vec3 glow=texture(sourceMap,uv).rgb;
-  vec3 c=encode(view>=2 ? glow : decode(scene)+glow*strength);
+  vec3 base=decode(scene);
+  if(view==0 && contactEnabled){vec3 emission=min(base,decode(texture(emissionMap,uv).rgb));base=(base-emission)*contactVisibility(uv)+emission;}
+  vec3 c=encode(view>=2 ? glow : base+glow*strength);
   // A bounded display-referred curve; exact endpoints keep black space black.
   if(view==0){
     c+=midtoneLift*c*(vec3(1.0)-c);
@@ -121,6 +184,12 @@ export class WebGLBloomPass {
       for (const name of [
         'sourceMap',
         'sceneMap',
+        'contactDepth',
+        'emissionMap',
+        'antialiasEnabled',
+        'contactEnabled',
+        'contactProjection',
+        'contactParameters',
         'mode',
         'view',
         'direction',
@@ -157,6 +226,35 @@ export class WebGLBloomPass {
     source.assertContext(gl);
     if (source.width !== scene.width || source.height !== scene.height)
       throw new Error('Bloom source must match scene dimensions');
+    const contact = options.contact;
+    if (contact) {
+      contact.source.assertContext(gl);
+      if (
+        !contact.source.readableDepth ||
+        contact.source.width !== scene.width ||
+        contact.source.height !== scene.height ||
+        !options.glowSource
+      )
+        throw new Error(
+          'Contact shading requires matching readable depth and emission source',
+        );
+      if (
+        ![contact.near, contact.far, contact.tanHalfFov].every(
+          Number.isFinite,
+        ) ||
+        contact.near <= 0 ||
+        contact.far <= contact.near ||
+        contact.tanHalfFov <= 0 ||
+        contact.tanHalfFov > 10 ||
+        !Number.isFinite(contact.radius ?? 0.25) ||
+        (contact.radius ?? 0.25) < 0.01 ||
+        (contact.radius ?? 0.25) > 1 ||
+        !Number.isFinite(contact.strength ?? 0.22) ||
+        (contact.strength ?? 0.22) < 0 ||
+        (contact.strength ?? 0.22) > 0.8
+      )
+        throw new Error('Invalid contact shading parameters');
+    }
     const threshold = options.threshold ?? 0.6,
       strength = options.strength ?? 0.6,
       radius = options.radius ?? 2,
@@ -225,6 +323,24 @@ export class WebGLBloomPass {
     gl.depthMask(false);
     gl.uniform1i(this.#uniforms.sourceMap!, 0);
     gl.uniform1i(this.#uniforms.sceneMap!, 1);
+    gl.uniform1i(this.#uniforms.contactDepth!, 2);
+    gl.uniform1i(this.#uniforms.emissionMap!, 3);
+    gl.uniform1i(this.#uniforms.antialiasEnabled!, options.antialias ? 1 : 0);
+    gl.uniform1i(this.#uniforms.contactEnabled!, contact ? 1 : 0);
+    gl.uniform4fv(
+      this.#uniforms.contactProjection!,
+      new Float32Array([
+        contact?.near ?? 0.1,
+        contact?.far ?? 100,
+        contact?.tanHalfFov ?? 0.6,
+        scene.width / scene.height,
+      ]),
+    );
+    gl.uniform2f(
+      this.#uniforms.contactParameters!,
+      contact?.radius ?? 0.25,
+      contact?.strength ?? 0.22,
+    );
     gl.uniform1i(this.#uniforms.view!, view);
     gl.uniform1f(this.#uniforms.threshold!, threshold);
     gl.uniform1f(this.#uniforms.strength!, strength);
@@ -284,9 +400,11 @@ export class WebGLBloomPass {
       gl.uniform1i(this.#uniforms.mode!, 2);
       bind(0, glow);
       bind(1, scene.texture);
+      bind(2, contact ? contact.source.depthTexture : scene.texture);
+      bind(3, source.texture);
       draw();
     } finally {
-      for (const unit of [0, 1]) {
+      for (const unit of [0, 1, 2, 3]) {
         gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, null);
         gl.bindSampler(unit, null);

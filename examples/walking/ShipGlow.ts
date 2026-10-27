@@ -26,7 +26,9 @@ export class ShipGlow {
   constructor(gl: WebGL2RenderingContext) {
     this.pipeline = new WebGLBloomPipeline(gl);
     try {
-      this.emission = new WebGLRenderTarget(gl, 1, 1);
+      this.emission = new WebGLRenderTarget(gl, 1, 1, true, {
+        depthTexture: true,
+      });
     } catch (error) {
       this.pipeline.dispose();
       throw error;
@@ -40,34 +42,53 @@ export class ShipGlow {
     height: number,
     frame: Frame,
     options: BloomOptions,
+    contact = false,
   ) {
-    this.emission.resize(width, height);
+    const needsMask = (options.strength ?? 0.6) > 0 || contact;
+    if (needsMask) this.emission.resize(width, height);
     const stats = this.pipeline.render(
       width,
       height,
       (target) => {
+        const emission = needsMask
+          ? renderer.render(root, camera, width, height, {
+              ...frame,
+              target: this.emission,
+              clearColor: [0, 0, 0],
+              lights: noLights,
+              lightsForNode: emissionLights,
+              pointShadowsEnabled: false,
+              ...(frame.environment
+                ? { environment: { ...frame.environment, intensity: 0 } }
+                : {}),
+            })
+          : undefined;
         const scene = renderer.render(root, camera, width, height, {
           ...frame,
           target,
         });
-        const emission = renderer.render(root, camera, width, height, {
-          ...frame,
-          target: this.emission,
-          clearColor: [0, 0, 0],
-          lights: noLights,
-          lightsForNode: emissionLights,
-          pointShadowsEnabled: false,
-          ...(frame.environment
-            ? { environment: { ...frame.environment, intensity: 0 } }
-            : {}),
-        });
         return {
           ...scene,
-          drawCalls: scene.drawCalls + emission.drawCalls,
-          triangles: scene.triangles + emission.triangles,
+          drawCalls: scene.drawCalls + (emission?.drawCalls ?? 0),
+          triangles: scene.triangles + (emission?.triangles ?? 0),
         };
       },
-      { ...options, glowSource: this.emission },
+      {
+        ...options,
+        ...(needsMask ? { glowSource: this.emission } : {}),
+        ...(contact
+          ? {
+              contact: {
+                source: this.emission,
+                near: camera.near,
+                far: camera.far,
+                tanHalfFov: Math.tan(camera.verticalFov / 2),
+                radius: 0.25,
+                strength: 0.22,
+              },
+            }
+          : {}),
+      },
     );
     return {
       ...stats,

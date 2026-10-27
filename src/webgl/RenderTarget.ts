@@ -6,6 +6,8 @@ export class WebGLRenderTarget {
   #texture: WebGLTexture | null = null;
   #framebuffer: WebGLFramebuffer | null = null;
   #depth: WebGLRenderbuffer | null = null;
+  #depthTexture: WebGLTexture | null = null;
+  readonly readableDepth: boolean;
   #width = 0;
   #height = 0;
   #disposed = false;
@@ -14,7 +16,11 @@ export class WebGLRenderTarget {
     width: number,
     height: number,
     readonly hasDepth = true,
+    options: { readonly depthTexture?: boolean } = {},
   ) {
+    this.readableDepth = options.depthTexture ?? false;
+    if (this.readableDepth && !hasDepth)
+      throw new Error('Readable depth requires a depth target');
     this.resize(width, height);
   }
   assertContext(gl: WebGL2RenderingContext): void {
@@ -37,9 +43,15 @@ export class WebGLRenderTarget {
     if (width === this.#width && height === this.#height) return;
     const texture = gl.createTexture(),
       framebuffer = gl.createFramebuffer();
-    const depth = this.hasDepth ? gl.createRenderbuffer() : null;
+    const depth =
+      this.hasDepth && !this.readableDepth ? gl.createRenderbuffer() : null;
+    const depthTexture = this.readableDepth ? gl.createTexture() : null;
     try {
-      if (!texture || !framebuffer || (this.hasDepth && !depth))
+      if (
+        !texture ||
+        !framebuffer ||
+        (this.hasDepth && !(depth || depthTexture))
+      )
         throw new Error('Render target allocation failed');
       gl.activeTexture(gl.TEXTURE0);
       gl.bindSampler(0, null);
@@ -67,6 +79,32 @@ export class WebGLRenderTarget {
         texture,
         0,
       );
+      if (depthTexture) {
+        gl.bindTexture(gl.TEXTURE_2D, depthTexture);
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.DEPTH_COMPONENT24,
+          width,
+          height,
+          0,
+          gl.DEPTH_COMPONENT,
+          gl.UNSIGNED_INT,
+          null,
+        );
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.NONE);
+        gl.framebufferTexture2D(
+          gl.FRAMEBUFFER,
+          gl.DEPTH_ATTACHMENT,
+          gl.TEXTURE_2D,
+          depthTexture,
+          0,
+        );
+      }
       if (depth) {
         gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
         gl.renderbufferStorage(
@@ -88,6 +126,7 @@ export class WebGLRenderTarget {
       if (texture) gl.deleteTexture(texture);
       if (framebuffer) gl.deleteFramebuffer(framebuffer);
       if (depth) gl.deleteRenderbuffer(depth);
+      if (depthTexture) gl.deleteTexture(depthTexture);
       throw error;
     } finally {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -98,6 +137,7 @@ export class WebGLRenderTarget {
     this.#texture = texture;
     this.#framebuffer = framebuffer;
     this.#depth = depth;
+    this.#depthTexture = depthTexture;
     this.#width = width;
     this.#height = height;
   }
@@ -109,6 +149,12 @@ export class WebGLRenderTarget {
   get texture(): WebGLTexture {
     this.assertContext(this.gl);
     return this.#texture!;
+  }
+  get depthTexture(): WebGLTexture {
+    this.assertContext(this.gl);
+    if (!this.#depthTexture)
+      throw new Error('Target has no readable depth texture');
+    return this.#depthTexture;
   }
   get width(): number {
     return this.#width;
@@ -123,6 +169,8 @@ export class WebGLRenderTarget {
     if (this.#texture) this.gl.deleteTexture(this.#texture);
     if (this.#framebuffer) this.gl.deleteFramebuffer(this.#framebuffer);
     if (this.#depth) this.gl.deleteRenderbuffer(this.#depth);
+    if (this.#depthTexture) this.gl.deleteTexture(this.#depthTexture);
+    this.#depthTexture = null;
     this.#texture = null;
     this.#framebuffer = null;
     this.#depth = null;

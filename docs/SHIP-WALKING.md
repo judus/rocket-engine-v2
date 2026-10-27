@@ -281,11 +281,15 @@ V42 now also offers [selective bloom](SHIP-GLOW.md), controlled by Glow. Its
 lightless extraction image retains emissive lamps/panels/guides and normal depth
 occlusion while excluding direct/indirect illumination of walls. The existing
 compositor spreads only that source into soft coloured halos over the sharp scene.
-Glow off bypasses the extra scene/post passes. Indirect fill, shadows and tone
-mapping remain independently switchable. No source artwork or light definitions
+Smooth edges adds edge-adaptive anti-aliasing; Contact shading adds subtle local
+shading at visible joins. Profile shows CPU submission and asynchronous GPU timing.
+All three effects off bypass the extra scene/post passes; smoothing alone skips
+the emission scene and bloom blur. Indirect fill, shadows and tone mapping remain
+independently switchable. No source artwork or light definitions
 are changed by this presentation effect.
 
-The complete gate passed **1,034 tests and coverage**. A GPU probe proved bright
+The complete gate passed **1,037 tests and coverage**. GPU probes verified edge
+smoothing, contact darkening and preserved emission. A bloom probe proved bright
 non-emissive surfaces and neighbouring black remain unchanged, a cyan emitter
 produces a halo, and fully occluded emission produces none (GL error 0). Browser
 on/off comparison and host rebuilding exercised the integrated pipeline. Render

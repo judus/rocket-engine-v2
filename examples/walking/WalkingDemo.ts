@@ -5,6 +5,7 @@ import {
   CollisionWorld3D,
   KinematicCharacter3D,
 } from '../../src/physics/3d/index.js';
+import { ShipMetrics } from './ShipMetrics.js';
 import { ShipGlow } from './ShipGlow.js';
 import type { BloomOptions, ToneMapping3D } from '../../src/webgl/index.js';
 import { MovingCourse } from './MovingCourse.js';
@@ -36,6 +37,9 @@ export interface WalkingDemoCourse {
     readonly environment?: EnvironmentLight3D | undefined;
     readonly bloom?: BloomOptions;
     readonly bloomEnabled?: boolean;
+    readonly antialiasEnabled?: boolean;
+    readonly contactShadingEnabled?: boolean;
+    readonly profileEnabled?: boolean;
     readonly lights: readonly Light3D[];
     readonly lightsForNode: (node: Node3D) => readonly Light3D[];
   };
@@ -78,6 +82,7 @@ export function runWalkingDemo(
       camera.verticalFov = (Math.PI * 70) / 180;
       camera.yaw = spawn.yaw;
       camera.pitch = -0.06;
+      let profileText = '';
       let draws = 0,
         triangles = 0;
       let lookYaw = spawn.yaw,
@@ -144,7 +149,7 @@ export function runWalkingDemo(
             const motion = platforms
               ? ` · turntable ${(((platforms.turntable.telemetry.yaw * 180) / Math.PI) % 360).toFixed(0)}° · lift ${(platforms.lift.telemetry.position.y + 0.1).toFixed(2)} m${platforms.lift.telemetry.blockedBy ? ` blocked by ${platforms.lift.telemetry.blockedBy}` : ''} · shuttle x${platforms.shuttle.telemetry.position.x.toFixed(2)} m`
               : '';
-            const text = `Feet ${t.feet.x.toFixed(2)}, ${t.feet.y.toFixed(2)}, ${t.feet.z.toFixed(2)} m · ${t.grounded ? 'grounded' : 'airborne'} · support ${t.groundColliderId ?? 'none'} · facing ${(((camera.yaw * 180) / Math.PI) % 360).toFixed(0)}°${motion} · ${stats.triangles} collision triangles · last query ${stats.testedTriangles} candidates · resets ${resets} · ${summary} · ${draws} draws / ${triangles} drawn triangles · ${application.performance?.fps?.toFixed(0) ?? '…'} FPS`;
+            const text = `Feet ${t.feet.x.toFixed(2)}, ${t.feet.y.toFixed(2)}, ${t.feet.z.toFixed(2)} m · ${t.grounded ? 'grounded' : 'airborne'} · support ${t.groundColliderId ?? 'none'} · facing ${(((camera.yaw * 180) / Math.PI) % 360).toFixed(0)}°${motion} · ${stats.triangles} collision triangles · last query ${stats.testedTriangles} candidates · resets ${resets} · ${summary} · ${draws} draws / ${triangles} drawn triangles · ${application.performance?.fps?.toFixed(0) ?? '…'} FPS${profileText ? ` · ${profileText}` : ''}`;
             if (status.value !== text) status.value = text;
             surface.canvas.setAttribute(
               'aria-label',
@@ -185,6 +190,12 @@ export function runWalkingDemo(
       const glow = presentation?.bloom
         ? surface.manage((gl) => {
             const value = new ShipGlow(gl);
+            return { value, dispose: () => value.dispose() };
+          })
+        : undefined;
+      const metrics = presentation?.bloom
+        ? surface.manage((gl) => {
+            const value = new ShipMetrics(gl);
             return { value, dispose: () => value.dispose() };
           })
         : undefined;
@@ -309,26 +320,57 @@ export function runWalkingDemo(
               ],
             };
             const post = glow?.current;
-            const stats =
-              post && presentation?.bloom && presentation.bloomEnabled !== false
-                ? post.render(
-                    renderer,
-                    root,
-                    camera,
-                    surface.canvas.width,
-                    surface.canvas.height,
-                    frame,
-                    presentation.bloom,
-                  )
-                : renderer.render(
-                    root,
-                    camera,
-                    surface.canvas.width,
-                    surface.canvas.height,
-                    frame,
-                  );
-            draws = stats.drawCalls;
-            triangles = stats.triangles;
+            const measure = presentation?.profileEnabled
+              ? metrics?.current
+              : null;
+            const mode = [
+              presentation?.bloomEnabled,
+              presentation?.antialiasEnabled,
+              presentation?.contactShadingEnabled,
+              presentation?.environment?.intensity,
+              presentation?.pointShadowsEnabled,
+              presentation?.toneMapping,
+              surface.canvas.width,
+              surface.canvas.height,
+            ].join(':');
+            measure?.begin(mode);
+            try {
+              const usePost =
+                presentation?.bloomEnabled !== false ||
+                presentation?.antialiasEnabled ||
+                presentation?.contactShadingEnabled;
+              const stats =
+                post && presentation?.bloom && usePost
+                  ? post.render(
+                      renderer,
+                      root,
+                      camera,
+                      surface.canvas.width,
+                      surface.canvas.height,
+                      frame,
+                      {
+                        ...presentation.bloom,
+                        strength:
+                          presentation.bloomEnabled === false
+                            ? 0
+                            : (presentation.bloom.strength ?? 0.6),
+                        antialias: presentation.antialiasEnabled ?? false,
+                      },
+                      presentation.contactShadingEnabled ?? false,
+                    )
+                  : renderer.render(
+                      root,
+                      camera,
+                      surface.canvas.width,
+                      surface.canvas.height,
+                      frame,
+                    );
+              draws = stats.drawCalls;
+              triangles = stats.triangles;
+            } finally {
+              measure?.end();
+            }
+            profileText = measure?.text ?? '';
           }
         },
       });

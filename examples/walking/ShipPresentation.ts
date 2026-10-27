@@ -11,6 +11,9 @@ export interface ShipLightingControls {
   readonly tone: Switch;
   readonly indirect: Switch;
   readonly glow: Switch;
+  readonly antialias: Switch;
+  readonly contact: Switch;
+  readonly profile: Switch;
 }
 /** Retain live accessors on the final presentation object. Spreading an accessor
  * object would evaluate its settings once and freeze comparison controls. */
@@ -33,6 +36,15 @@ export function shipPresentation(
     ...(effects ? { bloom: shipGlow } : {}),
     get bloomEnabled() {
       return controls.glow.checked;
+    },
+    get antialiasEnabled() {
+      return effects && controls.antialias.checked;
+    },
+    get contactShadingEnabled() {
+      return effects && controls.contact.checked;
+    },
+    get profileEnabled() {
+      return effects && controls.profile.checked;
     },
     get environment() {
       return controls.indirect.checked ? bounce : unlit;

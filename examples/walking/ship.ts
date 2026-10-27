@@ -5,6 +5,9 @@ import { installWalkingShip } from './ShipAsset.js';
 import { shipShadowCasters } from './ShipShadows.js';
 import { shipPresentation } from './ShipPresentation.js';
 import { resolveShipVersion } from './ShipVersions.js';
+const antialias = document.querySelector<HTMLInputElement>('#ship-aa')!;
+const contact = document.querySelector<HTMLInputElement>('#ship-contact')!;
+const profile = document.querySelector<HTMLInputElement>('#ship-profile')!;
 const glow = document.querySelector<HTMLInputElement>('#ship-glow')!;
 const indirect = document.querySelector<HTMLInputElement>('#ship-indirect')!;
 const shadows = document.querySelector<HTMLInputElement>('#ship-shadows')!;
@@ -65,8 +68,12 @@ runWalkingDemo(async () => {
   );
   shadows.parentElement!.hidden = tone.parentElement!.hidden =
     version.lighting === 'legacy';
-  indirect.parentElement!.hidden = glow.parentElement!.hidden =
-    !version.indirectFill;
+  indirect.parentElement!.hidden =
+    glow.parentElement!.hidden =
+    antialias.parentElement!.hidden =
+    contact.parentElement!.hidden =
+    profile.parentElement!.hidden =
+      !version.indirectFill;
   function classifyCaster(node: Node3D, inherited: unknown): void {
     const policy = node.extras.collision ?? inherited;
     node.castsShadow = policy === 'static';
@@ -78,7 +85,7 @@ runWalkingDemo(async () => {
       ? shipPresentation(
           instance,
           version.lighting,
-          { shadows, tone, indirect, glow },
+          { shadows, tone, indirect, glow, antialias, contact, profile },
           version.indirectFill,
         )
       : undefined;

@@ -2695,3 +2695,191 @@ void test('ship glow shares scene meshes, clears illumination for its mask and r
     f.calls.filter((c) => c.name === 'deleteTexture').length,
   );
 });
+
+void test('readable depth targets retain depth textures atomically and reject incompatible declarations', async () => {
+  const { WebGLRenderTarget } = await import('../src/webgl/index.js');
+  const f = fixture();
+  let broken = false;
+  const gl = new Proxy(f.gl, {
+    get(target, key) {
+      if (key === 'checkFramebufferStatus')
+        return () => (broken ? 0 : target.FRAMEBUFFER_COMPLETE);
+      return Reflect.get(target, key) as unknown;
+    },
+  });
+  assert.throws(
+    () => new WebGLRenderTarget(gl, 32, 32, false, { depthTexture: true }),
+    /requires a depth/,
+  );
+  const ordinary = new WebGLRenderTarget(gl, 32, 32);
+  assert.throws(() => ordinary.depthTexture, /no readable/);
+  ordinary.dispose();
+  const depth = new WebGLRenderTarget(gl, 64, 32, true, { depthTexture: true });
+  assert.equal(depth.readableDepth, true);
+  const texture = depth.depthTexture;
+  assert.ok(
+    f.calls.some(
+      (c) => c.name === 'texImage2D' && c.args[2] === gl.DEPTH_COMPONENT24,
+    ),
+  );
+  broken = true;
+  assert.throws(() => depth.resize(128, 64), /incomplete/);
+  assert.equal(depth.depthTexture, texture);
+  broken = false;
+  depth.resize(128, 64);
+  assert.notEqual(depth.depthTexture, texture);
+  depth.dispose();
+  depth.dispose();
+  assert.throws(() => depth.depthTexture, /disposed/);
+  assert.equal(
+    f.calls.filter((c) => c.name === 'createTexture').length,
+    f.calls.filter((c) => c.name === 'deleteTexture').length,
+  );
+  let created = 0;
+  const failed = new Proxy(f.gl, {
+    get(target, key) {
+      if (key === 'createTexture')
+        return () => (++created === 2 ? null : target.createTexture());
+      return Reflect.get(target, key) as unknown;
+    },
+  });
+  assert.throws(
+    () => new WebGLRenderTarget(failed, 32, 32, true, { depthTexture: true }),
+    /allocation/,
+  );
+});
+void test('contact shading validates projection/depth boundaries and AA without glow uses only composition', async () => {
+  const { WebGLRenderTarget, WebGLBloomPass } =
+    await import('../src/webgl/index.js');
+  const f = fixture(),
+    scene = new WebGLRenderTarget(f.gl, 64, 32),
+    source = new WebGLRenderTarget(f.gl, 64, 32, true, { depthTexture: true }),
+    pass = new WebGLBloomPass(f.gl);
+  const contact = { source, near: 0.1, far: 100, tanHalfFov: 0.6 };
+  pass.render(scene, { strength: 0, antialias: true });
+  assert.equal(pass.stats.drawCalls, 1);
+  pass.render(scene, {
+    strength: 0,
+    glowSource: source,
+    contact,
+    antialias: true,
+  });
+  assert.equal(pass.stats.drawCalls, 1);
+  const draws = f.draws;
+  for (const change of [
+    { near: 0 },
+    { far: 0.01 },
+    { tanHalfFov: 0 },
+    { tanHalfFov: 11 },
+    { near: NaN },
+    { radius: 0 },
+    { radius: 2 },
+    { radius: NaN },
+    { strength: -1 },
+    { strength: 1 },
+    { strength: NaN },
+  ])
+    assert.throws(
+      () =>
+        pass.render(scene, {
+          glowSource: source,
+          contact: { ...contact, ...change },
+        }),
+      /parameters/,
+    );
+  assert.throws(() => pass.render(scene, { contact }), /requires matching/);
+  assert.throws(
+    () =>
+      pass.render(scene, {
+        glowSource: source,
+        contact: { ...contact, source: scene },
+      }),
+    /requires matching/,
+  );
+  const small = new WebGLRenderTarget(f.gl, 32, 32, true, {
+    depthTexture: true,
+  });
+  assert.throws(
+    () =>
+      pass.render(scene, {
+        glowSource: source,
+        contact: { ...contact, source: small },
+      }),
+    /requires matching/,
+  );
+  assert.equal(f.draws, draws);
+  small.dispose();
+  pass.dispose();
+  source.dispose();
+  scene.dispose();
+});
+void test('ship post skips its emission scene when only AA is enabled, and profile windows reset by configuration', async () => {
+  const { ShipGlow, shipGlow } =
+    await import('../examples/walking/ShipGlow.js');
+  const { ShipMetrics } = await import('../examples/walking/ShipMetrics.js');
+  const f = fixture(),
+    renderer = new WebGLMeshRenderer3D(f.gl, {
+      lighting: true,
+      materialResponse: true,
+    }),
+    post = new ShipGlow(f.gl),
+    root = new Node3D(),
+    camera = new PerspectiveCamera();
+  camera.z = -3;
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'a', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  assert.equal(
+    post.render(
+      renderer,
+      root,
+      camera,
+      128,
+      64,
+      {},
+      { ...shipGlow, strength: 0, antialias: true },
+    ).drawCalls,
+    2,
+  );
+  assert.equal(
+    post.render(
+      renderer,
+      root,
+      camera,
+      128,
+      64,
+      {},
+      { ...shipGlow, strength: 0 },
+      true,
+    ).drawCalls,
+    3,
+  );
+  let clock = 0;
+  const metrics = new ShipMetrics(f.gl, () => clock);
+  metrics.begin('AA');
+  clock = 3;
+  metrics.end();
+  assert.match(metrics.text, /CPU submit 3.00 ms/);
+  metrics.begin('AA');
+  clock = 8;
+  metrics.end();
+  assert.match(metrics.text, /CPU submit 4.00 ms/);
+  metrics.begin('AA+contact');
+  clock = 10;
+  metrics.end();
+  assert.match(metrics.text, /CPU submit 2.00 ms/);
+  assert.match(metrics.text, /GPU unsupported/);
+  for (let i = 0; i < 40; i++) {
+    metrics.begin('AA+contact');
+    clock += 1;
+    metrics.end();
+  }
+  assert.match(metrics.text, /CPU submit 1.00 ms/);
+  metrics.dispose();
+  post.dispose();
+  renderer.dispose();
+});
