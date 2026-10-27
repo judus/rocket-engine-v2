@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "V49 matched1.15m doors, corridor reactor windows, moved lamp and fitted shower tray",
+  "sourceSha256": "1dd2d1b628ebed8719a3f2aef66e9ddb19b9ca76ed5de98dae929c985195c17c",
+  "exportSha256": "538c4a01b33aab71116b7b0ddc8d96b15ff365f54ba945f860ebe62e913654bc",
+  "meshNodes": 640,
+  "counts": {
+    "none": 238,
+    "static": 402
+  },
+  "roles": {
+    "exterior": 44,
+    "lighting-fixture": 72,
+    "ceiling-finish": 12,
+    "structure": 211,
+    "furniture": 117,
+    "review": 62,
+    "ladder-reservation": 20,
+    "glazing": 20,
+    "detail": 28,
+    "slab": 11,
+    "roof": 10,
+    "fixed-lift": 5,
+    "machinery": 9,
+    "stair": 19
+  }
+}

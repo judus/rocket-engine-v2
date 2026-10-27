@@ -1,0 +1,396 @@
+{
+  "baselineSha256": "26d41f8dead63aca6d17b278dc93a58209cb531831ba56e9c275331a1668f054",
+  "cockpitReferenceClearM": 1.149999976158142,
+  "doors": [
+    {
+      "header": "Armory_Door_header",
+      "jambs": ["Armory_Door_jamb.001", "Armory_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": 0.9225000143051147,
+      "centreNative": -16.200000286102295,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7399988174438477,
+      "clearM": 1.149999976158142,
+      "cutWalls": ["Armory_Partition.003", "Armory_Partition.004"]
+    },
+    {
+      "header": "Fitting_aft_door_header",
+      "jambs": ["Fitting_aft_door_jamb", "Fitting_aft_door_jamb.001"],
+      "axisNative": 0,
+      "planeNative": -19.200000762939453,
+      "centreNative": -4.102500081062317,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.8500001430511475,
+      "clearM": 1.149999976158142,
+      "cutWalls": ["Fitting_aft_wall", "Fitting_aft_wall.001"]
+    },
+    {
+      "header": "Fitting_room_Door_header",
+      "jambs": ["Fitting_room_Door_jamb.001", "Fitting_room_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": -0.9225000143051147,
+      "centreNative": -16.200000286102295,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7399988174438477,
+      "clearM": 1.149999976158142,
+      "cutWalls": ["Fitting_room_Partition.001", "Fitting_room_Partition.002"]
+    },
+    {
+      "header": "Lower_cabin_01_Door_header",
+      "jambs": ["Lower_cabin_01_Door_jamb.001", "Lower_cabin_01_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": -0.9225000143051147,
+      "centreNative": -3.899999737739563,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.739999532699585,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Lower_cabin_01_Partition.004",
+        "Lower_cabin_01_Partition.005"
+      ]
+    },
+    {
+      "header": "Lower_cabin_02_Door_header",
+      "jambs": ["Lower_cabin_02_Door_jamb.001", "Lower_cabin_02_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": 0.9225000143051147,
+      "centreNative": -3.899999737739563,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.739999532699585,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Lower_cabin_02_Partition.004",
+        "Lower_cabin_02_Partition.005"
+      ]
+    },
+    {
+      "header": "Lower_cabin_03_Door_header",
+      "jambs": ["Lower_cabin_03_Door_jamb.001", "Lower_cabin_03_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": -0.9225000143051147,
+      "centreNative": -6.974999904632568,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7399997711181641,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Lower_cabin_03_Partition.003",
+        "Lower_cabin_03_Partition.004"
+      ]
+    },
+    {
+      "header": "Lower_cabin_04_Door_header",
+      "jambs": ["Lower_cabin_04_Door_jamb.001", "Lower_cabin_04_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": 0.9225000143051147,
+      "centreNative": -6.974999904632568,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7399997711181641,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Lower_cabin_04_Partition.003",
+        "Lower_cabin_04_Partition.004"
+      ]
+    },
+    {
+      "header": "Lower_cabin_05_Door_header",
+      "jambs": ["Lower_cabin_05_Door_jamb.001", "Lower_cabin_05_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": -0.9225000143051147,
+      "centreNative": -9.824999809265137,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7399997711181641,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Lower_cabin_05_Partition.003",
+        "Lower_cabin_05_Partition.004"
+      ]
+    },
+    {
+      "header": "Lower_cabin_06_Door_header",
+      "jambs": ["Lower_cabin_06_Door_jamb.001", "Lower_cabin_06_Door_jamb"],
+      "axisNative": 1,
+      "planeNative": 0.9225000143051147,
+      "centreNative": -9.824999809265137,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7399997711181641,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Lower_cabin_06_Partition.003",
+        "Lower_cabin_06_Partition.004"
+      ]
+    },
+    {
+      "header": "Washroom_DoorHeader",
+      "jambs": ["Washroom_DoorJamb.001", "Washroom_DoorJamb"],
+      "axisNative": 1,
+      "planeNative": -0.9300000071525574,
+      "centreNative": -13.65000057220459,
+      "floorM": 0.0,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7800006866455078,
+      "clearM": 1.149999976158142,
+      "cutWalls": ["Washroom_DoorSide", "Washroom_DoorSide.001"]
+    },
+    {
+      "header": "Captain_cabin_DoorHeader",
+      "jambs": ["Captain_cabin_DoorJamb.001", "Captain_cabin_DoorJamb"],
+      "axisNative": 1,
+      "planeNative": -0.9300000071525574,
+      "centreNative": -9.90000057220459,
+      "floorM": 2.3499999046325684,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7800006866455078,
+      "clearM": 1.149999976158142,
+      "cutWalls": ["Captain_cabin_DoorSide", "Captain_cabin_DoorSide.001"]
+    },
+    {
+      "header": "Galley_common_DoorHeader",
+      "jambs": ["Galley_common_DoorJamb", "Galley_common_DoorJamb.001"],
+      "axisNative": 1,
+      "planeNative": 0.9300000071525574,
+      "centreNative": -7.8374998569488525,
+      "floorM": 2.3499999046325684,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7800002098083496,
+      "clearM": 1.149999976158142,
+      "cutWalls": ["Galley_common_Boundary.004", "Galley_common_Boundary.005"]
+    },
+    {
+      "header": "Production_DoorHeader",
+      "jambs": ["Production_DoorJamb.001", "Production_DoorJamb"],
+      "axisNative": 1,
+      "planeNative": 0.9300000071525574,
+      "centreNative": -16.200000286102295,
+      "floorM": 2.3499999046325684,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7799997329711914,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Engineering_access_Boundary.001",
+        "Production_DoorSide",
+        "Production_DoorSide.001"
+      ]
+    },
+    {
+      "header": "Science_lab_DoorHeader",
+      "jambs": ["Science_lab_DoorJamb", "Science_lab_DoorJamb.001"],
+      "axisNative": 1,
+      "planeNative": -0.9300000071525574,
+      "centreNative": -5.9624998569488525,
+      "floorM": 2.3499999046325684,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7800002098083496,
+      "clearM": 1.149999976158142,
+      "cutWalls": ["Science_lab_Boundary.004", "Science_lab_Boundary.005"]
+    },
+    {
+      "header": "Situation_room_DoorHeader",
+      "jambs": ["Situation_room_DoorJamb.001", "Situation_room_DoorJamb"],
+      "axisNative": 1,
+      "planeNative": -0.9300000071525574,
+      "centreNative": -13.65000057220459,
+      "floorM": 2.3499999046325684,
+      "heightM": 2.0199999809265137,
+      "oldClearM": 0.7800006866455078,
+      "clearM": 1.149999976158142,
+      "cutWalls": [
+        "Engineering_access_Boundary.009",
+        "Situation_room_DoorSide",
+        "Situation_room_DoorSide.001"
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "pane": "Reactor_corridor_glass_lower",
+      "floorM": 0,
+      "boundsNative": [
+        [-0.55, -19.27, 0.9],
+        [0.55, -19.23, 1.85]
+      ]
+    },
+    {
+      "pane": "Reactor_corridor_glass_upper",
+      "floorM": 2.35,
+      "boundsNative": [
+        [-0.55, -19.27, 3.25],
+        [0.55, -19.23, 4.2]
+      ]
+    }
+  ],
+  "showerTrayBoundsNative": [
+    [-4.4862500762939455, -13.402500305175781, 0],
+    [-3.481250133514404, -12.397500839233398, 0.08]
+  ],
+  "movedLight": "Lower_corridor_light_24_source",
+  "newLightSourceNative": [-4.142499923706055, -21.0, 2.05299973487854],
+  "changedMeshes": [
+    "Armory_Door_header",
+    "Armory_Door_header_Infill",
+    "Armory_Door_jamb",
+    "Armory_Door_jamb.001",
+    "Armory_Partition.003",
+    "Armory_Partition.004",
+    "Captain_cabin_DoorHeader",
+    "Captain_cabin_DoorHeader_Infill",
+    "Captain_cabin_DoorJamb",
+    "Captain_cabin_DoorJamb.001",
+    "Captain_cabin_DoorSide",
+    "Captain_cabin_DoorSide.001",
+    "Engineering_access_Boundary.001",
+    "Engineering_access_Boundary.009",
+    "Fitting_aft_door_header",
+    "Fitting_aft_door_header_Infill",
+    "Fitting_aft_door_jamb",
+    "Fitting_aft_door_jamb.001",
+    "Fitting_aft_wall",
+    "Fitting_aft_wall.001",
+    "Fitting_room_Door_header",
+    "Fitting_room_Door_header_Infill",
+    "Fitting_room_Door_jamb",
+    "Fitting_room_Door_jamb.001",
+    "Fitting_room_Partition.001",
+    "Fitting_room_Partition.002",
+    "Galley_common_Boundary.004",
+    "Galley_common_Boundary.005",
+    "Galley_common_DoorHeader",
+    "Galley_common_DoorHeader_Infill",
+    "Galley_common_DoorJamb",
+    "Galley_common_DoorJamb.001",
+    "Lower_cabin_01_Door_header",
+    "Lower_cabin_01_Door_header_Infill",
+    "Lower_cabin_01_Door_jamb",
+    "Lower_cabin_01_Door_jamb.001",
+    "Lower_cabin_01_Partition.004",
+    "Lower_cabin_01_Partition.005",
+    "Lower_cabin_02_Door_header",
+    "Lower_cabin_02_Door_header_Infill",
+    "Lower_cabin_02_Door_jamb",
+    "Lower_cabin_02_Door_jamb.001",
+    "Lower_cabin_02_Partition.004",
+    "Lower_cabin_02_Partition.005",
+    "Lower_cabin_03_Door_header",
+    "Lower_cabin_03_Door_header_Infill",
+    "Lower_cabin_03_Door_jamb",
+    "Lower_cabin_03_Door_jamb.001",
+    "Lower_cabin_03_Partition.003",
+    "Lower_cabin_03_Partition.004",
+    "Lower_cabin_04_Door_header",
+    "Lower_cabin_04_Door_header_Infill",
+    "Lower_cabin_04_Door_jamb",
+    "Lower_cabin_04_Door_jamb.001",
+    "Lower_cabin_04_Partition.003",
+    "Lower_cabin_04_Partition.004",
+    "Lower_cabin_05_Door_header",
+    "Lower_cabin_05_Door_header_Infill",
+    "Lower_cabin_05_Door_jamb",
+    "Lower_cabin_05_Door_jamb.001",
+    "Lower_cabin_05_Partition.003",
+    "Lower_cabin_05_Partition.004",
+    "Lower_cabin_06_Door_header",
+    "Lower_cabin_06_Door_header_Infill",
+    "Lower_cabin_06_Door_jamb",
+    "Lower_cabin_06_Door_jamb.001",
+    "Lower_cabin_06_Partition.003",
+    "Lower_cabin_06_Partition.004",
+    "Lower_corridor_light_24_diffuser",
+    "Lower_corridor_light_24_housing",
+    "Production_DoorHeader",
+    "Production_DoorHeader_Infill",
+    "Production_DoorJamb",
+    "Production_DoorJamb.001",
+    "Production_DoorSide",
+    "Production_DoorSide.001",
+    "Reactor_front_casing",
+    "Science_lab_Boundary.004",
+    "Science_lab_Boundary.005",
+    "Science_lab_DoorHeader",
+    "Science_lab_DoorHeader_Infill",
+    "Science_lab_DoorJamb",
+    "Science_lab_DoorJamb.001",
+    "Shower_tray",
+    "Situation_room_DoorHeader",
+    "Situation_room_DoorHeader_Infill",
+    "Situation_room_DoorJamb",
+    "Situation_room_DoorJamb.001",
+    "Situation_room_DoorSide",
+    "Situation_room_DoorSide.001",
+    "Washroom_DoorHeader",
+    "Washroom_DoorHeader_Infill",
+    "Washroom_DoorJamb",
+    "Washroom_DoorJamb.001",
+    "Washroom_DoorSide",
+    "Washroom_DoorSide.001"
+  ],
+  "addedMeshes": [
+    {
+      "name": "Reactor_corridor_glass_lower",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_lower_sill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_lower_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_lower_port",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_lower_starboard",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_glass_upper",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_upper_sill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_upper_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_upper_port",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    },
+    {
+      "name": "Reactor_corridor_frame_upper_starboard",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical corridor reactor viewing barrier or frame"
+    }
+  ]
+}

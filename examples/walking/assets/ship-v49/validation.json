@@ -1,0 +1,11 @@
+{
+  "meshOwners": 640,
+  "lights": 30,
+  "widenedDoorways": 15,
+  "clearDoorWidthM": 1.15,
+  "doorClearanceRays": 135,
+  "corridorViewingPanes": 2,
+  "unchangedFloorGeometry": true,
+  "unchangedCockpitSeatGeometry": true,
+  "showerTrayContainsPosts": true
+}

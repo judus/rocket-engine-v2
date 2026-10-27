@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "anchorSha256": "c8636a5ea5062c30b327c802a90c16748810222aced42db8d0f03a0a1d1536d4",
+  "source": {
+    "visual": "../corridor-access-v49/decks-layout.glb",
+    "walking": "ship-walking.glb",
+    "visualSha256": "1dd2d1b628ebed8719a3f2aef66e9ddb19b9ca76ed5de98dae929c985195c17c",
+    "walkingSha256": "538c4a01b33aab71116b7b0ddc8d96b15ff365f54ba945f860ebe62e913654bc"
+  },
+  "observedGitHead": "b40f2244cf0160aa07e3043260fa01faf2219e42",
+  "runtimeModuleSha256": {
+    "3d/GlbModel.js": "bfff93dd9b1f88e6f95fe048a672bfea81c0d0606ce5dd2a9b37a4d564030c91",
+    "3d/Node3D.js": "d7a918d2ad181595f262ee2a75c387def1bab7989da3015485a584f4b669159d",
+    "physics/3d/CollisionWorld3D.js": "65eed7de92f5d7b37ca62b594788cde86bddf8542d82641070590bd2db41fd3f",
+    "physics/3d/KinematicCharacter3D.js": "8159a9e4325255bf83b26d1894727a93e0075e4cb2688d1b6eba7b84563c62d1"
+  },
+  "standing": {
+    "feet": {
+      "x": 0,
+      "y": 1.812,
+      "z": 0.73
+    },
+    "verticalSpeed": 0,
+    "grounded": true,
+    "groundColliderId": "Pilot_well_floor",
+    "stepped": false,
+    "carried": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "carriedYaw": 0,
+    "carrierYaw": 0,
+    "yaw": 3.141592653589793
+  },
+  "interactionDistanceM": 0.706203936550909,
+  "cameraEnvelopeRadiusM": 0.1,
+  "cameraMeshPrimitives": 612,
+  "segments": [
+    {
+      "from": [0, 3.432, 0.73],
+      "to": [0, 3.48, 0.46],
+      "forwardClear": true,
+      "reverseClear": true
+    },
+    {
+      "from": [0, 3.48, 0.46],
+      "to": [0, 3.48, 0.05],
+      "forwardClear": true,
+      "reverseClear": true
+    },
+    {
+      "from": [0, 3.48, 0.05],
+      "to": [0, 3.01, 0.05],
+      "forwardClear": true,
+      "reverseClear": true
+    }
+  ],
+  "blockedExitRejected": true,
+  "scope": "Actual compiled Rocket importer/controller; camera sphere sweeps include physical furniture, hull and glazing, excluding only authored review roles. Grounded stand and translated real-chair blocker rejection measured. No runtime sit-state/flight implementation or GPU claim."
+}

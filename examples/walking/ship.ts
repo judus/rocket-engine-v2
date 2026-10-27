@@ -50,7 +50,8 @@ const asset = (async () => {
     version.id === 'v45' ||
     version.id === 'v46' ||
     version.id === 'v47' ||
-    version.id === 'v48'
+    version.id === 'v48' ||
+    version.id === 'v49'
   ) {
     const response = await fetch(
       new URL(
@@ -67,7 +68,8 @@ const asset = (async () => {
         version.id === 'v45' ||
         version.id === 'v46' ||
         version.id === 'v47' ||
-        version.id === 'v48'
+        version.id === 'v48' ||
+        version.id === 'v49'
           ? 64
           : 32,
     }),
@@ -121,7 +123,10 @@ runWalkingDemo(async () => {
     ]),
   );
   const lightingInstance =
-    version.id === 'v46' || version.id === 'v47' || version.id === 'v48'
+    version.id === 'v46' ||
+    version.id === 'v47' ||
+    version.id === 'v48' ||
+    version.id === 'v49'
       ? {
           ...instance,
           lights: instance.lights.map((light) => ({
@@ -136,7 +141,7 @@ runWalkingDemo(async () => {
           })),
         }
       : instance;
-  if (version.id === 'v47' || version.id === 'v48') {
+  if (version.id === 'v47' || version.id === 'v48' || version.id === 'v49') {
     // Restore ceiling IBL to its readable 0.25 response, retaining 0.08 elsewhere.
     // Clone material bindings only; geometry, textures and collision stay shared.
     const authored = new Set(instance.nodes);
@@ -168,7 +173,9 @@ runWalkingDemo(async () => {
           version.lighting,
           { shadows, tone, indirect, glow, antialias, contact, profile },
           version.indirectFill,
-          version.id === 'v47' || version.id === 'v48' ? 0.08 : 0.25,
+          version.id === 'v47' || version.id === 'v48' || version.id === 'v49'
+            ? 0.08
+            : 0.25,
         )
       : undefined;
   return {

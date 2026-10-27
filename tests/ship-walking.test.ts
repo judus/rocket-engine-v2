@@ -363,7 +363,7 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v48);
+  assert.equal(resolveShipVersion(null), shipVersions.v49);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
@@ -593,6 +593,15 @@ const spotDeliveries = {
     triangles: 5726,
     lamps: 31,
   },
+  v49: {
+    images: 52,
+    owners: 640,
+    casting: 487,
+    static: 402,
+    visual: 238,
+    triangles: 6344,
+    lamps: 30,
+  },
   v48: {
     images: 52,
     owners: 630,
@@ -612,6 +621,7 @@ for (const version of [
   'v46',
   'v47',
   'v48',
+  'v49',
 ] as const)
   void test(`${version} preserves spot cones, explicit caster ownership and the full grounded walking route`, async () => {
     const expected = spotDeliveries[version];

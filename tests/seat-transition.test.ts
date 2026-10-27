@@ -144,7 +144,7 @@ void test('invalid seat anchors fail before interaction, including missing floor
   world.dispose();
 });
 
-for (const version of ['v43', 'v45', 'v46', 'v47', 'v48'] as const)
+for (const version of ['v43', 'v45', 'v46', 'v47', 'v48', 'v49'] as const)
   void test(`${version} seat anchors clear the actual chair, console and full standing capsule`, async () => {
     const { readFile } = await import('node:fs/promises');
     const { createHash } = await import('node:crypto');
@@ -232,7 +232,7 @@ for (const version of ['v43', 'v45', 'v46', 'v47', 'v48'] as const)
       actor = new KinematicCharacter3D(ship.world, anchors.approach.feet);
     assert.equal(
       camera.stats.colliders,
-      { v43: 611, v45: 576, v46: 594, v47: 603, v48: 602 }[version],
+      { v43: 611, v45: 576, v46: 594, v47: 603, v48: 602, v49: 612 }[version],
     );
     assert.equal(camera.stats.tick, 0);
     ship.world.step(1 / 60);
