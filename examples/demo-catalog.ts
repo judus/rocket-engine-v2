@@ -40,6 +40,10 @@ export const demoGroups: readonly {
         href: './demos/3d-walking.html',
       },
       {
+        title: 'Ship · Interior walkthrough',
+        href: './demos/ship-walking.html',
+      },
+      {
         title: 'Physics sandbox',
         href: './demos/physics.html',
       },

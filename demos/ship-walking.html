@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rocket · Ship walkthrough</title>
+    <link rel="stylesheet" href="../examples/style.css" />
+    <link rel="stylesheet" href="../examples/demo-navigation.css" />
+    <link rel="stylesheet" href="../examples/walking/walking.css" />
+  </head>
+  <body class="demo-layout">
+    <aside id="demo-navigation" aria-label="Rocket demos"></aside>
+    <main>
+      <header class="walk-heading">
+        <div>
+          <p class="eyebrow">ROCKET ENGINE / LOCAL COLLISION</p>
+          <h1>Welcome aboard.</h1>
+          <p class="walk-subtitle">
+            Bart’s two-deck ship · v32 · walk the actual interior.
+          </p>
+        </div>
+        <span id="walking-state">STARTING</span>
+      </header>
+      <div class="walk-toolbar">
+        <div class="walk-locations" aria-label="Test locations"></div>
+        <div>
+          <label
+            ><input type="checkbox" id="mouse-capture" checked /> Mouse
+            capture</label
+          ><label
+            ><input type="checkbox" id="ship-markers" /> Show scale
+            markers</label
+          ><button id="pause">Pause</button
+          ><button id="restart">Rebuild demo</button>
+        </div>
+      </div>
+      <div class="walk-stage">
+        <div id="walking-view"></div>
+        <div class="walk-crosshair" aria-hidden="true">+</div>
+        <span class="walk-caption">FARWAKE / STATIC SHIP PROOF</span>
+      </div>
+      <output id="walking-status" role="status"
+        >Loading collision world…</output
+      >
+      <div class="walk-notes">
+        <section>
+          <h2>Take a walk</h2>
+          <p>
+            Click the view. <strong>WASD</strong> moves,
+            <strong>mouse or arrows</strong> looks, <strong>Shift</strong> runs
+            and <strong>Space</strong> jumps. Escape releases the mouse. Uncheck
+            Mouse capture for keyboard-only control.
+          </p>
+        </section>
+        <section>
+          <h2>Inspection route</h2>
+          <p>
+            Use Lower corridor / Upper corridor to choose a validated start. The
+            route below is a walking itinerary, not teleport destinations.
+          </p>
+          <ol id="ship-route"></ol>
+        </section>
+      </div>
+      <p class="walk-boundary">
+        Static imported geometry · 0.30 m radius · 1.80 m standing height ·
+        furniture and closed windows block. The lift is fixed and the ladder
+        does not operate. Open hatches and cargo edges have no invisible
+        barriers. Exterior/ceiling review visibility never changes collision. No
+        moving ship or room-cell streaming in this proof.
+        <a href="../docs/SHIP-WALKING.md">Asset contract and validation</a>
+      </p>
+    </main>
+    <script type="module" src="../dist/examples/demo-navigation.js"></script>
+    <script type="module" src="../dist/examples/walking/ship.js"></script>
+  </body>
+</html>
