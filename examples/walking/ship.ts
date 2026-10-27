@@ -138,6 +138,7 @@ runWalkingDemo(async () => {
           version.lighting,
           { shadows, tone, indirect, glow, antialias, contact, profile },
           version.indirectFill,
+          version.id === 'v47' ? 0.08 : 0.25,
         )
       : undefined;
   return {

@@ -15,7 +15,8 @@ no artwork Git commit provenance is claimed.
 
 Rocket retains corridor source intensity at 30%. BOTH original and `_light_2_`
 sources in each of these three rooms use 160% of their authored per-lamp intensity.
-Other sources, ambient/indirect fill, exposure and visible emissive materials retain
+Indirect fill is reduced from 0.25 to 0.08 for V47 to preserve deeper shadows.
+Other direct sources, ambient fill, exposure and visible emissive materials retain
 their settings. Calibration stays in the demo presentation: source GLBs are exact,
 and V46/earlier comparisons remain available with their existing behavior.
 

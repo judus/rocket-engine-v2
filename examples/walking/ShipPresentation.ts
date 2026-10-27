@@ -22,8 +22,11 @@ export function shipPresentation(
   kind: 'point' | 'spot',
   controls: ShipLightingControls,
   effects: boolean,
+  indirectIntensity = 0.25,
 ) {
-  const bounce = effects ? shipIndirectLight() : undefined;
+  const bounce = effects
+    ? Object.freeze({ ...shipIndirectLight(), intensity: indirectIntensity })
+    : undefined;
   const unlit = bounce ? Object.freeze({ ...bounce, intensity: 0 }) : undefined;
   return {
     ...shipLighting(instance, kind),
