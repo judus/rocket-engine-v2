@@ -1,19 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { MeshGeometry, parseGlb, TextureImage } from '../src/3d/index.js';
 import {
-  Mesh3D,
-  MeshGeometry,
-  Node3D,
-  parseGlb,
-  TextureImage,
-} from '../src/3d/index.js';
-import {
-  applyMaterial,
   metricGeometry,
   readCatalog,
-  reactorGroup,
 } from '../examples/material-lab/Materials.js';
+import {
+  installMaterialRoom,
+  roomViews,
+  roomGroups,
+  roomLighting,
+} from '../examples/material-lab/Room.js';
+import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 
 void test('material lab catalog separates prepared runtime maps from bookmarked thumbnails', async () => {
   const url = new URL('../../examples/material-lab/assets/', import.meta.url);
@@ -72,19 +71,13 @@ void test('metric material projection preserves shape, scales metre UVs and rota
       metricGeometry(new MeshGeometry(geometry.vertices, geometry.faces), 1, 0),
     /normals/,
   );
-  const node = new Node3D();
-  node.mesh = new Mesh3D(geometry, [
-    { color: '#ffffff' },
-    { color: '#ffffff' },
-  ]);
-  applyMaterial(node, { color: '#ff0000' }, 1, 0);
-  assert.equal(node.mesh.materials.length, 1);
-  assert.equal(node.mesh.geometry.faces[0]!.material, 0);
-  assert.equal(geometry.faces[0]!.material, 1);
 });
-void test('reactor preview retains actual V49 components and distinct editable groups', async () => {
+async function loadRoom() {
   const bytes = await readFile(
-    new URL('../../examples/material-lab/assets/reactor.glb', import.meta.url),
+    new URL(
+      '../../examples/material-lab/assets/test-room.glb',
+      import.meta.url,
+    ),
   );
   const instance = parseGlb(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -95,14 +88,121 @@ void test('reactor preview retains actual V49 components and distinct editable g
         }),
     },
   ).instantiate();
-  const parts = instance.nodes.filter((n) => n.mesh);
-  assert.equal(parts.length, 11);
-  assert.ok(parts.some((n) => reactorGroup(n.name) === 'core'));
-  assert.ok(parts.some((n) => reactorGroup(n.name) === 'controls'));
-  assert.ok(parts.some((n) => reactorGroup(n.name) === 'shell'));
-  assert.ok(
-    parts.every((n) => !n.name.includes('casing') && !n.name.includes('glass')),
-  );
-  for (const part of parts)
-    assert.doesNotThrow(() => metricGeometry(part.mesh!.geometry, 1, 0));
+  return installMaterialRoom(instance);
+}
+void test('furnished material room contains all editable finishes and safe standing inspection points', async () => {
+  const room = await loadRoom();
+  try {
+    assert.deepEqual(
+      [...room.counts.keys()].sort(),
+      Object.keys(roomGroups).sort(),
+    );
+    assert.equal(room.world.stats.colliders, 85);
+    for (const pose of Object.values(roomViews)) {
+      const actor = new KinematicCharacter3D(room.world, pose.feet);
+      try {
+        room.world.step(1 / 60);
+        actor.step(1 / 60, {
+          forward: 0,
+          right: 0,
+          yaw: pose.yaw,
+          sprint: false,
+          jump: false,
+        });
+        assert.ok(actor.telemetry.grounded, pose.label);
+        assert.ok(Math.abs(actor.telemetry.feet.y) < 0.003);
+      } finally {
+        actor.dispose();
+      }
+    }
+  } finally {
+    room.world.dispose();
+  }
+});
+void test('room finishes persist independently and changing materials never rebuilds collision or resets the walker', async () => {
+  const room = await loadRoom();
+  const actor = new KinematicCharacter3D(room.world, roomViews.entrance.feet);
+  const step = () => {
+    room.world.step(1 / 60);
+    actor.step(1 / 60, {
+      forward: 0,
+      right: 0,
+      yaw: 0,
+      sprint: false,
+      jump: false,
+    });
+  };
+  try {
+    step();
+    const before = actor.telemetry.feet,
+      builds = room.world.stats.staticBuilds;
+    room.apply(
+      'walls',
+      { name: 'wall test', color: '#808080' },
+      0.5,
+      Math.PI / 2,
+      1,
+    );
+    room.apply('floor', { name: 'floor test', color: '#202020' }, 1, 0, 0.5);
+    let wallCount = 0,
+      floorCount = 0;
+    room.root.traverse((node) => {
+      const group = room.groupFor(node);
+      if (group === 'walls') {
+        wallCount++;
+        assert.equal(node.mesh!.materials[0]!.name, 'wall test');
+      }
+      if (group === 'floor') {
+        floorCount++;
+        assert.equal(node.mesh!.materials[0]!.name, 'floor test');
+      }
+    });
+    assert.equal(wallCount, 19);
+    assert.equal(floorCount, 1);
+    room.apply('floor', null, 1, 0, 1);
+    step();
+    assert.deepEqual(actor.telemetry.feet, before);
+    assert.equal(room.world.stats.staticBuilds, builds);
+    room.root.traverse((node) => {
+      if (room.groupFor(node) === 'walls')
+        assert.equal(node.mesh!.materials[0]!.name, 'wall test');
+    });
+    assert.throws(
+      () => room.apply('walls', { color: '#fff' }, 0, 0, 1),
+      /Invalid/,
+    );
+    room.root.traverse((node) => {
+      if (room.groupFor(node) === 'walls')
+        assert.equal(node.mesh!.materials[0]!.name, 'wall test');
+    });
+    // Return toward the closed entrance: the standing capsule must remain inside the room.
+    for (let i = 0; i < 180; i++) {
+      room.world.step(1 / 60);
+      actor.step(1 / 60, {
+        forward: -1,
+        right: 0,
+        yaw: 0,
+        sprint: false,
+        jump: false,
+      });
+    }
+    assert.ok(actor.telemetry.feet.z > -4.25);
+    assert.ok(actor.telemetry.grounded);
+  } finally {
+    actor.dispose();
+    room.world.dispose();
+  }
+});
+
+void test('room mood changes the four visible fixtures rather than adding invisible directional lights', () => {
+  const work = roomLighting(false),
+    mood = roomLighting(true);
+  assert.equal(work.lights.length, 4);
+  assert.equal(mood.lights.length, 4);
+  for (const [i, light] of work.lights.entries()) {
+    assert.equal(light.kind, 'spot');
+    assert.deepEqual(light.position, mood.lights[i]!.position);
+    assert.equal(light.position.y, 3.02);
+    assert.ok(light.intensity > mood.lights[i]!.intensity);
+  }
 });

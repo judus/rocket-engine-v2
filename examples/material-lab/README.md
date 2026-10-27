@@ -1,19 +1,24 @@
-# Rocket material lab
+# Furnished ship material room
 
-Open `/demos/material-lab.html`. This standalone look-development tool does not modify the ship or its simulation.
+Open `/demos/material-lab.html`. This is a walkable 9 × 9 m common-room study for judging finishes together at human scale, not a row of isolated sample objects. It does not modify the ship or its simulation.
 
-The frozen catalog contains all 81 BlenderKit material bookmarks read from Julien's account. All thumbnails are local. Five locally cached bookmarked assets have been baked to 512 px base color, roughness, metallic and tangent-space normal maps. Other entries explicitly show **Awaiting conversion**, not a substituted material. Toggle **Ready to preview** to browse the full catalog. Asset IDs and licenses are preserved; similarly named materials remain distinct.
+The room contains wall panels and joints, floor, ribbed ceiling, a framed closed doorway, a window onto space, a shared table, sofa, chair, bed with mattress/blanket/pillow, fridge, fabricator and a compact reactor test section. Table, seating, fridge, fabricator, reactor and complete lamp housings/diffusers are copied from the V49 ship source. The bed and square shell are purpose-built test geometry. `assets/test-room-source.json` records source hash and component manifest. This is a furnished study using ship parts, not a claim to reproduce the exact galley layout.
 
-Choose A or B, then click a ready material. Both samples receive identical directional lighting and environment settings. Compare wall, floor, ceiling, curved sample and the actual eleven V49 reactor components. Reactor targets distinguish the core, control unit, and shell/bands/supports. Restore authored material resets the current slot. Tile size, rotation and normal strength are independent per slot. Drag to rotate, wheel to zoom; reset restores the inspection pose. Export selection downloads a JSON recipe for Bart or later integration; it does not save a new GLB. Core-emission control affects the original core material; a replacement core uses the selected material.
+Click a surface to select its finish, or use **Apply material to**. Choose a ready bookmark to apply it. Wall, floor, ceiling, trim, door, furniture, upholstery, machinery, reactor supports and reactor core each retain their own material, scale, rotation and normal strength. **Restore selected finish** restores only that group. **Export selection** downloads the complete room material recipe for Bart; it does not write a new ship GLB.
 
-The reactor is extracted from the V49 source GLB, centred but otherwise geometrically unchanged. Walls, roof and glass are excluded for inspection. Its source hash and component manifest are recorded in `assets/reactor-source.json`. Metric dominant-axis planar projection is used for reactor/panel replacements; the sphere uses its UV layout. This is preview mapping, not production UV authoring. Ship mood is an approximation in the lab, not a complete imported room with cast shadows. The neutral studio preset is intended for judging material colour and roughness first.
+Click the viewport, then use WASD to walk; drag or use arrow keys to look. Shift moves faster. Clicking a control releases movement focus. The existing Rocket capsule and collision world keep the player on the floor and out of walls, window and furniture. Viewpoint shortcuts provide safe standing positions at the entrance, lounge, bed, fabricator and reactor. Return to entrance resets only the walker/camera, preserving all finishes.
 
-Preparation script (run with the installed Blender, using the existing BlenderKit login):
+Four visible ceiling fixtures provide downward spot lighting and cast shadows. **Working lights** is the brighter inspection preset; **Ship mood** dims and warms the same fixtures. Bounded indirect environment fill and stronger ceiling response keep dark finishes readable. This is a local test-room lighting setup, not a full global-illumination solution.
+
+The frozen catalog contains all 81 BlenderKit material bookmarks read from Julien's account. All thumbnails are local. Five locally cached bookmarked assets are baked to 512 px base color, roughness, metallic and tangent-space normal maps. Other entries explicitly show **Awaiting conversion**. Toggle **Ready to preview** to browse them. Asset IDs, licenses, hashes and bake settings are preserved beside each prepared material.
+
+Material changes replace rendering bindings only; collision snapshots, the player, lighting, furniture and other groups remain committed. Replacement materials use metric dominant-axis planar projection; this is preview mapping rather than production UV authoring. Ceiling replacements retain the room's stronger indirect response.
+
+Rebuild assets with the installed Blender:
 
 ```sh
+flatpak run org.blender.Blender --background --python /home/maduser/workspace/rocket-engine-v2/scripts/material-lab/build-room.py
 flatpak run org.blender.Blender --background --python /home/maduser/workspace/rocket-engine-v2/scripts/material-lab/prepare.py
 ```
 
-The script reads bookmarks, downloads their thumbnails, and bakes the five matching materials already in the local BlenderKit cache. It does not download all full assets, update bookmarks, expose credentials, or overwrite cached sources. It requires a single Principled shader in each material and fails on ambiguous identities or missing contracts. Conversion of further assets is a subsequent preparation step. Channel baking excludes illumination; displacement geometry and AO are not separate output maps. Individual source hashes, licenses and bake settings are kept beside each prepared material.
-
-Rendering uses Rocket's existing WebGL surface/resource lifecycle, PBR renderer, normal maps, environment maps and ACES tone mapping. There is one application clock, no second simulation or external 3D framework. Browser loading, material changes and final render use the same prepared assets tested by the project gate.
+The room builder reads the frozen V49 source and exports a derivative; it never edits Bart's source. Material preparation reads the existing BlenderKit login/cache and bookmark thumbnails. It bakes the five matching cached materials without changing bookmarks or downloading the full library. Channel bakes exclude illumination; displacement geometry and a separate AO map are not supplied. There is no second simulation or external 3D framework: Rocket owns the fixed clock, character, collision world, rendering and resource lifecycle.

@@ -1,10 +1,5 @@
 import { Rocket, Scene2D } from '../../src/index.js';
-import {
-  MeshGeometry,
-  Mesh3D,
-  Node3D,
-  PerspectiveCamera,
-} from '../../src/3d/index.js';
+import { PerspectiveCamera, pickMesh3D } from '../../src/3d/index.js';
 import type { Material3D, Light3D } from '../../src/3d/index.js';
 import {
   WebGLSurface,
@@ -12,26 +7,34 @@ import {
   decodeTexturedGlb,
   loadTextureImage,
 } from '../../src/webgl/index.js';
-import { sphereGeometry } from '../3d/SphereGeometry.js';
+import { KinematicCharacter3D } from '../../src/physics/3d/index.js';
 import { shipIndirectLight } from '../walking/ShipIndirect.js';
-import { readCatalog, reactorGroup, applyMaterial } from './Materials.js';
+import { readCatalog } from './Materials.js';
 import type { LabMaterial } from './Materials.js';
+import {
+  installMaterialRoom,
+  roomGroups,
+  isRoomGroup,
+  roomViews,
+  roomLighting,
+} from './Room.js';
+import type { RoomGroup } from './Room.js';
 
 const status = document.querySelector<HTMLOutputElement>('#status')!;
 const select = (id: string) =>
   document.querySelector<HTMLSelectElement>(`#${id}`)!;
 const input = (id: string) =>
   document.querySelector<HTMLInputElement>(`#${id}`)!;
-const object = select('object'),
-  target = select('target'),
-  lighting = select('lighting');
+const target = select('target'),
+  lighting = select('lighting'),
+  viewpoint = select('viewpoint');
 const tile = input('tile'),
   rotation = select('rotation'),
   normal = input('normal');
-const emission = input('emission');
 const base = new URL('../../../examples/material-lab/assets/', import.meta.url);
-const events = new AbortController();
-const signal = events.signal;
+const events = new AbortController(),
+  signal = events.signal;
+let app: Rocket | undefined;
 function fail(error: unknown) {
   status.value = `ERROR · ${String(error)}`;
 }
@@ -40,44 +43,22 @@ async function json(path: string): Promise<unknown> {
   if (!response.ok) throw Error(`${path}: HTTP ${response.status}`);
   return response.json() as Promise<unknown>;
 }
-function panel(): MeshGeometry {
-  const vertices = [
-    { x: -1.5, y: -1.5, z: 0 },
-    { x: 1.5, y: -1.5, z: 0 },
-    { x: 1.5, y: 1.5, z: 0 },
-    { x: -1.5, y: 1.5, z: 0 },
-  ];
-  return new MeshGeometry(
-    vertices,
-    [{ id: 'panel', indices: [0, 3, 2, 1], material: 0 }],
-    [],
-    {
-      normals: vertices.map(() => ({ x: 0, y: 0, z: -1 })),
-    },
-  );
-}
 interface Choice {
   material: LabMaterial | null;
   tile: number;
   rotation: number;
   normal: number;
+  revision: number;
 }
-const choices: Choice[] = [0, 1].map(() => ({
-  material: null,
-  tile: 1,
-  rotation: 0,
-  normal: 1,
-}));
-let active = 0,
-  yaw = -0.22,
-  pitch = -0.12,
-  distance = 11.5;
-let app: Rocket | undefined;
 async function start() {
   const catalog = readCatalog(await json('catalog.json'));
-  const response = await fetch(new URL('reactor.glb', base), { signal });
-  if (!response.ok) throw Error(`Reactor HTTP ${response.status}`);
-  const reactor = await decodeTexturedGlb(await response.arrayBuffer());
+  const response = await fetch(new URL('test-room.glb', base), { signal });
+  if (!response.ok) throw Error(`Room HTTP ${response.status}`);
+  const room = installMaterialRoom(
+    (
+      await decodeTexturedGlb(await response.arrayBuffer(), { maxImages: 64 })
+    ).instantiate(),
+  );
   const cache = new Map<string, Material3D>();
   async function material(entry: LabMaterial): Promise<Material3D> {
     const known = cache.get(entry.id);
@@ -129,187 +110,64 @@ async function start() {
     cache.set(entry.id, value);
     return value;
   }
-  const root = new Node3D('A / B material inspection');
-  const slots = [new Node3D('A'), new Node3D('B')];
-  for (const slot of slots) root.add(slot);
-  let revision = 0;
-  async function rebuild() {
-    const request = ++revision;
-    status.value = 'Loading selected material…';
-    const materials = await Promise.all(
-      choices.map((c) => (c.material ? material(c.material) : null)),
-    );
-    if (request !== revision || signal.aborted) return;
-    slots.forEach((slot, index) => {
-      for (const child of slot.children) slot.remove(child);
-      slot.transform = {
-        ...slot.transform,
-        position: { x: index === 0 ? -4 : 4, y: 0, z: 0 },
-        rotation: { x: 0, y: yaw, z: 0 },
-      };
-      const choice = choices[index]!;
-      const chosen = materials[index];
-      const binding = chosen ? { ...chosen, normalScale: choice.normal } : null;
-      if (object.value === 'reactor') {
-        const instance = reactor.instantiate();
-        instance.root.transform = {
-          ...instance.root.transform,
-          scale: { x: 1.1, y: 1.1, z: 1.1 },
-        };
-        slot.add(instance.root);
-        for (const owner of instance.nodes) {
-          if (!owner.mesh) continue;
-          if (
-            binding &&
-            (target.value === 'all' ||
-              reactorGroup(owner.name) === target.value)
-          )
-            applyMaterial(
-              owner,
-              binding,
-              choice.tile,
-              (choice.rotation * Math.PI) / 180,
-            );
-          else if (!emission.checked && reactorGroup(owner.name) === 'core')
-            owner.mesh = new Mesh3D(
-              owner.mesh.geometry,
-              owner.mesh.materials.map((m) => ({
-                ...m,
-                emissiveFactor: [0, 0, 0],
-              })),
-            );
-        }
-      } else {
-        const node = new Node3D('sample');
-        const curved = object.value === 'sphere';
-        node.mesh = new Mesh3D(curved ? sphereGeometry() : panel(), [
-          { color: '#9caaac', metallicFactor: 0.2, roughnessFactor: 0.45 },
-        ]);
-        if (binding) {
-          if (curved) {
-            const g = sphereGeometry(3 / choice.tile),
-              c = Math.cos((choice.rotation * Math.PI) / 180),
-              s = Math.sin((choice.rotation * Math.PI) / 180);
-            node.mesh = new Mesh3D(
-              new MeshGeometry(g.vertices, g.faces, [], {
-                normals: g.normals,
-                tangents: g.tangents.map(([x, y, z, w], i) => {
-                  const n = g.normals[i]!;
-                  const bx = (n.y * z - n.z * y) * w,
-                    by = (n.z * x - n.x * z) * w,
-                    bz = (n.x * y - n.y * x) * w;
-                  return [x * c - bx * s, y * c - by * s, z * c - bz * s, w];
-                }),
-                texCoords: g.texCoords.map(([u, v]) => [
-                  u * c - v * s,
-                  u * s + v * c,
-                ]),
-              }),
-              [binding],
-            );
-          } else
-            applyMaterial(
-              node,
-              binding,
-              choice.tile,
-              (choice.rotation * Math.PI) / 180,
-            );
-        }
-        if (object.value === 'floor' || object.value === 'ceiling')
-          node.transform = {
-            ...node.transform,
-            rotation: { x: object.value === 'floor' ? 0.9 : -0.9, y: 0, z: 0 },
-          };
-        slot.add(node);
-      }
-      document.querySelector(`#name-${index === 0 ? 'a' : 'b'}`)!.textContent =
-        choice.material?.name ??
-        (object.value === 'reactor' ? 'Authored reactor' : 'Neutral reference');
-    });
-    document.querySelector<HTMLElement>('#target-label')!.hidden =
-      object.value !== 'reactor';
-    status.value = `${catalog.filter((m) => m.ready).length} prepared materials · ${object.value === 'reactor' ? '11 original V49 reactor components per sample' : object.value + ' samples'} · ${lighting.value === 'studio' ? 'neutral studio' : 'ship mood'} lighting`;
-    canvasLabel();
-  }
-  function canvasLabel() {
-    surface.canvas.setAttribute(
-      'aria-label',
-      `${object.value} comparison. A: ${choices[0]!.material?.name ?? 'authored'}. B: ${choices[1]!.material?.name ?? 'authored'}. ${lighting.value} lighting.`,
-    );
-  }
-  function edit(index: number) {
-    active = index;
-    const choice = choices[index]!;
-    tile.value = String(choice.tile);
-    rotation.value = String(choice.rotation);
-    normal.value = String(choice.normal);
-    document
-      .querySelector('#slot-a')!
-      .setAttribute('aria-pressed', String(index === 0));
-    document
-      .querySelector('#slot-b')!
-      .setAttribute('aria-pressed', String(index === 1));
-    labels();
-  }
-  function labels() {
-    document.querySelector<HTMLOutputElement>('#tile-value')!.value =
-      `${Number(tile.value).toFixed(2)} m`;
-    document.querySelector<HTMLOutputElement>('#normal-value')!.value = Number(
-      normal.value,
-    ).toFixed(1);
-  }
-  function library() {
-    const search = input('search').value.toLowerCase();
-    const entries = catalog.filter(
-      (m) =>
-        (!input('ready').checked || m.ready) &&
-        m.name.toLowerCase().includes(search),
-    );
-    document.querySelector('#count')!.textContent =
-      `${catalog.length} bookmarked · ${catalog.filter((m) => m.ready).length} ready · ${entries.length} shown`;
-    document.querySelector('#library')!.replaceChildren(
-      ...entries.map((entry) => {
-        const button = document.createElement('button');
-        button.className = `material-card${entry.ready ? '' : ' pending'}`;
-        button.title = `${entry.name} · ${entry.license} · ${entry.id}`;
-        if (entry.thumbnail) {
-          const image = document.createElement('img');
-          image.src = new URL(entry.thumbnail, base).href;
-          image.alt = '';
-          image.loading = 'lazy';
-          button.append(image);
-        }
-        const name = document.createElement('span');
-        name.textContent = entry.name;
-        const badge = document.createElement('small');
-        badge.textContent = entry.ready
-          ? 'Ready · 512 px bake'
-          : 'Awaiting conversion';
-        button.append(name, badge);
-        button.addEventListener(
-          'click',
-          () => {
-            if (!entry.ready) {
-              status.value = `${entry.name} is bookmarked but not prepared. Its thumbnail is not a runtime texture.`;
-              return;
-            }
-            choices[active]!.material = entry;
-            void rebuild().catch(fail);
-          },
-          { signal },
-        );
-        return button;
-      }),
-    );
-  }
-  const application = new Rocket({ onError: fail });
+  const choices = new Map<RoomGroup, Choice>(
+    Object.keys(roomGroups).map((group) => [
+      group as RoomGroup,
+      { material: null, tile: 1, rotation: 0, normal: 1, revision: 0 },
+    ]),
+  );
+  let active: RoomGroup = 'walls';
+  const application = new Rocket({ fixed: {}, onError: fail });
   app = application;
-  const scene = application.scene(new Scene2D());
+  const actor = new KinematicCharacter3D(room.world, roomViews.entrance.feet);
+  const camera = new PerspectiveCamera();
+  camera.near = 0.04;
+  camera.far = 40;
+  camera.verticalFov = (70 * Math.PI) / 180;
+  let yaw: number = roomViews.entrance.yaw,
+    pitch: number = roomViews.entrance.pitch;
+  const keys = new Set<string>();
+  let focused = false;
+  const scene = application.scene(
+    new Scene2D({
+      fixedUpdate(dt) {
+        const controls = focused && document.activeElement === surface.canvas;
+        if (controls) {
+          yaw +=
+            ((keys.has('ArrowRight') ? 1 : 0) -
+              (keys.has('ArrowLeft') ? 1 : 0)) *
+            dt *
+            1.6;
+          pitch = Math.max(
+            -1.25,
+            Math.min(
+              1.25,
+              pitch +
+                ((keys.has('ArrowUp') ? 1 : 0) -
+                  (keys.has('ArrowDown') ? 1 : 0)) *
+                  dt *
+                  1.2,
+            ),
+          );
+        }
+        room.world.step(dt);
+        actor.step(dt, {
+          forward: controls ? Number(keys.has('w')) - Number(keys.has('s')) : 0,
+          right: controls ? Number(keys.has('d')) - Number(keys.has('a')) : 0,
+          yaw,
+          sprint: controls && keys.has('Shift'),
+          jump: false,
+        });
+      },
+    }),
+  );
+  scene.own(room.world);
+  scene.own(actor);
   const surface = scene.own(
     new WebGLSurface({
       target: document.querySelector<HTMLElement>('#view')!,
       scene,
-      label: 'Material comparison',
+      label: 'Furnished ship material room',
       onError: fail,
     }),
   );
@@ -321,88 +179,176 @@ async function start() {
       materialMaps: true,
       normalMapping: true,
       environment: true,
+      pointShadows: true,
     });
     return { value, dispose: () => value.dispose() };
   });
-  const camera = new PerspectiveCamera();
-  camera.near = 0.05;
-  camera.far = 100;
-  const environment = shipIndirectLight();
+  const environment = shipIndirectLight(),
+    workLights = roomLighting(false),
+    moodLights = roomLighting(true);
+  const fill: Light3D = { kind: 'ambient', color: [1, 1, 1], intensity: 0.045 };
   application.presentation({
     scene,
     render() {
       if (!gpu.current || surface.lost) return;
-      surface.resize(1, 1.85);
-      camera.yaw = 0;
+      surface.resize(1, 16 / 10);
+      const feet = actor.sample(application.fixed!.alpha);
+      camera.x = feet.x;
+      camera.y = feet.y + 1.62;
+      camera.z = feet.z;
+      camera.yaw = yaw;
       camera.pitch = pitch;
-      camera.x = 0;
-      camera.y = -distance * Math.sin(pitch);
-      camera.z = -distance * Math.cos(pitch);
-      slots.forEach((slot) => {
-        slot.transform = {
-          ...slot.transform,
-          rotation: { x: 0, y: yaw, z: 0 },
-        };
-      });
       const mood = lighting.value === 'ship';
-      const lights: Light3D[] = [
-        {
-          kind: 'ambient',
-          color: [0.7, 0.8, 1],
-          intensity: mood ? 0.035 : 0.12,
-        },
-        {
-          kind: 'directional',
-          direction: { x: -0.5, y: 0.7, z: -1 },
-          color: mood ? [1, 0.8, 0.5] : [1, 0.97, 0.93],
-          intensity: mood ? 0.9 : 2.1,
-        },
-        {
-          kind: 'directional',
-          direction: { x: 0.6, y: 0.2, z: 1 },
-          color: [0.4, 0.7, 1],
-          intensity: mood ? 0.35 : 0.8,
-        },
-      ];
       gpu.current.render(
-        root,
+        room.root,
         camera,
         surface.canvas.width,
         surface.canvas.height,
         {
-          lights,
-          environment: { ...environment, intensity: mood ? 0.1 : 0.55 },
+          lights: [fill, ...(mood ? moodLights : workLights).lights],
+          pointShadows: mood ? moodLights : workLights,
+          environment: { ...environment, intensity: 0.08 },
           toneMapping: 'aces',
           exposure: 1,
-          clearColor: mood ? [0.016, 0.024, 0.033] : [0.04, 0.055, 0.073],
+          clearColor: [0.005, 0.01, 0.025],
         },
+      );
+      surface.canvas.setAttribute(
+        'aria-label',
+        `Furnished ship material room. Feet ${feet.x.toFixed(2)}, ${feet.y.toFixed(2)}, ${feet.z.toFixed(2)}. ${actor.telemetry.grounded ? 'Grounded' : 'Airborne'}. ${lighting.value} lighting. Selected ${roomGroups[active]}.`,
       );
     },
   });
-  for (const id of ['slot-a', 'slot-b'])
-    document
-      .querySelector(`#${id}`)!
-      .addEventListener('click', () => edit(id === 'slot-a' ? 0 : 1), {
-        signal,
-      });
+  function detail() {
+    const choice = choices.get(active)!;
+    document.querySelector('#selected-name')!.textContent = roomGroups[active];
+    document.querySelector('#selected-material')!.textContent =
+      choice.material?.name ?? 'Original ship finish';
+    document.querySelector<HTMLOutputElement>('#tile-value')!.value =
+      `${choice.tile.toFixed(2)} m`;
+    document.querySelector<HTMLOutputElement>('#normal-value')!.value =
+      choice.normal.toFixed(1);
+  }
+  function edit(group: RoomGroup) {
+    active = group;
+    target.value = group;
+    const choice = choices.get(group)!;
+    tile.value = String(choice.tile);
+    rotation.value = String(choice.rotation);
+    normal.value = String(choice.normal);
+    detail();
+    status.value = `${roomGroups[group]} · ${room.counts.get(group)} surfaces · ${choice.material?.name ?? 'original ship finish'}`;
+  }
+  async function update(group: RoomGroup) {
+    const choice = choices.get(group)!,
+      request = ++choice.revision;
+    const entry = choice.material;
+    status.value = `Preparing ${roomGroups[group]}…`;
+    try {
+      const binding = entry ? await material(entry) : null;
+      if (signal.aborted || choice.revision !== request) return;
+      room.apply(
+        group,
+        binding,
+        choice.tile,
+        (choice.rotation * Math.PI) / 180,
+        choice.normal,
+      );
+      if (active === group) {
+        detail();
+        status.value = `${roomGroups[group]} · ${entry?.name ?? 'original ship finish'} · room geometry and collision unchanged`;
+      }
+    } catch (error) {
+      if (choice.revision === request) throw error;
+    }
+  }
+  for (const [id, label] of Object.entries(roomGroups)) {
+    const option = document.createElement('option');
+    option.value = id;
+    option.textContent = label;
+    target.append(option);
+  }
+  for (const [id, pose] of Object.entries(roomViews)) {
+    const option = document.createElement('option');
+    option.value = id;
+    option.textContent = pose.label;
+    viewpoint.append(option);
+  }
+  function library() {
+    const entries = catalog.filter(
+      (m) =>
+        (!input('ready').checked || m.ready) &&
+        m.name.toLowerCase().includes(input('search').value.toLowerCase()),
+    );
+    document.querySelector('#count')!.textContent =
+      `${catalog.length} bookmarked · ${catalog.filter((m) => m.ready).length} ready · ${entries.length} shown`;
+    document.querySelector('#library')!.replaceChildren(
+      ...entries.map((entry) => {
+        const button = document.createElement('button');
+        button.className = `material-card${entry.ready ? '' : ' pending'}`;
+        button.title = `${entry.name} · ${entry.license}`;
+        if (entry.thumbnail) {
+          const image = document.createElement('img');
+          image.src = new URL(entry.thumbnail, base).href;
+          image.alt = '';
+          image.loading = 'lazy';
+          button.append(image);
+        }
+        const name = document.createElement('span');
+        name.textContent = entry.name;
+        const badge = document.createElement('small');
+        badge.textContent = entry.ready
+          ? 'Apply to selected surface'
+          : 'Awaiting conversion';
+        button.append(name, badge);
+        button.addEventListener(
+          'click',
+          () => {
+            if (!entry.ready) {
+              status.value = `${entry.name} is bookmarked but not converted yet.`;
+              return;
+            }
+            choices.get(active)!.material = entry;
+            void update(active).catch(fail);
+          },
+          { signal },
+        );
+        return button;
+      }),
+    );
+  }
+  target.addEventListener(
+    'change',
+    () => {
+      if (!isRoomGroup(target.value)) throw Error('Unknown room surface');
+      edit(target.value);
+    },
+    { signal },
+  );
+  viewpoint.addEventListener(
+    'change',
+    () => {
+      const pose = roomViews[viewpoint.value as keyof typeof roomViews];
+      if (!pose) throw Error('Unknown room viewpoint');
+      actor.teleport(pose.feet);
+      yaw = pose.yaw;
+      pitch = pose.pitch;
+      keys.clear();
+      status.value = `${pose.label} · click the room to walk; drag to look`;
+      surface.canvas.focus();
+    },
+    { signal },
+  );
   for (const control of [tile, rotation, normal])
     control.addEventListener(
       'input',
       () => {
-        const choice = choices[active]!;
+        const choice = choices.get(active)!;
         choice.tile = Number(tile.value);
         choice.rotation = Number(rotation.value);
         choice.normal = Number(normal.value);
-        labels();
-        void rebuild().catch(fail);
-      },
-      { signal },
-    );
-  for (const control of [object, target, lighting, emission])
-    control.addEventListener(
-      'change',
-      () => {
-        void rebuild().catch(fail);
+        detail();
+        void update(active).catch(fail);
       },
       { signal },
     );
@@ -411,17 +357,20 @@ async function start() {
   document.querySelector('#original')!.addEventListener(
     'click',
     () => {
-      choices[active]!.material = null;
-      void rebuild().catch(fail);
+      choices.get(active)!.material = null;
+      void update(active).catch(fail);
     },
     { signal },
   );
   document.querySelector('#reset')!.addEventListener(
     'click',
     () => {
-      yaw = -0.22;
-      pitch = -0.12;
-      distance = 11.5;
+      actor.teleport(roomViews.entrance.feet);
+      yaw = roomViews.entrance.yaw;
+      pitch = roomViews.entrance.pitch;
+      viewpoint.value = 'entrance';
+      keys.clear();
+      surface.canvas.focus();
     },
     { signal },
   );
@@ -429,13 +378,11 @@ async function start() {
     'click',
     () => {
       const preset = {
-        schema: 'rocket.material-lab/1',
+        schema: 'rocket.material-room/1',
         source: 'ship-v49',
-        object: object.value,
-        target: target.value,
         lighting: lighting.value,
-        coreEmission: emission.checked,
-        slots: choices.map((c) => ({
+        surfaces: [...choices].map(([group, c]) => ({
+          group,
           materialId: c.material?.id ?? null,
           name: c.material?.name ?? null,
           tileMetres: c.tile,
@@ -450,19 +397,85 @@ async function start() {
       );
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'rocket-material-selection.json';
+      a.download = 'rocket-room-materials.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      status.value =
-        'Selection exported. This records your choices; it does not modify the ship.';
+      status.value = 'Room material choices exported; ship source unchanged.';
     },
     { signal },
   );
-  let pointer: { id: number; x: number; y: number } | null = null;
+  surface.canvas.addEventListener(
+    'focus',
+    () => {
+      focused = true;
+    },
+    { signal },
+  );
+  surface.canvas.addEventListener(
+    'blur',
+    () => {
+      focused = false;
+      keys.clear();
+    },
+    { signal },
+  );
+  surface.canvas.addEventListener(
+    'keydown',
+    (event) => {
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      if (
+        [
+          'w',
+          'a',
+          's',
+          'd',
+          'Shift',
+          'ArrowLeft',
+          'ArrowRight',
+          'ArrowUp',
+          'ArrowDown',
+        ].includes(key)
+      ) {
+        event.preventDefault();
+        keys.add(key);
+      }
+    },
+    { signal },
+  );
+  window.addEventListener(
+    'keyup',
+    (event) => {
+      keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key);
+    },
+    { signal },
+  );
+  window.addEventListener(
+    'blur',
+    () => {
+      keys.clear();
+    },
+    { signal },
+  );
+  let pointer: {
+    id: number;
+    x: number;
+    y: number;
+    startX: number;
+    startY: number;
+    moved: boolean;
+  } | null = null;
   surface.canvas.addEventListener(
     'pointerdown',
     (event) => {
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      surface.canvas.focus();
+      pointer = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        startX: event.clientX,
+        startY: event.clientY,
+        moved: false,
+      };
       surface.canvas.setPointerCapture(event.pointerId);
     },
     { signal },
@@ -471,18 +484,38 @@ async function start() {
     'pointermove',
     (event) => {
       if (!pointer || pointer.id !== event.pointerId) return;
-      yaw += (event.clientX - pointer.x) * 0.008;
-      pitch = Math.max(
-        -0.9,
-        Math.min(0.9, pitch + (event.clientY - pointer.y) * 0.006),
-      );
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      const dx = event.clientX - pointer.x,
+        dy = event.clientY - pointer.y;
+      if (
+        Math.hypot(
+          event.clientX - pointer.startX,
+          event.clientY - pointer.startY,
+        ) > 4
+      )
+        pointer.moved = true;
+      yaw += dx * 0.004;
+      pitch = Math.max(-1.25, Math.min(1.25, pitch - dy * 0.004));
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
     },
     { signal },
   );
   surface.canvas.addEventListener(
     'pointerup',
-    () => {
+    (event) => {
+      if (pointer && !pointer.moved) {
+        const rect = surface.canvas.getBoundingClientRect();
+        const hit = pickMesh3D(
+          room.root,
+          camera,
+          surface.canvas.width,
+          surface.canvas.height,
+          ((event.clientX - rect.left) * surface.canvas.width) / rect.width,
+          ((event.clientY - rect.top) * surface.canvas.height) / rect.height,
+        );
+        const group = hit ? room.groupFor(hit.node) : null;
+        if (group) edit(group);
+      }
       pointer = null;
     },
     { signal },
@@ -494,17 +527,8 @@ async function start() {
     },
     { signal },
   );
-  surface.canvas.addEventListener(
-    'wheel',
-    (event) => {
-      event.preventDefault();
-      distance = Math.max(5, Math.min(22, distance + event.deltaY * 0.01));
-    },
-    { passive: false, signal },
-  );
   library();
-  edit(0);
-  await rebuild();
+  edit('walls');
   await application.start();
 }
 window.addEventListener(

@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Rocket · Material lab</title>
+    <title>Rocket · Ship material room</title>
     <link rel="stylesheet" href="../examples/material-lab/lab.css" />
   </head>
   <body>
     <header>
       <div>
-        <span class="eyebrow">ROCKET / LOOK DEVELOPMENT</span>
-        <h1>Material lab</h1>
+        <span class="eyebrow">ROCKET / FURNISHED TEST ROOM</span>
+        <h1>Ship material lab</h1>
       </div>
       <nav>
         <a href="ship-walking.html?model=v49">Walk V49 ↗</a
@@ -36,39 +36,37 @@
       <section class="workspace" aria-label="Material preview">
         <div class="toolbar">
           <label
-            >Object<select id="object">
-              <option value="reactor">V49 reactor</option>
-              <option value="wall">Wall panel</option>
-              <option value="floor">Floor tile</option>
-              <option value="ceiling">Ceiling panel</option>
-              <option value="sphere">Curved sample</option>
-            </select></label
-          ><label id="target-label"
-            >Apply to<select id="target">
-              <option value="shell">Shell, bands & supports</option>
-              <option value="core">Core</option>
-              <option value="controls">Control unit</option>
-              <option value="all">Whole reactor</option>
-            </select></label
-          ><label
-            >Lighting<select id="lighting">
-              <option value="studio">Neutral studio</option>
+            >Viewpoint<select
+              id="viewpoint"
+              aria-label="Room viewpoint"
+            ></select
+          ></label>
+          <label
+            >Apply material to<select
+              id="target"
+              aria-label="Room surface"
+            ></select
+          ></label>
+          <label
+            >Lighting<select id="lighting" aria-label="Room lighting">
+              <option value="studio">Working lights</option>
               <option value="ship">Ship mood</option>
             </select></label
-          ><button id="reset">Reset view</button>
+          >
+          <button id="reset">Return to entrance</button>
         </div>
         <div id="view">
-          <div class="compare-labels">
-            <span>A <b id="name-a">Authored reactor</b></span
-            ><span>B <b id="name-b">Authored reactor</b></span>
+          <div class="room-caption">
+            <strong id="selected-name">Wall panels</strong
+            ><span id="selected-material">Original ship finish</span>
           </div>
+          <span class="crosshair" aria-hidden="true">+</span>
         </div>
         <div class="edit-bar">
-          <strong>Assign material to</strong
-          ><button id="slot-a" aria-pressed="true">A</button
-          ><button id="slot-b" aria-pressed="false">B</button
-          ><button id="original">Restore authored material</button
-          ><span>Drag to orbit · wheel to zoom</span>
+          <span
+            >Click a surface to select · WASD to walk · drag or arrows to
+            look</span
+          ><button id="original">Restore selected finish</button>
         </div>
         <div class="settings">
           <label
@@ -95,19 +93,17 @@
               min="0"
               max="2"
               step="0.1"
-              value="1" /></label
-          ><label class="check"
-            ><input id="emission" type="checkbox" checked />Authored core
-            emission</label
-          >
+              value="1"
+          /></label>
         </div>
         <output id="status" aria-live="polite">Preparing preview…</output>
         <p class="note">
-          Select a material on the left to assign it to A or B. Both samples
-          share the same lighting and camera. Reactor geometry comes from V49;
-          room casing and windows are omitted for inspection. Preview mapping is
-          metric planar projection, not final production UVs. Ship mood is a lab
-          lighting preset, not the full ship’s shadow solution.
+          A furnished 9 × 9 m ship room: table, sofa, chair, bed, fridge,
+          fabricator and reactor test section. Select a finish, then choose a
+          material from your bookmarks. Every surface group keeps its own
+          choice. Walk around to judge scale, lighting and how the finishes work
+          together. Click the room before using movement keys; clicking a
+          control releases them.
         </p>
       </section>
     </main>

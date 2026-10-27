@@ -1,5 +1,4 @@
-import { Mesh3D, MeshGeometry, Node3D } from '../../src/3d/index.js';
-import type { Material3D } from '../../src/3d/index.js';
+import { MeshGeometry } from '../../src/3d/index.js';
 export interface LabMaterial {
   readonly id: string;
   readonly name: string;
@@ -99,20 +98,4 @@ export function metricGeometry(
     geometry.edges,
     { normals: geometry.normals, texCoords, tangents },
   );
-}
-export function reactorGroup(name: string): 'core' | 'controls' | 'shell' {
-  if (name === 'Reactor_core') return 'core';
-  if (name.startsWith('Reactor_control_')) return 'controls';
-  return 'shell';
-}
-export function applyMaterial(
-  node: Node3D,
-  material: Material3D,
-  tile: number,
-  angle: number,
-): void {
-  if (!node.mesh) throw Error('Missing preview mesh');
-  node.mesh = new Mesh3D(metricGeometry(node.mesh.geometry, tile, angle), [
-    material,
-  ]);
 }

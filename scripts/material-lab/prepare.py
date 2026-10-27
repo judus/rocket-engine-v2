@@ -112,25 +112,3 @@ for source in sorted(cache.glob('*/*.blend')):
         'method': 'Cycles 8 samples, UV plane, unlit channel bake; tangent normals; no displacement geometry'}, indent=2))
     (OUT / 'catalog.json').write_text(json.dumps(catalog, indent=2))
     print('BAKED', entry['name'], flush=True)
-
-# Extract the actual V49 reactor core, bands, supports and control unit; exclude room walls/glass.
-bpy.ops.object.select_all(action='SELECT')
-bpy.ops.object.delete(use_global=False)
-source = ROOT / 'examples/walking/assets/ship-v49/decks-layout.glb'
-bpy.ops.import_scene.gltf(filepath=str(source))
-allowed = ('Reactor_core', 'Reactor_band', 'Reactor_base', 'Reactor_frame',
-           'Reactor_control_face', 'Reactor_control_housing')
-parts = [o for o in bpy.context.scene.objects if o.type == 'MESH' and any(o.name == n or o.name.startswith(n + '.') for n in allowed)]
-assert len(parts) >= 10, 'Reactor extraction did not find its expected components'
-from mathutils import Vector
-points = [o.matrix_world @ Vector(c) for o in parts for c in o.bound_box]
-centre = Vector(tuple((min(p[i] for p in points) + max(p[i] for p in points)) / 2 for i in range(3)))
-bpy.ops.object.select_all(action='DESELECT')
-for o in parts:
-    o.location -= centre
-    o.select_set(True)
-bpy.ops.export_scene.gltf(filepath=str(OUT / 'reactor.glb'), export_format='GLB', use_selection=True, export_tangents=True)
-(OUT / 'reactor-source.json').write_text(json.dumps({'version': 'v49',
-    'sourceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
-    'parts': [o.name for o in parts], 'method': 'Original reactor components centred for material inspection; no room casing or glazing'}, indent=2))
-print('REACTOR', len(parts), flush=True)
