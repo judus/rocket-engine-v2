@@ -1,0 +1,62 @@
+import { maxGpuLights } from './LightUniforms.js';
+/** Manual depth-array cube comparison. One layer per lamp face; fixed geometry
+ * depth and receiver world-space bias share the authored finite lamp range. */
+export function pointShadowFragmentSource(
+  source: string,
+  material: boolean,
+): string {
+  source = source.replace(
+    'out vec4 pixel;',
+    `uniform highp sampler2DArray pointShadowDepth;
+uniform int pointShadowIndices[${maxGpuLights}];
+uniform float pointShadowNear;
+uniform float pointShadowBias;
+uniform float pointShadowSlopeBias;
+uniform float pointShadowTexel;
+uniform bool pointShadowPcf;
+uniform bool receivePointShadow;
+out vec4 pixel;
+float pointTap(vec2 uv,vec3 receiver,vec2 gradient,float layer){
+  uv=clamp(uv,vec2(pointShadowTexel*.5),vec2(1.0-pointShadowTexel*.5));
+  vec2 centre=(floor(uv/pointShadowTexel)+0.5)*pointShadowTexel;
+  float reference=receiver.z+dot(gradient,centre-receiver.xy);
+  return reference<=texture(pointShadowDepth,vec3(uv,layer)).r?1.0:0.0;
+}
+float pointVisibility(int index,vec3 normal,vec3 towardLight){
+  int slot=pointShadowIndices[index];
+  if(slot<0 || !receivePointShadow)return 1.0;
+  vec3 d=worldPosition-lightVectors[index].xyz, a=abs(d);
+  float major;int face;vec2 uv;
+  if(a.x>=a.y && a.x>=a.z){major=a.x;face=d.x>=0.0?0:1;uv=vec2(d.x>=0.0?-d.z:d.z,d.y);}
+  else if(a.y>=a.z){major=a.y;face=d.y>=0.0?2:3;uv=vec2(d.x,d.y>=0.0?-d.z:d.z);}
+  else{major=a.z;face=d.z>=0.0?4:5;uv=vec2(d.z>=0.0?d.x:-d.x,d.y);}
+  if(major<=pointShadowNear)return 1.0;
+  uv=uv/major*0.5+0.5;
+  float far=lightLimits[index].y;
+  float bias=pointShadowBias+pointShadowSlopeBias*(1.0-max(dot(normal,towardLight),0.0));
+  float receiver=max(pointShadowNear,major-bias);
+  float reference=far/(far-pointShadowNear)-(far*pointShadowNear)/((far-pointShadowNear)*receiver);
+  float unbiassed=far/(far-pointShadowNear)-(far*pointShadowNear)/((far-pointShadowNear)*major);
+  vec3 plane=vec3(uv,unbiassed), dx=dFdx(plane),dy=dFdy(plane);
+  float determinant=dx.x*dy.y-dx.y*dy.x;
+  vec2 gradient=abs(determinant)>1e-20?vec2(dy.y*dx.z-dx.y*dy.z,dx.x*dy.z-dy.x*dx.z)/determinant:vec2(0.0);
+  vec3 receiverPlane=vec3(uv,reference);
+  float layer=float(slot*6+face), visibility=0.0;
+  if(!pointShadowPcf)return pointTap(uv,receiverPlane,gradient,layer);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    vec2 sampleUv=clamp(uv+vec2(float(x),float(y))*pointShadowTexel,vec2(pointShadowTexel*.5),vec2(1.0-pointShadowTexel*.5));
+    visibility+=pointTap(sampleUv,receiverPlane,gradient,layer);
+  }
+  return visibility/9.0;
+}`,
+  );
+  return material
+    ? source.replace(
+        'radiance+=energy*(materialResponseEnabled',
+        'radiance+=energy*pointVisibility(i,safeUnit(worldNormal),l)*(materialResponseEnabled',
+      )
+    : source.replace(
+        'illumination+=lightColors[i].rgb*lightColors[i].a*diffuse*attenuation;',
+        'illumination+=lightColors[i].rgb*lightColors[i].a*diffuse*attenuation*pointVisibility(i,n,source.w>=2.0?normalize(source.xyz-worldPosition):source.xyz);',
+      );
+}

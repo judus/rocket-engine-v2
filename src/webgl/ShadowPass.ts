@@ -7,6 +7,54 @@ export interface ShadowDraw {
   readonly world?: Matrix4;
   readonly castsShadow?: boolean;
 }
+/** Shared depth-only shader resource; directional and point passes own their targets. */
+export function createShadowProgram(gl: WebGL2RenderingContext) {
+  const shaders: WebGLShader[] = [];
+  let program: WebGLProgram | null = null;
+  try {
+    for (const [type, source] of [
+      [
+        gl.VERTEX_SHADER,
+        '#version 300 es\nlayout(location=0) in vec3 position; uniform mat4 transform; void main(){gl_Position=transform*vec4(position,1.0);}',
+      ],
+      [
+        gl.FRAGMENT_SHADER,
+        '#version 300 es\nprecision highp float; void main(){}',
+      ],
+    ] as const) {
+      const shader = gl.createShader(type);
+      if (!shader) throw new Error('Shadow shader allocation failed');
+      shaders.push(shader);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+        throw new Error(
+          `Shadow shader compile: ${gl.getShaderInfoLog(shader)}`,
+        );
+    }
+    program = gl.createProgram();
+    if (!program) throw new Error('Shadow program allocation failed');
+    shaders.forEach((s) => gl.attachShader(program!, s));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+      throw new Error(`Shadow program link: ${gl.getProgramInfoLog(program)}`);
+    const transform = gl.getUniformLocation(program, 'transform');
+    if (transform === null) throw new Error('Missing shadow transform');
+    return { program, transform };
+  } catch (error) {
+    if (program) {
+      shaders.forEach((s) => gl.detachShader(program!, s));
+      gl.deleteProgram(program);
+      program = null;
+    }
+    throw error;
+  } finally {
+    shaders.forEach((s) => {
+      if (program) gl.detachShader(program, s);
+      gl.deleteShader(s);
+    });
+  }
+}
 /** Context-local depth program, framebuffer and depth texture. Reuses renderer VAOs; no geometry copies. */
 export class WebGLShadowPass {
   #program: WebGLProgram;
@@ -18,54 +66,9 @@ export class WebGLShadowPass {
   #draws = 0;
   #triangles = 0;
   constructor(readonly gl: WebGL2RenderingContext) {
-    const shaders: WebGLShader[] = [];
-    let program: WebGLProgram | null = null;
-    try {
-      for (const [type, source] of [
-        [
-          gl.VERTEX_SHADER,
-          '#version 300 es\nlayout(location=0) in vec3 position; uniform mat4 transform; void main(){gl_Position=transform*vec4(position,1.0);}',
-        ],
-        [
-          gl.FRAGMENT_SHADER,
-          '#version 300 es\nprecision highp float; void main(){}',
-        ],
-      ] as const) {
-        const shader = gl.createShader(type);
-        if (!shader) throw new Error('Shadow shader allocation failed');
-        shaders.push(shader);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-          throw new Error(
-            `Shadow shader compile: ${gl.getShaderInfoLog(shader)}`,
-          );
-      }
-      program = gl.createProgram();
-      if (!program) throw new Error('Shadow program allocation failed');
-      shaders.forEach((s) => gl.attachShader(program!, s));
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-        throw new Error(
-          `Shadow program link: ${gl.getProgramInfoLog(program)}`,
-        );
-      const transform = gl.getUniformLocation(program, 'transform');
-      if (transform === null) throw new Error('Missing shadow transform');
-      this.#program = program;
-      this.#transform = transform;
-    } catch (error) {
-      if (program) {
-        shaders.forEach((s) => gl.detachShader(program!, s));
-        gl.deleteProgram(program);
-        program = null;
-      }
-      throw error;
-    } finally {
-      shaders.forEach((s) => {
-        if (program) gl.detachShader(program, s);
-        gl.deleteShader(s);
-      });
-    }
+    const resource = createShadowProgram(gl);
+    this.#program = resource.program;
+    this.#transform = resource.transform;
   }
   #allocate(size: number): void {
     if (size === this.#size) return;

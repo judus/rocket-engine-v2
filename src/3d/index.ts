@@ -68,3 +68,5 @@ export type { GlbLight } from './GlbLights.js';
 
 export { staticMeshBatches } from './StaticMeshBatch.js';
 export type { StaticMeshPart } from './StaticMeshBatch.js';
+
+export type { PointShadows3D } from './PointShadow.js';

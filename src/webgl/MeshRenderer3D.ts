@@ -1,3 +1,5 @@
+import type { PointShadows3D } from '../3d/PointShadow.js';
+import type { ToneMapping3D } from './LightingDisplay.js';
 import { meshIntersectsClip } from '../3d/MeshClipBounds.js';
 import { skyBackgroundView } from '../3d/SkyBackground.js';
 import type { SkyBackground3D } from '../3d/SkyBackground.js';
@@ -156,6 +158,7 @@ export class WebGLMeshRenderer3D {
       readonly normalMapping?: boolean;
       readonly environment?: boolean;
       readonly shadows?: boolean;
+      readonly pointShadows?: boolean;
       readonly logarithmicDepth?: boolean;
     } = {},
   ) {
@@ -177,6 +180,7 @@ export class WebGLMeshRenderer3D {
       normalMapping: this.#normalMapping,
       environment: options.environment ?? false,
       shadows: options.shadows ?? false,
+      pointShadows: options.pointShadows ?? false,
       logarithmicDepth: this.#logDepth,
     });
   }
@@ -203,6 +207,10 @@ export class WebGLMeshRenderer3D {
       readonly normalDebug?: boolean;
       readonly environment?: EnvironmentLight3D;
       readonly shadow?: DirectionalShadow3D;
+      readonly pointShadows?: PointShadows3D;
+      readonly pointShadowsEnabled?: boolean;
+      readonly exposure?: number;
+      readonly toneMapping?: ToneMapping3D;
       readonly shadowDebug?: boolean;
     } = {},
   ): MeshRenderStats {
@@ -256,6 +264,13 @@ export class WebGLMeshRenderer3D {
       const shadow = options.shadow;
       if (
         !colorVisible &&
+        !(
+          options.pointShadows &&
+          node.castsShadow &&
+          opacity === 1 &&
+          !material.screenDoor &&
+          !material.textureAlpha
+        ) &&
         !(
           shadow &&
           (shadow.enabled ?? true) &&
@@ -486,6 +501,16 @@ export class WebGLMeshRenderer3D {
         ...(options.environment ? { environment: options.environment } : {}),
         ...(options.shadow ? { shadow: options.shadow } : {}),
         shadowDebug: options.shadowDebug ?? false,
+        ...(options.pointShadows ? { pointShadows: options.pointShadows } : {}),
+        ...(options.pointShadowsEnabled !== undefined
+          ? { pointShadowsEnabled: options.pointShadowsEnabled }
+          : {}),
+        ...(options.exposure !== undefined
+          ? { exposure: options.exposure }
+          : {}),
+        ...(options.toneMapping !== undefined
+          ? { toneMapping: options.toneMapping }
+          : {}),
       },
     );
     return {
@@ -508,6 +533,9 @@ export class WebGLMeshRenderer3D {
 
   get backgroundStats() {
     return this.#renderer.backgroundStats;
+  }
+  get pointShadowStats() {
+    return this.#renderer.pointShadowStats;
   }
   get shadowStats() {
     return this.#renderer.shadowStats;

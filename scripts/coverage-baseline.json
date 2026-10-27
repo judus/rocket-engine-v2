@@ -559,6 +559,26 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 90,
       "coveredFunctionPercent": 99.5
+    },
+    "3d/PointShadow.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 90,
+      "coveredFunctionPercent": 99.5
+    },
+    "webgl/PointShadowShader.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 90,
+      "coveredFunctionPercent": 99.5
+    },
+    "webgl/PointShadowPass.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 90,
+      "coveredFunctionPercent": 99.5
+    },
+    "webgl/LightingDisplay.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 90,
+      "coveredFunctionPercent": 99.5
     }
   }
 }

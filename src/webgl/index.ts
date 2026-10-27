@@ -22,3 +22,5 @@ export { WebGLAssets } from './WebGLAssets.js';
 export { WebGLBloomPipeline } from './BloomPipeline.js';
 
 export type { GlbDecodeOptions } from './GlbLoader.js';
+
+export type { ToneMapping3D } from './LightingDisplay.js';

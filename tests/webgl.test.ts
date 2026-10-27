@@ -1,3 +1,15 @@
+import { WebGLPointShadowPass } from '../src/webgl/PointShadowPass.js';
+import {
+  pointShadowMatrices,
+  validatePointShadows,
+} from '../src/3d/PointShadow.js';
+import type { PointShadows3D } from '../src/3d/PointShadow.js';
+import { pointShadowFragmentSource } from '../src/webgl/PointShadowShader.js';
+import {
+  displaySettings,
+  displayFragmentSource,
+} from '../src/webgl/LightingDisplay.js';
+import { litFragmentSource } from '../src/webgl/LightingShader.js';
 import { WebGLSkyBackgroundPass } from '../src/webgl/SkyBackgroundPass.js';
 import { skyBackgroundView } from '../src/3d/SkyBackground.js';
 import { DynamicTextureImage } from '../src/3d/index.js';
@@ -68,6 +80,8 @@ function fixture(failure = '') {
       'MAX_TEXTURE_SIZE',
       'TEXTURE0',
       'TEXTURE_2D',
+      'TEXTURE_2D_ARRAY',
+      'MAX_ARRAY_TEXTURE_LAYERS',
       'TEXTURE_CUBE_MAP',
       'TEXTURE_CUBE_MAP_POSITIVE_X',
       'MAX_CUBE_MAP_TEXTURE_SIZE',
@@ -1050,7 +1064,9 @@ void test('per-draw unlit surfaces bypass lighting without leaking into the next
     { lights: [], enabled: true },
   );
   const uniforms = f.calls.filter((c) => c.name === 'uniform1i');
-  const location = uniforms[0]!.args[0];
+  const location = uniforms.find(
+    (c) => (c.args[0] as { name: string }).name === 'lightingEnabled',
+  )!.args[0];
   assert.deepEqual(
     uniforms.filter((c) => c.args[0] === location).map((c) => c.args[1]),
     [1, 0, 1],
@@ -2246,4 +2262,288 @@ void test('logarithmic depth composes with lit textured shadows, validates its r
     /not enabled/,
   );
   ordinary.dispose();
+});
+
+const shadowLamp = {
+  kind: 'point' as const,
+  position: { x: 0, y: 0, z: 0 },
+  color: [1, 1, 1] as const,
+  intensity: 1,
+  range: 5,
+};
+void test('point shadow contracts validate budgets and all six cube views share projection and depth convention', () => {
+  const source = { lights: [shadowLamp], revision: 0 };
+  validatePointShadows(source);
+  for (const bad of [
+    { ...source, revision: -1 },
+    { ...source, lights: [] },
+    { ...source, lights: [shadowLamp, shadowLamp] },
+    { ...source, resolution: 65 },
+    { ...source, near: NaN },
+    { ...source, bias: -1 },
+    { ...source, filter: 'bad' },
+    { ...source, lights: [{ ...shadowLamp, range: 0.01 }] },
+    { ...source, lights: [{ ...shadowLamp, range: undefined }] },
+    { ...source, lights: [{ ...shadowLamp, intensity: -1 }] },
+  ])
+    assert.throws(() => validatePointShadows(bad as unknown as PointShadows3D));
+  const matrices = pointShadowMatrices(shadowLamp, 0.03);
+  for (const [i, p] of [
+    { x: 1, y: 0, z: 0 },
+    { x: -1, y: 0, z: 0 },
+    { x: 0, y: 1, z: 0 },
+    { x: 0, y: -1, z: 0 },
+    { x: 0, y: 0, z: 1 },
+    { x: 0, y: 0, z: -1 },
+  ].entries()) {
+    const m = matrices[i]!;
+    const x = m[0] * p.x + m[4] * p.y + m[8] * p.z + m[12],
+      y = m[1] * p.x + m[5] * p.y + m[9] * p.z + m[13],
+      z = m[2] * p.x + m[6] * p.y + m[10] * p.z + m[14],
+      w = m[3] * p.x + m[7] * p.y + m[11] * p.z + m[15];
+    assert.ok(Math.abs(x / w) < 1e-12);
+    assert.ok(Math.abs(y / w) < 1e-12);
+    assert.ok(
+      Math.abs(
+        (z / w) * 0.5 + 0.5 - (5 / (5 - 0.03) - (5 * 0.03) / ((5 - 0.03) * 1)),
+      ) < 1e-12,
+    );
+  }
+  const sourceCode = pointShadowFragmentSource(litFragmentSource, false);
+  assert.match(sourceCode, /pointVisibility\(i/);
+  assert.match(sourceCode, /centre-receiver.xy/);
+  assert.deepEqual(displaySettings(), { exposure: 1, mode: 0 });
+  assert.deepEqual(displaySettings(0.8, 'aces'), { exposure: 0.8, mode: 1 });
+  assert.throws(() => displaySettings(0), /exposure/);
+  assert.throws(() => displaySettings(1, 'bad' as 'aces'), /tone mapping/);
+  assert.match(displayFragmentSource(litFragmentSource), /value\*\(2.51/);
+});
+void test('point shadow atlas captures six faces, caches static revisions, resizes and retires exactly once', () => {
+  const f = fixture(),
+    pass = new WebGLPointShadowPass(f.gl);
+  const source = { lights: [shadowLamp], revision: 0, resolution: 64 };
+  const draw = {
+    vao: {} as WebGLVertexArrayObject,
+    vertexCount: 3,
+    world: identityMatrix,
+  };
+  pass.render([draw], source);
+  assert.equal(f.draws, 6);
+  assert.equal(pass.stats.layers, 6);
+  assert.equal(pass.stats.builds, 1);
+  pass.bind();
+  pass.unbind();
+  pass.render([draw], source);
+  assert.equal(f.draws, 6);
+  source.revision++;
+  pass.render([{ ...draw, castsShadow: false }], source);
+  assert.equal(f.draws, 6);
+  assert.equal(pass.stats.drawCalls, 0);
+  source.revision++;
+  source.resolution = 128;
+  pass.render([{ vao: draw.vao, vertexCount: 3 }], source);
+  assert.equal(pass.stats.builds, 3);
+  assert.equal(f.draws, 12);
+  assert.equal(pass.stats.depthBytes, 128 * 128 * 6 * 4);
+  const bad = [...identityMatrix];
+  bad[0] = NaN;
+  source.revision++;
+  assert.throws(
+    () =>
+      pass.render(
+        [{ ...draw, world: bad as unknown as typeof identityMatrix }],
+        source,
+      ),
+    /Float32/,
+  );
+  assert.equal(pass.stats.builds, 3);
+  f.lose();
+  assert.throws(() => pass.render([draw], source), /unavailable/);
+  pass.dispose();
+  pass.dispose();
+  assert.throws(() => pass.render([draw], source), /unavailable/);
+  assert.equal(f.programs.size, 0);
+  for (const name of ['Texture', 'Framebuffer'])
+    assert.equal(
+      f.calls.filter((c) => c.name === `create${name}`).length,
+      f.calls.filter((c) => c.name === `delete${name}`).length,
+    );
+});
+void test('point shadow failures retain atomic allocation and restore state after capture errors', () => {
+  const source = { lights: [shadowLamp], revision: 0, resolution: 64 };
+  const draw = { vao: {} as WebGLVertexArrayObject, vertexCount: 3 };
+  for (const method of [
+    'createTexture',
+    'createFramebuffer',
+    'checkFramebufferStatus',
+    'getParameter',
+    'drawArrays',
+  ]) {
+    const f = fixture();
+    let broken = true;
+    const gl = new Proxy(f.gl, {
+      get(target, key) {
+        if (key === method)
+          return (...args: unknown[]) => {
+            if (!broken)
+              return (Reflect.get(target, key) as (...a: unknown[]) => unknown)(
+                ...args,
+              );
+            if (method === 'drawArrays')
+              throw new Error('capture draw failure');
+            if (method === 'getParameter') return 1;
+            if (method === 'checkFramebufferStatus') return -1;
+            return null;
+          };
+        return Reflect.get(target, key) as unknown;
+      },
+    });
+    const pass = new WebGLPointShadowPass(gl);
+    assert.throws(
+      () => pass.render([draw], source),
+      /allocation|framebuffer|limits|capture/,
+    );
+    assert.equal(pass.stats.builds, 0);
+    broken = false;
+    pass.render([draw], source);
+    assert.equal(pass.stats.builds, 1);
+    assert.ok(
+      f.calls.some(
+        (c) => c.name === 'colorMask' && c.args.every((a) => a === true),
+      ),
+    );
+    pass.dispose();
+    assert.equal(f.programs.size, 0);
+  }
+});
+void test('point shadows include off-camera casters, map reordered local lamp sets, cache and honor display controls', () => {
+  const f = fixture(),
+    renderer = new WebGLMeshRenderer3D(f.gl, {
+      lighting: true,
+      pointShadows: true,
+    });
+  const root = new Node3D(),
+    camera = new PerspectiveCamera();
+  const front = new Node3D('receiver'),
+    back = new Node3D('off-camera caster');
+  const geometry = new MeshGeometry(
+    [
+      { x: -1, y: -1, z: 0 },
+      { x: 1, y: -1, z: 0 },
+      { x: 0, y: 1, z: 0 },
+    ],
+    [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+  );
+  front.mesh = back.mesh = new Mesh3D(geometry, [{ color: '#ffffff' }]);
+  front.transform = { ...front.transform, position: { x: 0, y: 0, z: 3 } };
+  front.castsShadow = false;
+  back.transform = { ...back.transform, position: { x: 0, y: 0, z: -1 } };
+  root.add(front).add(back);
+  const other = { ...shadowLamp, position: { x: 1, y: 0, z: -2 } };
+  const ambient = {
+    kind: 'ambient' as const,
+    color: [1, 1, 1] as const,
+    intensity: 0.05,
+  };
+  const source = { lights: [shadowLamp, other], revision: 0, resolution: 64 };
+  const lights = [ambient, other, shadowLamp];
+  renderer.render(root, camera, 640, 360, {
+    frustumCulling: true,
+    lights: [ambient],
+    lightsForNode: () => lights,
+    pointShadows: source,
+    exposure: 0.8,
+    toneMapping: 'aces',
+  });
+  assert.equal(renderer.pointShadowStats!.drawCalls, 12);
+  assert.equal(f.draws, 13);
+  const indices = f.calls.find((c) => c.name === 'uniform1iv')!
+    .args[1] as Int32Array;
+  assert.deepEqual([...indices].slice(0, 3), [-1, 1, 0]);
+  renderer.render(root, camera, 640, 360, {
+    frustumCulling: true,
+    lights: [ambient],
+    pointShadows: source,
+    pointShadowsEnabled: false,
+  });
+  assert.equal(renderer.pointShadowStats!.builds, 1);
+  assert.equal(f.draws, 14);
+  source.revision++;
+  front.receivesShadow = false;
+  renderer.render(root, camera, 640, 360, {
+    frustumCulling: true,
+    lights: [ambient],
+    pointShadows: source,
+  });
+  assert.equal(renderer.pointShadowStats!.builds, 2);
+  assert.throws(
+    () => renderer.render(root, camera, 640, 360, { lights: [] }),
+    /explicit point shadow set/,
+  );
+  renderer.dispose();
+  assert.equal(f.programs.size, 0);
+  assert.equal(f.buffers.size, 0);
+  assert.throws(
+    () => new WebGLColorRenderer(fixture().gl, { pointShadows: true }),
+    /Point shadows require/,
+  );
+  assert.throws(
+    () =>
+      new WebGLColorRenderer(fixture().gl, {
+        lighting: true,
+        pointShadows: true,
+        shadows: true,
+      }),
+    /own shadow pipeline/,
+  );
+  const regular = new WebGLColorRenderer(fixture().gl, { lighting: true });
+  assert.throws(
+    () => regular.drawFrame([], true, { lights: [], pointShadows: source }),
+    /pipeline/,
+  );
+  regular.dispose();
+});
+
+void test('point material shader composes with texture, normal and material maps; invalid display/pipeline uniforms fail early', () => {
+  const f = fixture();
+  const renderer = new WebGLColorRenderer(f.gl, {
+    lighting: true,
+    textures: true,
+    materialResponse: true,
+    materialMaps: true,
+    normalMapping: true,
+    pointShadows: true,
+  });
+  const source = { lights: [shadowLamp], revision: 0 };
+  renderer.drawFrame([], true, {
+    lights: [],
+    pointShadows: source,
+    exposure: 1,
+    toneMapping: 'aces',
+    cameraPosition: { x: 0, y: 0, z: 0 },
+  });
+  renderer.dispose();
+  assert.equal(f.programs.size, 0);
+  const plain = new WebGLColorRenderer(fixture().gl);
+  assert.throws(
+    () => plain.drawFrame([], true, { lights: [], exposure: 1 }),
+    /lighting pipeline/,
+  );
+  plain.dispose();
+  const missing = fixture();
+  const gl = new Proxy(missing.gl, {
+    get(target, key) {
+      if (key === 'getUniformLocation')
+        return (p: WebGLProgram, name: string) =>
+          name === 'pointShadowDepth'
+            ? null
+            : target.getUniformLocation(p, name);
+      return Reflect.get(target, key) as unknown;
+    },
+  });
+  assert.throws(
+    () => new WebGLColorRenderer(gl, { lighting: true, pointShadows: true }),
+    /Missing point shadow uniform/,
+  );
+  assert.equal(missing.programs.size, 0);
 });

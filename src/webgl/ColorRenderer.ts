@@ -1,3 +1,9 @@
+import { WebGLPointShadowPass } from './PointShadowPass.js';
+import { pointShadowFragmentSource } from './PointShadowShader.js';
+import { displayFragmentSource, displaySettings } from './LightingDisplay.js';
+import type { ToneMapping3D } from './LightingDisplay.js';
+import { validatePointShadows } from '../3d/PointShadow.js';
+import type { PointShadows3D } from '../3d/PointShadow.js';
 import { logDepthShader } from './LogDepthShader.js';
 import { validateDetailSurface } from '../3d/DetailSurface.js';
 import type { DetailSurface3D } from '../3d/DetailSurface.js';
@@ -26,7 +32,7 @@ import {
 } from './LightingShader.js';
 import { normalMatrix, linearDeterminant } from '../3d/NormalMatrix.js';
 import type { Light3D } from '../3d/Lighting3D.js';
-import { lightUniforms } from './LightUniforms.js';
+import { lightUniforms, maxGpuLights } from './LightUniforms.js';
 import { litVertexSource, litFragmentSource } from './LightingShader.js';
 import type { Matrix4, Vec3, LinearColor } from '../3d/index.js';
 import { identityMatrix } from '../3d/Matrix4.js';
@@ -109,6 +115,8 @@ export class WebGLColorRenderer {
   readonly #detailMapping: boolean;
   readonly #normalMapping: boolean;
   #textureStore?: WebGLTextureStore;
+  readonly #pointShadows: boolean;
+  #pointShadowPass?: WebGLPointShadowPass;
   readonly #shadows: boolean;
   #shadowPass?: WebGLShadowPass;
   readonly #environment: boolean;
@@ -126,9 +134,15 @@ export class WebGLColorRenderer {
       readonly normalMapping?: boolean;
       readonly environment?: boolean;
       readonly shadows?: boolean;
+      readonly pointShadows?: boolean;
       readonly logarithmicDepth?: boolean;
     } = {},
   ) {
+    this.#pointShadows = options.pointShadows ?? false;
+    if (this.#pointShadows && (!options.lighting || options.shadows))
+      throw new Error(
+        'Point shadows require lighting and their own shadow pipeline',
+      );
     this.#shadows = options.shadows ?? false;
     if (this.#shadows && !options.lighting)
       throw new Error('Shadows require lighting support');
@@ -196,6 +210,9 @@ export class WebGLColorRenderer {
             ? shadowFragmentSource(source, this.#materialResponse)
             : source;
         if (kind === gl.FRAGMENT_SHADER) {
+          if (this.#pointShadows)
+            code = pointShadowFragmentSource(code, this.#materialResponse);
+          if (this.#lighting) code = displayFragmentSource(code);
           code =
             code.replace('void main()', 'void surfaceMain()') +
             '\nuniform float drawOpacity;\nuniform float drawSaturation;\nvoid desaturate(){pixel.rgb=mix(vec3(dot(pixel.rgb,vec3(0.2126,0.7152,0.0722))),pixel.rgb,drawSaturation); }\n' +
@@ -263,6 +280,8 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           'normalTransform',
           'lightingEnabled',
           'lightCount',
+          'lightingExposure',
+          'lightingToneMapping',
           'lightVectors[0]',
           'lightColors[0]',
           'lightMinimums[0]',
@@ -346,6 +365,24 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         this.#textureUniform = location;
         this.#textureStore = new WebGLTextureStore(gl);
       }
+      if (this.#pointShadows) {
+        for (const name of [
+          'pointShadowDepth',
+          'pointShadowIndices[0]',
+          'pointShadowNear',
+          'pointShadowBias',
+          'pointShadowSlopeBias',
+          'pointShadowTexel',
+          'pointShadowPcf',
+          'receivePointShadow',
+        ]) {
+          const location = gl.getUniformLocation(program, name);
+          if (location === null)
+            throw new Error(`Missing point shadow uniform ${name}`);
+          this.#litUniforms[name] = location;
+        }
+        this.#pointShadowPass = new WebGLPointShadowPass(gl);
+      }
       if (this.#shadows) {
         for (const name of [
           'shadowDepth',
@@ -371,6 +408,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       this.#textureStore?.dispose();
       this.#environmentStore?.dispose();
       this.#shadowPass?.dispose();
+      this.#pointShadowPass?.dispose();
       if (program) {
         shaders.forEach((s) => gl.detachShader(program!, s));
         gl.deleteProgram(program);
@@ -570,6 +608,10 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       readonly normalDebug?: boolean;
       readonly environment?: EnvironmentLight3D;
       readonly shadow?: DirectionalShadow3D;
+      readonly pointShadows?: PointShadows3D;
+      readonly pointShadowsEnabled?: boolean;
+      readonly exposure?: number;
+      readonly toneMapping?: ToneMapping3D;
       readonly shadowDebug?: boolean;
     } = { lights: [] },
   ): number {
@@ -665,6 +707,18 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       ),
       ...translucent,
     ];
+    if (
+      !this.#lighting &&
+      (lighting.exposure !== undefined || lighting.toneMapping !== undefined)
+    )
+      throw new Error('Display transform requires lighting pipeline');
+    const display = displaySettings(lighting.exposure, lighting.toneMapping);
+    const pointShadows = lighting.pointShadows;
+    if (this.#pointShadows !== !!pointShadows)
+      throw new Error(
+        'Point shadow pipeline needs an explicit point shadow set',
+      );
+    if (pointShadows) validatePointShadows(pointShadows);
     const shadow = lighting.shadow;
     if (shadow) {
       if (!this.#shadows) throw new Error('Shadow pipeline is not enabled');
@@ -739,6 +793,22 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         throw new Error('Transform must be Float32-finite');
     }
     const gl = this.gl;
+    if (pointShadows)
+      this.#pointShadowPass!.render(
+        draws
+          .filter(
+            (d) => (d.opacity ?? 1) === 1 && !d.screenDoor && !d.textureAlpha,
+          )
+          .map((d) => ({
+            vao: this.#meshes.get(d.mesh)!.vao,
+            vertexCount: d.mesh.vertexCount,
+            ...(d.world ? { world: d.world } : {}),
+            ...(d.castsShadow !== undefined
+              ? { castsShadow: d.castsShadow }
+              : {}),
+          })),
+        pointShadows,
+      );
     this.#shadowPass?.render(
       draws
         .filter(
@@ -781,6 +851,8 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     gl.useProgram(this.#program);
     if (this.#logDepth) gl.uniform1f(this.#logDepth, 1 / Math.log2(1 + far!));
     if (uniforms) {
+      gl.uniform1f(this.#litUniforms.lightingExposure!, display.exposure);
+      gl.uniform1i(this.#litUniforms.lightingToneMapping!, display.mode);
       gl.uniform1i(
         this.#litUniforms.lightingEnabled!,
         (lighting.enabled ?? true) ? 1 : 0,
@@ -877,6 +949,30 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           source.specular.length - 1,
         );
       }
+      if (pointShadows) {
+        this.#pointShadowPass!.bind();
+        gl.uniform1i(this.#litUniforms.pointShadowDepth!, 10);
+        gl.uniform1f(
+          this.#litUniforms.pointShadowNear!,
+          pointShadows.near ?? 0.03,
+        );
+        gl.uniform1f(
+          this.#litUniforms.pointShadowBias!,
+          pointShadows.bias ?? 0.002,
+        );
+        gl.uniform1f(
+          this.#litUniforms.pointShadowSlopeBias!,
+          pointShadows.slopeBias ?? 0.004,
+        );
+        gl.uniform1f(
+          this.#litUniforms.pointShadowTexel!,
+          1 / (pointShadows.resolution ?? 256),
+        );
+        gl.uniform1i(
+          this.#litUniforms.pointShadowPcf!,
+          pointShadows.filter === 'hard' ? 0 : 1,
+        );
+      }
       let currentLights = uniforms;
       for (const [
         index,
@@ -919,6 +1015,20 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
             selected.directions,
           );
           gl.uniform2fv(this.#litUniforms['lightLimits[0]']!, selected.limits);
+        }
+        if (pointShadows) {
+          const indices = new Int32Array(maxGpuLights).fill(-1);
+          const local = draws[index]!.lights ?? lighting.lights;
+          local.forEach((light, i) => {
+            indices[i] = pointShadows.lights.findIndex((l) => l === light);
+          });
+          gl.uniform1iv(this.#litUniforms['pointShadowIndices[0]']!, indices);
+          gl.uniform1i(
+            this.#litUniforms.receivePointShadow!,
+            receivesShadow === false || lighting.pointShadowsEnabled === false
+              ? 0
+              : 1,
+          );
         }
         // A seek/loop can temporarily withdraw decoded data; never upload an unavailable frame.
         if (texture?.image instanceof VideoTextureImage && !texture.image.ready)
@@ -1036,6 +1146,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       this.#textureStore?.end();
       this.#environmentStore?.end();
       this.#shadowPass?.unbind();
+      this.#pointShadowPass?.unbind();
       gl.bindVertexArray(null);
       gl.useProgram(null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1062,6 +1173,9 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
   get backgroundStats() {
     return this.#skyPass?.stats;
   }
+  get pointShadowStats() {
+    return this.#pointShadowPass?.stats;
+  }
   get shadowStats() {
     return this.#shadowPass?.stats;
   }
@@ -1081,6 +1195,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     this.#textureStore?.dispose();
     this.#environmentStore?.dispose();
     this.#shadowPass?.dispose();
+    this.#pointShadowPass?.dispose();
     this.#skyPass?.dispose();
     this.gl.deleteProgram(this.#program);
   }
