@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "V45 raised framed windows and measured interior fit, V44 finishes / V43 light definitions",
+  "sourceSha256": "00a9617b3798a7ec437bd23f7b1826ca2e3b5291a3536b609563be612de6897e",
+  "exportSha256": "57273b9f62dfa8ef765203d59b3ae00b5c88342db47ea59f86cd8c33b63b06d2",
+  "meshNodes": 609,
+  "counts": {
+    "none": 246,
+    "static": 363
+  },
+  "roles": {
+    "exterior": 44,
+    "lighting-fixture": 68,
+    "ceiling-finish": 12,
+    "structure": 189,
+    "furniture": 103,
+    "review": 62,
+    "ladder-reservation": 20,
+    "glazing": 16,
+    "detail": 40,
+    "slab": 11,
+    "roof": 10,
+    "fixed-lift": 5,
+    "machinery": 9,
+    "stair": 20
+  }
+}

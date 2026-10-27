@@ -59,3 +59,8 @@ Browser checks on V43 exercised live entry/exit, seated look, disabled walking,
 pause mid-transition, resumed exit and grounded walking up the pilot steps. The
 final reload produced no captured browser errors. A temporary synthetic host
 fixture also exercised the same control lifecycle and was removed afterward.
+
+V45 retains the exact V43 anchor poses/path/settings. Its own sidecar explicitly
+rebinds only model source references and hashes. Tests run the complete seat cycle
+on both versions; V45's camera query index contains 576 non-review primitives.
+The existing V43 JSON and hash receipt remain untouched.

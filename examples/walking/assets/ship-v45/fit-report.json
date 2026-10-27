@@ -1,0 +1,988 @@
+{
+  "baselineSha256": "21a5f6d4cd7a95097177f21ac05029027426f6467dc17ab33e8de0d6b29964b0",
+  "windows": [
+    {
+      "name": "Lower_cabin_01_Angled_window_1",
+      "oldSize": [1.125, 0.3999999761581421],
+      "newSize": [1.3275000000000001, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_perimeter.009"],
+      "axisNative": [0.722990870475769, 0.6908575892448425, -0.0]
+    },
+    {
+      "name": "Lower_cabin_01_Angled_window_2",
+      "oldSize": [1.1250004768371582, 0.3999999761581421],
+      "newSize": [1.327500562667847, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_cabin_01_Partition.001", "Lower_perimeter.009"],
+      "axisNative": [0.7229907512664795, 0.6908577084541321, -0.0]
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_1",
+      "oldSize": [1.125000238418579, 0.3999999761581421],
+      "newSize": [1.3275002813339234, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_cabin_02_Partition.001", "Lower_perimeter.001"],
+      "axisNative": [0.722990870475769, -0.6908575892448425, -0.0]
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_2",
+      "oldSize": [1.125000238418579, 0.3999999761581421],
+      "newSize": [1.3275002813339238, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_cabin_02_Partition.001", "Lower_perimeter.001"],
+      "axisNative": [0.7229906916618347, -0.6908577680587769, -0.0]
+    },
+    {
+      "name": "Lower_cabin_03_Window",
+      "oldSize": [0.6749997138978188, 0.3999999761581421],
+      "newSize": [0.9074999523164324, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_cabin_03_Partition.001", "Lower_perimeter.008"],
+      "axisNative": [1.5158259846978495e-12, 1.0, 0.0]
+    },
+    {
+      "name": "Lower_cabin_04_Window",
+      "oldSize": [0.6749997138977433, 0.3999999761581421],
+      "newSize": [0.907499952316333, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_cabin_04_Partition.001", "Lower_perimeter.002"],
+      "axisNative": [-5.052752920925441e-13, 1.0, 0.0]
+    },
+    {
+      "name": "Lower_cabin_05_Window",
+      "oldSize": [0.6749992370605469, 0.3999999761581421],
+      "newSize": [0.9824999999999999, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_cabin_05_Partition.001", "Lower_perimeter.008"],
+      "axisNative": [0.0, 1.0, 0.0]
+    },
+    {
+      "name": "Lower_cabin_06_Window",
+      "oldSize": [0.6749992370605469, 0.3999999761581421],
+      "newSize": [0.9824999999999999, 0.9],
+      "floorM": 0,
+      "sillM": 1.02,
+      "topM": 1.92,
+      "cutWalls": ["Lower_cabin_06_Partition.001", "Lower_perimeter.002"],
+      "axisNative": [0.0, 1.0, 0.0]
+    },
+    {
+      "name": "Captain_window",
+      "oldSize": [2.400000572204595, 1.0999999046325684],
+      "newSize": [2.640000629425053, 1.0999999046325684],
+      "floorM": 2.35,
+      "sillM": 3.350000095367432,
+      "topM": 4.45,
+      "cutWalls": ["Captain_cabin_SideBoundary"],
+      "axisNative": [-7.899852782567232e-14, 1.0, 0.0]
+    },
+    {
+      "name": "Galley_side_window",
+      "oldSize": [2.400000095367436, 0.7999999523162842],
+      "newSize": [2.6400001049041792, 1.05],
+      "floorM": 2.35,
+      "sillM": 3.4000000000000004,
+      "topM": 4.45,
+      "cutWalls": ["Galley_common_Boundary.002"],
+      "axisNative": [-3.953018400354273e-14, 1.0, 0.0]
+    },
+    {
+      "name": "Shoulder_window",
+      "oldSize": [3.5951409339904785, 1.1000001430511475],
+      "newSize": [3.9546550273895273, 1.1000001430511475],
+      "floorM": 2.35,
+      "sillM": 3.3499998569488527,
+      "topM": 4.45,
+      "cutWalls": ["Science_lab_Boundary.001"],
+      "axisNative": [0.9596285223960876, 0.28127041459083557, -0.0]
+    },
+    {
+      "name": "Shoulder_window.001",
+      "oldSize": [3.5951411724090576, 1.1000001430511475],
+      "newSize": [3.9546552896499634, 1.1000001430511475],
+      "floorM": 2.35,
+      "sillM": 3.3499998569488527,
+      "topM": 4.45,
+      "cutWalls": ["Galley_common_Boundary.001"],
+      "axisNative": [0.9596285820007324, -0.2812703847885132, -0.0]
+    }
+  ],
+  "furniture": [
+    {
+      "label": "Production machines to outboard wall",
+      "names": ["Fabricator_envelope", "Refinery_envelope"],
+      "deltaNative": [0.5150004625320435, 0.0, 0.0],
+      "wall": "Production_SideBoundary.001",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Production workbench to inner wall",
+      "names": ["Production_workbench"],
+      "deltaNative": [-0.12250003963708878, 0.0, 0.0],
+      "wall": "Production_DoorSide.001",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Medical bed head to outboard wall",
+      "names": ["Treatment_bed"],
+      "deltaNative": [-0.7224999666213989, 0.0, 0.0],
+      "wall": "Lower_cabin_01_Partition.002",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Medical desk to forward wall",
+      "names": ["Medical_work_desk"],
+      "deltaNative": [0.0, 0.4975000321865082, 0.0],
+      "wall": "Lower_cabin_01_Partition",
+      "outwardNative": [0.0, 1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_02 complete berth assembly to outer wall",
+      "names": [
+        "Lower_cabin_02_Berth_1",
+        "Lower_cabin_02_Bunk_post",
+        "Lower_cabin_02_Bunk_post.001",
+        "Lower_cabin_02_Bunk_post.002",
+        "Lower_cabin_02_Bunk_post.003"
+      ],
+      "deltaNative": [0.05500040203332901, 0.0, 0.0],
+      "wall": "Lower_cabin_02_Partition.002",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_03 complete berth assembly to outer wall",
+      "names": [
+        "Lower_cabin_03_Berth_1",
+        "Lower_cabin_03_Berth_2",
+        "Lower_cabin_03_Bunk_post",
+        "Lower_cabin_03_Bunk_post.001",
+        "Lower_cabin_03_Bunk_post.002",
+        "Lower_cabin_03_Bunk_post.003",
+        "Lower_cabin_03_Bunk_rung",
+        "Lower_cabin_03_Bunk_rung.001",
+        "Lower_cabin_03_Bunk_rung.002"
+      ],
+      "deltaNative": [-0.05499992519617081, 0.0, 0.0],
+      "wall": "Lower_cabin_03_Partition.001",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_04 complete berth assembly to outer wall",
+      "names": [
+        "Lower_cabin_04_Berth_1",
+        "Lower_cabin_04_Bunk_post",
+        "Lower_cabin_04_Bunk_post.001",
+        "Lower_cabin_04_Bunk_post.002",
+        "Lower_cabin_04_Bunk_post.003"
+      ],
+      "deltaNative": [0.05500040203332901, 0.0, 0.0],
+      "wall": "Lower_cabin_04_Partition.001",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_05 complete berth assembly to outer wall",
+      "names": [
+        "Lower_cabin_05_Berth_1",
+        "Lower_cabin_05_Berth_2",
+        "Lower_cabin_05_Bunk_post",
+        "Lower_cabin_05_Bunk_post.001",
+        "Lower_cabin_05_Bunk_post.002",
+        "Lower_cabin_05_Bunk_post.003",
+        "Lower_cabin_05_Bunk_rung",
+        "Lower_cabin_05_Bunk_rung.001",
+        "Lower_cabin_05_Bunk_rung.002"
+      ],
+      "deltaNative": [-0.05500040203332901, 0.0, 0.0],
+      "wall": "Lower_cabin_05_Partition.001",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_06 complete berth assembly to outer wall",
+      "names": [
+        "Lower_cabin_06_Berth_1",
+        "Lower_cabin_06_Berth_2",
+        "Lower_cabin_06_Bunk_post",
+        "Lower_cabin_06_Bunk_post.001",
+        "Lower_cabin_06_Bunk_post.002",
+        "Lower_cabin_06_Bunk_post.003",
+        "Lower_cabin_06_Bunk_rung",
+        "Lower_cabin_06_Bunk_rung.001",
+        "Lower_cabin_06_Bunk_rung.002"
+      ],
+      "deltaNative": [0.05500040203332901, 0.0, 0.0],
+      "wall": "Lower_cabin_06_Partition.001",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_01 locker to inner wall",
+      "names": ["Lower_cabin_01_Locker"],
+      "deltaNative": [0.12499997764825821, 0.0, 0.0],
+      "wall": "Lower_cabin_01_Partition.005",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_02 locker to inner wall",
+      "names": ["Lower_cabin_02_Locker"],
+      "deltaNative": [-0.12499997764825821, 0.0, 0.0],
+      "wall": "Lower_cabin_02_Partition.005",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_03 locker to inner wall",
+      "names": ["Lower_cabin_03_Locker"],
+      "deltaNative": [0.12499997764825821, 0.0, 0.0],
+      "wall": "Lower_cabin_03_Partition.004",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_04 locker to inner wall",
+      "names": ["Lower_cabin_04_Locker"],
+      "deltaNative": [-0.12499997764825821, 0.0, 0.0],
+      "wall": "Lower_cabin_04_Partition.004",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_05 locker to inner wall",
+      "names": ["Lower_cabin_05_Locker"],
+      "deltaNative": [0.12499997764825821, 0.0, 0.0],
+      "wall": "Lower_cabin_05_Partition.004",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Lower_cabin_06 locker to inner wall",
+      "names": ["Lower_cabin_06_Locker"],
+      "deltaNative": [-0.12499997764825821, 0.0, 0.0],
+      "wall": "Lower_cabin_06_Partition.004",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Guest corner desk to inner wall",
+      "names": [
+        "Guest_desk_top",
+        "Guest_desk_support",
+        "Guest_desk_support.001"
+      ],
+      "deltaNative": [-0.3437499701976776, 0.0, 0.0],
+      "wall": "Lower_cabin_02_Partition.004",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Guest corner desk to forward wall",
+      "names": [
+        "Guest_desk_top",
+        "Guest_desk_support",
+        "Guest_desk_support.001"
+      ],
+      "deltaNative": [0.0, 0.20999976992607117, 0.0],
+      "wall": "Lower_cabin_02_Partition",
+      "outwardNative": [0.0, 1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Captain bed to outboard wall",
+      "names": ["Captain_bed"],
+      "deltaNative": [-0.21499976515769958, 0.0, 0.0],
+      "wall": "Captain_cabin_SideBoundary",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Captain locker to inner wall",
+      "names": ["Captain_storage"],
+      "deltaNative": [0.1349998414516449, 0.0, 0.0],
+      "wall": "Captain_cabin_DoorSide.001",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Science L bench to outer wall",
+      "names": [
+        "Science_L_aft_run",
+        "Science_L_outer_run",
+        "Science_instrument_A",
+        "Science_instrument_B"
+      ],
+      "deltaNative": [-0.06500015407800674, 0.0, 0.0],
+      "wall": "Science_lab_Boundary.002",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Science L bench to aft wall",
+      "names": [
+        "Science_L_aft_run",
+        "Science_L_outer_run",
+        "Science_instrument_A",
+        "Science_instrument_B"
+      ],
+      "deltaNative": [0.0, -0.06500015407800674, 0.0],
+      "wall": "Science_lab_Boundary.003",
+      "outwardNative": [0.0, -1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Science storage to inner wall",
+      "names": ["Science_storage"],
+      "deltaNative": [0.20999988913536072, 0.0, 0.0],
+      "wall": "Science_lab_Boundary.005",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Shoulder sofa to sloped wall",
+      "names": ["Sofa_back", "Sofa_base", "Sofa_cushion"],
+      "deltaNative": [0.004522501025348902, 0.015427627600729465, 0.0],
+      "wall": "Galley_common_Boundary.001",
+      "outwardNative": [0.28130537271499634, 0.9596182703971863, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Galley front storage to forward wall",
+      "names": ["Galley_front_storage"],
+      "deltaNative": [0.0, 0.22250041365623474, 0.0],
+      "wall": "Galley_common_Boundary",
+      "outwardNative": [0.0, 1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Suit lockers to outboard wall",
+      "names": ["Suit_lockers"],
+      "deltaNative": [-0.647499680519104, 0.0, 0.0],
+      "wall": "Fitting_room_Partition.004",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Fitting bench to forward wall",
+      "names": ["Fitting_bench"],
+      "deltaNative": [0.0, 0.42250117659568787, 0.0],
+      "wall": "Fitting_room_Partition",
+      "outwardNative": [0.0, 1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Armory racks to outboard wall",
+      "names": ["Armory_storage_rack", "Armory_storage_rack.001"],
+      "deltaNative": [0.647499680519104, 0.0, 0.0],
+      "wall": "Armory_Partition.001",
+      "outwardNative": [1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Armory worktop to aft wall",
+      "names": ["Armory_worktop"],
+      "deltaNative": [0.0, -1.2725025415420532, 0.0],
+      "wall": "Armory_Partition.002",
+      "outwardNative": [0.0, -1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Washbasin to forward wall",
+      "names": ["Basin_cabinet", "Basin_bowl"],
+      "deltaNative": [0.0, 0.1650005280971527, 0.0],
+      "wall": "Washroom_EndBoundary",
+      "outwardNative": [0.0, 1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Shower tray to outboard wall",
+      "names": ["Shower_tray"],
+      "deltaNative": [-0.5062500238418579, 0.0, 0.0],
+      "wall": "Washroom_SideBoundary",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Shower tray to forward wall",
+      "names": ["Shower_tray"],
+      "deltaNative": [0.0, 0.2900005280971527, 0.0],
+      "wall": "Washroom_EndBoundary",
+      "outwardNative": [0.0, 1.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "WC cistern to outboard wall",
+      "names": ["WC_base", "WC_cistern", "WC_seat"],
+      "deltaNative": [-0.7029377222061157, 0.0, 0.0],
+      "wall": "Washroom_SideBoundary",
+      "outwardNative": [-1.0, 0.0, 0.0],
+      "clearanceM": 0.025
+    },
+    {
+      "label": "Already fitted; preserve table, benches and kitchen",
+      "names": [
+        "Shared_table",
+        "Dining_bench",
+        "Dining_bench.001",
+        "Galley_L_aft_run",
+        "Galley_L_inner_run",
+        "Fridge"
+      ],
+      "unchanged": true
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["lower_guide_10.8_-1"],
+      "deltaNative": [-0.019500043243169785, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["lower_guide_10.8_1"],
+      "deltaNative": [0.01949998363852501, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["lower_guide_4.8_-1"],
+      "deltaNative": [-0.01949998363852501, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["lower_guide_4.8_1"],
+      "deltaNative": [0.01949998363852501, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["lower_guide_7.8_-1"],
+      "deltaNative": [-0.01950010284781456, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["lower_guide_7.8_1"],
+      "deltaNative": [0.01950010284781456, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["upper_guide_10.8_-1"],
+      "deltaNative": [-0.019500043243169785, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["upper_guide_10.8_1"],
+      "deltaNative": [0.01949998363852501, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["upper_guide_4.8_-1"],
+      "deltaNative": [-0.019500043243169785, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["upper_guide_4.8_1"],
+      "deltaNative": [0.01949998363852501, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["upper_guide_7.8_-1"],
+      "deltaNative": [-0.019500043243169785, 0.0, 0.0]
+    },
+    {
+      "label": "Flush route guide outside doorway",
+      "names": ["upper_guide_7.8_1"],
+      "deltaNative": [0.019500043243169785, 1.0, 0.0]
+    }
+  ],
+  "routeGuides": [
+    {
+      "name": "lower_guide_10.8_-1",
+      "beforeNative": [
+        -0.8399999141693115, -10.799999237060547, 0.11999999731779099
+      ],
+      "afterNative": [
+        -0.8594999313354492, -10.799999237060547, 0.11999999731779099
+      ],
+      "wall": "Lower_cabin_05_Partition.004",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "lower_guide_10.8_1",
+      "beforeNative": [
+        0.8399999737739563, -10.799999237060547, 0.11999999731779099
+      ],
+      "afterNative": [
+        0.8594999313354492, -10.799999237060547, 0.11999999731779099
+      ],
+      "wall": "Lower_cabin_06_Partition.004",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "lower_guide_4.8_-1",
+      "beforeNative": [
+        -0.8399999141693115, -4.800000190734863, 0.11999999731779099
+      ],
+      "afterNative": [
+        -0.8594998717308044, -4.800000190734863, 0.11999999731779099
+      ],
+      "wall": "Lower_cabin_01_Partition.005",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "lower_guide_4.8_1",
+      "beforeNative": [
+        0.8399999737739563, -4.800000190734863, 0.11999999731779099
+      ],
+      "afterNative": [
+        0.8594999313354492, -4.800000190734863, 0.11999999731779099
+      ],
+      "wall": "Lower_cabin_02_Partition.005",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "lower_guide_7.8_-1",
+      "beforeNative": [
+        -0.8399999141693115, -7.8000006675720215, 0.11999999731779099
+      ],
+      "afterNative": [
+        -0.859499990940094, -7.8000006675720215, 0.11999999731779099
+      ],
+      "wall": "Lower_cabin_03_Partition.004",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "lower_guide_7.8_1",
+      "beforeNative": [
+        0.8399999737739563, -7.8000006675720215, 0.11999999731779099
+      ],
+      "afterNative": [
+        0.8595000505447388, -7.8000006675720215, 0.11999999731779099
+      ],
+      "wall": "Lower_cabin_04_Partition.004",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "upper_guide_10.8_-1",
+      "beforeNative": [
+        -0.8399999141693115, -10.799999237060547, 2.4700000286102295
+      ],
+      "afterNative": [
+        -0.8594999313354492, -10.799999237060547, 2.4700000286102295
+      ],
+      "wall": "Captain_cabin_DoorSide.001",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "upper_guide_10.8_1",
+      "beforeNative": [
+        0.8399999737739563, -10.799999237060547, 2.4700000286102295
+      ],
+      "afterNative": [
+        0.8594999313354492, -10.799999237060547, 2.4700000286102295
+      ],
+      "wall": "Galley_common_Boundary.004",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "upper_guide_4.8_-1",
+      "beforeNative": [
+        -0.8399999141693115, -4.800000190734863, 2.4700000286102295
+      ],
+      "afterNative": [
+        -0.8594999313354492, -4.800000190734863, 2.4700000286102295
+      ],
+      "wall": "Science_lab_Boundary.005",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "upper_guide_4.8_1",
+      "beforeNative": [
+        0.8399999737739563, -4.800000190734863, 2.4700000286102295
+      ],
+      "afterNative": [
+        0.8594999313354492, -4.800000190734863, 2.4700000286102295
+      ],
+      "wall": "Galley_common_Boundary.005",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "upper_guide_7.8_-1",
+      "beforeNative": [
+        -0.8399999141693115, -7.8000006675720215, 2.4700000286102295
+      ],
+      "afterNative": [
+        -0.8594999313354492, -7.8000006675720215, 2.4700000286102295
+      ],
+      "wall": "Science_lab_Boundary.004",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    },
+    {
+      "name": "upper_guide_7.8_1",
+      "beforeNative": [
+        0.8399999737739563, -7.8000006675720215, 2.4700000286102295
+      ],
+      "afterNative": [
+        0.859499990940094, -6.8000006675720215, 2.4700000286102295
+      ],
+      "wall": "Galley_common_Boundary.005",
+      "wallEmbedM": 0.002,
+      "doorwayClearanceM": 0.04
+    }
+  ],
+  "stairCornerRepair": {
+    "owner": "Galley_common_Boundary.003",
+    "boundsShip": [0.8625, 1.48, 2.35, 4.52, 11.955, 12.075],
+    "openStairEntranceStation": [12.075, 13.275]
+  },
+  "changedMeshes": [
+    "Armory_storage_rack",
+    "Armory_storage_rack.001",
+    "Armory_worktop",
+    "Basin_bowl",
+    "Basin_cabinet",
+    "Captain_bed",
+    "Captain_cabin_SideBoundary",
+    "Captain_storage",
+    "Captain_window",
+    "Fabricator_envelope",
+    "Fitting_bench",
+    "Galley_common_Boundary.001",
+    "Galley_common_Boundary.002",
+    "Galley_common_Boundary.003",
+    "Galley_front_storage",
+    "Galley_side_window",
+    "Guest_desk_support",
+    "Guest_desk_support.001",
+    "Guest_desk_top",
+    "Lower_cabin_01_Angled_window_1",
+    "Lower_cabin_01_Angled_window_2",
+    "Lower_cabin_01_Locker",
+    "Lower_cabin_01_Partition.001",
+    "Lower_cabin_02_Angled_window_1",
+    "Lower_cabin_02_Angled_window_2",
+    "Lower_cabin_02_Berth_1",
+    "Lower_cabin_02_Bunk_post",
+    "Lower_cabin_02_Bunk_post.001",
+    "Lower_cabin_02_Bunk_post.002",
+    "Lower_cabin_02_Bunk_post.003",
+    "Lower_cabin_02_Locker",
+    "Lower_cabin_02_Partition.001",
+    "Lower_cabin_03_Berth_1",
+    "Lower_cabin_03_Berth_2",
+    "Lower_cabin_03_Bunk_post",
+    "Lower_cabin_03_Bunk_post.001",
+    "Lower_cabin_03_Bunk_post.002",
+    "Lower_cabin_03_Bunk_post.003",
+    "Lower_cabin_03_Bunk_rung",
+    "Lower_cabin_03_Bunk_rung.001",
+    "Lower_cabin_03_Bunk_rung.002",
+    "Lower_cabin_03_Locker",
+    "Lower_cabin_03_Partition.001",
+    "Lower_cabin_03_Window",
+    "Lower_cabin_04_Berth_1",
+    "Lower_cabin_04_Bunk_post",
+    "Lower_cabin_04_Bunk_post.001",
+    "Lower_cabin_04_Bunk_post.002",
+    "Lower_cabin_04_Bunk_post.003",
+    "Lower_cabin_04_Locker",
+    "Lower_cabin_04_Partition.001",
+    "Lower_cabin_04_Window",
+    "Lower_cabin_05_Berth_1",
+    "Lower_cabin_05_Berth_2",
+    "Lower_cabin_05_Bunk_post",
+    "Lower_cabin_05_Bunk_post.001",
+    "Lower_cabin_05_Bunk_post.002",
+    "Lower_cabin_05_Bunk_post.003",
+    "Lower_cabin_05_Bunk_rung",
+    "Lower_cabin_05_Bunk_rung.001",
+    "Lower_cabin_05_Bunk_rung.002",
+    "Lower_cabin_05_Locker",
+    "Lower_cabin_05_Partition.001",
+    "Lower_cabin_05_Window",
+    "Lower_cabin_06_Berth_1",
+    "Lower_cabin_06_Berth_2",
+    "Lower_cabin_06_Bunk_post",
+    "Lower_cabin_06_Bunk_post.001",
+    "Lower_cabin_06_Bunk_post.002",
+    "Lower_cabin_06_Bunk_post.003",
+    "Lower_cabin_06_Bunk_rung",
+    "Lower_cabin_06_Bunk_rung.001",
+    "Lower_cabin_06_Bunk_rung.002",
+    "Lower_cabin_06_Locker",
+    "Lower_cabin_06_Partition.001",
+    "Lower_cabin_06_Window",
+    "Lower_perimeter.001",
+    "Lower_perimeter.002",
+    "Lower_perimeter.008",
+    "Lower_perimeter.009",
+    "Medical_work_desk",
+    "Production_workbench",
+    "Refinery_envelope",
+    "Science_L_aft_run",
+    "Science_L_outer_run",
+    "Science_instrument_A",
+    "Science_instrument_B",
+    "Science_lab_Boundary.001",
+    "Science_storage",
+    "Shoulder_window",
+    "Shoulder_window.001",
+    "Shower_tray",
+    "Sofa_back",
+    "Sofa_base",
+    "Sofa_cushion",
+    "Suit_lockers",
+    "Treatment_bed",
+    "WC_base",
+    "WC_cistern",
+    "WC_seat",
+    "lower_guide_10.8_-1",
+    "lower_guide_10.8_1",
+    "lower_guide_4.8_-1",
+    "lower_guide_4.8_1",
+    "lower_guide_7.8_-1",
+    "lower_guide_7.8_1",
+    "upper_guide_10.8_-1",
+    "upper_guide_10.8_1",
+    "upper_guide_4.8_-1",
+    "upper_guide_4.8_1",
+    "upper_guide_7.8_-1",
+    "upper_guide_7.8_1"
+  ],
+  "removedMeshes": [
+    "Window_frame",
+    "Window_frame.001",
+    "Window_frame.002",
+    "Window_frame.003",
+    "Window_frame.004",
+    "Window_frame.005",
+    "Window_frame.006",
+    "Window_frame.007",
+    "Window_frame.008",
+    "Window_frame.009",
+    "Window_frame.010",
+    "Window_frame.011",
+    "Window_frame.012",
+    "Window_frame.013",
+    "Window_frame.014",
+    "Window_frame.015",
+    "Window_frame.016",
+    "Window_frame.017",
+    "Window_frame.018",
+    "Window_frame.019",
+    "Window_frame.020",
+    "Window_frame.021",
+    "Window_frame.022",
+    "Window_frame.023",
+    "Window_frame.024",
+    "Window_frame.025",
+    "Window_frame.026",
+    "Window_frame.027",
+    "Window_frame.028",
+    "Window_frame.029",
+    "Window_frame.030",
+    "Window_frame.031",
+    "Window_frame.032",
+    "Window_frame.033",
+    "Window_frame.034",
+    "Window_frame.035",
+    "Window_frame.036",
+    "Window_frame.037",
+    "Window_frame.038",
+    "Window_frame.039",
+    "Window_frame.040",
+    "Window_frame.041",
+    "Window_frame.042",
+    "Window_frame.043",
+    "Window_frame.044",
+    "Window_frame.045",
+    "Window_frame.046",
+    "Window_frame.047",
+    "lower_deck_edge_11.0_-1",
+    "lower_deck_edge_11.0_1",
+    "lower_deck_edge_5.0_-1",
+    "lower_deck_edge_5.0_1",
+    "lower_deck_edge_8.0_-1",
+    "lower_deck_edge_8.0_1",
+    "upper_deck_edge_11.0_-1",
+    "upper_deck_edge_11.0_1",
+    "upper_deck_edge_5.0_-1",
+    "upper_deck_edge_5.0_1",
+    "upper_deck_edge_8.0_-1",
+    "upper_deck_edge_8.0_1"
+  ],
+  "addedMeshes": [
+    {
+      "name": "Lower_cabin_01_Angled_window_1_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_01_Angled_window_1_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_01_Angled_window_2_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_01_Angled_window_2_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_1_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_1_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_2_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_2_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_03_Window_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_03_Window_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_04_Window_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_04_Window_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_05_Window_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_05_Window_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_06_Window_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Lower_cabin_06_Window_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Captain_window_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Captain_window_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Galley_side_window_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Galley_side_window_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Shoulder_window_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Shoulder_window_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Shoulder_window.001_Frame_inside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    },
+    {
+      "name": "Shoulder_window.001_Frame_outside",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Bevelled window reveal; the enclosing bulkhead supplies walking collision."
+    }
+  ]
+}

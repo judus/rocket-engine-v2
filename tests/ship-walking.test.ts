@@ -363,7 +363,7 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v43);
+  assert.equal(resolveShipVersion(null), shipVersions.v45);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
@@ -544,7 +544,7 @@ void test('local ship lighting rejects irrelevant/back-facing sources, ranks nea
   );
 });
 
-for (const version of ['v40', 'v41', 'v42', 'v43'] as const)
+for (const version of ['v40', 'v41', 'v42', 'v43', 'v45'] as const)
   void test(`${version} preserves spot cones, explicit caster ownership and the full grounded walking route`, async () => {
     const bytes = await readFile(
       new URL(
@@ -560,7 +560,7 @@ for (const version of ['v40', 'v41', 'v42', 'v43'] as const)
       bytes.byteOffset,
       bytes.byteOffset + bytes.byteLength,
     );
-    assert.equal(embeddedGlbImages(buffer).length, 25);
+    assert.equal(embeddedGlbImages(buffer).length, version === 'v45' ? 55 : 25);
     const instance = parseGlb(buffer, {
       resolveImage: (_i, colorSpace) =>
         new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
@@ -568,17 +568,20 @@ for (const version of ['v40', 'v41', 'v42', 'v43'] as const)
         }),
     }).instantiate();
     const original = glbWorldLights(instance.lights);
-    assert.equal(shipShadowCasters(instance), version === 'v43' ? 645 : 634);
+    assert.equal(
+      shipShadowCasters(instance),
+      version === 'v45' ? 609 : version === 'v43' ? 645 : 634,
+    );
     const owners = instance.nodes.filter(
       (n) => typeof n.extras.shadowCaster === 'boolean',
     );
     assert.equal(
       owners.filter((n) => n.castsShadow).length,
-      version === 'v43' ? 486 : 477,
+      version === 'v45' ? 462 : version === 'v43' ? 486 : 477,
     );
     assert.equal(
       owners.filter((n) => !n.castsShadow).length,
-      version === 'v43' ? 159 : 157,
+      version === 'v45' ? 147 : version === 'v43' ? 159 : 157,
     );
     const housing = owners.find(
       (n) => n.name === 'Lower_corridor_light_8_housing',
@@ -586,14 +589,23 @@ for (const version of ['v40', 'v41', 'v42', 'v43'] as const)
     assert.equal(housing.extras.collision, 'none');
     assert.equal(housing.castsShadow, true);
     const ship = installWalkingShip(instance);
-    assert.equal(ship.staticNodes, version === 'v43' ? 363 : 356);
-    assert.equal(ship.visualNodes, version === 'v43' ? 282 : 278);
-    assert.equal(ship.world.stats.triangles, version === 'v43' ? 5350 : 5282);
+    assert.equal(
+      ship.staticNodes,
+      version === 'v43' || version === 'v45' ? 363 : 356,
+    );
+    assert.equal(
+      ship.visualNodes,
+      version === 'v45' ? 246 : version === 'v43' ? 282 : 278,
+    );
+    assert.equal(
+      ship.world.stats.triangles,
+      version === 'v45' ? 5953 : version === 'v43' ? 5350 : 5282,
+    );
     assert.throws(() => shipLighting(instance), /authored point/);
     const presentation = shipLighting(instance, 'spot');
     assert.equal(
       presentation.pointShadows.lights.length,
-      version === 'v43' ? 28 : 26,
+      version === 'v43' || version === 'v45' ? 28 : 26,
     );
     const used = new Set();
     for (const [i, lamp] of presentation.lamps.entries()) {
@@ -617,7 +629,7 @@ for (const version of ['v40', 'v41', 'v42', 'v43'] as const)
       assert.doesNotThrow(() => lightUniforms(chosen));
       for (const light of chosen) if (light.kind === 'spot') used.add(light);
     });
-    assert.equal(used.size, version === 'v43' ? 28 : 26);
+    assert.equal(used.size, version === 'v43' || version === 'v45' ? 28 : 26);
     walkInspectionRoute(ship);
   });
 void test('explicit ship casters validate atomically and never inherit across authored children', () => {

@@ -44,17 +44,23 @@ const asset = (async () => {
       `Ship asset does not match the ${version.id} delivery hash`,
     );
   let seatAnchors;
-  if (version.id === 'v43') {
+  if (version.id === 'v43' || version.id === 'v45') {
     const response = await fetch(
       new URL(
-        '../../../examples/walking/assets/ship-v43/pilot-seat.json',
+        `../../../examples/walking/assets/ship-${version.id}/pilot-seat.json`,
         import.meta.url,
       ),
     );
     if (!response.ok) throw new Error(`Seat anchors HTTP ${response.status}`);
     seatAnchors = readSeatAnchors(await response.json(), version.sha256);
   }
-  return { model: await decodeTexturedGlb(bytes), version, seatAnchors };
+  return {
+    model: await decodeTexturedGlb(bytes, {
+      maxImages: version.id === 'v45' ? 64 : 32,
+    }),
+    version,
+    seatAnchors,
+  };
 })();
 runWalkingDemo(async () => {
   const { model, version, seatAnchors } = await asset;

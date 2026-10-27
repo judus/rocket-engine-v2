@@ -144,114 +144,137 @@ void test('invalid seat anchors fail before interaction, including missing floor
   world.dispose();
 });
 
-void test('frozen v43 anchors convert authored directions once and clear the actual chair, console and full standing capsule', async () => {
-  const { readFile } = await import('node:fs/promises');
-  const { createHash } = await import('node:crypto');
-  const { parseGlb, TextureImage } = await import('../src/3d/index.js');
-  const { installWalkingShip } =
-    await import('../examples/walking/ShipAsset.js');
-  const { readSeatAnchors, seatCameraGeometry } =
-    await import('../examples/walking/SeatAnchors.js');
-  const { shipVersions } = await import('../examples/walking/ShipVersions.js');
-  const source = await readFile(
-    new URL(
-      '../../examples/walking/assets/ship-v43/pilot-seat.json',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  assert.equal(
-    createHash('sha256').update(source).digest('hex'),
-    'c31de114ac783ba668226cdcb442b676f903be4334545cfd4c663338145424e7',
-  );
-  const data = JSON.parse(source) as Record<string, unknown>;
-  const anchors = readSeatAnchors(data, shipVersions.v43.sha256);
-  assert.deepEqual(anchors.approach.feet, { x: 0, y: 1.812, z: -0.73 });
-  assert.deepEqual(anchors.seated.eye, { x: 0, y: 3.01, z: -0.05 });
-  assert.equal(
-    anchors.seated.yaw,
-    0,
-    'ship -Z becomes Rocket +Z, with zero camera yaw',
-  );
-  assert.ok(Object.isFrozen(anchors.eyePath));
-  for (const change of [
-    { schema: 'future' },
-    { basis: {} },
-    { units: 'feet' },
-    { source: {} },
-    { standing: {} },
-    { cameraTransition: {} },
-    { seatId: '' },
-    { anchors: {} },
-    { interaction: { maxEyeToFocusDistanceM: NaN } },
-  ])
-    assert.throws(
-      () => readSeatAnchors({ ...data, ...change }, shipVersions.v43.sha256),
-      /Seat anchors/,
+for (const version of ['v43', 'v45'] as const)
+  void test(`${version} seat anchors clear the actual chair, console and full standing capsule`, async () => {
+    const { readFile } = await import('node:fs/promises');
+    const { createHash } = await import('node:crypto');
+    const { parseGlb, TextureImage } = await import('../src/3d/index.js');
+    const { installWalkingShip } =
+      await import('../examples/walking/ShipAsset.js');
+    const { readSeatAnchors, seatCameraGeometry } =
+      await import('../examples/walking/SeatAnchors.js');
+    const { shipVersions } =
+      await import('../examples/walking/ShipVersions.js');
+    const source = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/pilot-seat.json`,
+        import.meta.url,
+      ),
+      'utf8',
     );
-  const b = await readFile(
-    new URL(
-      '../../examples/walking/assets/ship-v43/ship-walking.glb',
-      import.meta.url,
-    ),
-  );
-  const instance = parseGlb(
-    b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
-    {
-      resolveImage: (_i, colorSpace) =>
-        new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
-          colorSpace,
-        }),
-    },
-  ).instantiate();
-  const ship = installWalkingShip(instance),
-    camera = seatCameraGeometry(instance),
-    actor = new KinematicCharacter3D(ship.world, anchors.approach.feet);
-  assert.equal(camera.stats.colliders, 611);
-  assert.equal(camera.stats.tick, 0);
-  ship.world.step(1 / 60);
-  actor.step(1 / 60, idle);
-  assert.equal(actor.telemetry.grounded, true);
-  const seat = new SeatTransition(anchors, ship.world, actor, camera);
-  assert.equal(seat.available, true);
-  assert.equal(
-    seat.request({
-      eye: anchors.eyePath[0]!,
-      yaw: anchors.approach.yaw,
-      pitch: 0,
-    }),
-    true,
-  );
-  for (let i = 0; i < 72; i++) {
+    if (version === 'v43')
+      assert.equal(
+        createHash('sha256').update(source).digest('hex'),
+        'c31de114ac783ba668226cdcb442b676f903be4334545cfd4c663338145424e7',
+      );
+    else {
+      const previous = JSON.parse(
+        await readFile(
+          new URL(
+            '../../examples/walking/assets/ship-v43/pilot-seat.json',
+            import.meta.url,
+          ),
+          'utf8',
+        ),
+      ) as Record<string, unknown>;
+      const migrated = JSON.parse(source) as Record<string, unknown>;
+      delete previous.source;
+      delete migrated.source;
+      assert.deepEqual(
+        migrated,
+        previous,
+        'V45 only rebinds source pins; authored anchor poses and camera path stay exact',
+      );
+    }
+    const data = JSON.parse(source) as Record<string, unknown>;
+    const anchors = readSeatAnchors(data, shipVersions[version].sha256);
+    assert.deepEqual(anchors.approach.feet, { x: 0, y: 1.812, z: -0.73 });
+    assert.deepEqual(anchors.seated.eye, { x: 0, y: 3.01, z: -0.05 });
+    assert.equal(
+      anchors.seated.yaw,
+      0,
+      'ship -Z becomes Rocket +Z, with zero camera yaw',
+    );
+    assert.ok(Object.isFrozen(anchors.eyePath));
+    for (const change of [
+      { schema: 'future' },
+      { basis: {} },
+      { units: 'feet' },
+      { source: {} },
+      { standing: {} },
+      { cameraTransition: {} },
+      { seatId: '' },
+      { anchors: {} },
+      { interaction: { maxEyeToFocusDistanceM: NaN } },
+    ])
+      assert.throws(
+        () =>
+          readSeatAnchors({ ...data, ...change }, shipVersions[version].sha256),
+        /Seat anchors/,
+      );
+    const b = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/ship-walking.glb`,
+        import.meta.url,
+      ),
+    );
+    const instance = parseGlb(
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+      {
+        resolveImage: (_i, colorSpace) =>
+          new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+            colorSpace,
+          }),
+      },
+    ).instantiate();
+    const ship = installWalkingShip(instance),
+      camera = seatCameraGeometry(instance),
+      actor = new KinematicCharacter3D(ship.world, anchors.approach.feet);
+    assert.equal(camera.stats.colliders, version === 'v45' ? 576 : 611);
+    assert.equal(camera.stats.tick, 0);
     ship.world.step(1 / 60);
     actor.step(1 / 60, idle);
-    seat.advance(1 / 60);
-  }
-  assert.equal(seat.mode, 'seated');
-  assert.deepEqual(seat.pose.eye, anchors.seated.eye);
-  assert.equal(seat.request({ ...anchors.seated, yaw: 1, pitch: 0.2 }), true);
-  seat.advance(1.2);
-  assert.equal(seat.walking, true);
-  ship.world.step(1 / 60);
-  actor.step(1 / 60, idle);
-  assert.equal(actor.telemetry.grounded, true);
-  assert.ok(Math.abs(actor.telemetry.feet.y - 1.812) < 0.001);
-  assert.equal(camera.stats.tick, 0, 'camera geometry is never simulated');
-  // A visual-only blocker belongs to camera checks, without changing walking collision.
-  camera.addMesh(
-    'camera-only obstruction',
-    box(0, 3.48, -0.46, 0.5, 0.2, 0.05),
-  );
-  assert.equal(
-    seat.request({
-      eye: anchors.eyePath[0]!,
-      yaw: anchors.approach.yaw,
-      pitch: 0,
-    }),
-    false,
-  );
-  assert.match(seat.reason, /path/);
-  actor.dispose();
-  ship.world.dispose();
-  camera.dispose();
-});
+    assert.equal(actor.telemetry.grounded, true);
+    const seat = new SeatTransition(anchors, ship.world, actor, camera);
+    assert.equal(seat.available, true);
+    assert.equal(
+      seat.request({
+        eye: anchors.eyePath[0]!,
+        yaw: anchors.approach.yaw,
+        pitch: 0,
+      }),
+      true,
+    );
+    for (let i = 0; i < 72; i++) {
+      ship.world.step(1 / 60);
+      actor.step(1 / 60, idle);
+      seat.advance(1 / 60);
+    }
+    assert.equal(seat.mode, 'seated');
+    assert.deepEqual(seat.pose.eye, anchors.seated.eye);
+    assert.equal(seat.request({ ...anchors.seated, yaw: 1, pitch: 0.2 }), true);
+    seat.advance(1.2);
+    assert.equal(seat.walking, true);
+    ship.world.step(1 / 60);
+    actor.step(1 / 60, idle);
+    assert.equal(actor.telemetry.grounded, true);
+    assert.ok(Math.abs(actor.telemetry.feet.y - 1.812) < 0.001);
+    assert.equal(camera.stats.tick, 0, 'camera geometry is never simulated');
+    // A visual-only blocker belongs to camera checks, without changing walking collision.
+    camera.addMesh(
+      'camera-only obstruction',
+      box(0, 3.48, -0.46, 0.5, 0.2, 0.05),
+    );
+    assert.equal(
+      seat.request({
+        eye: anchors.eyePath[0]!,
+        yaw: anchors.approach.yaw,
+        pitch: 0,
+      }),
+      false,
+    );
+    assert.match(seat.reason, /path/);
+    actor.dispose();
+    ship.world.dispose();
+    camera.dispose();
+  });
