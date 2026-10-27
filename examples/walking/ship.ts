@@ -1,3 +1,4 @@
+import { Mesh3D } from '../../src/3d/index.js';
 import { readSeatAnchors, seatCameraGeometry } from './SeatAnchors.js';
 import { decodeTexturedGlb } from '../../src/webgl/index.js';
 import type { Node3D } from '../../src/3d/index.js';
@@ -131,6 +132,31 @@ runWalkingDemo(async () => {
           })),
         }
       : instance;
+  if (version.id === 'v47') {
+    // Restore ceiling IBL to its readable 0.25 response, retaining 0.08 elsewhere.
+    // Clone material bindings only; geometry, textures and collision stay shared.
+    const authored = new Set(instance.nodes);
+    for (const node of instance.nodes) {
+      if (
+        node.extras.walkingRole !== 'ceiling-finish' &&
+        node.extras.walkingRole !== 'roof'
+      )
+        continue;
+      for (const part of [
+        node,
+        ...node.children.filter((child) => !authored.has(child)),
+      ]) {
+        if (!part.mesh) continue;
+        part.mesh = new Mesh3D(
+          part.mesh.geometry,
+          part.mesh.materials.map((material) => ({
+            ...material,
+            environmentIntensityScale: 0.25 / 0.08,
+          })),
+        );
+      }
+    }
+  }
   const presentation =
     version.lighting !== 'legacy'
       ? shipPresentation(

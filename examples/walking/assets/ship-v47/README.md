@@ -32,3 +32,23 @@ V47 imported all 31 lights with original embedded images, showed the boosted
 Galley lighting and completed live sitting/standing. The review view is the Galley;
 its Indirect fill checkbox was left at the user's selected off state. Other
 presentation options and the source assets are unchanged by the mood calibration.
+
+Selective ceiling readability: authored `ceiling-finish` and `roof` owners now use
+`Material3D.environmentIntensityScale = 3.125`, restoring an effective 0.25 IBL
+response on those materials while the frame remains at 0.08. Other materials keep
+their prior response. Material bindings are copied on the presentation instance;
+geometry, textures and collision snapshots remain shared. This is an artistic
+indirect-response calibration, not new light transport or an emissive ceiling.
+
+The optional renderer multiplier is bounded to 0..16 and requires the environment
+pipeline. It changes the existing per-draw IBL uniform, adding no shader branch,
+map, simulation or render pass. Zero frame fill still gives zero contribution,
+including the lightless glow extraction pass. A real WebGL2 probe retained a
+comparison panel at RGB(3,2,2), lifted only the selected panel to (12,9,7), and
+returned both to black when fill was off; GL error 0. Temporary probe removed.
+
+Final ceiling-response gate: `npm run check` passed 1,052 tests and coverage,
+exit 0. Tests cover independent material gains, zero/off fill, invalid/disabled
+pipeline use, incompatible primitive rejection and batching separation. Browser
+V47 shows the authored galley ceiling texture again with Indirect fill enabled;
+the wall/floor mood and direct-source calibration are retained.
