@@ -28,3 +28,9 @@ with original embedded images, completes live sit/stand and seated look, and
 allows walking on the upper engineering floor. No captured browser errors. The
 final review view is the lower corridor. Visual placement remains subject to
 Julien's review; this gate verifies the stated imported contracts and routes.
+
+V46 mood calibration (Rocket presentation only): lower/upper corridor spot
+intensities are multiplied by 0.30; Galley, Engineering and Cargo sources by 1.60.
+Other sources, visible emissive materials, ambient/indirect fill and exposure keep
+their prior settings. The authored GLBs remain byte-identical and older versions
+retain their original calibration. Additional room fixtures remain artwork work.

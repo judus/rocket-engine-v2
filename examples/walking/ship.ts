@@ -98,10 +98,34 @@ runWalkingDemo(async () => {
     for (const child of node.children) classifyCaster(child, policy);
   }
   if (version.lighting !== 'spot') classifyCaster(instance.root, undefined);
+  // V46 mood pass: retain authored assets and older comparison lighting.
+  // Corridors at 30%; galley, engineering and cargo at 160%.
+  // Direct lighting and shadow sources share this calibration.
+  const brighterRooms = new Set([
+    'Galley_light_source',
+    'Engineering_light_source',
+    'Cargo_light_source',
+  ]);
+  const lightingInstance =
+    version.id === 'v46'
+      ? {
+          ...instance,
+          lights: instance.lights.map((light) => ({
+            ...light,
+            intensity:
+              light.intensity *
+              (/^(Lower|Upper)_corridor_light_.*_source$/.test(light.node.name)
+                ? 0.3
+                : brighterRooms.has(light.node.name)
+                  ? 1.6
+                  : 1),
+          })),
+        }
+      : instance;
   const presentation =
     version.lighting !== 'legacy'
       ? shipPresentation(
-          instance,
+          lightingInstance,
           version.lighting,
           { shadows, tone, indirect, glow, antialias, contact, profile },
           version.indirectFill,
