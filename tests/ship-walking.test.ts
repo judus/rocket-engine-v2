@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { parseGlb } from '../src/3d/index.js';
+import { parseGlb, PerspectiveCamera, matrixPoint } from '../src/3d/index.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 import {
   installWalkingShip,
   shipAssetHash,
+  shipToRocket,
 } from '../examples/walking/ShipAsset.js';
 const bytes = await readFile(
   new URL(
@@ -40,7 +41,7 @@ void test('the pinned v32 ship has explicit policies, valid starts and collision
   }
   const profile = { radius: 0.3, height: 1.8 };
   assert.equal(
-    ship.world.sweep({ x: 0, y: 0.002, z: 5.85 }, profile, {
+    ship.world.sweep(shipToRocket({ x: 0, y: 0.002, z: 5.85 }), profile, {
       x: 1.25,
       y: 0,
       z: 0,
@@ -48,14 +49,14 @@ void test('the pinned v32 ship has explicit policies, valid starts and collision
     null,
   );
   assert.ok(
-    ship.world.sweep({ x: 0, y: 0.002, z: 6.5 }, profile, {
+    ship.world.sweep(shipToRocket({ x: 0, y: 0.002, z: 6.5 }), profile, {
       x: 1.2,
       y: 0,
       z: 0,
     }),
   );
   assert.match(
-    ship.world.sweep({ x: 1.25, y: 0.002, z: 5.85 }, profile, {
+    ship.world.sweep(shipToRocket({ x: 1.25, y: 0.002, z: 5.85 }), profile, {
       x: 1.8,
       y: 0,
       z: 0,
@@ -63,14 +64,17 @@ void test('the pinned v32 ship has explicit policies, valid starts and collision
     /Lower_cabin_04_Bunk_post/,
   );
   assert.match(
-    ship.world.sweep({ x: 0, y: 0.002, z: 6.5 }, profile, {
+    ship.world.sweep(shipToRocket({ x: 0, y: 0.002, z: 6.5 }), profile, {
       x: 0,
       y: 0.6,
       z: 0,
     })!.colliderId,
     /Upper_corridor/,
   );
-  assert.equal(ship.world.overlaps({ x: 0, y: 0, z: 8 }, profile), false);
+  assert.equal(
+    ship.world.overlaps(shipToRocket({ x: 0, y: 0, z: 8 }), profile),
+    false,
+  );
   for (const point of ship.route)
     assert.equal(ship.world.overlaps(point.feet, profile), false, point.id);
   const pilot = ship.route.find((p) => p.id === 'pilot-well')!;
@@ -240,4 +244,46 @@ void test('ship metadata rejects missing policies, unsupported schemas, bad pose
     mutation(instance);
     assert.throws(() => installWalkingShip(instance), /Walking asset/);
   }
+});
+
+void test('right-handed ship geometry, camera heading, collision and walking share one coordinate conversion', () => {
+  const instance = model.instantiate();
+  const floor = instance.nodes.find((n) => n.name === 'Lower_deck_floor')!;
+  const local = floor.mesh!.geometry.vertices.find(
+    (v) => Math.abs(matrixPoint(floor.worldMatrix(), v).z) > 1,
+  )!;
+  const authoredPoint = matrixPoint(floor.worldMatrix(), local);
+  const ship = installWalkingShip(instance);
+  const lower = ship.spawns[0]!;
+  assert.equal(lower.feet.z, -6.5);
+  assert.equal(lower.yaw, Math.PI);
+  const camera = new PerspectiveCamera();
+  camera.x = lower.feet.x;
+  camera.y = lower.feet.y + 1.62;
+  camera.z = lower.feet.z;
+  camera.yaw = lower.yaw;
+  // In a right-handed authoring view facing +Z, +X appears to the LEFT.
+  const segment = camera.segment(
+    shipToRocket({ x: 1, y: 1.62, z: 8 }),
+    shipToRocket({ x: 1, y: 1.62, z: 9 }),
+    800,
+    600,
+  )!;
+  assert.ok(segment[0].x < 400);
+  const rendered = matrixPoint(floor.worldMatrix(), local);
+  // The return hierarchy owns the same reflection that collision snapshots use.
+  assert.equal(rendered.x, authoredPoint.x);
+  assert.equal(rendered.y, authoredPoint.y);
+  assert.equal(rendered.z, -authoredPoint.z);
+  const actor = new KinematicCharacter3D(ship.world, lower.feet);
+  const before = actor.telemetry.feet;
+  ship.world.step(dt);
+  actor.step(dt, { ...idle, yaw: lower.yaw, right: 1 });
+  assert.ok(
+    actor.telemetry.feet.x < before.x,
+    'D moves screen-right when facing converted aft',
+  );
+  assert.equal(actor.telemetry.grounded, true);
+  actor.dispose();
+  ship.world.dispose();
 });

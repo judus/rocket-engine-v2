@@ -1,4 +1,4 @@
-import { Node3D } from '../../src/3d/index.js';
+import { Node3D, multiplyMatrices } from '../../src/3d/index.js';
 import type { GlbInstance, Vec3 } from '../../src/3d/index.js';
 import {
   CollisionWorld3D,
@@ -7,6 +7,12 @@ import {
 import type { WalkingLocation } from './WalkingDemo.js';
 export const shipAssetHash =
   'aaab87052dd6afe0cb11f5adabb644a30cfa25abe1bdeb894dd035df0cdfdd1a';
+// glTF is right-handed. Rocket's +Z-forward camera is left-handed.
+// Reflect depth once at this asset boundary; points/headings and geometry agree.
+export function shipToRocket(point: Readonly<Vec3>): Readonly<Vec3> {
+  return Object.freeze({ x: point.x, y: point.y, z: -point.z });
+}
+const shipBasis = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1] as const;
 export interface InspectionPoint {
   readonly id: string;
   readonly label: string;
@@ -31,7 +37,7 @@ function feet(value: unknown): Readonly<Vec3> {
     throw new Error(
       'Walking asset: feet must contain three finite metre coordinates',
     );
-  return Object.freeze({
+  return shipToRocket({
     x: value[0] as number,
     y: value[1] as number,
     z: value[2] as number,
@@ -76,7 +82,7 @@ export function installWalkingShip(instance: GlbInstance) {
     const yaw: unknown = object((metadata.spawns as unknown[])[index]).yaw;
     if (typeof yaw !== 'number' || !Number.isFinite(yaw))
       throw new Error('Walking asset: spawn yaw must be finite radians');
-    return Object.freeze({ ...point, yaw });
+    return Object.freeze({ ...point, yaw: Math.PI - yaw });
   });
   const authored = new Set(instance.nodes),
     visited = new Set<Node3D>();
@@ -107,7 +113,7 @@ export function installWalkingShip(instance: GlbInstance) {
         throw new Error(`Walking asset: unclassified primitive ${node.name}`);
       if (policy === 'static') {
         const snapshot = new Node3D(node.name);
-        snapshot.matrix = node.worldMatrix();
+        snapshot.matrix = multiplyMatrices(shipBasis, node.worldMatrix());
         snapshot.mesh = node.mesh;
         snapshots.push(snapshot);
       }
@@ -141,8 +147,11 @@ export function installWalkingShip(instance: GlbInstance) {
         actor.dispose();
       }
     }
+    const presentation = new Node3D('glTF to Rocket coordinates');
+    presentation.matrix = shipBasis;
+    presentation.add(instance.root);
     return {
-      root: instance.root,
+      root: presentation,
       world,
       spawns: Object.freeze(spawns),
       route: Object.freeze(route),
