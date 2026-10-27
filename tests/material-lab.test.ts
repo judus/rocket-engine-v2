@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
-import { MeshGeometry, parseGlb, TextureImage } from '../src/3d/index.js';
+import {
+  MeshGeometry,
+  parseGlb,
+  TextureImage,
+  matrixPoint,
+} from '../src/3d/index.js';
 import {
   metricGeometry,
   readCatalog,
@@ -14,6 +19,14 @@ import {
   roomGroups,
   roomLighting,
 } from '../examples/material-lab/Room.js';
+import {
+  closest,
+  cross,
+  sub,
+  length,
+  scale,
+} from '../src/physics/3d/geometry.js';
+import type { Triangle } from '../src/physics/3d/geometry.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 
 void test('every bookmarked material has a complete, traceable runtime bake', async () => {
@@ -240,5 +253,74 @@ void test('room mood changes the four visible fixtures rather than adding invisi
     assert.deepEqual(light.position, mood.lights[i]!.position);
     assert.equal(light.position.y, 3.02);
     assert.ok(light.intensity > mood.lights[i]!.intensity);
+  }
+});
+
+void test('reactor covering stays outside its emissive core and opacity never changes the core or collision', async () => {
+  const room = await loadRoom();
+  try {
+    const nodes: import('../src/3d/index.js').Node3D[] = [];
+    room.root.traverse((node) => {
+      if (node.mesh) nodes.push(node);
+    });
+    const core = nodes.find((n) => room.groupFor(n) === 'reactor-core')!,
+      cover = nodes.find((n) => room.groupFor(n) === 'reactor-cover')!;
+    const originalCore = core.mesh!,
+      before = room.world.stats;
+    assert.equal(cover.castsShadow, false);
+    assert.equal(cover.opacity, 0.45);
+    assert.ok(
+      originalCore.materials.some((m) => m.emissiveFactor?.some((v) => v > 0)),
+    );
+    assert.equal(cover.mesh!.materials[0]!.opacity ?? 1, 1);
+    const points = originalCore.geometry.vertices.map((p) =>
+      matrixPoint(core.worldMatrix(), p),
+    );
+    const triangles: Triangle[] = originalCore.geometry.faces.map((face) => {
+      const [a, b, c] = face.indices.map((i) => points[i]!) as [
+        (typeof points)[number],
+        (typeof points)[number],
+        (typeof points)[number],
+      ];
+      const n = cross(sub(b, a), sub(c, a));
+      return { a, b, c, normal: scale(n, 1 / length(n)), colliderId: 'core' };
+    });
+    const exterior = cover.mesh!.geometry.vertices.map((p) =>
+      matrixPoint(cover.worldMatrix(), p),
+    );
+    for (const face of cover.mesh!.geometry.faces) {
+      const centre = face.indices.reduce(
+        (sum, i) => ({
+          x: sum.x + exterior[i]!.x / face.indices.length,
+          y: sum.y + exterior[i]!.y / face.indices.length,
+          z: sum.z + exterior[i]!.z / face.indices.length,
+        }),
+        { x: 0, y: 0, z: 0 },
+      );
+      const gap = Math.min(
+        ...triangles.map((triangle) =>
+          length(sub(centre, closest(centre, centre, triangle)[1])),
+        ),
+      );
+      assert.ok(
+        gap > 0.001,
+        `Cover face ${face.id} overlaps the core (${gap}m gap)`,
+      );
+    }
+    for (const value of [0, 0.45, 1]) {
+      room.setCoverOpacity(value);
+      assert.equal(cover.opacity, value);
+      assert.equal(core.opacity, 1);
+      assert.equal(core.mesh, originalCore);
+      assert.deepEqual(room.world.stats, before);
+    }
+    room.apply('reactor-cover', { color: '#777777' }, 0.5, Math.PI / 2, 1);
+    assert.equal(cover.opacity, 1);
+    assert.equal(core.mesh, originalCore);
+    for (const bad of [-1, 1.1, NaN, Infinity])
+      assert.throws(() => room.setCoverOpacity(bad), /opacity/);
+    assert.equal(cover.opacity, 1);
+  } finally {
+    room.world.dispose();
   }
 });

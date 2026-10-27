@@ -30,7 +30,8 @@ const target = select('target'),
   viewpoint = select('viewpoint');
 const tile = input('tile'),
   rotation = select('rotation'),
-  normal = input('normal');
+  normal = input('normal'),
+  opacity = input('opacity');
 const base = new URL('../../../examples/material-lab/assets/', import.meta.url);
 const events = new AbortController(),
   signal = events.signal;
@@ -117,6 +118,7 @@ async function start() {
     ]),
   );
   let active: RoomGroup = 'walls';
+  let coverOpacity = 0.45;
   const application = new Rocket({ fixed: {}, onError: fail });
   app = application;
   const actor = new KinematicCharacter3D(room.world, roomViews.entrance.feet);
@@ -221,6 +223,11 @@ async function start() {
   });
   function detail() {
     const choice = choices.get(active)!;
+    document.querySelector<HTMLElement>('#opacity-control')!.hidden =
+      active !== 'reactor-cover';
+    document.querySelector<HTMLOutputElement>('#opacity-value')!.value =
+      `${Math.round(coverOpacity * 100)}%`;
+    opacity.value = String(Math.round(coverOpacity * 100));
     document.querySelector('#selected-name')!.textContent = roomGroups[active];
     document.querySelector('#selected-material')!.textContent =
       choice.material?.name ?? 'Original ship finish';
@@ -339,6 +346,17 @@ async function start() {
     },
     { signal },
   );
+  opacity.addEventListener(
+    'input',
+    () => {
+      const value = Number(opacity.value) / 100;
+      room.setCoverOpacity(value);
+      coverOpacity = value;
+      detail();
+      status.value = `Reactor covering · ${Math.round(value * 100)}% opaque · glowing core remains independent`;
+    },
+    { signal },
+  );
   for (const control of [tile, rotation, normal])
     control.addEventListener(
       'input',
@@ -378,7 +396,8 @@ async function start() {
     'click',
     () => {
       const preset = {
-        schema: 'rocket.material-room/1',
+        schema: 'rocket.material-room/2',
+        reactorCoverOpacity: coverOpacity,
         source: 'ship-v49',
         lighting: lighting.value,
         surfaces: [...choices].map(([group, c]) => ({
@@ -528,7 +547,14 @@ async function start() {
     { signal },
   );
   library();
-  edit('walls');
+  const initialCover = catalog.find(
+    (entry) => entry.id === 'ac39f94c-e3bb-4c21-b51a-49a9fdfe797d',
+  );
+  if (!initialCover?.ready)
+    throw Error('Missing prepared default reactor covering material');
+  choices.get('reactor-cover')!.material = initialCover;
+  edit('reactor-cover');
+  await update('reactor-cover');
   await application.start();
 }
 window.addEventListener(

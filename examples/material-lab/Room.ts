@@ -18,6 +18,7 @@ export const roomGroups = {
   machine: 'Fabricator & fridge',
   'reactor-shell': 'Reactor bands & supports',
   'reactor-core': 'Reactor core',
+  'reactor-cover': 'Reactor textured covering',
 } as const;
 export type RoomGroup = keyof typeof roomGroups;
 export function isRoomGroup(value: string): value is RoomGroup {
@@ -109,7 +110,12 @@ export function installMaterialRoom(instance: GlbInstance) {
         throw Error(`Unclassified material room primitive ${node.name}`);
       if (!node.mesh.geometry.normals.length)
         throw Error(`Room primitive needs normals: ${node.name}`);
-      node.castsShadow = group !== 'glass' && group !== 'fixed';
+      node.castsShadow =
+        group !== 'glass' && group !== 'fixed' && group !== 'reactor-cover';
+      if (group === 'reactor-cover') {
+        node.opacity = 0.45;
+        node.renderOrder = 1;
+      }
       if (group === 'ceiling')
         node.mesh = new Mesh3D(
           node.mesh.geometry,
@@ -175,6 +181,12 @@ export function installMaterialRoom(instance: GlbInstance) {
     world,
     counts,
     apply,
+    setCoverOpacity(value: number): void {
+      if (!Number.isFinite(value) || value < 0 || value > 1)
+        throw Error('Cover opacity must be between 0 and 1');
+      for (const binding of bindings)
+        if (binding.group === 'reactor-cover') binding.node.opacity = value;
+    },
     groupFor(node: Node3D): RoomGroup | null {
       const binding = bindings.find((b) => b.node === node);
       return binding && isRoomGroup(binding.group) ? binding.group : null;

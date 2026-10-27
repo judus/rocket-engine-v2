@@ -105,6 +105,39 @@ box('Pillow',(2.8,-1.77,.77),(1,.42,.18),white,'upholstery',bevel=.07)
 box('Headboard',(2.8,-1.35,.7),(1.75,.1,1.05),metal,'furniture',bevel=.03)
 reactor_names=[n for n in original if any(n==p or n.startswith(p+'.') for p in ['Reactor_core','Reactor_band','Reactor_base','Reactor_frame','Reactor_control_face','Reactor_control_housing'])]
 place(reactor_names,'Reactor test section','reactor-shell',(-2.75,-2.85),(2.35,1.6),ground=.15,max_height=2.0,group_for=lambda n:'reactor-core' if n=='Reactor_core' else 'reactor-shell')
+# Independent non-emissive covering. Expand each disconnected core section around
+# its own centre so caps and side walls stay outside the glowing geometry.
+core=next(o for o in created if o.get('labGroup')=='reactor-core')
+cover=core.copy();cover.data=core.data.copy();bpy.context.collection.objects.link(cover)
+cover.name='Reactor textured covering'
+cover['labGroup']='reactor-cover';cover['labCollision']=False
+cover.data.materials.clear();cover.data.materials.append(simple('Lab reactor covering',(.36,.4,.44),metallic=.25,roughness=.5))
+adjacent={v.index:set() for v in cover.data.vertices}
+for edge in cover.data.edges:
+    a,b=edge.vertices;adjacent[a].add(b);adjacent[b].add(a)
+# glTF splits shared positions for flat normals/UV seams. Weld their connectivity
+# for island detection without welding or altering the rendered mesh itself.
+welded={}
+for vertex in cover.data.vertices:
+    key=tuple(round(float(c),6) for c in vertex.co)
+    other=welded.setdefault(key,vertex.index)
+    adjacent[vertex.index].add(other);adjacent[other].add(vertex.index)
+remaining=set(adjacent)
+inverse=cover.matrix_world.inverted()
+while remaining:
+    seed=remaining.pop();island={seed};pending=[seed]
+    while pending:
+        for vertex in adjacent[pending.pop()]:
+            if vertex in remaining:remaining.remove(vertex);island.add(vertex);pending.append(vertex)
+    points=[cover.matrix_world@cover.data.vertices[i].co for i in island]
+    centre=Vector(tuple((min(p[i] for p in points)+max(p[i] for p in points))/2 for i in range(3)))
+    for i in island:
+        point=cover.matrix_world@cover.data.vertices[i].co
+        point=centre+Vector(((point.x-centre.x)*1.04,(point.y-centre.y)*1.04,(point.z-centre.z)*1.02))
+        cover.data.vertices[i].co=inverse@point
+cover.data.update()
+created.append(cover)
+
 # Place complete source housing/diffuser pairs at four actual emitting positions.
 for index,(x,y) in enumerate([(-2,-2),(2,-2),(-2,2),(2,2)]):
     place(['Galley_light_housing','Galley_light_diffuser'],'Lamp '+str(index),'fixed',(x,y),(2,.4),ground=3.05,max_height=.15)
