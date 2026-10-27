@@ -2,10 +2,10 @@ import { decodeTexturedGlb } from '../../src/webgl/index.js';
 import type { Node3D } from '../../src/3d/index.js';
 import { runWalkingDemo } from './WalkingDemo.js';
 import { installWalkingShip } from './ShipAsset.js';
-import { shipIndirectLight } from './ShipIndirect.js';
 import { shipShadowCasters } from './ShipShadows.js';
-import { shipLighting } from './ShipLighting.js';
+import { shipPresentation } from './ShipPresentation.js';
 import { resolveShipVersion } from './ShipVersions.js';
+const glow = document.querySelector<HTMLInputElement>('#ship-glow')!;
 const indirect = document.querySelector<HTMLInputElement>('#ship-indirect')!;
 const shadows = document.querySelector<HTMLInputElement>('#ship-shadows')!;
 const tone = document.querySelector<HTMLInputElement>('#ship-tone')!;
@@ -65,8 +65,8 @@ runWalkingDemo(async () => {
   );
   shadows.parentElement!.hidden = tone.parentElement!.hidden =
     version.lighting === 'legacy';
-  indirect.parentElement!.hidden = !version.indirectFill;
-  const bounce = version.indirectFill ? shipIndirectLight() : undefined;
+  indirect.parentElement!.hidden = glow.parentElement!.hidden =
+    !version.indirectFill;
   function classifyCaster(node: Node3D, inherited: unknown): void {
     const policy = node.extras.collision ?? inherited;
     node.castsShadow = policy === 'static';
@@ -75,26 +75,12 @@ runWalkingDemo(async () => {
   if (version.lighting !== 'spot') classifyCaster(instance.root, undefined);
   const presentation =
     version.lighting !== 'legacy'
-      ? {
-          ...shipLighting(instance, version.lighting),
-          get pointShadowsEnabled() {
-            return shadows.checked;
-          },
-          get toneMapping() {
-            return tone.checked ? ('aces' as const) : ('none' as const);
-          },
-          ...(bounce
-            ? {
-                get environment() {
-                  return {
-                    ...bounce,
-                    intensity: indirect.checked ? bounce.intensity : 0,
-                  };
-                },
-              }
-            : {}),
-          exposure: 1,
-        }
+      ? shipPresentation(
+          instance,
+          version.lighting,
+          { shadows, tone, indirect, glow },
+          version.indirectFill,
+        )
       : undefined;
   return {
     ...ship,

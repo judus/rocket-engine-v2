@@ -2592,3 +2592,106 @@ void test('point material shader composes with texture, normal and material maps
   );
   assert.equal(missing.programs.size, 0);
 });
+
+void test('selective bloom extracts only from its caller-owned source and rejects invalid targets before drawing', async () => {
+  const { WebGLRenderTarget, WebGLBloomPass } =
+    await import('../src/webgl/index.js');
+  const f = fixture(),
+    scene = new WebGLRenderTarget(f.gl, 64, 32),
+    source = new WebGLRenderTarget(f.gl, 64, 32),
+    bloom = new WebGLBloomPass(f.gl);
+  const before = f.calls.length;
+  bloom.render(scene, { glowSource: source });
+  const binds = f.calls.slice(before).filter((c) => c.name === 'bindTexture');
+  assert.ok(
+    binds.some((c) => c.args[1] === source.texture),
+    'extraction uses source',
+  );
+  assert.ok(
+    binds.some((c) => c.args[1] === scene.texture),
+    'composite keeps sharp scene',
+  );
+  const draws = f.draws,
+    wrongSize = new WebGLRenderTarget(f.gl, 32, 32),
+    foreign = new WebGLRenderTarget(fixture().gl, 64, 32);
+  assert.throws(
+    () => bloom.render(scene, { glowSource: wrongSize }),
+    /match scene dimensions/,
+  );
+  assert.throws(
+    () => bloom.render(scene, { glowSource: foreign }),
+    /another context/,
+  );
+  assert.equal(f.draws, draws);
+  source.dispose();
+  assert.throws(() => bloom.render(scene, { glowSource: source }), /disposed/);
+  bloom.dispose();
+  scene.dispose();
+  wrongSize.dispose();
+  foreign.dispose();
+  assert.equal(f.programs.size, 0);
+});
+void test('ship glow shares scene meshes, clears illumination for its mask and retains post resources until resize/disposal', async () => {
+  const { ShipGlow, shipGlow } =
+    await import('../examples/walking/ShipGlow.js');
+  const f = fixture(),
+    renderer = new WebGLMeshRenderer3D(f.gl, {
+      lighting: true,
+      materialResponse: true,
+    }),
+    glow = new ShipGlow(f.gl);
+  const root = new Node3D(),
+    camera = new PerspectiveCamera();
+  camera.z = -3;
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff', emissiveFactor: [1, 0.5, 0.2] }],
+  );
+  const ambient = {
+    kind: 'ambient' as const,
+    color: [1, 1, 1] as const,
+    intensity: 1,
+  };
+  const frame = { lights: [ambient], lightsForNode: () => [ambient] };
+  const stats = glow.render(renderer, root, camera, 128, 64, frame, shipGlow);
+  assert.equal(stats.drawCalls, 8);
+  assert.equal(
+    stats.cachedMeshes,
+    1,
+    'no duplicate geometry for emissive capture',
+  );
+  const counts = f.calls
+    .filter(
+      (c) =>
+        c.name === 'uniform1i' &&
+        (c.args[0] as { name?: string }).name === 'lightCount',
+    )
+    .map((c) => c.args[1]);
+  assert.ok(
+    counts.includes(1) && counts.includes(0),
+    'main lit, mask lightless',
+  );
+  const allocations = f.calls.filter((c) => c.name === 'createTexture').length;
+  const uploads = f.calls.filter((c) => c.name === 'bufferData').length;
+  glow.render(renderer, root, camera, 128, 64, frame, shipGlow);
+  assert.equal(
+    f.calls.filter((c) => c.name === 'createTexture').length,
+    allocations,
+  );
+  assert.equal(f.calls.filter((c) => c.name === 'bufferData').length, uploads);
+  glow.render(renderer, root, camera, 256, 128, frame, shipGlow);
+  assert.equal(glow.emission.width, 256);
+  assert.equal(glow.pipeline.target.height, 128);
+  glow.dispose();
+  glow.dispose();
+  renderer.dispose();
+  assert.equal(f.programs.size, 0);
+  assert.equal(f.vaos.size, 0);
+  assert.equal(
+    f.calls.filter((c) => c.name === 'createTexture').length,
+    f.calls.filter((c) => c.name === 'deleteTexture').length,
+  );
+});

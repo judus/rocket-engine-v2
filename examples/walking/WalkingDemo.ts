@@ -5,7 +5,8 @@ import {
   CollisionWorld3D,
   KinematicCharacter3D,
 } from '../../src/physics/3d/index.js';
-import type { ToneMapping3D } from '../../src/webgl/index.js';
+import { ShipGlow } from './ShipGlow.js';
+import type { BloomOptions, ToneMapping3D } from '../../src/webgl/index.js';
 import { MovingCourse } from './MovingCourse.js';
 import type {
   Light3D,
@@ -32,7 +33,9 @@ export interface WalkingDemoCourse {
     readonly pointShadowsEnabled?: boolean;
     readonly toneMapping?: ToneMapping3D;
     readonly exposure?: number;
-    readonly environment?: EnvironmentLight3D;
+    readonly environment?: EnvironmentLight3D | undefined;
+    readonly bloom?: BloomOptions;
+    readonly bloomEnabled?: boolean;
     readonly lights: readonly Light3D[];
     readonly lightsForNode: (node: Node3D) => readonly Light3D[];
   };
@@ -179,6 +182,12 @@ export function runWalkingDemo(
         });
         return { value, dispose: () => value.dispose() };
       });
+      const glow = presentation?.bloom
+        ? surface.manage((gl) => {
+            const value = new ShipGlow(gl);
+            return { value, dispose: () => value.dispose() };
+          })
+        : undefined;
       const controls = application
         .use(Input)
         .actions(scene)
@@ -265,44 +274,59 @@ export function runWalkingDemo(
           surface.resize(1, 16 / 9);
           const renderer = gpu.current;
           if (renderer) {
-            const stats = renderer.render(
-              root,
-              camera,
-              surface.canvas.width,
-              surface.canvas.height,
-              {
-                clearColor: [0.035, 0.05, 0.075],
-                ...(presentation?.pointShadows
-                  ? {
-                      pointShadows: presentation.pointShadows,
-                      pointShadowsEnabled:
-                        presentation.pointShadowsEnabled ?? true,
-                    }
-                  : {}),
-                ...(presentation?.toneMapping
-                  ? { toneMapping: presentation.toneMapping }
-                  : {}),
-                ...(presentation?.exposure !== undefined
-                  ? { exposure: presentation.exposure }
-                  : {}),
-                ...(presentation?.environment
-                  ? { environment: presentation.environment }
-                  : {}),
-                frustumCulling: true,
-                ...(presentation
-                  ? { lightsForNode: presentation.lightsForNode }
-                  : {}),
-                lights: presentation?.lights ?? [
-                  { kind: 'ambient', color: [0.75, 0.87, 1], intensity: 0.65 },
-                  {
-                    kind: 'directional',
-                    color: [1, 0.93, 0.79],
-                    direction: { x: -0.4, y: 1, z: -0.3 },
-                    intensity: 0.8,
-                  },
-                ],
-              },
-            );
+            const frame: NonNullable<
+              Parameters<WebGLMeshRenderer3D['render']>[4]
+            > = {
+              clearColor: [0.035, 0.05, 0.075],
+              ...(presentation?.pointShadows
+                ? {
+                    pointShadows: presentation.pointShadows,
+                    pointShadowsEnabled:
+                      presentation.pointShadowsEnabled ?? true,
+                  }
+                : {}),
+              ...(presentation?.toneMapping
+                ? { toneMapping: presentation.toneMapping }
+                : {}),
+              ...(presentation?.exposure !== undefined
+                ? { exposure: presentation.exposure }
+                : {}),
+              ...(presentation?.environment
+                ? { environment: presentation.environment }
+                : {}),
+              frustumCulling: true,
+              ...(presentation
+                ? { lightsForNode: presentation.lightsForNode }
+                : {}),
+              lights: presentation?.lights ?? [
+                { kind: 'ambient', color: [0.75, 0.87, 1], intensity: 0.65 },
+                {
+                  kind: 'directional',
+                  color: [1, 0.93, 0.79],
+                  direction: { x: -0.4, y: 1, z: -0.3 },
+                  intensity: 0.8,
+                },
+              ],
+            };
+            const post = glow?.current;
+            const stats =
+              post && presentation?.bloom && presentation.bloomEnabled !== false
+                ? post.render(
+                    renderer,
+                    root,
+                    camera,
+                    surface.canvas.width,
+                    surface.canvas.height,
+                    frame,
+                    presentation.bloom,
+                  )
+                : renderer.render(
+                    root,
+                    camera,
+                    surface.canvas.width,
+                    surface.canvas.height,
+                    frame,
+                  );
             draws = stats.drawCalls;
             triangles = stats.triangles;
           }

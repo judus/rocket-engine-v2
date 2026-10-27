@@ -38,3 +38,8 @@ GL error 0. Browser v42 checks show longitudinal strips, broader upper-wall
 illumination and readable ceiling seams with the fill on. Same-pose on/off captures
 retain identical camera and direct lighting. V41 and earlier comparisons keep their
 previous presentation. No cockpit, capsule or gameplay changes.
+
+The host subsequently adds optional [selective lamp/guide bloom](../../../../docs/SHIP-GLOW.md).
+Glow can be switched off independently of Indirect fill. This changes presentation
+only; the pinned asset and artist's source definitions above remain exact. The
+expanded project gate passes 1,034 tests and coverage.

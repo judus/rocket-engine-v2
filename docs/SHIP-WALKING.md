@@ -274,3 +274,20 @@ longitudinal strips and higher wall coverage, and walked to (-0.10,0.00,-6.66)
 grounded while looking independently. This remains a first readability pass:
 room-specific indirect transport, actual reflected surroundings and later glow/
 bloom work are separate refinements.
+
+## Lamp and guide glow
+
+V42 now also offers [selective bloom](SHIP-GLOW.md), controlled by Glow. Its
+lightless extraction image retains emissive lamps/panels/guides and normal depth
+occlusion while excluding direct/indirect illumination of walls. The existing
+compositor spreads only that source into soft coloured halos over the sharp scene.
+Glow off bypasses the extra scene/post passes. Indirect fill, shadows and tone
+mapping remain independently switchable. No source artwork or light definitions
+are changed by this presentation effect.
+
+The complete gate passed **1,034 tests and coverage**. A GPU probe proved bright
+non-emissive surfaces and neighbouring black remain unchanged, a cyan emitter
+produces a halo, and fully occluded emission produces none (GL error 0). Browser
+on/off comparison and host rebuilding exercised the integrated pipeline. Render
+counters include normal and emission geometry plus post passes; this is added
+rendering work, not a free effect or traced light transport.

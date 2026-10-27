@@ -9,6 +9,9 @@ export interface ColorGrade {
   readonly strength: number;
 }
 export interface BloomOptions {
+  /** Optional sRGB extraction input (for example an emissive-only scene).
+   * Must share the scene's context and dimensions. Caller retains ownership. */
+  readonly glowSource?: WebGLRenderTarget;
   /** Linear RGB peak-channel threshold, 0..1, with a fixed 0.08 soft transition. */
   readonly threshold?: number;
   readonly strength?: number;
@@ -150,6 +153,10 @@ export class WebGLBloomPass {
     if (this.#disposed) throw new Error('Bloom pass is disposed');
     const gl = this.gl;
     scene.assertContext(gl);
+    const source = options.glowSource ?? scene;
+    source.assertContext(gl);
+    if (source.width !== scene.width || source.height !== scene.height)
+      throw new Error('Bloom source must match scene dimensions');
     const threshold = options.threshold ?? 0.6,
       strength = options.strength ?? 0.6,
       radius = options.radius ?? 2,
@@ -254,7 +261,7 @@ export class WebGLBloomPass {
       if (active) {
         const [a, b] = this.#targets!;
         a.bind(gl);
-        bind(0, scene.texture);
+        bind(0, source.texture);
         gl.uniform1i(this.#uniforms.mode!, 0);
         draw();
         if (view !== 2) {

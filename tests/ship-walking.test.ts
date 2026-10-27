@@ -26,6 +26,7 @@ import {
   shipLighting,
   shipLampScale,
 } from '../examples/walking/ShipLighting.js';
+import { shipPresentation } from '../examples/walking/ShipPresentation.js';
 import { shipIndirectLight } from '../examples/walking/ShipIndirect.js';
 import { shipShadowCasters } from '../examples/walking/ShipShadows.js';
 import { lightUniforms, maxGpuLights } from '../src/webgl/LightUniforms.js';
@@ -957,4 +958,53 @@ void test('v42 rotates only the eight fore/aft corridor fixtures and broadens sp
     assert.ok(Math.abs(lamp.outerConeAngle - (85 * Math.PI) / 180) < 1e-6);
   }
   assert.equal(obstructedLamps(after).length, 0);
+});
+
+void test('ship comparison controls stay live without rebuilding maps or losing optional-pipeline capability', () => {
+  const root = new Node3D();
+  const instance = {
+    root,
+    nodes: [root],
+    lights: [
+      {
+        node: root,
+        type: 'spot' as const,
+        color: [1, 1, 1] as const,
+        intensity: 10,
+        range: 5,
+        innerConeAngle: 0.2,
+        outerConeAngle: 0.6,
+      },
+    ],
+    cameras: [],
+  };
+  const controls = {
+    shadows: { checked: true },
+    tone: { checked: true },
+    indirect: { checked: false },
+    glow: { checked: false },
+  };
+  const p = shipPresentation(instance, 'spot', controls, true);
+  assert.ok(
+    p.bloom,
+    'pipeline capability does not depend on initial checkbox value',
+  );
+  assert.equal(p.bloomEnabled, false);
+  assert.equal(p.environment!.intensity, 0);
+  const map = p.environment!.map,
+    shadow = p.pointShadows;
+  controls.indirect.checked = controls.glow.checked = true;
+  controls.shadows.checked = controls.tone.checked = false;
+  assert.equal(p.bloomEnabled, true);
+  assert.equal(p.environment!.intensity, 0.25);
+  assert.equal(p.environment!.map, map);
+  assert.equal(p.pointShadows, shadow);
+  assert.equal(p.pointShadowsEnabled, false);
+  assert.equal(p.toneMapping, 'none');
+  controls.indirect.checked = controls.glow.checked = false;
+  assert.equal(p.bloomEnabled, false);
+  assert.equal(p.environment!.intensity, 0);
+  const older = shipPresentation(instance, 'spot', controls, false);
+  assert.equal(older.bloom, undefined);
+  assert.equal(older.environment, undefined);
 });
