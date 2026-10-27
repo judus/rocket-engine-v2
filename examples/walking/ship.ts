@@ -1,3 +1,4 @@
+import { readSeatAnchors, seatCameraGeometry } from './SeatAnchors.js';
 import { decodeTexturedGlb } from '../../src/webgl/index.js';
 import type { Node3D } from '../../src/3d/index.js';
 import { runWalkingDemo } from './WalkingDemo.js';
@@ -42,10 +43,21 @@ const asset = (async () => {
     throw new Error(
       `Ship asset does not match the ${version.id} delivery hash`,
     );
-  return { model: await decodeTexturedGlb(bytes), version };
+  let seatAnchors;
+  if (version.id === 'v43') {
+    const response = await fetch(
+      new URL(
+        '../../../examples/walking/assets/ship-v43/pilot-seat.json',
+        import.meta.url,
+      ),
+    );
+    if (!response.ok) throw new Error(`Seat anchors HTTP ${response.status}`);
+    seatAnchors = readSeatAnchors(await response.json(), version.sha256);
+  }
+  return { model: await decodeTexturedGlb(bytes), version, seatAnchors };
 })();
 runWalkingDemo(async () => {
-  const { model, version } = await asset;
+  const { model, version, seatAnchors } = await asset;
   layout.value = version.id;
   document.querySelector<HTMLElement>('.walk-subtitle')!.textContent =
     `Bart’s two-deck ship · ${version.label} · walk the actual interior.`;
@@ -91,6 +103,22 @@ runWalkingDemo(async () => {
       : undefined;
   return {
     ...ship,
+    ...(seatAnchors
+      ? {
+          seat: {
+            anchors: seatAnchors,
+            cameraGeometry: seatCameraGeometry(instance),
+          },
+          spawns: [
+            ...ship.spawns,
+            {
+              id: 'pilot-seat',
+              label: 'Pilot seat approach',
+              ...seatAnchors.approach,
+            },
+          ],
+        }
+      : {}),
     ...(presentation ? { presentation } : {}),
     platforms: null,
     summary: `${version.label} · ${ship.staticNodes} solid / ${ship.visualNodes} visual nodes · ${model.vertices.toLocaleString()} asset vertices${presentation ? ` · ${presentation.lamps.length} authored lights` : ''}`,

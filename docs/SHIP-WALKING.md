@@ -5,7 +5,7 @@ textured/lit two-deck blockout running inside Rocket's existing walking controll
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
 
-Choose **V42 · broader lights & indirect fill** (default), **V41 · clear ceiling & spots**, **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
+Choose **V43 · structural repairs** (default), **V42 · broader lights & indirect fill**, **V41 · clear ceiling & spots**, **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
 **V32 · original** in Layout to compare the ships. A layout change reloads the demo at its authored start; `?model=v32` and
 `?model=v34` / `?model=v35` / `?model=v40` / `?model=v41` / `?model=v42` provide direct links. Unknown versions reject explicitly.
 
@@ -295,3 +295,17 @@ produces a halo, and fully occluded emission produces none (GL error 0). Browser
 on/off comparison and host rebuilding exercised the integrated pipeline. Render
 counters include normal and emission geometry plus post passes; this is added
 rendering work, not a free effect or traced light transport.
+
+## V43 structure and pilot seat
+
+V43 preserves the 26 V42 sources and presentation, adds two shaft lights, and
+repairs the cockpit, lift/stair openings, galley and engine geometry. The frozen
+handoff and explicit changed/added/removed owner manifest are bundled alongside
+the model. Counts are 645 owners, 363 static / 282 visual, 5,350 collision
+triangles and 92,427 asset vertices. Independent tests compare all unlisted owner
+world geometry, preserve original lamp definitions and run the complete route
+plus an upper-shaft fall onto the lower lift platform. Older versions are retained.
+
+The [pilot seat proof](SHIP-SEAT.md) uses a separately authored, hash-bound anchor
+sidecar for live entering/leaving and independent seated look. Use E near the seat
+or the interaction button. Flight and moving-ship integration follow separately.

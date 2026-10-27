@@ -14,3 +14,8 @@ bloom, contact shading and edge smoothing retained. The lift remains static.
 Rocket independently checks the pinned hash, strict importer, policies, lights,
 full grounded walking itinerary, unchanged owner world geometry outside the
 manifest, and an upper-shaft fall onto the lower lift platform.
+
+The separate [pilot seat contract](../../../../docs/SHIP-SEAT.md) now supplies
+measured approach, seated eye and exit anchors for live sit/stand. Its JSON and
+measurement receipt retain their hash-pinned original bytes. The ship GLB above
+remains unchanged; no cockpit remodeling or flight integration is included.

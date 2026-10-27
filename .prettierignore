@@ -4,3 +4,6 @@ build/
 package-lock.json
 # Imported asteroid source assets retained byte-for-byte.
 examples/assets/asteroid-family-v1/
+# Hash-pinned Bart seat contract and measurement receipt, retained byte-for-byte.
+examples/walking/assets/ship-v43/pilot-seat.json
+examples/walking/assets/ship-v43/seat-anchor-proof.json

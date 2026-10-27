@@ -1,3 +1,5 @@
+import { SeatTransition } from './SeatTransition.js';
+import type { SeatAnchors } from './SeatTransition.js';
 import { Rocket, Scene2D, Input, firstPersonInput } from '../../src/index.js';
 import { PerspectiveCamera } from '../../src/3d/index.js';
 import { WebGLSurface, WebGLMeshRenderer3D } from '../../src/webgl/index.js';
@@ -28,6 +30,10 @@ export interface WalkingDemoCourse {
   readonly spawns: readonly WalkingLocation[];
   readonly platforms: MovingCourse | null;
   readonly summary: string;
+  readonly seat?: {
+    readonly anchors: SeatAnchors;
+    readonly cameraGeometry: CollisionWorld3D;
+  };
   readonly presentation?: {
     readonly textured: boolean;
     readonly pointShadows?: PointShadows3D;
@@ -72,8 +78,15 @@ export function runWalkingDemo(
         },
       });
       app = application;
-      const { root, world, platforms, spawns, summary, presentation } =
-        await createCourse();
+      const {
+        root,
+        world,
+        platforms,
+        spawns,
+        summary,
+        presentation,
+        seat: seatConfig,
+      } = await createCourse();
       const spawn = spawns[0]!;
       const character = new KinematicCharacter3D(world, spawn.feet);
       const camera = new PerspectiveCamera();
@@ -82,6 +95,17 @@ export function runWalkingDemo(
       camera.verticalFov = (Math.PI * 70) / 180;
       camera.yaw = spawn.yaw;
       camera.pitch = -0.06;
+      const seat = seatConfig
+        ? new SeatTransition(
+            seatConfig.anchors,
+            world,
+            character,
+            seatConfig.cameraGeometry,
+          )
+        : undefined;
+      const seatAction =
+        document.querySelector<HTMLButtonElement>('#seat-action');
+      const seatStatus = document.querySelector<HTMLElement>('#seat-status');
       let profileText = '';
       let draws = 0,
         triangles = 0;
@@ -98,11 +122,11 @@ export function runWalkingDemo(
             platforms?.request(dt, platformsRunning);
             world.step(dt);
             character.step(dt, {
-              forward: controls.value('forward'),
-              right: controls.value('right'),
+              forward: !seat || seat.walking ? controls.value('forward') : 0,
+              right: !seat || seat.walking ? controls.value('right') : 0,
               yaw: lookYaw,
               sprint: controls.value('sprint') !== 0,
-              jump,
+              jump: (!seat || seat.walking) && jump,
             });
             jump = false;
             if (character.telemetry.feet.y < -12) {
@@ -111,7 +135,19 @@ export function runWalkingDemo(
             }
           },
           update(dt) {
-            if (!paused) {
+            const previousMode = seat?.mode;
+            if (!paused) seat?.advance(dt);
+            if (seat && previousMode !== seat.mode) {
+              if (seat.mode === 'seated') {
+                lookYaw = seat.anchors.seated.yaw;
+                camera.pitch = seat.anchors.seated.pitch;
+              } else if (seat.walking) {
+                lookYaw = seat.anchors.exit.yaw;
+                camera.pitch = 0;
+                eyeY = seat.anchors.exit.feet.y + 1.62;
+              }
+            }
+            if (!paused && !seat?.transitioning) {
               lookYaw +=
                 controls.value('lookX') + controls.value('turn') * dt * 1.5;
               camera.pitch = Math.max(
@@ -123,6 +159,15 @@ export function runWalkingDemo(
                     controls.value('tilt') * dt,
                 ),
               );
+            }
+            if (seat?.mode === 'seated') {
+              const anchor = seat.anchors.seated;
+              const relative = Math.atan2(
+                Math.sin(lookYaw - anchor.yaw),
+                Math.cos(lookYaw - anchor.yaw),
+              );
+              lookYaw = anchor.yaw + Math.max(-1.75, Math.min(1.75, relative));
+              camera.pitch = Math.max(-0.8, Math.min(0.9, camera.pitch));
             }
             const alpha = paused ? 1 : application.fixed!.alpha;
             const pose = character.sample(alpha);
@@ -137,15 +182,45 @@ export function runWalkingDemo(
                   eyeY + (target - eyeY) * (1 - Math.exp(-20 * dt)),
                 );
             camera.y = eyeY;
+            if (seat && !seat.walking) {
+              const pose = seat.transitioning
+                ? seat.pose
+                : { ...seat.anchors.seated, yaw: lookYaw, pitch: camera.pitch };
+              camera.x = pose.eye.x;
+              camera.y = pose.eye.y;
+              camera.z = pose.eye.z;
+              camera.yaw = pose.yaw;
+              camera.pitch = pose.pitch;
+            }
+            if (seatAction && seat) {
+              seatAction.hidden = seat.walking && !seat.available;
+              seatAction.disabled = paused || seat.transitioning;
+              seatAction.textContent =
+                seat.mode === 'sitting'
+                  ? 'Sitting down…'
+                  : seat.mode === 'standing'
+                    ? 'Standing up…'
+                    : seat.mode === 'seated'
+                      ? 'Stand up [E]'
+                      : 'Sit in pilot seat [E]';
+            }
+            if (seatStatus)
+              seatStatus.textContent =
+                seat?.reason ||
+                (seat?.mode === 'seated'
+                  ? 'Seated · mouse/arrows look · flight controls are not connected yet'
+                  : '');
             const t = character.telemetry,
               stats = world.stats;
             state.textContent = paused
               ? 'PAUSED'
-              : t.grounded
-                ? platforms?.isPlatform(t.groundColliderId)
-                  ? `RIDING ${t.groundColliderId!.toUpperCase()}`
-                  : 'GROUNDED'
-                : 'AIRBORNE';
+              : seat && !seat.walking
+                ? seat.mode.toUpperCase()
+                : t.grounded
+                  ? platforms?.isPlatform(t.groundColliderId)
+                    ? `RIDING ${t.groundColliderId!.toUpperCase()}`
+                    : 'GROUNDED'
+                  : 'AIRBORNE';
             const motion = platforms
               ? ` · turntable ${(((platforms.turntable.telemetry.yaw * 180) / Math.PI) % 360).toFixed(0)}° · lift ${(platforms.lift.telemetry.position.y + 0.1).toFixed(2)} m${platforms.lift.telemetry.blockedBy ? ` blocked by ${platforms.lift.telemetry.blockedBy}` : ''} · shuttle x${platforms.shuttle.telemetry.position.x.toFixed(2)} m`
               : '';
@@ -159,6 +234,7 @@ export function runWalkingDemo(
         }),
       );
       scene.own(world);
+      if (seatConfig) scene.own(seatConfig.cameraGeometry);
       scene.own(character);
       const surface = scene.own(
         new WebGLSurface({
@@ -206,13 +282,28 @@ export function runWalkingDemo(
       controls.bind(surface, {
         capture: capture.checked ? 'pointer-lock' : 'focus',
       });
+      if (seat) controls.map('interact', 'KeyE');
+      const interact = () => {
+        if (!seat || paused) return;
+        jump = false;
+        seat.request({
+          eye: { x: camera.x, y: camera.y, z: camera.z },
+          yaw: camera.yaw,
+          pitch: camera.pitch,
+        });
+      };
+      controls.on('interact', (event) => {
+        if (event.value && !event.cancelled) interact();
+      });
       controls.on('jump', (event) => {
         if (event.cancelled) jump = false;
-        else if (event.value && !paused) jump = true;
+        else if (event.value && !paused && (!seat || seat.walking)) jump = true;
       });
       controls.on('reset', (event) => {
         if (!event.value || event.cancelled) return;
+        seat?.reset();
         character.teleport(spawn.feet);
+        lookYaw = spawn.yaw;
         eyeY = spawn.feet.y + 1.62;
         jump = false;
       });
@@ -220,6 +311,14 @@ export function runWalkingDemo(
       scene.own((): undefined => {
         events.abort();
       });
+      seatAction?.addEventListener(
+        'click',
+        () => {
+          interact();
+          controls.activate();
+        },
+        { signal: events.signal },
+      );
       const locations = new Map(
         spawns.map((location) => [location.id, () => location] as const),
       );
@@ -242,6 +341,7 @@ export function runWalkingDemo(
           'click',
           () => {
             const location = readLocation();
+            seat?.reset();
             character.teleport(location.feet);
             lookYaw = location.yaw - character.telemetry.carrierYaw;
             camera.pitch = -0.06;
