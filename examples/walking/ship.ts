@@ -2,9 +2,11 @@ import { decodeTexturedGlb } from '../../src/webgl/index.js';
 import type { Node3D } from '../../src/3d/index.js';
 import { runWalkingDemo } from './WalkingDemo.js';
 import { installWalkingShip } from './ShipAsset.js';
+import { shipIndirectLight } from './ShipIndirect.js';
 import { shipShadowCasters } from './ShipShadows.js';
 import { shipLighting } from './ShipLighting.js';
 import { resolveShipVersion } from './ShipVersions.js';
+const indirect = document.querySelector<HTMLInputElement>('#ship-indirect')!;
 const shadows = document.querySelector<HTMLInputElement>('#ship-shadows')!;
 const tone = document.querySelector<HTMLInputElement>('#ship-tone')!;
 const layout = document.querySelector<HTMLSelectElement>('#ship-version')!;
@@ -45,7 +47,7 @@ runWalkingDemo(async () => {
   document.querySelector<HTMLElement>('.walk-subtitle')!.textContent =
     `Bart’s two-deck ship · ${version.label} · walk the actual interior.`;
   const instance = model.instantiate();
-  if (version.id === 'v40' || version.id === 'v41') shipShadowCasters(instance);
+  if (version.lighting === 'spot') shipShadowCasters(instance);
   const ship = installWalkingShip(instance);
   reviewNodes = instance.nodes.filter(
     (node) =>
@@ -62,24 +64,35 @@ runWalkingDemo(async () => {
     }),
   );
   shadows.parentElement!.hidden = tone.parentElement!.hidden =
-    version.id !== 'v35' && version.id !== 'v40' && version.id !== 'v41';
+    version.lighting === 'legacy';
+  indirect.parentElement!.hidden = !version.indirectFill;
+  const bounce = version.indirectFill ? shipIndirectLight() : undefined;
   function classifyCaster(node: Node3D, inherited: unknown): void {
     const policy = node.extras.collision ?? inherited;
     node.castsShadow = policy === 'static';
     for (const child of node.children) classifyCaster(child, policy);
   }
-  if (version.id !== 'v40' && version.id !== 'v41')
-    classifyCaster(instance.root, undefined);
+  if (version.lighting !== 'spot') classifyCaster(instance.root, undefined);
   const presentation =
-    version.id === 'v35' || version.id === 'v40' || version.id === 'v41'
+    version.lighting !== 'legacy'
       ? {
-          ...shipLighting(instance, version.id === 'v35' ? 'point' : 'spot'),
+          ...shipLighting(instance, version.lighting),
           get pointShadowsEnabled() {
             return shadows.checked;
           },
           get toneMapping() {
             return tone.checked ? ('aces' as const) : ('none' as const);
           },
+          ...(bounce
+            ? {
+                get environment() {
+                  return {
+                    ...bounce,
+                    intensity: indirect.checked ? bounce.intensity : 0,
+                  };
+                },
+              }
+            : {}),
           exposure: 1,
         }
       : undefined;

@@ -2,38 +2,56 @@
 export const shipVersions = {
   v32: {
     id: 'v32',
+    lighting: 'legacy',
+    indirectFill: false,
     label: 'V32 · original',
     sha256: 'aaab87052dd6afe0cb11f5adabb644a30cfa25abe1bdeb894dd035df0cdfdd1a',
   },
   v34: {
     id: 'v34',
+    lighting: 'legacy',
+    indirectFill: false,
     label: 'V34 · enlarged',
     sha256: '86211897a031dbb637210cc6d87e76dd520143279744e26103a317a6aca6ef01',
   },
   v35: {
     id: 'v35',
+    lighting: 'point',
+    indirectFill: false,
     label: 'V35 · materials & lights',
     sha256: '4c6b94451e1c6bc4a3cb1d06b72545b7bc46cd803b2073fb8c2abff625a641f0',
   },
   v40: {
     id: 'v40',
+    lighting: 'spot',
+    indirectFill: false,
     label: 'V40 · downward spotlights',
     sha256: '5b55c3f7d9267142dddfb8fbf1c84cd4ee1c50a825287a8e14296e6a2a9f0e24',
   },
   v41: {
     id: 'v41',
+    lighting: 'spot',
+    indirectFill: false,
     label: 'V41 · clear ceiling & spots',
     sha256: 'dba13724aade6eab1e93d6aa5fa97573b6f30578fb67a7056e87b5f30fd398f5',
   },
+  v42: {
+    id: 'v42',
+    lighting: 'spot',
+    indirectFill: true,
+    label: 'V42 · broader lights & indirect fill',
+    sha256: 'dc600f47f67e5191fc36cd2339fece219474e317447a32faeac755fa6d1333e4',
+  },
 } as const;
 export function resolveShipVersion(value: string | null) {
-  const id = value ?? 'v41';
+  const id = value ?? 'v42';
   if (
     id !== 'v32' &&
     id !== 'v34' &&
     id !== 'v35' &&
     id !== 'v40' &&
-    id !== 'v41'
+    id !== 'v41' &&
+    id !== 'v42'
   )
     throw new Error(`Unknown ship layout: ${id}`);
   return shipVersions[id];

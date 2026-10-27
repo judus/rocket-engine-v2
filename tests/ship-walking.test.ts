@@ -362,12 +362,15 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   walkInspectionRoute(ship);
 });
 void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v41);
+  assert.equal(resolveShipVersion(null), shipVersions.v42);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
   assert.equal(resolveShipVersion('v35'), shipVersions.v35);
   assert.equal(resolveShipVersion('v40'), shipVersions.v40);
   assert.equal(resolveShipVersion('v41'), shipVersions.v41);
+  assert.equal(resolveShipVersion('v42'), shipVersions.v42);
+  assert.equal(shipVersions.v41.indirectFill, false);
+  assert.equal(shipVersions.v42.indirectFill, true);
   assert.throws(() => resolveShipVersion('v33'), /Unknown ship layout/);
 });
 
@@ -540,7 +543,7 @@ void test('local ship lighting rejects irrelevant/back-facing sources, ranks nea
   );
 });
 
-for (const version of ['v40', 'v41'] as const)
+for (const version of ['v40', 'v41', 'v42'] as const)
   void test(`${version} preserves spot cones, explicit caster ownership and the full grounded walking route`, async () => {
     const bytes = await readFile(
       new URL(
@@ -836,4 +839,110 @@ void test('indirect ship fill reuses a bounded prefiltered interior map across s
       image.copyPixels().some((n, i) => i % 4 !== 3 && n > 0),
     ),
   );
+});
+
+void test('v42 rotates only the eight fore/aft corridor fixtures and broadens spots without moving lights or colliders', async () => {
+  async function load(version: 'v41' | 'v42') {
+    const b = await readFile(
+      new URL(
+        `../../examples/walking/assets/ship-${version}/ship-walking.glb`,
+        import.meta.url,
+      ),
+    );
+    const instance = parseGlb(
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+      {
+        resolveImage: (_n, colorSpace) =>
+          new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+            colorSpace,
+          }),
+      },
+    ).instantiate();
+    shipShadowCasters(instance);
+    return instance;
+  }
+  const before = await load('v41'),
+    after = await load('v42');
+  const oldNodes = new Map(before.nodes.map((n) => [n.name, n]));
+  const rotated = new Set(
+    [
+      'Lower_corridor_light_4',
+      'Lower_corridor_light_8',
+      'Lower_corridor_light_11',
+      'Lower_corridor_light_14',
+      'Lower_corridor_light_24',
+      'Upper_corridor_light_5.5',
+      'Upper_corridor_light_10',
+      'Upper_corridor_light_14.1',
+    ].flatMap((name) => [`${name}_housing`, `${name}_diffuser`]),
+  );
+  function positions(instance: typeof after, node: Node3D) {
+    const authored = new Set(instance.nodes);
+    return [node, ...node.children.filter((n) => !authored.has(n))].flatMap(
+      (part) =>
+        part.mesh
+          ? part.mesh.geometry.vertices.map((v) =>
+              matrixPoint(part.worldMatrix(), v),
+            )
+          : [],
+    );
+  }
+  function bounds(points: ReturnType<typeof positions>) {
+    const min = { x: Infinity, y: Infinity, z: Infinity },
+      max = { x: -Infinity, y: -Infinity, z: -Infinity };
+    for (const p of points)
+      for (const key of ['x', 'y', 'z'] as const) {
+        min[key] = Math.min(min[key], p[key]);
+        max[key] = Math.max(max[key], p[key]);
+      }
+    return { min, max };
+  }
+  let changed = 0;
+  for (const node of after.nodes) {
+    if (typeof node.extras.shadowCaster !== 'boolean') continue;
+    const old = oldNodes.get(node.name)!;
+    assert.deepEqual(node.extras.collision, old.extras.collision);
+    assert.equal(node.extras.shadowCaster, old.extras.shadowCaster);
+    const a = positions(after, node),
+      b = positions(before, old);
+    if (!rotated.has(node.name)) {
+      assert.deepEqual(a, b, `${node.name} must remain unchanged`);
+      continue;
+    }
+    changed++;
+    assert.equal(node.extras.collision, 'none');
+    const aa = bounds(a),
+      bb = bounds(b);
+    assert.ok(
+      aa.max.z - aa.min.z > 5 * (aa.max.x - aa.min.x),
+      'new long axis follows corridor Z',
+    );
+    assert.ok(
+      bb.max.x - bb.min.x > 5 * (bb.max.z - bb.min.z),
+      'comparison is crosswise',
+    );
+    for (const key of ['x', 'y', 'z'] as const)
+      assert.ok(
+        Math.abs(aa.min[key] + aa.max[key] - (bb.min[key] + bb.max[key])) <
+          1e-5,
+        'fixture centre retained',
+      );
+  }
+  assert.equal(changed, 16);
+  const oldLights = glbWorldLights(before.lights),
+    lights = glbWorldLights(after.lights);
+  assert.equal(lights.length, 26);
+  for (const [i, lamp] of lights.entries()) {
+    const old = oldLights[i]!;
+    if (lamp.kind !== 'spot' || old.kind !== 'spot')
+      throw Error('expected spots');
+    assert.deepEqual(lamp.position, old.position);
+    assert.deepEqual(lamp.direction, old.direction);
+    assert.equal(lamp.intensity, old.intensity);
+    assert.equal(lamp.range, old.range);
+    assert.deepEqual(lamp.color, old.color);
+    assert.ok(Math.abs(lamp.innerConeAngle - (70 * Math.PI) / 180) < 1e-6);
+    assert.ok(Math.abs(lamp.outerConeAngle - (85 * Math.PI) / 180) < 1e-6);
+  }
+  assert.equal(obstructedLamps(after).length, 0);
 });

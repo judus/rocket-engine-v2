@@ -5,9 +5,9 @@ textured/lit two-deck blockout running inside Rocket's existing walking controll
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
 
-Choose **V41 · clear ceiling & spots** (default), **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
+Choose **V42 · broader lights & indirect fill** (default), **V41 · clear ceiling & spots**, **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
 **V32 · original** in Layout to compare the ships. A layout change reloads the demo at its authored start; `?model=v32` and
-`?model=v34` / `?model=v35` / `?model=v40` / `?model=v41` provide direct links. Unknown versions reject explicitly.
+`?model=v34` / `?model=v35` / `?model=v40` / `?model=v41` / `?model=v42` provide direct links. Unknown versions reject explicitly.
 
 Choose **Lower corridor** or **Upper corridor**, click the view, use WASD to walk,
 mouse/arrows to look, Shift to run and Space to jump. Uncheck Mouse capture for
@@ -234,6 +234,41 @@ and downward illumination with shadows on; cabin 04 entry reached
 (1.80, 0.00, -7.04) grounded. Upper-deck v40 movement reached
 (0.00, 2.35, -9.55), with pause retaining that position and resume restoring input.
 
-Direct-light shadows and cone falloff are implemented; indirect bounce and reflected
-surroundings remain outside this slice. This is a local renderer/integration proof,
+V41 implements direct-light shadows and cone falloff; its presentation retains no
+indirect fill or reflected surroundings. The v42 refinement below adds a bounded
+approximation of indirect illumination. This is a local renderer/integration proof,
 not acceptance of every room's art or all existing hull/layout defects.
+
+## Broader fixtures and readable shadows
+
+[V42](../examples/walking/assets/ship-v42/README.md) is the new default. Its frozen
+walking SHA256 is
+`dc600f47f67e5191fc36cd2339fece219474e317447a32faeac755fa6d1333e4`.
+Eight fore/aft corridor fixture pairs turn 90 degrees so their long axes follow the
+passage; two upper fixtures remain aligned with their lateral corridor legs.
+Room fixtures remain unchanged. True spot half-angle cones widen to 70/85 degrees,
+preserving peak candela, source positions and downward direction. Wider cones
+increase integrated direct output, explicitly without a constant-flux claim.
+
+V42 also enables a small cached [interior indirect-fill approximation](SHIP-INDIRECT-LIGHT.md)
+through the existing prefiltered environment pipeline. Its dim diffuse/rough
+specular response makes shadowed paint, ceiling seams and metals readable while
+direct lights retain contrast. Indirect fill toggles the same map between intensity
+0.25 and zero; Shadows and Tone mapping stay independent. No per-frame scene
+capture or light-transport simulation is added. Map data totals 3,448 bytes.
+V41 and older versions retain their previous presentation. Per-version lighting
+policy is explicit rather than inferred from missing metadata.
+
+The full gate passed **1,031 tests and coverage**. Regression checks compare
+all unchanged world geometry, all 16 rotated fixture members and preserved centres,
+light fields except intended cones, clear emitter space, and the complete v42
+walking route. A real GPU probe kept metal dark without fill, recovered faint
+RGB (15,13,12) with fill, and returned to bright direct response (203,203,203) only
+after removing the blocker. Turning the cone away retained only the faint fill.
+Three textures /3,448 bytes remained stable across toggles; GL error 0.
+
+Browser checking compared identical v42 camera poses with fill on/off, verified
+longitudinal strips and higher wall coverage, and walked to (-0.10,0.00,-6.66)
+grounded while looking independently. This remains a first readability pass:
+room-specific indirect transport, actual reflected surroundings and later glow/
+bloom work are separate refinements.
