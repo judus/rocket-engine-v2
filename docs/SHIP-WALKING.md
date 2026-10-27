@@ -1,13 +1,13 @@
 # Imported ship walking proof
 
 Open [the ship walkthrough](../demos/ship-walking.html). This is Bart and Julien's
-v34 enlarged two-deck blockout running inside Rocket's existing walking controller. It is a
+v35 textured/lit two-deck blockout running inside Rocket's existing walking controller. It is a
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
 
-Choose **V34 · enlarged** (default) or **V32 · original** in Layout to compare the
-ships. A layout change reloads the demo at its authored start; `?model=v32` and
-`?model=v34` provide direct links. Unknown versions reject explicitly.
+Choose **V35 · materials & lights** (default), **V34 · enlarged** or
+**V32 · original** in Layout to compare the ships. A layout change reloads the demo at its authored start; `?model=v32` and
+`?model=v34` / `?model=v35` provide direct links. Unknown versions reject explicitly.
 
 Choose **Lower corridor** or **Upper corridor**, click the view, use WASD to walk,
 mouse/arrows to look, Shift to run and Space to jump. Uncheck Mouse capture for
@@ -123,3 +123,46 @@ wider cabin at (1.90, 0.00, -6.95), climbed to the U landing at (4.45, 1.18,
 through the new cockpit connection and descended to (0.00, 1.81, -0.75).
 All observed stops remained grounded. The current default is the enlarged trial;
 final proportions remain Julien's decision.
+
+## Authored materials and lights
+
+The [v35 receipt](../examples/walking/assets/ship-v35/README.md) pins SHA256
+`4c6b94451e1c6bc4a3cb1d06b72545b7bc46cd803b2073fb8c2abff625a641f0`.
+Collision and dimensions remain v34: 5,282 triangles, 356 solid owners. The 76 added
+fixtures/guides are visual only. Explicit `lookdevOverlay` nodes and review figures
+hide by default; the marker toggle never changes collision.
+
+Browser loading decodes the actual 25 embedded PNGs in their requested sRGB/linear
+spaces. V35 enables the existing texture, normal-map, material-map and material
+response pipelines; older versions retain their original presentation. After the
+coordinate adapter, `glbWorldLights` resolves all 26 point lights through that same
+hierarchy. Source intensities remain intact. Host calibration uses intensity scale
+0.004 and ambient fill 0.045 for Rocket's unitless non-tonemapped preview shader.
+
+Static per-primitive light sets use cached world bounds/normals, reject out-of-range
+and entirely back-facing candidates, rank potential contribution and retain up to
+13 point lights plus fill. This respects the existing 14-light draw limit without
+globally discarding lamps. Tests verify that every authored lamp contributes to
+some primitive. This is approximate selection, not light occlusion or room cells.
+
+Interior lamps cast no shadows in this demo and can leak through partitions. No
+environment-reflection pipeline is enabled: shiny surfaces show direct specular
+highlights without reflected surroundings. Calibration/clamping and missing
+occlusion limit visual parity with the native Blender reference. This is not
+accepted as final lighting quality, nor proof of a mesh defect.
+
+Tests pin the asset and image/material/light contracts, unchanged collision,
+transformed light positions and intensity preservation, range/back-facing
+selection, draw budgets and cache behaviour. The full route also runs on v35.
+CPU route/material-binding tests explicitly use neutral test texels; real PNG
+decoding and visible material presentation are verified in the browser.
+
+V35 integration acceptance on 27 October 2026: `npm run check` passed **1,018 tests
+and coverage**. Browser loading decoded the real embedded PNGs and rendered the
+lower corridor/cabin with panel detail, floor material, emissive guides and actual
+warm/cool lights. The selector loaded v32, v34 and v35 independently. A cabin
+walk reached (1.85, 0.00, -7.00) grounded. The automated full itinerary passed on
+all three assets. Julien's initial browser feedback confirms walking and identifies
+odd highlights/reflections and light leaks; those remain look-development and
+renderer work, not final visual acceptance. No shadow/reflection improvement is
+claimed by this integration.

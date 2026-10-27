@@ -6,7 +6,7 @@ import {
   KinematicCharacter3D,
 } from '../../src/physics/3d/index.js';
 import { MovingCourse } from './MovingCourse.js';
-import type { Node3D, Vec3 } from '../../src/3d/index.js';
+import type { Light3D, Node3D, Vec3 } from '../../src/3d/index.js';
 export interface WalkingLocation {
   readonly id: string;
   readonly label: string;
@@ -19,6 +19,11 @@ export interface WalkingDemoCourse {
   readonly spawns: readonly WalkingLocation[];
   readonly platforms: MovingCourse | null;
   readonly summary: string;
+  readonly presentation?: {
+    readonly textured: boolean;
+    readonly lights: readonly Light3D[];
+    readonly lightsForNode: (node: Node3D) => readonly Light3D[];
+  };
 }
 export function runWalkingDemo(
   createCourse: () => WalkingDemoCourse | Promise<WalkingDemoCourse>,
@@ -48,7 +53,8 @@ export function runWalkingDemo(
         },
       });
       app = application;
-      const { root, world, platforms, spawns, summary } = await createCourse();
+      const { root, world, platforms, spawns, summary, presentation } =
+        await createCourse();
       const spawn = spawns[0]!;
       const character = new KinematicCharacter3D(world, spawn.feet);
       const camera = new PerspectiveCamera();
@@ -146,7 +152,17 @@ export function runWalkingDemo(
         }),
       );
       const gpu = surface.manage((gl) => {
-        const value = new WebGLMeshRenderer3D(gl, { lighting: true });
+        const value = new WebGLMeshRenderer3D(gl, {
+          lighting: true,
+          ...(presentation?.textured
+            ? {
+                textures: true,
+                materialResponse: true,
+                materialMaps: true,
+                normalMapping: true,
+              }
+            : {}),
+        });
         return { value, dispose: () => value.dispose() };
       });
       const controls = application
@@ -243,7 +259,10 @@ export function runWalkingDemo(
               {
                 clearColor: [0.035, 0.05, 0.075],
                 frustumCulling: true,
-                lights: [
+                ...(presentation
+                  ? { lightsForNode: presentation.lightsForNode }
+                  : {}),
+                lights: presentation?.lights ?? [
                   { kind: 'ambient', color: [0.75, 0.87, 1], intensity: 0.65 },
                   {
                     kind: 'directional',

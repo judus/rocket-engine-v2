@@ -10,10 +10,15 @@ export const shipVersions = {
     label: 'V34 · enlarged',
     sha256: '86211897a031dbb637210cc6d87e76dd520143279744e26103a317a6aca6ef01',
   },
+  v35: {
+    id: 'v35',
+    label: 'V35 · materials & lights',
+    sha256: '4c6b94451e1c6bc4a3cb1d06b72545b7bc46cd803b2073fb8c2abff625a641f0',
+  },
 } as const;
 export function resolveShipVersion(value: string | null) {
-  const id = value ?? 'v34';
-  if (id !== 'v32' && id !== 'v34')
+  const id = value ?? 'v35';
+  if (id !== 'v32' && id !== 'v34' && id !== 'v35')
     throw new Error(`Unknown ship layout: ${id}`);
   return shipVersions[id];
 }

@@ -2,6 +2,7 @@ import { decodeTexturedGlb } from '../../src/webgl/index.js';
 import type { Node3D } from '../../src/3d/index.js';
 import { runWalkingDemo } from './WalkingDemo.js';
 import { installWalkingShip } from './ShipAsset.js';
+import { shipLighting } from './ShipLighting.js';
 import { resolveShipVersion } from './ShipVersions.js';
 const layout = document.querySelector<HTMLSelectElement>('#ship-version')!;
 layout.addEventListener('change', () => {
@@ -43,7 +44,9 @@ runWalkingDemo(async () => {
   const instance = model.instantiate();
   const ship = installWalkingShip(instance);
   reviewNodes = instance.nodes.filter(
-    (node) => node.extras.walkingRole === 'review',
+    (node) =>
+      node.extras.walkingRole === 'review' ||
+      node.extras.lookdevOverlay === true,
   );
   for (const node of reviewNodes) node.visible = markers.checked;
   const route = document.querySelector<HTMLOListElement>('#ship-route')!;
@@ -54,9 +57,12 @@ runWalkingDemo(async () => {
       return item;
     }),
   );
+  const presentation =
+    version.id === 'v35' ? shipLighting(instance) : undefined;
   return {
     ...ship,
+    ...(presentation ? { presentation } : {}),
     platforms: null,
-    summary: `${version.label} · ${ship.staticNodes} solid / ${ship.visualNodes} visual nodes · ${model.vertices.toLocaleString()} asset vertices`,
+    summary: `${version.label} · ${ship.staticNodes} solid / ${ship.visualNodes} visual nodes · ${model.vertices.toLocaleString()} asset vertices${presentation ? ` · ${presentation.lamps.length} authored lights` : ''}`,
   };
 });

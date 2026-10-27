@@ -2,7 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { parseGlb, PerspectiveCamera, matrixPoint } from '../src/3d/index.js';
+import {
+  parseGlb,
+  PerspectiveCamera,
+  matrixPoint,
+  TextureImage,
+  embeddedGlbImages,
+  glbWorldLights,
+  Node3D,
+  Mesh3D,
+  MeshGeometry,
+} from '../src/3d/index.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 import {
   installWalkingShip,
@@ -12,6 +22,11 @@ import {
   shipVersions,
   resolveShipVersion,
 } from '../examples/walking/ShipVersions.js';
+import {
+  shipLighting,
+  shipLampScale,
+} from '../examples/walking/ShipLighting.js';
+import { lightUniforms, maxGpuLights } from '../src/webgl/LightUniforms.js';
 const shipAssetHash = shipVersions.v32.sha256;
 const bytes = await readFile(
   new URL(
@@ -344,9 +359,179 @@ void test('the enlarged v34 delivery retains the capsule and deck heights and co
   );
   walkInspectionRoute(ship);
 });
-void test('the demo defaults to the enlarged layout, preserves original comparison and rejects unknown versions', () => {
-  assert.equal(resolveShipVersion(null), shipVersions.v34);
+void test('the demo defaults to materials/lights, retains older layouts and rejects unknown versions', () => {
+  assert.equal(resolveShipVersion(null), shipVersions.v35);
   assert.equal(resolveShipVersion('v32'), shipVersions.v32);
   assert.equal(resolveShipVersion('v34'), shipVersions.v34);
+  assert.equal(resolveShipVersion('v35'), shipVersions.v35);
   assert.throws(() => resolveShipVersion('v33'), /Unknown ship layout/);
+});
+
+void test('v35 retains the accepted geometry, all material bindings and 26 transformed lights within each draw budget', async () => {
+  const bytes = await readFile(
+    new URL(
+      '../../examples/walking/assets/ship-v35/ship-walking.glb',
+      import.meta.url,
+    ),
+  );
+  assert.equal(
+    createHash('sha256').update(bytes).digest('hex'),
+    shipVersions.v35.sha256,
+  );
+  const buffer = bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength,
+  );
+  assert.equal(embeddedGlbImages(buffer).length, 25);
+  const spaces = new Set<string>(),
+    images = new Map<string, TextureImage>();
+  // CPU route/material-binding tests need no browser decoder. Neutral texels are
+  // deliberate test images; browser acceptance decodes the real embedded PNGs.
+  const instance = parseGlb(buffer, {
+    resolveImage(index, colorSpace) {
+      spaces.add(colorSpace);
+      const key = `${index}/${colorSpace}`;
+      let image = images.get(key);
+      if (!image) {
+        image = new TextureImage(1, 1, new Uint8Array([128, 128, 255, 255]), {
+          colorSpace,
+        });
+        images.set(key, image);
+      }
+      return image;
+    },
+  }).instantiate();
+  assert.deepEqual(spaces, new Set(['srgb', 'linear']));
+  const sourceLights = glbWorldLights(instance.lights);
+  assert.equal(sourceLights.length, 26);
+  const ship = installWalkingShip(instance);
+  assert.equal(ship.staticNodes, 356);
+  assert.equal(ship.visualNodes, 278);
+  assert.equal(ship.world.stats.triangles, 5282);
+  const presentation = shipLighting(instance);
+  assert.equal(presentation.lamps.length, 26);
+  const firstSource = sourceLights[0]!;
+  assert.equal(firstSource.kind, 'point');
+  if (firstSource.kind === 'point') {
+    assert.deepEqual(
+      presentation.lamps[0]!.position,
+      shipToRocket(firstSource.position),
+    );
+    assert.equal(
+      presentation.lamps[0]!.intensity,
+      firstSource.intensity * shipLampScale,
+    );
+    assert.equal(instance.lights[0]!.intensity, firstSource.intensity);
+  }
+  const used = new Set(),
+    bindings = new Set();
+  function visit(node: Node3D) {
+    if (node.mesh) {
+      const chosen = presentation.lightsForNode(node);
+      assert.ok(chosen.length <= maxGpuLights);
+      assert.doesNotThrow(() => lightUniforms(chosen));
+      node.visible = false;
+      assert.equal(presentation.lightsForNode(node), chosen);
+      node.visible = true;
+      for (const light of chosen) if (light.kind === 'point') used.add(light);
+      for (const material of node.mesh.materials)
+        for (const key of [
+          'baseColorTexture',
+          'normalTexture',
+          'metallicRoughnessTexture',
+        ] as const) {
+          if (material[key]) {
+            bindings.add(key);
+            assert.equal(
+              node.mesh.geometry.texCoords.length,
+              node.mesh.geometry.vertices.length,
+            );
+          }
+          if (material.normalTexture) {
+            assert.equal(
+              node.mesh.geometry.normals.length,
+              node.mesh.geometry.vertices.length,
+            );
+            assert.equal(
+              node.mesh.geometry.tangents.length,
+              node.mesh.geometry.vertices.length,
+            );
+          }
+        }
+    }
+    for (const child of node.children) visit(child);
+  }
+  visit(ship.root);
+  assert.equal(
+    used.size,
+    26,
+    'every authored lamp contributes to at least one primitive',
+  );
+  assert.deepEqual(
+    bindings,
+    new Set(['baseColorTexture', 'normalTexture', 'metallicRoughnessTexture']),
+  );
+  walkInspectionRoute(ship);
+});
+void test('local ship lighting rejects irrelevant/back-facing sources, ranks nearby lamps and caches static draw sets', () => {
+  const root = new Node3D('test floor');
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      [
+        { x: -1, y: 0, z: -1 },
+        { x: 1, y: 0, z: -1 },
+        { x: 0, y: 0, z: 1 },
+      ],
+      [{ id: 'floor', indices: [0, 2, 1], material: 0 }],
+      [],
+      {
+        normals: [
+          { x: 0, y: 1, z: 0 },
+          { x: 0, y: 1, z: 0 },
+          { x: 0, y: 1, z: 0 },
+        ],
+      },
+    ),
+    [{ color: '#ffffff' }],
+  );
+  const lights = Array.from({ length: 20 }, (_, i) => {
+    const node = new Node3D(`lamp${i}`);
+    node.transform = {
+      ...node.transform,
+      position: {
+        x: 0,
+        y: i === 0 ? -0.1 : i === 1 ? 20 : 1 + i / 20,
+        z: 0,
+      },
+    };
+    return {
+      node,
+      type: 'point' as const,
+      color: [1, 1, 1] as const,
+      intensity: 10,
+      range: 5,
+      innerConeAngle: 0,
+      outerConeAngle: Math.PI / 4,
+    };
+  });
+  const presentation = shipLighting({
+    root,
+    nodes: [root],
+    lights,
+    cameras: [],
+  });
+  const selected = presentation.lightsForNode(root);
+  assert.equal(selected.length, maxGpuLights);
+  assert.equal(selected[1], presentation.lamps[2]);
+  assert.ok(!selected.includes(presentation.lamps[0]!));
+  assert.ok(!selected.includes(presentation.lamps[1]!));
+  assert.equal(presentation.lightsForNode(root), selected);
+  assert.throws(
+    () => presentation.lightsForNode(new Node3D()),
+    /mesh primitive/,
+  );
+  assert.throws(
+    () => shipLighting({ root, nodes: [root], lights: [], cameras: [] }),
+    /authored point lights/,
+  );
 });
