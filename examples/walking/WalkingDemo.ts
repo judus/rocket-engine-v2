@@ -146,7 +146,7 @@ export function runWalkingDemo(
         }),
       );
       const gpu = surface.manage((gl) => {
-        const value = new WebGLMeshRenderer3D(gl);
+        const value = new WebGLMeshRenderer3D(gl, { lighting: true });
         return { value, dispose: () => value.dispose() };
       });
       const controls = application
