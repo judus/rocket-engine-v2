@@ -83,6 +83,7 @@ export interface ColorDraw {
   readonly metallicRoughnessTexture?: TextureBinding3D;
   readonly occlusionTexture?: TextureBinding3D;
   readonly occlusionStrength?: number;
+  readonly environmentIntensityScale?: number;
   readonly normalTexture?: TextureBinding3D;
   readonly normalScale?: number;
   readonly castsShadow?: boolean;
@@ -680,6 +681,16 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         if (this.#normalMapping && !draw.normalTexture)
           throw new Error('Detail normals require a base normal texture');
       }
+      const environmentScale = draw.environmentIntensityScale ?? 1;
+      if (
+        !Number.isFinite(environmentScale) ||
+        environmentScale < 0 ||
+        environmentScale > 16 ||
+        (draw.environmentIntensityScale !== undefined && !this.#environment)
+      )
+        throw new Error(
+          'Environment response scale requires its pipeline and a finite multiplier in 0..16',
+        );
       const opacity = draw.opacity ?? 1;
       if (
         draw.textureAlpha !== undefined &&
@@ -937,10 +948,6 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         gl.uniform1i(this.#litUniforms.environmentDiffuse!, 5);
         gl.uniform1i(this.#litUniforms.environmentBrdf!, 6);
         gl.uniform1f(
-          this.#litUniforms.environmentIntensity!,
-          environment ? (environment.intensity ?? 1) : 0,
-        );
-        gl.uniform1f(
           this.#litUniforms.environmentRotation!,
           environment?.rotation ?? 0,
         );
@@ -995,6 +1002,12 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           screenDoor,
         },
       ] of draws.entries()) {
+        if (this.#environmentStore)
+          gl.uniform1f(
+            this.#litUniforms.environmentIntensity!,
+            (environment ? (environment.intensity ?? 1) : 0) *
+              (draws[index]!.environmentIntensityScale ?? 1),
+          );
         const selected = draws[index]!.lights
           ? groups.get(draws[index]!.lights!)!
           : uniforms;

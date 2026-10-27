@@ -303,6 +303,19 @@ export class WebGLMeshRenderer3D {
             'Split lit and unlit materials into separate primitives',
           );
         if (
+          node.mesh.geometry.faces.some(
+            (face) =>
+              !Object.is(
+                node.mesh!.materials[face.material]!
+                  .environmentIntensityScale ?? 1,
+                material.environmentIntensityScale ?? 1,
+              ),
+          )
+        )
+          throw new Error(
+            'Split different environment response scales into separate primitives',
+          );
+        if (
           node.mesh.geometry.faces.some((face) => {
             const pattern = node.mesh!.materials[face.material]!.screenDoor;
             return (
@@ -433,6 +446,9 @@ export class WebGLMeshRenderer3D {
           : {}),
         ...(metallicRoughnessTexture ? { metallicRoughnessTexture } : {}),
         ...(occlusionTexture ? { occlusionTexture } : {}),
+        ...(material.environmentIntensityScale !== undefined
+          ? { environmentIntensityScale: material.environmentIntensityScale }
+          : {}),
         ...(material.occlusionStrength !== undefined
           ? { occlusionStrength: material.occlusionStrength }
           : {}),

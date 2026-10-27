@@ -2883,3 +2883,104 @@ void test('ship post skips its emission scene when only AA is enabled, and profi
   post.dispose();
   renderer.dispose();
 });
+
+void test('material environment response is independent per draw, keeps the shared map and respects zero fill', () => {
+  const f = fixture(),
+    renderer = new WebGLMeshRenderer3D(f.gl, {
+      lighting: true,
+      materialResponse: true,
+      environment: true,
+    }),
+    root = new Node3D(),
+    camera = new PerspectiveCamera();
+  const geometry = new MeshGeometry(
+    vertices.map((v) => v.position),
+    [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+  );
+  const ordinary = new Node3D(),
+    ceiling = new Node3D();
+  ordinary.mesh = new Mesh3D(geometry, [{ color: '#ffffff' }]);
+  ceiling.mesh = new Mesh3D(geometry, [
+    { color: '#ffffff', environmentIntensityScale: 3.125 },
+  ]);
+  root.add(ordinary);
+  root.add(ceiling);
+  const map = bakeEnvironment(() => [0.3, 0.3, 0.3], {
+    size: 2,
+    diffuseSize: 1,
+    lutSize: 2,
+    samples: 16,
+  });
+  const values = () =>
+    f.calls
+      .filter(
+        (c) =>
+          c.name === 'uniform1f' &&
+          (c.args[0] as { name?: string })?.name === 'environmentIntensity',
+      )
+      .map((c) => c.args[1]);
+  renderer.render(root, camera, 128, 128, {
+    environment: { map, intensity: 0.08 },
+  });
+  assert.deepEqual(values(), [0.08, 0.25]);
+  const uploadCount = f.calls.filter((c) => c.name === 'bufferData').length;
+  f.calls.length = 0;
+  renderer.render(root, camera, 128, 128, {
+    environment: { map, intensity: 0 },
+  });
+  assert.deepEqual(
+    values(),
+    [0, 0],
+    'off/black emission pass wins over material gain',
+  );
+  assert.equal(f.calls.filter((c) => c.name === 'bufferData').length, 0);
+  assert.equal(uploadCount, 2);
+  assert.equal(renderer.environmentStats!.textures, 3);
+  for (const scale of [-1, NaN, Infinity, 17]) {
+    ceiling.mesh = new Mesh3D(geometry, [
+      { color: '#ffffff', environmentIntensityScale: scale },
+    ]);
+    const draws = f.draws;
+    assert.throws(
+      () =>
+        renderer.render(root, camera, 128, 128, {
+          environment: { map, intensity: 0.08 },
+        }),
+      /Environment response scale/,
+    );
+    assert.equal(f.draws, draws);
+  }
+  ceiling.mesh = new Mesh3D(geometry, [
+    { color: '#ffffff', environmentIntensityScale: 0 },
+  ]);
+  renderer.render(root, camera, 128, 128, {
+    environment: { map, intensity: 0.08 },
+  });
+  const disabled = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    materialResponse: true,
+  });
+  assert.throws(
+    () => disabled.render(root, camera, 128, 128),
+    /Environment response scale/,
+  );
+  disabled.dispose();
+  ceiling.mesh = new Mesh3D(
+    new MeshGeometry(geometry.vertices, [
+      { id: 'first', indices: [0, 1, 2], material: 0 },
+      { id: 'second', indices: [0, 1, 2], material: 1 },
+    ]),
+    [
+      { color: '#ffffff' },
+      { color: '#ffffff', environmentIntensityScale: 3.125 },
+    ],
+  );
+  assert.throws(
+    () =>
+      renderer.render(root, camera, 128, 128, {
+        environment: { map, intensity: 0.08 },
+      }),
+    /Split different environment response scales/,
+  );
+  renderer.dispose();
+});

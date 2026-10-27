@@ -99,6 +99,7 @@ void test('batch groups separate incompatible uniforms, bindings and vertex layo
     { color: '#ffffff', saturation: 0.2 },
     { color: '#ffffff', normalScale: 2 },
     { color: '#ffffff', occlusionStrength: 0.2 },
+    { color: '#ffffff', environmentIntensityScale: 3.125 },
     { color: '#ffffff', baseColorTexture: { image } },
   ];
   assert.equal(

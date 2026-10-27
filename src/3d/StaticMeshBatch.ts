@@ -32,6 +32,7 @@ export function staticMeshBatches(
       m.saturation ?? 1,
       m.normalScale ?? 1,
       m.occlusionStrength ?? 1,
+      m.environmentIntensityScale ?? 1,
       binding(m.baseColorTexture),
       binding(m.normalTexture),
       binding(m.metallicRoughnessTexture),

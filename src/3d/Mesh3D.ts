@@ -48,6 +48,8 @@ export interface Material3D {
   /** Linear data: red occlusion, applied to indirect diffuse fill only. */
   readonly occlusionTexture?: TextureBinding3D;
   readonly occlusionStrength?: number;
+  /** Indirect environment response multiplier, 0..16; direct light is unchanged. */
+  readonly environmentIntensityScale?: number;
   readonly normalTexture?: TextureBinding3D;
   /** Scales tangent-space X/Y before normalization. */
   readonly normalScale?: number;
