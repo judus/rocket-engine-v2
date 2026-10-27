@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "V46 room-aware windows, six-seat briefing, matching machines, stair rails and glazed reactor",
+  "sourceSha256": "bfb1577aea18a8aa2b7bc72552f00b4580548fe727ebca8e16b3b20c975f69ec",
+  "exportSha256": "9ea8138e0017c35a53a680d22fd0af09b0b5632cb19f6cbbe9c976881feb65bd",
+  "meshNodes": 627,
+  "counts": {
+    "none": 234,
+    "static": 393
+  },
+  "roles": {
+    "exterior": 44,
+    "lighting-fixture": 68,
+    "ceiling-finish": 12,
+    "structure": 203,
+    "furniture": 117,
+    "review": 62,
+    "ladder-reservation": 20,
+    "glazing": 18,
+    "detail": 28,
+    "slab": 11,
+    "roof": 10,
+    "fixed-lift": 5,
+    "machinery": 9,
+    "stair": 20
+  }
+}

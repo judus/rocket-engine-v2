@@ -144,7 +144,7 @@ void test('invalid seat anchors fail before interaction, including missing floor
   world.dispose();
 });
 
-for (const version of ['v43', 'v45'] as const)
+for (const version of ['v43', 'v45', 'v46'] as const)
   void test(`${version} seat anchors clear the actual chair, console and full standing capsule`, async () => {
     const { readFile } = await import('node:fs/promises');
     const { createHash } = await import('node:crypto');
@@ -183,7 +183,7 @@ for (const version of ['v43', 'v45'] as const)
       assert.deepEqual(
         migrated,
         previous,
-        'V45 only rebinds source pins; authored anchor poses and camera path stay exact',
+        'Only source pins change; authored anchor poses and camera path stay exact',
       );
     }
     const data = JSON.parse(source) as Record<string, unknown>;
@@ -230,7 +230,10 @@ for (const version of ['v43', 'v45'] as const)
     const ship = installWalkingShip(instance),
       camera = seatCameraGeometry(instance),
       actor = new KinematicCharacter3D(ship.world, anchors.approach.feet);
-    assert.equal(camera.stats.colliders, version === 'v45' ? 576 : 611);
+    assert.equal(
+      camera.stats.colliders,
+      { v43: 611, v45: 576, v46: 594 }[version],
+    );
     assert.equal(camera.stats.tick, 0);
     ship.world.step(1 / 60);
     actor.step(1 / 60, idle);

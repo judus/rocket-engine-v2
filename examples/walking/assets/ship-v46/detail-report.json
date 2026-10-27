@@ -1,0 +1,569 @@
+{
+  "baselineSha256": "00a9617b3798a7ec437bd23f7b1826ca2e3b5291a3536b609563be612de6897e",
+  "windows": [
+    {
+      "name": "Lower_cabin_01_Angled_window_1",
+      "centreAlongWallM": -3.46765673160553,
+      "sizeM": [0.9500000000000002, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [0.722990870475769, 0.6908575892448425, -0.0],
+      "wallDepthNative": [0.5382077693939209, 0.6282169818878174],
+      "frameDepthNative": [0.5132077693939209, 0.6532169818878174],
+      "cutWalls": ["Lower_perimeter.009"]
+    },
+    {
+      "name": "Lower_cabin_01_Angled_window_2",
+      "centreAlongWallM": -5.875530660152435,
+      "sizeM": [0.9499999999999993, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [0.7229907512664795, 0.6908577084541321, -0.0],
+      "wallDepthNative": [0.5307068824768066, 0.6357190608978271],
+      "frameDepthNative": [0.5057068824768066, 0.6607190608978272],
+      "cutWalls": ["Lower_cabin_01_Partition.001", "Lower_perimeter.009"]
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_1",
+      "centreAlongWallM": 3.5143362134695053,
+      "sizeM": [0.9500000000000002, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [0.722990870475769, -0.6908575892448425, -0.0],
+      "wallDepthNative": [0.5307073593139648, 0.6357161998748779],
+      "frameDepthNative": [0.5057073593139648, 0.660716199874878],
+      "cutWalls": ["Lower_cabin_02_Partition.001", "Lower_perimeter.001"]
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_2",
+      "centreAlongWallM": 5.848392948508263,
+      "sizeM": [0.9499999999999993, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [0.7229906916618347, -0.6908577680587769, -0.0],
+      "wallDepthNative": [0.5307087898254395, 0.6357178688049316],
+      "frameDepthNative": [0.5057087898254394, 0.6607178688049317],
+      "cutWalls": ["Lower_cabin_02_Partition.001", "Lower_perimeter.001"]
+    },
+    {
+      "name": "Lower_cabin_03_Window",
+      "centreAlongWallM": -7.013750076293945,
+      "sizeM": [0.9499999999999993, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [1.5158259846978495e-12, 1.0, 0.0],
+      "wallDepthNative": [5.422500133500648, 5.527500152578455],
+      "frameDepthNative": [5.397500133500648, 5.552500152578455],
+      "cutWalls": ["Lower_cabin_03_Partition.001", "Lower_perimeter.008"]
+    },
+    {
+      "name": "Lower_cabin_04_Window",
+      "centreAlongWallM": -7.013749599456787,
+      "sizeM": [0.9499999999999993, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [-5.052752920925441e-13, 1.0, 0.0],
+      "wallDepthNative": [-5.527500152584746, -5.422500133509819],
+      "frameDepthNative": [-5.552500152584746, -5.397500133509818],
+      "cutWalls": ["Lower_cabin_04_Partition.001", "Lower_perimeter.002"]
+    },
+    {
+      "name": "Lower_cabin_05_Window",
+      "centreAlongWallM": -9.938750267028809,
+      "sizeM": [0.9499999999999993, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [0.0, 1.0, 0.0],
+      "wallDepthNative": [5.422500133514404, 5.527500152587891],
+      "frameDepthNative": [5.397500133514404, 5.552500152587891],
+      "cutWalls": ["Lower_cabin_05_Partition.001", "Lower_perimeter.008"]
+    },
+    {
+      "name": "Lower_cabin_06_Window",
+      "centreAlongWallM": -9.938749313354492,
+      "sizeM": [0.9499999999999993, 0.8999999999999999],
+      "sillM": 1.02,
+      "topM": 1.92,
+      "axisNative": [0.0, 1.0, 0.0],
+      "wallDepthNative": [-5.527500152587891, -5.422500133514404],
+      "frameDepthNative": [-5.552500152587891, -5.397500133514404],
+      "cutWalls": ["Lower_cabin_06_Partition.001", "Lower_perimeter.002"]
+    },
+    {
+      "name": "Captain_window",
+      "centreAlongWallM": -11.182500839233398,
+      "sizeM": [1.25, 0.8499999999999996],
+      "sillM": 3.45,
+      "topM": 4.3,
+      "axisNative": [-7.899852782567232e-14, 1.0, 0.0],
+      "wallDepthNative": [6.465000152588548, 6.585000038147927],
+      "frameDepthNative": [6.4400001525885475, 6.610000038147927],
+      "cutWalls": ["Captain_cabin_SideBoundary"]
+    },
+    {
+      "name": "Galley_side_window",
+      "centreAlongWallM": -8.174999952316284,
+      "sizeM": [1.8000000000000007, 0.8499999999999996],
+      "sillM": 3.45,
+      "topM": 4.3,
+      "axisNative": [-3.953018400354273e-14, 1.0, 0.0],
+      "wallDepthNative": [-6.58500003814678, -6.464999675750456],
+      "frameDepthNative": [-6.61000003814678, -6.439999675750456],
+      "cutWalls": ["Galley_common_Boundary.002"]
+    },
+    {
+      "name": "Shoulder_window",
+      "centreAlongWallM": -5.366267800331116,
+      "sizeM": [2.8000000000000003, 0.8499999999999996],
+      "sillM": 3.45,
+      "topM": 4.3,
+      "axisNative": [0.9596285223960876, 0.28127041459083557, -0.0],
+      "wallDepthNative": [-2.9029024839401245, -2.782895863056183],
+      "frameDepthNative": [-2.9279024839401244, -2.757895863056183],
+      "cutWalls": ["Science_lab_Boundary.001"]
+    },
+    {
+      "name": "Shoulder_window.001",
+      "centreAlongWallM": 5.36626809835434,
+      "sizeM": [2.8000000000000003, 0.8499999999999996],
+      "sillM": 3.45,
+      "topM": 4.3,
+      "axisNative": [0.9596285820007324, -0.2812703847885132, -0.0],
+      "wallDepthNative": [-2.9029030799865723, -2.782896399497986],
+      "frameDepthNative": [-2.927903079986572, -2.757896399497986],
+      "cutWalls": ["Galley_common_Boundary.001"]
+    }
+  ],
+  "rails": [
+    "Stair_side_toprail",
+    "Stair_side_midrail",
+    "Stair_corner_toprail",
+    "Stair_side_guard_post_0",
+    "Stair_side_guard_post_1",
+    "Stair_side_guard_post_2",
+    "Stair_side_guard_post_3"
+  ],
+  "seats": [
+    {
+      "id": "Briefing_seat_port_1",
+      "centreShip": [-4.05, 2.81, 13.8]
+    },
+    {
+      "id": "Briefing_seat_port_2",
+      "centreShip": [-4.05, 2.81, 14.7]
+    },
+    {
+      "id": "Briefing_seat_port_3",
+      "centreShip": [-4.05, 2.81, 15.6]
+    },
+    {
+      "id": "Briefing_seat_starboard_1",
+      "centreShip": [-2.05, 2.81, 13.8]
+    },
+    {
+      "id": "Briefing_seat_starboard_2",
+      "centreShip": [-2.05, 2.81, 14.7]
+    },
+    {
+      "id": "Briefing_seat_starboard_3",
+      "centreShip": [-2.05, 2.81, 15.6]
+    }
+  ],
+  "machines": [
+    {
+      "body": "Fabricator_envelope",
+      "panel": "Fabricator_work_face",
+      "boundsShip": [3.44, 4.94, 2.35, 4.43, 14.745, 16.845],
+      "panelBodyGapM": 0.025,
+      "housingOverlapM": 0.02
+    },
+    {
+      "body": "Refinery_envelope",
+      "panel": "Refinery_service_face",
+      "boundsShip": [3.44, 4.94, 2.35, 4.43, 16.995, 19.095],
+      "panelBodyGapM": 0.025,
+      "housingOverlapM": 0.02
+    }
+  ],
+  "reactorEnclosedBoundsShip": [-3.24, 2.7, 0, 4.52, 19.2, 22.8],
+  "changedMeshes": [
+    "Briefing_table",
+    "Briefing_table_pedestal",
+    "Captain_cabin_SideBoundary",
+    "Captain_window",
+    "Engineering_access_Boundary.001",
+    "Fabricator_envelope",
+    "Fabricator_work_face",
+    "Galley_common_Boundary.001",
+    "Galley_common_Boundary.002",
+    "Galley_side_window",
+    "Lower_cabin_01_Angled_window_1",
+    "Lower_cabin_01_Angled_window_2",
+    "Lower_cabin_01_Partition.001",
+    "Lower_cabin_02_Angled_window_1",
+    "Lower_cabin_02_Angled_window_2",
+    "Lower_cabin_02_Partition.001",
+    "Lower_cabin_03_Partition.001",
+    "Lower_cabin_03_Window",
+    "Lower_cabin_04_Partition.001",
+    "Lower_cabin_04_Window",
+    "Lower_cabin_05_Partition.001",
+    "Lower_cabin_05_Window",
+    "Lower_cabin_06_Partition.001",
+    "Lower_cabin_06_Window",
+    "Lower_perimeter.001",
+    "Lower_perimeter.002",
+    "Lower_perimeter.008",
+    "Lower_perimeter.009",
+    "Reactor_control_face",
+    "Reactor_left_bulkhead",
+    "Refinery_envelope",
+    "Refinery_service_face",
+    "Science_lab_Boundary.001",
+    "Shoulder_window",
+    "Shoulder_window.001"
+  ],
+  "removedMeshes": [
+    "Lower_cabin_01_Angled_window_1_Frame_inside",
+    "Lower_cabin_01_Angled_window_1_Frame_outside",
+    "Lower_cabin_01_Angled_window_2_Frame_inside",
+    "Lower_cabin_01_Angled_window_2_Frame_outside",
+    "Lower_cabin_02_Angled_window_1_Frame_inside",
+    "Lower_cabin_02_Angled_window_1_Frame_outside",
+    "Lower_cabin_02_Angled_window_2_Frame_inside",
+    "Lower_cabin_02_Angled_window_2_Frame_outside",
+    "Lower_cabin_03_Window_Frame_inside",
+    "Lower_cabin_03_Window_Frame_outside",
+    "Lower_cabin_04_Window_Frame_inside",
+    "Lower_cabin_04_Window_Frame_outside",
+    "Lower_cabin_05_Window_Frame_inside",
+    "Lower_cabin_05_Window_Frame_outside",
+    "Lower_cabin_06_Window_Frame_inside",
+    "Lower_cabin_06_Window_Frame_outside",
+    "Captain_window_Frame_inside",
+    "Captain_window_Frame_outside",
+    "Galley_side_window_Frame_inside",
+    "Galley_side_window_Frame_outside",
+    "Shoulder_window.001_Frame_inside",
+    "Shoulder_window.001_Frame_outside",
+    "Shoulder_window_Frame_inside",
+    "Shoulder_window_Frame_outside",
+    "Briefing_bench_back",
+    "Briefing_bench_base",
+    "Briefing_chair_back",
+    "Briefing_chair_back.001",
+    "Briefing_chair_base",
+    "Briefing_chair_base.001",
+    "Briefing_chair_cushion",
+    "Briefing_chair_cushion.001",
+    "Briefing_wall_bench"
+  ],
+  "addedMeshes": [
+    {
+      "name": "Lower_cabin_01_Angled_window_1_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Lower_cabin_01_Angled_window_2_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_1_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Lower_cabin_02_Angled_window_2_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Lower_cabin_03_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Lower_cabin_04_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Lower_cabin_05_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Lower_cabin_06_Window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Captain_window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Galley_side_window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Shoulder_window_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Shoulder_window.001_Frame",
+      "collision": "none",
+      "role": "detail",
+      "reason": "Window reveal projects beyond both actual bulkhead faces; bulkhead and pane own collision."
+    },
+    {
+      "name": "Stair_side_toprail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "name": "Stair_side_midrail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "name": "Stair_corner_toprail",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "name": "Stair_side_guard_post_0",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "name": "Stair_side_guard_post_1",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "name": "Stair_side_guard_post_2",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "name": "Stair_side_guard_post_3",
+      "collision": "static",
+      "role": "structure",
+      "reason": "Physical upper stair void guard; entrance remains open."
+    },
+    {
+      "name": "Briefing_seat_port_1_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_1_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_1_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_2_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_2_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_2_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_3_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_3_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_port_3_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_1_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_1_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_1_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_2_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_2_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_2_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_3_Base",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_3_Cushion",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Briefing_seat_starboard_3_Back",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Fabricator_Control_housing",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Fabricator_Lower_plinth",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Refinery_Control_housing",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Refinery_Lower_plinth",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_right_casing",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_front_casing",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_aft_sill",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_aft_midbeam",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_aft_header",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_aft_port_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_aft_control_jamb",
+      "collision": "static",
+      "role": "structure",
+      "reason": "V46 authored structure; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_viewing_glass_lower",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "V46 authored glazing; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_viewing_glass_upper",
+      "collision": "static",
+      "role": "glazing",
+      "reason": "V46 authored glazing; physical walking barrier/support"
+    },
+    {
+      "name": "Reactor_control_housing",
+      "collision": "static",
+      "role": "furniture",
+      "reason": "V46 authored furniture; physical walking barrier/support"
+    }
+  ]
+}

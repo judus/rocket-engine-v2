@@ -44,7 +44,7 @@ const asset = (async () => {
       `Ship asset does not match the ${version.id} delivery hash`,
     );
   let seatAnchors;
-  if (version.id === 'v43' || version.id === 'v45') {
+  if (version.id === 'v43' || version.id === 'v45' || version.id === 'v46') {
     const response = await fetch(
       new URL(
         `../../../examples/walking/assets/ship-${version.id}/pilot-seat.json`,
@@ -56,7 +56,7 @@ const asset = (async () => {
   }
   return {
     model: await decodeTexturedGlb(bytes, {
-      maxImages: version.id === 'v45' ? 64 : 32,
+      maxImages: version.id === 'v45' || version.id === 'v46' ? 64 : 32,
     }),
     version,
     seatAnchors,

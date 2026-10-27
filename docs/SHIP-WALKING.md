@@ -5,7 +5,7 @@ textured/lit two-deck blockout running inside Rocket's existing walking controll
 static interior test, separate from Farwake gameplay and the procedural
 [collision lab](../demos/3d-walking.html).
 
-Choose **V45 · interior fit & materials** (default), **V43 · structural repairs**, **V42 · broader lights & indirect fill**, **V41 · clear ceiling & spots**, **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
+Choose **V46 · interior detail & reactor glass** (default), **V45 · interior fit & materials**, **V43 · structural repairs**, **V42 · broader lights & indirect fill**, **V41 · clear ceiling & spots**, **V40 · downward spotlights**, **V35 · materials & lights**, **V34 · enlarged** or
 **V32 · original** in Layout to compare the ships. A layout change reloads the demo at its authored start; `?model=v32` and
 `?model=v34` / `?model=v35` / `?model=v40` / `?model=v41` / `?model=v42` provide direct links. Unknown versions reject explicitly.
 
@@ -318,3 +318,12 @@ furniture/guide fits use the same 28-source lighting and post-processing. Its
 55 embedded images use an explicit 64-image decode budget; byte and pixel budgets
 remain enforced. Sitting/standing uses the unchanged authored poses and path,
 with a source-pin-only anchor migration independently tested on the new geometry.
+
+## V46 interior detail
+
+[V46 delivery](../examples/walking/assets/ship-v46/README.md) adds the corrected
+windows, stair rails, briefing chairs, production cabinets and glazed reactor.
+The full walking route and pilot seat cycles are independently tested. Reactor
+panes block the walking capsule while retaining their 0.16 opacity and explicit
+non-casting shadow policy. Lights and authored seat poses remain unchanged;
+source pins move together to V46. All older comparisons stay selectable.
