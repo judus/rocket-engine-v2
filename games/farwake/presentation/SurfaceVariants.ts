@@ -55,7 +55,27 @@ function materialMapMean(image: TextureImage) {
   return result;
 }
 
-/** Share immutable geometry and base/emissive textures. Never mutate source materials. */
+const emissiveMeans = new WeakMap<TextureImage, readonly number[]>();
+function emissiveMean(image: TextureImage): readonly number[] {
+  let mean = emissiveMeans.get(image);
+  if (!mean) {
+    const pixels = image.copyPixels();
+    const sums = [0, 0, 0];
+    for (let i = 0; i < pixels.length; i += 4)
+      for (let channel = 0; channel < 3; channel++) {
+        const encoded = pixels[i + channel]! / 255;
+        sums[channel]! +=
+          encoded <= 0.04045
+            ? encoded / 12.92
+            : ((encoded + 0.055) / 1.055) ** 2.4;
+      }
+    mean = sums.map((sum) => sum / (pixels.length / 4));
+    emissiveMeans.set(image, mean);
+  }
+  return mean;
+}
+
+/** Share immutable geometry; scalar profiles use linear map averages. Never mutate source materials. */
 export function surfaceMesh(mesh: Mesh3D, variant: SurfaceVariant): Mesh3D {
   const profile = surfaceVariants[variant];
   if (!profile) throw new Error(`Unknown surface variant: ${String(variant)}`);
@@ -69,6 +89,18 @@ export function surfaceMesh(mesh: Mesh3D, variant: SurfaceVariant): Mesh3D {
         delete material.normalScale;
       }
       if (!profile.materialMaps) {
+        if (material.emissiveTexture) {
+          const image = material.emissiveTexture.image;
+          if (!(image instanceof TextureImage))
+            throw new Error(
+              'Scalar surface variants require immutable emissive maps',
+            );
+          const mean = emissiveMean(image);
+          material.emissiveFactor = (material.emissiveFactor ?? [0, 0, 0]).map(
+            (factor, channel) => factor * mean[channel]!,
+          );
+        }
+        delete material.emissiveTexture;
         if (material.metallicRoughnessTexture) {
           const image = material.metallicRoughnessTexture.image;
           if (!(image instanceof TextureImage))
@@ -99,7 +131,8 @@ export function surfaceVariantSwitcher(root: Node3D) {
           m.unlit &&
           !m.normalTexture &&
           !m.metallicRoughnessTexture &&
-          !m.occlusionTexture,
+          !m.occlusionTexture &&
+          !m.emissiveTexture,
       )
     )
       original.push({ node, mesh: node.mesh });

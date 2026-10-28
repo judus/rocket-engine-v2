@@ -139,3 +139,33 @@ void test('Scalar PBR factors represent both packed map channels rather than tre
   assert.equal(mapped.materials[0]!.metallicFactor, 0.6);
   assert.equal(mapped.materials[0]!.metallicRoughnessTexture!.image, image);
 });
+
+void test('Scalar profiles average emissive maps in linear light and restore the original mapped material', () => {
+  const source = fixture();
+  const image = new TextureImage(
+    2,
+    1,
+    new Uint8Array([0, 128, 255, 255, 255, 128, 0, 255]),
+  );
+  const mapped = new Mesh3D(source.geometry, [
+    {
+      color: '#ffffff',
+      unlit: true,
+      emissiveTexture: { image },
+      emissiveFactor: [2, 3, 4],
+    },
+  ]);
+  const node = new Node3D();
+  node.mesh = mapped;
+  const select = surfaceVariantSwitcher(node);
+  select('scalar-pbr');
+  assert.equal(node.mesh!.materials[0]!.emissiveTexture, undefined);
+  assert.deepEqual(node.mesh!.materials[0]!.emissiveFactor, [
+    1,
+    3 * ((128 / 255 + 0.055) / 1.055) ** 2.4,
+    2,
+  ]);
+  select('full');
+  assert.equal(node.mesh, mapped);
+  assert.equal(node.mesh.materials[0]!.emissiveTexture!.image, image);
+});
