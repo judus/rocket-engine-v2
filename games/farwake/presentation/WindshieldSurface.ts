@@ -1,4 +1,9 @@
-import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
+import {
+  Mesh3D,
+  MeshGeometry,
+  Node3D,
+  matrixPoint,
+} from '../../../src/3d/index.js';
 import { cockpitProjectionData } from './CockpitProjectionData.js';
 import type { Vec3, DynamicTextureImage } from '../../../src/3d/index.js';
 import { localPoint } from '../combat/AimProjection.js';
@@ -96,7 +101,49 @@ export class WindshieldSurface {
       this.panes.map((pane, index) => {
         const screen =
           index === 0 ? this.screen : new Node3D(`${pane.name} mesh screen`);
-        screen.mesh = new Mesh3D(pane.mesh!.geometry, [
+        let geometry = pane.mesh!.geometry;
+        if (index > 0) {
+          // The authored projection rectangle is only a UI patch. Shades follow
+          // the complete curved glazing, inset toward the pilot to avoid z-fighting.
+          const physical = nodes.get(
+            cockpitProjectionData.panes[index]!.physicalPane,
+          )![0]!;
+          const source = physical.mesh!.geometry;
+          const physicalWorld = physical.worldMatrix(),
+            paneWorld = pane.worldMatrix();
+          const positions = source.vertices.map((vertex) => {
+            const point = matrixPoint(physicalWorld, vertex);
+            const dx = pilotEye.x - point.x,
+              dy = pilotEye.y - point.y,
+              dz = pilotEye.z - point.z;
+            const length = Math.hypot(dx, dy, dz);
+            if (length < 0.001)
+              throw new Error('Pilot eye intersects cockpit glazing');
+            return localPoint(paneWorld, {
+              x: point.x + (dx / length) * 0.001,
+              y: point.y + (dy / length) * 0.001,
+              z: point.z + (dz / length) * 0.001,
+            });
+          });
+          const minX = Math.min(...positions.map((p) => p.x)),
+            maxX = Math.max(...positions.map((p) => p.x));
+          const minY = Math.min(...positions.map((p) => p.y)),
+            maxY = Math.max(...positions.map((p) => p.y));
+          if (maxX <= minX || maxY <= minY)
+            throw new Error('Degenerate cockpit shade mapping');
+          geometry = new MeshGeometry(
+            positions,
+            source.faces.map((face) => ({ ...face, material: 0 })),
+            [],
+            {
+              texCoords: positions.map((p) => [
+                (p.x - minX) / (maxX - minX),
+                1 - (p.y - minY) / (maxY - minY),
+              ]),
+            },
+          );
+        }
+        screen.mesh = new Mesh3D(geometry, [
           {
             color: '#080b0e',
             opacity: 0.96,
@@ -106,7 +153,7 @@ export class WindshieldSurface {
         ]);
         screen.transform = {
           ...screen.transform,
-          position: { x: 0, y: 0, z: 0.001 },
+          position: { x: 0, y: 0, z: index === 0 ? 0.001 : 0 },
         };
         screen.castsShadow = screen.receivesShadow = false;
         pane.add(screen);

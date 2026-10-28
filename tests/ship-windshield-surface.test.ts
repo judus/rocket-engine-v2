@@ -47,7 +47,34 @@ void test('Authored five-pane glass keeps full hierarchy and separate runtime ma
   assert.equal(glass.screens.length, cockpitPaneNames.length);
   for (const [index, screen] of glass.screens.entries()) {
     assert.equal(screen.parent, glass.panes[index]);
-    assert.equal(screen.mesh!.geometry, glass.panes[index]!.mesh!.geometry);
+    if (index === 0)
+      assert.equal(screen.mesh!.geometry, glass.panes[index]!.mesh!.geometry);
+    else {
+      const physical = originals.get(cockpitPaneNames[index]!)!;
+      const shade = screen.mesh!.geometry;
+      assert.equal(shade.vertices.length, physical.geometry.vertices.length);
+      assert.equal(shade.faces.length, physical.geometry.faces.length);
+      shade.vertices.forEach((vertex, i) => {
+        const actual = matrixPoint(screen.worldMatrix(), vertex);
+        const source = matrixPoint(
+          physical.world,
+          physical.geometry.vertices[i]!,
+        );
+        assert.ok(
+          Math.abs(
+            Math.hypot(
+              actual.x - source.x,
+              actual.y - source.y,
+              actual.z - source.z,
+            ) - 0.001,
+          ) < 1e-8,
+        );
+        assert.ok(
+          Math.hypot(actual.x - eye.x, actual.y - eye.y, actual.z - eye.z) <
+            Math.hypot(source.x - eye.x, source.y - eye.y, source.z - eye.z),
+        );
+      });
+    }
     assert.equal(screen.mesh!.materials[0]!.screenDoor?.fill, 0.8);
     assert.equal(screen.opacity, 0);
   }
