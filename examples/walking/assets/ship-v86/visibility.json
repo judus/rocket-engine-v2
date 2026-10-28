@@ -3,17 +3,12 @@
   "assetSha256": "84acc82bf76c2108fe10cd27074063155ddb693e75a9666e5a14a38a7dda9e0e",
   "cells": [
     {
-      "id": "shared-circulation",
-      "min": [-7.6, -0.15, -2.8],
-      "max": [7.6, 4.85, 29.5]
-    },
-    {
       "id": "exterior",
       "exterior": true
     },
     {
       "id": "Lower_cabin_01",
-      "min": [-5.6, 0, 2.75],
+      "min": [-5.6, 0, 2.8],
       "max": [-0.8, 2.16, 6.3]
     },
     {
@@ -82,535 +77,105 @@
       "max": [5.12, 4.66, 19.3]
     },
     {
+      "id": "lower-corridor-0",
+      "min": [-0.97, -0.02, 0.875],
+      "max": [0.97, 2.17, 6.25]
+    },
+    {
+      "id": "lower-corridor-1",
+      "min": [-0.97, -0.02, 6.199999999999999],
+      "max": [0.97, 2.17, 12.1]
+    },
+    {
+      "id": "lower-corridor-2",
+      "min": [-0.97, -0.02, 12.049999999999999],
+      "max": [0.97, 2.17, 14.65]
+    },
+    {
+      "id": "lower-corridor-3",
+      "min": [-0.97, -0.02, 14.6],
+      "max": [0.97, 2.17, 19.275]
+    },
+    {
+      "id": "upper-corridor-0",
+      "min": [-0.97, 2.33, 3.525],
+      "max": [0.97, 4.66, 8.35]
+    },
+    {
+      "id": "upper-corridor-1",
+      "min": [-0.97, 2.33, 8.299999999999999],
+      "max": [0.97, 4.66, 12.1]
+    },
+    {
+      "id": "upper-corridor-2",
+      "min": [-0.97, 2.33, 12.049999999999999],
+      "max": [0.97, 4.66, 17.349999999999998]
+    },
+    {
       "id": "cockpit",
       "min": [-2.4, 1.65, -2.8],
-      "max": [2.4, 4.75, 1.6]
+      "max": [2.4, 4.75, 1.59]
     },
     {
       "id": "computer-room",
-      "min": [-2.4, 2.25, 1.5],
+      "min": [-2.4, 2.24, 1.51],
       "max": [2.4, 4.75, 3.65]
     },
     {
+      "id": "front-vestibule",
+      "min": [-3.9, -0.02, 1.1],
+      "max": [-0.8, 2.18, 2.91]
+    },
+    {
       "id": "ladder",
-      "min": [-1.4, 0, 2.1],
-      "max": [-0.55, 3.2, 2.9]
+      "min": [-1.4, -0.02, 2.1],
+      "max": [-0.55, 3.3, 2.9]
     },
     {
       "id": "stairwell",
-      "min": [0.8, 0, 12],
-      "max": [5.12, 4.66, 14.7]
+      "min": [0.8, -0.02, 12.02],
+      "max": [5.12, 4.66, 14.68]
+    },
+    {
+      "id": "upper-crosspass",
+      "min": [-5.12, 2.33, 17.29],
+      "max": [0.97, 4.66, 19.24]
+    },
+    {
+      "id": "upper-reactor-lane",
+      "min": [-5.12, 2.33, 19.16],
+      "max": [-3.1, 4.66, 22.85]
+    },
+    {
+      "id": "lower-reactor-lane",
+      "min": [-5.12, -0.02, 19.16],
+      "max": [-3.1, 2.17, 22.85]
     },
     {
       "id": "lift",
       "min": [2.65, -0.1, 19.15],
-      "max": [5.12, 4.66, 22.9]
+      "max": [5.12, 4.66, 22.85]
     },
     {
       "id": "reactor",
-      "min": [-3.3, 0, 19.15],
-      "max": [2.8, 4.66, 22.9]
+      "min": [-3.3, -0.02, 19.15],
+      "max": [2.8, 4.66, 22.85]
     },
     {
       "id": "cargo",
-      "min": [-5.12, 0, 19.15],
-      "max": [5.12, 2.16, 28.2]
+      "min": [-5.12, -0.02, 22.76],
+      "max": [5.12, 2.17, 28.2]
     },
     {
       "id": "engineering",
-      "min": [-5.12, 2.34, 17.3],
+      "min": [-5.12, 2.33, 22.76],
       "max": [5.12, 4.66, 29.5]
-    },
-    {
-      "id": "front-vestibule",
-      "min": [-3.9, -0.1, 0.9],
-      "max": [0.95, 2.2, 3.15]
     }
   ],
   "portals": [
     {
-      "id": "cockpit-shared-0-0",
-      "cells": ["cockpit", "shared-circulation"],
-      "vertices": [
-        [-2.4, 1.65, -2.8],
-        [-2.4, 4.75, -2.8],
-        [-2.4, 4.75, 1.6],
-        [-2.4, 1.65, 1.6]
-      ]
-    },
-    {
-      "id": "cockpit-shared-0-1",
-      "cells": ["cockpit", "shared-circulation"],
-      "vertices": [
-        [2.4, 1.65, -2.8],
-        [2.4, 4.75, -2.8],
-        [2.4, 4.75, 1.6],
-        [2.4, 1.65, 1.6]
-      ]
-    },
-    {
-      "id": "cockpit-shared-1-0",
-      "cells": ["cockpit", "shared-circulation"],
-      "vertices": [
-        [-2.4, 1.65, -2.8],
-        [2.4, 1.65, -2.8],
-        [2.4, 1.65, 1.6],
-        [-2.4, 1.65, 1.6]
-      ]
-    },
-    {
-      "id": "cockpit-shared-1-1",
-      "cells": ["cockpit", "shared-circulation"],
-      "vertices": [
-        [-2.4, 4.75, -2.8],
-        [2.4, 4.75, -2.8],
-        [2.4, 4.75, 1.6],
-        [-2.4, 4.75, 1.6]
-      ]
-    },
-    {
-      "id": "cockpit-shared-2-0",
-      "cells": ["cockpit", "shared-circulation"],
-      "vertices": [
-        [-2.4, 1.65, -2.8],
-        [2.4, 1.65, -2.8],
-        [2.4, 4.75, -2.8],
-        [-2.4, 4.75, -2.8]
-      ]
-    },
-    {
-      "id": "cockpit-shared-2-1",
-      "cells": ["cockpit", "shared-circulation"],
-      "vertices": [
-        [-2.4, 1.65, 1.6],
-        [2.4, 1.65, 1.6],
-        [2.4, 4.75, 1.6],
-        [-2.4, 4.75, 1.6]
-      ]
-    },
-    {
-      "id": "computer-room-shared-0-0",
-      "cells": ["computer-room", "shared-circulation"],
-      "vertices": [
-        [-2.4, 2.25, 1.5],
-        [-2.4, 4.75, 1.5],
-        [-2.4, 4.75, 3.65],
-        [-2.4, 2.25, 3.65]
-      ]
-    },
-    {
-      "id": "computer-room-shared-0-1",
-      "cells": ["computer-room", "shared-circulation"],
-      "vertices": [
-        [2.4, 2.25, 1.5],
-        [2.4, 4.75, 1.5],
-        [2.4, 4.75, 3.65],
-        [2.4, 2.25, 3.65]
-      ]
-    },
-    {
-      "id": "computer-room-shared-1-0",
-      "cells": ["computer-room", "shared-circulation"],
-      "vertices": [
-        [-2.4, 2.25, 1.5],
-        [2.4, 2.25, 1.5],
-        [2.4, 2.25, 3.65],
-        [-2.4, 2.25, 3.65]
-      ]
-    },
-    {
-      "id": "computer-room-shared-1-1",
-      "cells": ["computer-room", "shared-circulation"],
-      "vertices": [
-        [-2.4, 4.75, 1.5],
-        [2.4, 4.75, 1.5],
-        [2.4, 4.75, 3.65],
-        [-2.4, 4.75, 3.65]
-      ]
-    },
-    {
-      "id": "computer-room-shared-2-0",
-      "cells": ["computer-room", "shared-circulation"],
-      "vertices": [
-        [-2.4, 2.25, 1.5],
-        [2.4, 2.25, 1.5],
-        [2.4, 4.75, 1.5],
-        [-2.4, 4.75, 1.5]
-      ]
-    },
-    {
-      "id": "computer-room-shared-2-1",
-      "cells": ["computer-room", "shared-circulation"],
-      "vertices": [
-        [-2.4, 2.25, 3.65],
-        [2.4, 2.25, 3.65],
-        [2.4, 4.75, 3.65],
-        [-2.4, 4.75, 3.65]
-      ]
-    },
-    {
-      "id": "ladder-shared-0-0",
-      "cells": ["ladder", "shared-circulation"],
-      "vertices": [
-        [-1.4, 0, 2.1],
-        [-1.4, 3.2, 2.1],
-        [-1.4, 3.2, 2.9],
-        [-1.4, 0, 2.9]
-      ]
-    },
-    {
-      "id": "ladder-shared-0-1",
-      "cells": ["ladder", "shared-circulation"],
-      "vertices": [
-        [-0.55, 0, 2.1],
-        [-0.55, 3.2, 2.1],
-        [-0.55, 3.2, 2.9],
-        [-0.55, 0, 2.9]
-      ]
-    },
-    {
-      "id": "ladder-shared-1-0",
-      "cells": ["ladder", "shared-circulation"],
-      "vertices": [
-        [-1.4, 0, 2.1],
-        [-0.55, 0, 2.1],
-        [-0.55, 0, 2.9],
-        [-1.4, 0, 2.9]
-      ]
-    },
-    {
-      "id": "ladder-shared-1-1",
-      "cells": ["ladder", "shared-circulation"],
-      "vertices": [
-        [-1.4, 3.2, 2.1],
-        [-0.55, 3.2, 2.1],
-        [-0.55, 3.2, 2.9],
-        [-1.4, 3.2, 2.9]
-      ]
-    },
-    {
-      "id": "ladder-shared-2-0",
-      "cells": ["ladder", "shared-circulation"],
-      "vertices": [
-        [-1.4, 0, 2.1],
-        [-0.55, 0, 2.1],
-        [-0.55, 3.2, 2.1],
-        [-1.4, 3.2, 2.1]
-      ]
-    },
-    {
-      "id": "ladder-shared-2-1",
-      "cells": ["ladder", "shared-circulation"],
-      "vertices": [
-        [-1.4, 0, 2.9],
-        [-0.55, 0, 2.9],
-        [-0.55, 3.2, 2.9],
-        [-1.4, 3.2, 2.9]
-      ]
-    },
-    {
-      "id": "stairwell-shared-0-0",
-      "cells": ["stairwell", "shared-circulation"],
-      "vertices": [
-        [0.8, 0, 12],
-        [0.8, 4.66, 12],
-        [0.8, 4.66, 14.7],
-        [0.8, 0, 14.7]
-      ]
-    },
-    {
-      "id": "stairwell-shared-0-1",
-      "cells": ["stairwell", "shared-circulation"],
-      "vertices": [
-        [5.12, 0, 12],
-        [5.12, 4.66, 12],
-        [5.12, 4.66, 14.7],
-        [5.12, 0, 14.7]
-      ]
-    },
-    {
-      "id": "stairwell-shared-1-0",
-      "cells": ["stairwell", "shared-circulation"],
-      "vertices": [
-        [0.8, 0, 12],
-        [5.12, 0, 12],
-        [5.12, 0, 14.7],
-        [0.8, 0, 14.7]
-      ]
-    },
-    {
-      "id": "stairwell-shared-1-1",
-      "cells": ["stairwell", "shared-circulation"],
-      "vertices": [
-        [0.8, 4.66, 12],
-        [5.12, 4.66, 12],
-        [5.12, 4.66, 14.7],
-        [0.8, 4.66, 14.7]
-      ]
-    },
-    {
-      "id": "stairwell-shared-2-0",
-      "cells": ["stairwell", "shared-circulation"],
-      "vertices": [
-        [0.8, 0, 12],
-        [5.12, 0, 12],
-        [5.12, 4.66, 12],
-        [0.8, 4.66, 12]
-      ]
-    },
-    {
-      "id": "stairwell-shared-2-1",
-      "cells": ["stairwell", "shared-circulation"],
-      "vertices": [
-        [0.8, 0, 14.7],
-        [5.12, 0, 14.7],
-        [5.12, 4.66, 14.7],
-        [0.8, 4.66, 14.7]
-      ]
-    },
-    {
-      "id": "lift-shared-0-0",
-      "cells": ["lift", "shared-circulation"],
-      "vertices": [
-        [2.65, -0.1, 19.15],
-        [2.65, 4.66, 19.15],
-        [2.65, 4.66, 22.9],
-        [2.65, -0.1, 22.9]
-      ]
-    },
-    {
-      "id": "lift-shared-0-1",
-      "cells": ["lift", "shared-circulation"],
-      "vertices": [
-        [5.12, -0.1, 19.15],
-        [5.12, 4.66, 19.15],
-        [5.12, 4.66, 22.9],
-        [5.12, -0.1, 22.9]
-      ]
-    },
-    {
-      "id": "lift-shared-1-0",
-      "cells": ["lift", "shared-circulation"],
-      "vertices": [
-        [2.65, -0.1, 19.15],
-        [5.12, -0.1, 19.15],
-        [5.12, -0.1, 22.9],
-        [2.65, -0.1, 22.9]
-      ]
-    },
-    {
-      "id": "lift-shared-1-1",
-      "cells": ["lift", "shared-circulation"],
-      "vertices": [
-        [2.65, 4.66, 19.15],
-        [5.12, 4.66, 19.15],
-        [5.12, 4.66, 22.9],
-        [2.65, 4.66, 22.9]
-      ]
-    },
-    {
-      "id": "lift-shared-2-0",
-      "cells": ["lift", "shared-circulation"],
-      "vertices": [
-        [2.65, -0.1, 19.15],
-        [5.12, -0.1, 19.15],
-        [5.12, 4.66, 19.15],
-        [2.65, 4.66, 19.15]
-      ]
-    },
-    {
-      "id": "lift-shared-2-1",
-      "cells": ["lift", "shared-circulation"],
-      "vertices": [
-        [2.65, -0.1, 22.9],
-        [5.12, -0.1, 22.9],
-        [5.12, 4.66, 22.9],
-        [2.65, 4.66, 22.9]
-      ]
-    },
-    {
-      "id": "reactor-shared-0-0",
-      "cells": ["reactor", "shared-circulation"],
-      "vertices": [
-        [-3.3, 0, 19.15],
-        [-3.3, 4.66, 19.15],
-        [-3.3, 4.66, 22.9],
-        [-3.3, 0, 22.9]
-      ]
-    },
-    {
-      "id": "reactor-shared-0-1",
-      "cells": ["reactor", "shared-circulation"],
-      "vertices": [
-        [2.8, 0, 19.15],
-        [2.8, 4.66, 19.15],
-        [2.8, 4.66, 22.9],
-        [2.8, 0, 22.9]
-      ]
-    },
-    {
-      "id": "reactor-shared-1-0",
-      "cells": ["reactor", "shared-circulation"],
-      "vertices": [
-        [-3.3, 0, 19.15],
-        [2.8, 0, 19.15],
-        [2.8, 0, 22.9],
-        [-3.3, 0, 22.9]
-      ]
-    },
-    {
-      "id": "reactor-shared-1-1",
-      "cells": ["reactor", "shared-circulation"],
-      "vertices": [
-        [-3.3, 4.66, 19.15],
-        [2.8, 4.66, 19.15],
-        [2.8, 4.66, 22.9],
-        [-3.3, 4.66, 22.9]
-      ]
-    },
-    {
-      "id": "reactor-shared-2-0",
-      "cells": ["reactor", "shared-circulation"],
-      "vertices": [
-        [-3.3, 0, 19.15],
-        [2.8, 0, 19.15],
-        [2.8, 4.66, 19.15],
-        [-3.3, 4.66, 19.15]
-      ]
-    },
-    {
-      "id": "reactor-shared-2-1",
-      "cells": ["reactor", "shared-circulation"],
-      "vertices": [
-        [-3.3, 0, 22.9],
-        [2.8, 0, 22.9],
-        [2.8, 4.66, 22.9],
-        [-3.3, 4.66, 22.9]
-      ]
-    },
-    {
-      "id": "cargo-shared-0-0",
-      "cells": ["cargo", "shared-circulation"],
-      "vertices": [
-        [-5.12, 0, 19.15],
-        [-5.12, 2.16, 19.15],
-        [-5.12, 2.16, 28.2],
-        [-5.12, 0, 28.2]
-      ]
-    },
-    {
-      "id": "cargo-shared-0-1",
-      "cells": ["cargo", "shared-circulation"],
-      "vertices": [
-        [5.12, 0, 19.15],
-        [5.12, 2.16, 19.15],
-        [5.12, 2.16, 28.2],
-        [5.12, 0, 28.2]
-      ]
-    },
-    {
-      "id": "cargo-shared-1-0",
-      "cells": ["cargo", "shared-circulation"],
-      "vertices": [
-        [-5.12, 0, 19.15],
-        [5.12, 0, 19.15],
-        [5.12, 0, 28.2],
-        [-5.12, 0, 28.2]
-      ]
-    },
-    {
-      "id": "cargo-shared-1-1",
-      "cells": ["cargo", "shared-circulation"],
-      "vertices": [
-        [-5.12, 2.16, 19.15],
-        [5.12, 2.16, 19.15],
-        [5.12, 2.16, 28.2],
-        [-5.12, 2.16, 28.2]
-      ]
-    },
-    {
-      "id": "cargo-shared-2-0",
-      "cells": ["cargo", "shared-circulation"],
-      "vertices": [
-        [-5.12, 0, 19.15],
-        [5.12, 0, 19.15],
-        [5.12, 2.16, 19.15],
-        [-5.12, 2.16, 19.15]
-      ]
-    },
-    {
-      "id": "cargo-shared-2-1",
-      "cells": ["cargo", "shared-circulation"],
-      "vertices": [
-        [-5.12, 0, 28.2],
-        [5.12, 0, 28.2],
-        [5.12, 2.16, 28.2],
-        [-5.12, 2.16, 28.2]
-      ]
-    },
-    {
-      "id": "engineering-shared-0-0",
-      "cells": ["engineering", "shared-circulation"],
-      "vertices": [
-        [-5.12, 2.34, 17.3],
-        [-5.12, 4.66, 17.3],
-        [-5.12, 4.66, 29.5],
-        [-5.12, 2.34, 29.5]
-      ]
-    },
-    {
-      "id": "engineering-shared-0-1",
-      "cells": ["engineering", "shared-circulation"],
-      "vertices": [
-        [5.12, 2.34, 17.3],
-        [5.12, 4.66, 17.3],
-        [5.12, 4.66, 29.5],
-        [5.12, 2.34, 29.5]
-      ]
-    },
-    {
-      "id": "engineering-shared-1-0",
-      "cells": ["engineering", "shared-circulation"],
-      "vertices": [
-        [-5.12, 2.34, 17.3],
-        [5.12, 2.34, 17.3],
-        [5.12, 2.34, 29.5],
-        [-5.12, 2.34, 29.5]
-      ]
-    },
-    {
-      "id": "engineering-shared-1-1",
-      "cells": ["engineering", "shared-circulation"],
-      "vertices": [
-        [-5.12, 4.66, 17.3],
-        [5.12, 4.66, 17.3],
-        [5.12, 4.66, 29.5],
-        [-5.12, 4.66, 29.5]
-      ]
-    },
-    {
-      "id": "engineering-shared-2-0",
-      "cells": ["engineering", "shared-circulation"],
-      "vertices": [
-        [-5.12, 2.34, 17.3],
-        [5.12, 2.34, 17.3],
-        [5.12, 4.66, 17.3],
-        [-5.12, 4.66, 17.3]
-      ]
-    },
-    {
-      "id": "engineering-shared-2-1",
-      "cells": ["engineering", "shared-circulation"],
-      "vertices": [
-        [-5.12, 2.34, 29.5],
-        [5.12, 2.34, 29.5],
-        [5.12, 4.66, 29.5],
-        [-5.12, 4.66, 29.5]
-      ]
-    },
-    {
       "id": "Lower_cabin_01-door",
-      "cells": ["Lower_cabin_01", "shared-circulation"],
+      "cells": ["Lower_cabin_01", "lower-corridor-0"],
       "vertices": [
         [-0.9225000143051147, 0, 3.294999809265137],
         [-0.9225000143051147, 2.0399999618530273, 3.294999809265137],
@@ -620,7 +185,7 @@
     },
     {
       "id": "Lower_cabin_02-door",
-      "cells": ["Lower_cabin_02", "shared-circulation"],
+      "cells": ["Lower_cabin_02", "lower-corridor-0"],
       "vertices": [
         [0.9225000143051147, 0, 3.294999809265137],
         [0.9225000143051147, 2.0399999618530273, 3.294999809265137],
@@ -630,7 +195,7 @@
     },
     {
       "id": "Lower_cabin_03-door",
-      "cells": ["Lower_cabin_03", "shared-circulation"],
+      "cells": ["Lower_cabin_03", "lower-corridor-1"],
       "vertices": [
         [-0.9225000143051147, 0, 6.370000095367431],
         [-0.9225000143051147, 2.0399999618530273, 6.370000095367431],
@@ -640,7 +205,7 @@
     },
     {
       "id": "Lower_cabin_04-door",
-      "cells": ["Lower_cabin_04", "shared-circulation"],
+      "cells": ["Lower_cabin_04", "lower-corridor-1"],
       "vertices": [
         [0.9225000143051147, 0, 6.370000095367431],
         [0.9225000143051147, 2.0399999618530273, 6.370000095367431],
@@ -650,7 +215,7 @@
     },
     {
       "id": "Lower_cabin_05-door",
-      "cells": ["Lower_cabin_05", "shared-circulation"],
+      "cells": ["Lower_cabin_05", "lower-corridor-1"],
       "vertices": [
         [-0.9225000143051147, 0, 9.22],
         [-0.9225000143051147, 2.0399999618530273, 9.22],
@@ -660,7 +225,7 @@
     },
     {
       "id": "Lower_cabin_06-door",
-      "cells": ["Lower_cabin_06", "shared-circulation"],
+      "cells": ["Lower_cabin_06", "lower-corridor-1"],
       "vertices": [
         [0.9225000143051147, 0, 9.22],
         [0.9225000143051147, 2.0399999618530273, 9.22],
@@ -670,7 +235,7 @@
     },
     {
       "id": "Washroom-door",
-      "cells": ["Washroom", "shared-circulation"],
+      "cells": ["Washroom", "lower-corridor-2"],
       "vertices": [
         [-0.9300000071525574, 0, 13.045000762939454],
         [-0.9300000071525574, 2.0399999618530273, 13.045000762939454],
@@ -680,7 +245,7 @@
     },
     {
       "id": "Fitting_room-door",
-      "cells": ["Fitting_room", "shared-circulation"],
+      "cells": ["Fitting_room", "lower-corridor-3"],
       "vertices": [
         [-0.9225000143051147, 0, 15.595],
         [-0.9225000143051147, 2.0399999618530273, 15.595],
@@ -690,7 +255,7 @@
     },
     {
       "id": "Armory-door",
-      "cells": ["Armory", "shared-circulation"],
+      "cells": ["Armory", "lower-corridor-3"],
       "vertices": [
         [0.9225000143051147, 0, 15.595],
         [0.9225000143051147, 2.0399999618530273, 15.595],
@@ -700,7 +265,7 @@
     },
     {
       "id": "Science_lab-door",
-      "cells": ["Science_lab", "shared-circulation"],
+      "cells": ["Science_lab", "upper-corridor-0"],
       "vertices": [
         [-0.9300000071525574, 2.34, 5.3574998092651365],
         [-0.9300000071525574, 4.389999866485596, 5.3574998092651365],
@@ -710,7 +275,7 @@
     },
     {
       "id": "Captain_cabin-door",
-      "cells": ["Captain_cabin", "shared-circulation"],
+      "cells": ["Captain_cabin", "upper-corridor-1"],
       "vertices": [
         [-0.9300000071525574, 2.34, 9.295000762939454],
         [-0.9300000071525574, 4.389999866485596, 9.295000762939454],
@@ -720,7 +285,7 @@
     },
     {
       "id": "Galley_common-door",
-      "cells": ["Galley_common", "shared-circulation"],
+      "cells": ["Galley_common", "upper-corridor-0"],
       "vertices": [
         [0.9300000071525574, 2.34, 7.2324998092651365],
         [0.9300000071525574, 4.389999866485596, 7.2324998092651365],
@@ -730,7 +295,7 @@
     },
     {
       "id": "Situation_room-door",
-      "cells": ["Situation_room", "shared-circulation"],
+      "cells": ["Situation_room", "upper-corridor-2"],
       "vertices": [
         [-0.9300000071525574, 2.34, 13.045000762939454],
         [-0.9300000071525574, 4.389999866485596, 13.045000762939454],
@@ -740,7 +305,7 @@
     },
     {
       "id": "Production-door",
-      "cells": ["Production", "shared-circulation"],
+      "cells": ["Production", "upper-corridor-2"],
       "vertices": [
         [0.9300000071525574, 2.34, 15.595],
         [0.9300000071525574, 4.389999866485596, 15.595],
@@ -750,7 +315,7 @@
     },
     {
       "id": "fitting-aft-door",
-      "cells": ["Fitting_room", "shared-circulation"],
+      "cells": ["Fitting_room", "lower-reactor-lane"],
       "vertices": [
         [-4.71, 0, 19.2],
         [-3.49, 0, 19.2],
@@ -1779,68 +1344,8 @@
       ]
     },
     {
-      "id": "front-vestibule-shared-0-0",
-      "cells": ["front-vestibule", "shared-circulation"],
-      "vertices": [
-        [-3.9, -0.1, 0.9],
-        [-3.9, 2.2, 0.9],
-        [-3.9, 2.2, 3.15],
-        [-3.9, -0.1, 3.15]
-      ]
-    },
-    {
-      "id": "front-vestibule-shared-0-1",
-      "cells": ["front-vestibule", "shared-circulation"],
-      "vertices": [
-        [0.95, -0.1, 0.9],
-        [0.95, 2.2, 0.9],
-        [0.95, 2.2, 3.15],
-        [0.95, -0.1, 3.15]
-      ]
-    },
-    {
-      "id": "front-vestibule-shared-1-0",
-      "cells": ["front-vestibule", "shared-circulation"],
-      "vertices": [
-        [-3.9, -0.1, 0.9],
-        [0.95, -0.1, 0.9],
-        [0.95, -0.1, 3.15],
-        [-3.9, -0.1, 3.15]
-      ]
-    },
-    {
-      "id": "front-vestibule-shared-1-1",
-      "cells": ["front-vestibule", "shared-circulation"],
-      "vertices": [
-        [-3.9, 2.2, 0.9],
-        [0.95, 2.2, 0.9],
-        [0.95, 2.2, 3.15],
-        [-3.9, 2.2, 3.15]
-      ]
-    },
-    {
-      "id": "front-vestibule-shared-2-0",
-      "cells": ["front-vestibule", "shared-circulation"],
-      "vertices": [
-        [-3.9, -0.1, 0.9],
-        [0.95, -0.1, 0.9],
-        [0.95, 2.2, 0.9],
-        [-3.9, 2.2, 0.9]
-      ]
-    },
-    {
-      "id": "front-vestibule-shared-2-1",
-      "cells": ["front-vestibule", "shared-circulation"],
-      "vertices": [
-        [-3.9, -0.1, 3.15],
-        [0.95, -0.1, 3.15],
-        [0.95, 2.2, 3.15],
-        [-3.9, 2.2, 3.15]
-      ]
-    },
-    {
       "id": "front-entrance",
-      "cells": ["front-vestibule", "exterior"],
+      "cells": ["lower-corridor-0", "exterior"],
       "vertices": [
         [-0.48, -0.07, 0.975],
         [0.48, -0.07, 0.975],
@@ -1917,393 +1422,753 @@
         [1.78, 2.18, 28.074999809265137],
         [-1.78, 2.18, 28.074999809265137]
       ]
+    },
+    {
+      "id": "lower-corridor-join-1",
+      "cells": ["lower-corridor-0", "lower-corridor-1"],
+      "vertices": [
+        [-0.97, -0.02, 6.225],
+        [0.97, -0.02, 6.225],
+        [0.97, 2.17, 6.225],
+        [-0.97, 2.17, 6.225]
+      ]
+    },
+    {
+      "id": "lower-corridor-join-2",
+      "cells": ["lower-corridor-1", "lower-corridor-2"],
+      "vertices": [
+        [-0.97, -0.02, 12.075],
+        [0.97, -0.02, 12.075],
+        [0.97, 2.17, 12.075],
+        [-0.97, 2.17, 12.075]
+      ]
+    },
+    {
+      "id": "lower-corridor-join-3",
+      "cells": ["lower-corridor-2", "lower-corridor-3"],
+      "vertices": [
+        [-0.97, -0.02, 14.625],
+        [0.97, -0.02, 14.625],
+        [0.97, 2.17, 14.625],
+        [-0.97, 2.17, 14.625]
+      ]
+    },
+    {
+      "id": "upper-corridor-join-1",
+      "cells": ["upper-corridor-0", "upper-corridor-1"],
+      "vertices": [
+        [-0.97, 2.33, 8.325],
+        [0.97, 2.33, 8.325],
+        [0.97, 4.66, 8.325],
+        [-0.97, 4.66, 8.325]
+      ]
+    },
+    {
+      "id": "upper-corridor-join-2",
+      "cells": ["upper-corridor-1", "upper-corridor-2"],
+      "vertices": [
+        [-0.97, 2.33, 12.075],
+        [0.97, 2.33, 12.075],
+        [0.97, 4.66, 12.075],
+        [-0.97, 4.66, 12.075]
+      ]
+    },
+    {
+      "id": "cockpit-room",
+      "cells": ["cockpit", "computer-room"],
+      "vertices": [
+        [-2.32, 2.3, 1.55],
+        [2.32, 2.3, 1.55],
+        [2.32, 4.67, 1.55],
+        [-2.32, 4.67, 1.55]
+      ]
+    },
+    {
+      "id": "computer-corridor",
+      "cells": ["computer-room", "upper-corridor-0"],
+      "vertices": [
+        [-0.67, 2.33, 3.6],
+        [0.67, 2.33, 3.6],
+        [0.67, 4.48, 3.6],
+        [-0.67, 4.48, 3.6]
+      ]
+    },
+    {
+      "id": "vestibule-corridor",
+      "cells": ["front-vestibule", "lower-corridor-0"],
+      "vertices": [
+        [-0.8625, 0, 1.2],
+        [-0.8625, 2.17, 1.2],
+        [-0.8625, 2.17, 2.9],
+        [-0.8625, 0, 2.9]
+      ]
+    },
+    {
+      "id": "ladder-bottom",
+      "cells": ["front-vestibule", "ladder"],
+      "vertices": [
+        [-1.4, 2.12, 2.1],
+        [-0.55, 2.12, 2.1],
+        [-0.55, 2.12, 2.9],
+        [-1.4, 2.12, 2.9]
+      ]
+    },
+    {
+      "id": "ladder-top",
+      "cells": ["ladder", "computer-room"],
+      "vertices": [
+        [-1.33, 2.35, 2.19],
+        [-0.61, 2.35, 2.19],
+        [-0.61, 2.35, 2.81],
+        [-1.33, 2.35, 2.81]
+      ]
+    },
+    {
+      "id": "stairs-upper",
+      "cells": ["upper-corridor-2", "stairwell"],
+      "vertices": [
+        [0.9, 2.33, 12.075],
+        [0.9, 4.66, 12.075],
+        [0.9, 4.66, 14.625],
+        [0.9, 2.33, 14.625]
+      ]
+    },
+    {
+      "id": "stairs-lower",
+      "cells": ["lower-corridor-2", "stairwell"],
+      "vertices": [
+        [0.9, 0, 12.075],
+        [0.9, 2.17, 12.075],
+        [0.9, 2.17, 14.625],
+        [0.9, 0, 14.625]
+      ]
+    },
+    {
+      "id": "upper-S-turn",
+      "cells": ["upper-corridor-2", "upper-crosspass"],
+      "vertices": [
+        [-0.97, 2.33, 17.325],
+        [0.97, 2.33, 17.325],
+        [0.97, 4.66, 17.325],
+        [-0.97, 4.66, 17.325]
+      ]
+    },
+    {
+      "id": "upper-port-lane",
+      "cells": ["upper-crosspass", "upper-reactor-lane"],
+      "vertices": [
+        [-5.12, 2.33, 19.2],
+        [-3.1, 2.33, 19.2],
+        [-3.1, 4.66, 19.2],
+        [-5.12, 4.66, 19.2]
+      ]
+    },
+    {
+      "id": "lower-lane-aft",
+      "cells": ["lower-reactor-lane", "cargo"],
+      "vertices": [
+        [-5.12, 0, 22.8],
+        [-3.1, 0, 22.8],
+        [-3.1, 2.17, 22.8],
+        [-5.12, 2.17, 22.8]
+      ]
+    },
+    {
+      "id": "lower-lift-aft",
+      "cells": ["lift", "cargo"],
+      "vertices": [
+        [2.82, 0, 22.8],
+        [5.02, 0, 22.8],
+        [5.02, 2.17, 22.8],
+        [2.82, 2.17, 22.8]
+      ]
+    },
+    {
+      "id": "Reactor_viewing_glass_lower",
+      "cells": ["reactor", "cargo"],
+      "vertices": [
+        [-2.974999898672104, 0.674999988079071, 22.760000228881836],
+        [2.2749999105930327, 0.674999988079071, 22.760000228881836],
+        [2.2749999105930327, 2.124999964237213, 22.760000228881836],
+        [-2.974999898672104, 2.124999964237213, 22.760000228881836]
+      ]
+    },
+    {
+      "id": "Reactor_corridor_glass_lower",
+      "cells": ["reactor", "lower-corridor-3"],
+      "vertices": [
+        [-0.575000011920929, 0.8750000059604645, 19.25],
+        [0.575000011920929, 0.8750000059604645, 19.25],
+        [0.575000011920929, 1.8749999940395354, 19.25],
+        [-0.575000011920929, 1.8749999940395354, 19.25]
+      ]
+    },
+    {
+      "id": "upper-lane-aft",
+      "cells": ["upper-reactor-lane", "engineering"],
+      "vertices": [
+        [-5.12, 2.33, 22.8],
+        [-3.1, 2.33, 22.8],
+        [-3.1, 4.66, 22.8],
+        [-5.12, 4.66, 22.8]
+      ]
+    },
+    {
+      "id": "upper-lift-aft",
+      "cells": ["lift", "engineering"],
+      "vertices": [
+        [2.82, 2.33, 22.8],
+        [5.02, 2.33, 22.8],
+        [5.02, 4.66, 22.8],
+        [2.82, 4.66, 22.8]
+      ]
+    },
+    {
+      "id": "Reactor_viewing_glass_upper",
+      "cells": ["reactor", "engineering"],
+      "vertices": [
+        [-2.974999898672104, 2.525000011920929, 22.760000228881836],
+        [2.2749999105930327, 2.525000011920929, 22.760000228881836],
+        [2.2749999105930327, 4.224999988079071, 22.760000228881836],
+        [-2.974999898672104, 4.224999988079071, 22.760000228881836]
+      ]
+    },
+    {
+      "id": "Reactor_corridor_glass_upper",
+      "cells": ["reactor", "upper-crosspass"],
+      "vertices": [
+        [-0.575000011920929, 3.224999910593033, 19.25],
+        [0.575000011920929, 3.224999910593033, 19.25],
+        [0.575000011920929, 4.224999898672104, 19.25],
+        [-0.575000011920929, 4.224999898672104, 19.25]
+      ]
     }
   ],
   "nodeCells": {
-    "Canopy_to_room_arch": [],
-    "Rear_roof_arch": [],
-    "Continuous_tub_shell": [],
-    "Fitted_central_roof_glass": [],
-    "WindowSurfaceLeft": [],
-    "WindowSurfaceRight": [],
-    "WindowSurfaceTopLeft": [],
-    "WindowSurfaceTopRight": [],
-    "Docking_camera_aperture": [],
-    "Footwell_deck": [],
-    "Nose_sensor_panel": [],
-    "Pedal_heel_stop_Left": [],
-    "Pedal_heel_stop_Right": [],
-    "Pedal_track_Left": [],
-    "Pedal_track_Right": [],
-    "Rudder_pedal_Left": [],
-    "Rudder_pedal_Right": [],
-    "Sensor_bay_bulkhead": [],
-    "Tub_front_apron": [],
-    "Flight_divider_header": [],
-    "Flight_divider_Left": [],
-    "Flight_divider_Right": [],
-    "Flight_passage_jamb": [],
-    "Flight_passage_jamb.001": [],
-    "Central_step_0": [],
-    "Central_step_1": [],
-    "Central_step_2": [],
-    "Central_step_3": [],
-    "Central_tread_marking_0": [],
-    "Central_tread_marking_1": [],
-    "Central_tread_marking_2": [],
-    "Central_tread_marking_3": [],
-    "Crew_platform_Left": [],
-    "Crew_platform_Right": [],
-    "Crew_platform_riser_Left": [],
-    "Crew_platform_riser_Right": [],
-    "Pilot_well_concept_deck": [],
-    "Crew_dashboard_Left": [],
-    "Crew_dashboard_Right": [],
-    "Crew_desk_leg_Left": [],
-    "Crew_desk_leg_Left.001": [],
-    "Crew_desk_leg_Right": [],
-    "Crew_desk_leg_Right.001": [],
-    "Crew_desktop_Left": [],
-    "Crew_desktop_Right": [],
-    "Crew_keyboard_Left": [],
-    "Crew_keyboard_Right": [],
-    "Crew_screen_case_Left": [],
-    "Crew_screen_case_Right": [],
-    "Crew_screen_face_Left": [],
-    "Crew_screen_face_Right": [],
-    "Dashboard_continuous_housing": [],
-    "AuxDial_bezel": [],
-    "AuxDial_bezel_fastener": [],
-    "AuxDial_bezel_fastener.001": [],
-    "AuxDial_bezel_fastener.002": [],
-    "AuxDial_bezel_fastener.003": [],
-    "AuxDial_inset": [],
-    "Dial_grip": [],
-    "Dial_index": [],
-    "Dial_knurl": [],
-    "Dial_knurl.001": [],
-    "Dial_knurl.002": [],
-    "Dial_knurl.003": [],
-    "Dial_knurl.004": [],
-    "Dial_knurl.005": [],
-    "Dial_knurl.006": [],
-    "Dial_knurl.007": [],
-    "Dial_knurl.008": [],
-    "Dial_knurl.009": [],
-    "Dial_knurl.010": [],
-    "Dial_knurl.011": [],
-    "Dial_knurl.012": [],
-    "Dial_knurl.013": [],
-    "Dial_knurl.014": [],
-    "Dial_knurl.015": [],
-    "Dial_knurl.016": [],
-    "Dial_knurl.017": [],
-    "Dial_knurl.018": [],
-    "Dial_knurl.019": [],
-    "Dial_metal_face": [],
-    "Dial_scale_recess": [],
-    "Dial_scale_tick": [],
-    "Dial_scale_tick.001": [],
-    "Dial_scale_tick.002": [],
-    "Dial_scale_tick.003": [],
-    "Dial_scale_tick.004": [],
-    "Dial_scale_tick.005": [],
-    "Dial_scale_tick.006": [],
-    "Dial_scale_tick.007": [],
-    "Dial_scale_tick.008": [],
-    "Dial_scale_tick.009": [],
-    "Dial_scale_tick.010": [],
-    "Dial_scale_tick.011": [],
-    "Dial_scale_tick.012": [],
-    "Dial_scale_tick.013": [],
-    "Dial_scale_tick.014": [],
-    "Dial_scale_tick.015": [],
-    "Dial_scale_tick.016": [],
-    "Dial_scale_tick.017": [],
-    "Dial_scale_tick.018": [],
-    "Legend_AUX LEVEL": [],
-    "Legend_MIN       MAX": [],
-    "Centre_caution_lens": [],
-    "Centre_caution_socket": [],
-    "Centre_guard_bridge": [],
-    "Centre_guard_side": [],
-    "Centre_guard_side.001": [],
-    "Centre_recessed_key": [],
-    "Centre_recessed_key.001": [],
-    "Centre_service_toggle": [],
-    "Centre_toggle_mount": [],
-    "CentreService_bezel": [],
-    "CentreService_bezel_fastener": [],
-    "CentreService_bezel_fastener.001": [],
-    "CentreService_bezel_fastener.002": [],
-    "CentreService_bezel_fastener.003": [],
-    "CentreService_inset": [],
-    "Legend_A     B": [],
-    "Legend_CHECK": [],
-    "Legend_SAFE": [],
-    "Legend_SERVICE": [],
-    "DisplayMainLeft_bezel": [],
-    "DisplayMainLeft_bezel_fastener": [],
-    "DisplayMainLeft_bezel_fastener.001": [],
-    "DisplayMainLeft_bezel_fastener.002": [],
-    "DisplayMainLeft_bezel_fastener.003": [],
-    "DisplayMainLeft": [],
-    "DisplayMainLeft_backing": [],
-    "DisplayMainRight_bezel": [],
-    "DisplayMainRight_bezel_fastener": [],
-    "DisplayMainRight_bezel_fastener.001": [],
-    "DisplayMainRight_bezel_fastener.002": [],
-    "DisplayMainRight_bezel_fastener.003": [],
-    "DisplayMainRight": [],
-    "DisplayMainRight_backing": [],
-    "LeftButtons_bezel": [],
-    "LeftButtons_bezel_fastener": [],
-    "LeftButtons_bezel_fastener.001": [],
-    "LeftButtons_bezel_fastener.002": [],
-    "LeftButtons_bezel_fastener.003": [],
-    "LeftButtons_inset": [],
-    "Legend_<": [],
-    "Legend_>": [],
-    "Target_button_0": [],
-    "Target_button_1": [],
-    "Target_button_socket_0": [],
-    "Target_button_socket_1": [],
-    "LeftVent_bezel": [],
-    "LeftVent_bezel_fastener": [],
-    "LeftVent_bezel_fastener.001": [],
-    "LeftVent_bezel_fastener.002": [],
-    "LeftVent_bezel_fastener.003": [],
-    "LeftVent_dark_duct": [],
-    "LeftVent_inset": [],
-    "LeftVent_louver_0": [],
-    "LeftVent_louver_1": [],
-    "LeftVent_louver_2": [],
-    "LeftVent_louver_3": [],
-    "LeftVent_louver_4": [],
-    "LeftVent_rear_brace": [],
-    "LeftVent_rear_brace.001": [],
-    "LeftVent_rear_brace.002": [],
-    "Legend_I": [],
-    "Legend_II": [],
-    "Rect_button_0": [],
-    "Rect_button_1": [],
-    "Rect_button_socket_0": [],
-    "Rect_button_socket_1": [],
-    "RightButtons_bezel": [],
-    "RightButtons_bezel_fastener": [],
-    "RightButtons_bezel_fastener.001": [],
-    "RightButtons_bezel_fastener.002": [],
-    "RightButtons_bezel_fastener.003": [],
-    "RightButtons_inset": [],
-    "RightVent_bezel": [],
-    "RightVent_bezel_fastener": [],
-    "RightVent_bezel_fastener.001": [],
-    "RightVent_bezel_fastener.002": [],
-    "RightVent_bezel_fastener.003": [],
-    "RightVent_dark_duct": [],
-    "RightVent_inset": [],
-    "RightVent_louver_0": [],
-    "RightVent_louver_1": [],
-    "RightVent_louver_2": [],
-    "RightVent_louver_3": [],
-    "RightVent_louver_4": [],
-    "RightVent_rear_brace": [],
-    "RightVent_rear_brace.001": [],
-    "RightVent_rear_brace.002": [],
-    "Locator_boundary": [],
-    "Locator_centre": [],
-    "Locator_horizontal_1": [],
-    "Locator_horizontal_-1": [],
-    "Locator_target": [],
-    "Locator_vertical_1": [],
-    "Locator_vertical_-1": [],
-    "Target_direction_face": [],
-    "Target_direction_mount": [],
-    "TargetDirection_bezel": [],
-    "TargetDirection_bezel_fastener": [],
-    "TargetDirection_bezel_fastener.001": [],
-    "TargetDirection_bezel_fastener.002": [],
-    "TargetDirection_bezel_fastener.003": [],
-    "TargetDirection_inset": [],
-    "WindshieldSurface": [],
-    "Junction_collar_LowerLeft": [],
-    "Junction_collar_LowerRight": [],
-    "Junction_collar_UpperLeft": [],
-    "Junction_collar_UpperRight": [],
-    "Windshield_inner_square_roll_cage": [],
-    "Windshield_outer_pressure_frame": [],
-    "Brow_left_master_lamp": [],
-    "Brow_left_master": [],
-    "Brow_left_module_bezel": [],
-    "Brow_left_module_bezel_fastener": [],
-    "Brow_left_module_bezel_fastener.001": [],
-    "Brow_left_module_bezel_fastener.002": [],
-    "Brow_left_module_bezel_fastener.003": [],
-    "Brow_right_master_lamp": [],
-    "Brow_right_master": [],
-    "Brow_right_module_bezel": [],
-    "Brow_right_module_bezel_fastener": [],
-    "Brow_right_module_bezel_fastener.001": [],
-    "Brow_right_module_bezel_fastener.002": [],
-    "Brow_right_module_bezel_fastener.003": [],
-    "DisplayOverhead01_bezel": [],
-    "DisplayOverhead01_bezel_fastener": [],
-    "DisplayOverhead01_bezel_fastener.001": [],
-    "DisplayOverhead01_bezel_fastener.002": [],
-    "DisplayOverhead01_bezel_fastener.003": [],
-    "DisplayOverhead01": [],
-    "DisplayOverhead01_backing": [],
-    "DisplayOverhead02_bezel": [],
-    "DisplayOverhead02_bezel_fastener": [],
-    "DisplayOverhead02_bezel_fastener.001": [],
-    "DisplayOverhead02_bezel_fastener.002": [],
-    "DisplayOverhead02_bezel_fastener.003": [],
-    "DisplayOverhead02": [],
-    "DisplayOverhead02_backing": [],
-    "DisplayOverhead03_bezel": [],
-    "DisplayOverhead03_bezel_fastener": [],
-    "DisplayOverhead03_bezel_fastener.001": [],
-    "DisplayOverhead03_bezel_fastener.002": [],
-    "DisplayOverhead03_bezel_fastener.003": [],
-    "DisplayOverhead03": [],
-    "DisplayOverhead03_backing": [],
-    "Overhead_large_indicator": [],
-    "Overhead_large_indicator.001": [],
-    "Overhead_lens": [],
-    "Overhead_lens.001": [],
-    "RoundLamp_Red_bezel": [],
-    "RoundLamp_Red_bezel_fastener": [],
-    "RoundLamp_Red_bezel_fastener.001": [],
-    "RoundLamp_Red_bezel_fastener.002": [],
-    "RoundLamp_Red_bezel_fastener.003": [],
-    "RoundLamp_Red_inset": [],
-    "RoundLamp_Yellow_bezel": [],
-    "RoundLamp_Yellow_bezel_fastener": [],
-    "RoundLamp_Yellow_bezel_fastener.001": [],
-    "RoundLamp_Yellow_bezel_fastener.002": [],
-    "RoundLamp_Yellow_bezel_fastener.003": [],
-    "RoundLamp_Yellow_inset": [],
-    "Counter_digit_0_segment_0": [],
-    "Counter_digit_0_segment_1": [],
-    "Counter_digit_0_segment_2": [],
-    "Counter_digit_0_segment_3": [],
-    "Counter_digit_0_segment_4": [],
-    "Counter_digit_0_segment_5": [],
-    "Counter_digit_0_segment_6": [],
-    "Counter_digit_1_segment_0": [],
-    "Counter_digit_1_segment_1": [],
-    "Counter_digit_1_segment_2": [],
-    "Counter_digit_1_segment_3": [],
-    "Counter_digit_1_segment_4": [],
-    "Counter_digit_1_segment_5": [],
-    "Counter_digit_1_segment_6": [],
-    "Counter_digit_2_segment_0": [],
-    "Counter_digit_2_segment_1": [],
-    "Counter_digit_2_segment_2": [],
-    "Counter_digit_2_segment_3": [],
-    "Counter_digit_2_segment_4": [],
-    "Counter_digit_2_segment_5": [],
-    "Counter_digit_2_segment_6": [],
-    "Counter_digit_3_segment_0": [],
-    "Counter_digit_3_segment_1": [],
-    "Counter_digit_3_segment_2": [],
-    "Counter_digit_3_segment_3": [],
-    "Counter_digit_3_segment_4": [],
-    "Counter_digit_3_segment_5": [],
-    "Counter_digit_3_segment_6": [],
-    "Counter_face": [],
-    "SegmentCounter_bezel": [],
-    "SegmentCounter_bezel_fastener": [],
-    "SegmentCounter_bezel_fastener.001": [],
-    "SegmentCounter_bezel_fastener.002": [],
-    "SegmentCounter_bezel_fastener.003": [],
-    "Switch_01_lamp_rim": [],
-    "Switch_01_lever": [],
-    "Switch_01_mount": [],
-    "Switch_01_slot_label": [],
-    "Switch_01_socket": [],
-    "Switch_01_status_lamp": [],
-    "Switch_01_tip": [],
-    "Switch_02_lamp_rim": [],
-    "Switch_02_lever": [],
-    "Switch_02_mount": [],
-    "Switch_02_slot_label": [],
-    "Switch_02_socket": [],
-    "Switch_02_status_lamp": [],
-    "Switch_02_tip": [],
-    "Switch_03_lamp_rim": [],
-    "Switch_03_lever": [],
-    "Switch_03_mount": [],
-    "Switch_03_slot_label": [],
-    "Switch_03_socket": [],
-    "Switch_03_status_lamp": [],
-    "Switch_03_tip": [],
-    "Switch_04_lamp_rim": [],
-    "Switch_04_lever": [],
-    "Switch_04_mount": [],
-    "Switch_04_slot_label": [],
-    "Switch_04_socket": [],
-    "Switch_04_status_lamp": [],
-    "Switch_04_tip": [],
-    "Switch_05_lamp_rim": [],
-    "Switch_05_lever": [],
-    "Switch_05_mount": [],
-    "Switch_05_slot_label": [],
-    "Switch_05_socket": [],
-    "Switch_05_status_lamp": [],
-    "Switch_05_tip": [],
-    "Switch_06_lamp_rim": [],
-    "Switch_06_lever": [],
-    "Switch_06_mount": [],
-    "Switch_06_slot_label": [],
-    "Switch_06_socket": [],
-    "Switch_06_status_lamp": [],
-    "Switch_06_tip": [],
-    "SwitchBank_06_bezel": [],
-    "SwitchBank_06_bezel_fastener": [],
-    "SwitchBank_06_bezel_fastener.001": [],
-    "SwitchBank_06_bezel_fastener.002": [],
-    "SwitchBank_06_bezel_fastener.003": [],
-    "SwitchBank_inset_panel": [],
-    "Computer_status_line": [],
-    "Computer_status_line.001": [],
-    "Computer_status_line.002": [],
-    "Computer_status_line.003": [],
-    "Computer_status_line.004": [],
-    "Computer_status_line.005": [],
-    "Computer_status_line.006": [],
-    "Computer_status_line.007": [],
-    "Ladder_opening_guard": [],
-    "Ladder_opening_guard.001": [],
-    "Ladder_opening_guard.002": [],
-    "Proposed_Forward_ladder_rail": [],
-    "Proposed_Forward_ladder_rail.001": [],
-    "Proposed_Forward_ladder_rung": [],
-    "Proposed_Forward_ladder_rung.001": [],
-    "Proposed_Forward_ladder_rung.002": [],
-    "Proposed_Forward_ladder_rung.003": [],
-    "Proposed_Forward_ladder_rung.004": [],
-    "Proposed_Forward_ladder_rung.005": [],
-    "Proposed_Forward_ladder_rung.006": [],
-    "Proposed_Forward_ladder_rung.007": [],
-    "Proposed_Forward_ladder_rung.008": [],
-    "Rear_door_jamb": [],
-    "Rear_door_jamb.001": [],
-    "Room_computer_case_0": [],
-    "Room_computer_case_1": [],
-    "Room_computer_face_0": [],
-    "Room_computer_face_1": [],
-    "Room_computer_plinth": [],
-    "Room_floor_0": [],
-    "Room_floor_1": [],
-    "Room_floor_2": [],
-    "Room_floor_3": [],
-    "Continuous_solid_room_roof": [],
-    "Rear_room_door_header": [],
-    "Rear_room_wall_Left": [],
-    "Rear_room_wall_Right": [],
-    "Room_side_wall_Left": [],
-    "Room_side_wall_Right": [],
+    "Canopy_to_room_arch": ["cockpit", "computer-room", "exterior"],
+    "Rear_roof_arch": [
+      "Galley_common",
+      "Science_lab",
+      "computer-room",
+      "exterior",
+      "upper-corridor-0"
+    ],
+    "Continuous_tub_shell": [
+      "Lower_cabin_02",
+      "cockpit",
+      "computer-room",
+      "exterior",
+      "front-vestibule",
+      "lower-corridor-0"
+    ],
+    "Fitted_central_roof_glass": ["cockpit", "computer-room", "exterior"],
+    "WindowSurfaceLeft": ["cockpit", "computer-room", "exterior"],
+    "WindowSurfaceRight": ["cockpit", "computer-room", "exterior"],
+    "WindowSurfaceTopLeft": ["cockpit", "computer-room", "exterior"],
+    "WindowSurfaceTopRight": ["cockpit", "computer-room", "exterior"],
+    "Docking_camera_aperture": ["cockpit"],
+    "Footwell_deck": ["cockpit"],
+    "Nose_sensor_panel": ["cockpit"],
+    "Pedal_heel_stop_Left": ["cockpit"],
+    "Pedal_heel_stop_Right": ["cockpit"],
+    "Pedal_track_Left": ["cockpit"],
+    "Pedal_track_Right": ["cockpit"],
+    "Rudder_pedal_Left": ["cockpit"],
+    "Rudder_pedal_Right": ["cockpit"],
+    "Sensor_bay_bulkhead": ["cockpit"],
+    "Tub_front_apron": ["cockpit"],
+    "Flight_divider_header": ["cockpit", "computer-room"],
+    "Flight_divider_Left": ["cockpit", "computer-room"],
+    "Flight_divider_Right": ["cockpit", "computer-room"],
+    "Flight_passage_jamb": ["cockpit", "computer-room"],
+    "Flight_passage_jamb.001": ["cockpit", "computer-room"],
+    "Central_step_0": ["cockpit"],
+    "Central_step_1": ["cockpit"],
+    "Central_step_2": ["cockpit"],
+    "Central_step_3": ["cockpit", "computer-room", "lower-corridor-0"],
+    "Central_tread_marking_0": ["cockpit"],
+    "Central_tread_marking_1": ["cockpit"],
+    "Central_tread_marking_2": ["cockpit"],
+    "Central_tread_marking_3": ["cockpit"],
+    "Crew_platform_Left": [
+      "cockpit",
+      "computer-room",
+      "front-vestibule",
+      "lower-corridor-0"
+    ],
+    "Crew_platform_Right": ["cockpit", "computer-room", "lower-corridor-0"],
+    "Crew_platform_riser_Left": [
+      "cockpit",
+      "computer-room",
+      "lower-corridor-0"
+    ],
+    "Crew_platform_riser_Right": [
+      "cockpit",
+      "computer-room",
+      "lower-corridor-0"
+    ],
+    "Pilot_well_concept_deck": ["cockpit"],
+    "Crew_dashboard_Left": ["cockpit"],
+    "Crew_dashboard_Right": ["cockpit"],
+    "Crew_desk_leg_Left": ["cockpit"],
+    "Crew_desk_leg_Left.001": ["cockpit"],
+    "Crew_desk_leg_Right": ["cockpit"],
+    "Crew_desk_leg_Right.001": ["cockpit"],
+    "Crew_desktop_Left": ["cockpit"],
+    "Crew_desktop_Right": ["cockpit"],
+    "Crew_keyboard_Left": ["cockpit"],
+    "Crew_keyboard_Right": ["cockpit"],
+    "Crew_screen_case_Left": ["cockpit"],
+    "Crew_screen_case_Right": ["cockpit"],
+    "Crew_screen_face_Left": ["cockpit"],
+    "Crew_screen_face_Right": ["cockpit"],
+    "Dashboard_continuous_housing": ["cockpit"],
+    "AuxDial_bezel": ["cockpit"],
+    "AuxDial_bezel_fastener": ["cockpit"],
+    "AuxDial_bezel_fastener.001": ["cockpit"],
+    "AuxDial_bezel_fastener.002": ["cockpit"],
+    "AuxDial_bezel_fastener.003": ["cockpit"],
+    "AuxDial_inset": ["cockpit"],
+    "Dial_grip": ["cockpit"],
+    "Dial_index": ["cockpit"],
+    "Dial_knurl": ["cockpit"],
+    "Dial_knurl.001": ["cockpit"],
+    "Dial_knurl.002": ["cockpit"],
+    "Dial_knurl.003": ["cockpit"],
+    "Dial_knurl.004": ["cockpit"],
+    "Dial_knurl.005": ["cockpit"],
+    "Dial_knurl.006": ["cockpit"],
+    "Dial_knurl.007": ["cockpit"],
+    "Dial_knurl.008": ["cockpit"],
+    "Dial_knurl.009": ["cockpit"],
+    "Dial_knurl.010": ["cockpit"],
+    "Dial_knurl.011": ["cockpit"],
+    "Dial_knurl.012": ["cockpit"],
+    "Dial_knurl.013": ["cockpit"],
+    "Dial_knurl.014": ["cockpit"],
+    "Dial_knurl.015": ["cockpit"],
+    "Dial_knurl.016": ["cockpit"],
+    "Dial_knurl.017": ["cockpit"],
+    "Dial_knurl.018": ["cockpit"],
+    "Dial_knurl.019": ["cockpit"],
+    "Dial_metal_face": ["cockpit"],
+    "Dial_scale_recess": ["cockpit"],
+    "Dial_scale_tick": ["cockpit"],
+    "Dial_scale_tick.001": ["cockpit"],
+    "Dial_scale_tick.002": ["cockpit"],
+    "Dial_scale_tick.003": ["cockpit"],
+    "Dial_scale_tick.004": ["cockpit"],
+    "Dial_scale_tick.005": ["cockpit"],
+    "Dial_scale_tick.006": ["cockpit"],
+    "Dial_scale_tick.007": ["cockpit"],
+    "Dial_scale_tick.008": ["cockpit"],
+    "Dial_scale_tick.009": ["cockpit"],
+    "Dial_scale_tick.010": ["cockpit"],
+    "Dial_scale_tick.011": ["cockpit"],
+    "Dial_scale_tick.012": ["cockpit"],
+    "Dial_scale_tick.013": ["cockpit"],
+    "Dial_scale_tick.014": ["cockpit"],
+    "Dial_scale_tick.015": ["cockpit"],
+    "Dial_scale_tick.016": ["cockpit"],
+    "Dial_scale_tick.017": ["cockpit"],
+    "Dial_scale_tick.018": ["cockpit"],
+    "Legend_AUX LEVEL": ["cockpit"],
+    "Legend_MIN       MAX": ["cockpit"],
+    "Centre_caution_lens": ["cockpit"],
+    "Centre_caution_socket": ["cockpit"],
+    "Centre_guard_bridge": ["cockpit"],
+    "Centre_guard_side": ["cockpit"],
+    "Centre_guard_side.001": ["cockpit"],
+    "Centre_recessed_key": ["cockpit"],
+    "Centre_recessed_key.001": ["cockpit"],
+    "Centre_service_toggle": ["cockpit"],
+    "Centre_toggle_mount": ["cockpit"],
+    "CentreService_bezel": ["cockpit"],
+    "CentreService_bezel_fastener": ["cockpit"],
+    "CentreService_bezel_fastener.001": ["cockpit"],
+    "CentreService_bezel_fastener.002": ["cockpit"],
+    "CentreService_bezel_fastener.003": ["cockpit"],
+    "CentreService_inset": ["cockpit"],
+    "Legend_A     B": ["cockpit"],
+    "Legend_CHECK": ["cockpit"],
+    "Legend_SAFE": ["cockpit"],
+    "Legend_SERVICE": ["cockpit"],
+    "DisplayMainLeft_bezel": ["cockpit"],
+    "DisplayMainLeft_bezel_fastener": ["cockpit"],
+    "DisplayMainLeft_bezel_fastener.001": ["cockpit"],
+    "DisplayMainLeft_bezel_fastener.002": ["cockpit"],
+    "DisplayMainLeft_bezel_fastener.003": ["cockpit"],
+    "DisplayMainLeft": ["cockpit"],
+    "DisplayMainLeft_backing": ["cockpit"],
+    "DisplayMainRight_bezel": ["cockpit"],
+    "DisplayMainRight_bezel_fastener": ["cockpit"],
+    "DisplayMainRight_bezel_fastener.001": ["cockpit"],
+    "DisplayMainRight_bezel_fastener.002": ["cockpit"],
+    "DisplayMainRight_bezel_fastener.003": ["cockpit"],
+    "DisplayMainRight": ["cockpit"],
+    "DisplayMainRight_backing": ["cockpit"],
+    "LeftButtons_bezel": ["cockpit"],
+    "LeftButtons_bezel_fastener": ["cockpit"],
+    "LeftButtons_bezel_fastener.001": ["cockpit"],
+    "LeftButtons_bezel_fastener.002": ["cockpit"],
+    "LeftButtons_bezel_fastener.003": ["cockpit"],
+    "LeftButtons_inset": ["cockpit"],
+    "Legend_<": ["cockpit"],
+    "Legend_>": ["cockpit"],
+    "Target_button_0": ["cockpit"],
+    "Target_button_1": ["cockpit"],
+    "Target_button_socket_0": ["cockpit"],
+    "Target_button_socket_1": ["cockpit"],
+    "LeftVent_bezel": ["cockpit"],
+    "LeftVent_bezel_fastener": ["cockpit"],
+    "LeftVent_bezel_fastener.001": ["cockpit"],
+    "LeftVent_bezel_fastener.002": ["cockpit"],
+    "LeftVent_bezel_fastener.003": ["cockpit"],
+    "LeftVent_dark_duct": ["cockpit"],
+    "LeftVent_inset": ["cockpit"],
+    "LeftVent_louver_0": ["cockpit"],
+    "LeftVent_louver_1": ["cockpit"],
+    "LeftVent_louver_2": ["cockpit"],
+    "LeftVent_louver_3": ["cockpit"],
+    "LeftVent_louver_4": ["cockpit"],
+    "LeftVent_rear_brace": ["cockpit"],
+    "LeftVent_rear_brace.001": ["cockpit"],
+    "LeftVent_rear_brace.002": ["cockpit"],
+    "Legend_I": ["cockpit"],
+    "Legend_II": ["cockpit"],
+    "Rect_button_0": ["cockpit"],
+    "Rect_button_1": ["cockpit"],
+    "Rect_button_socket_0": ["cockpit"],
+    "Rect_button_socket_1": ["cockpit"],
+    "RightButtons_bezel": ["cockpit"],
+    "RightButtons_bezel_fastener": ["cockpit"],
+    "RightButtons_bezel_fastener.001": ["cockpit"],
+    "RightButtons_bezel_fastener.002": ["cockpit"],
+    "RightButtons_bezel_fastener.003": ["cockpit"],
+    "RightButtons_inset": ["cockpit"],
+    "RightVent_bezel": ["cockpit"],
+    "RightVent_bezel_fastener": ["cockpit"],
+    "RightVent_bezel_fastener.001": ["cockpit"],
+    "RightVent_bezel_fastener.002": ["cockpit"],
+    "RightVent_bezel_fastener.003": ["cockpit"],
+    "RightVent_dark_duct": ["cockpit"],
+    "RightVent_inset": ["cockpit"],
+    "RightVent_louver_0": ["cockpit"],
+    "RightVent_louver_1": ["cockpit"],
+    "RightVent_louver_2": ["cockpit"],
+    "RightVent_louver_3": ["cockpit"],
+    "RightVent_louver_4": ["cockpit"],
+    "RightVent_rear_brace": ["cockpit"],
+    "RightVent_rear_brace.001": ["cockpit"],
+    "RightVent_rear_brace.002": ["cockpit"],
+    "Locator_boundary": ["cockpit"],
+    "Locator_centre": ["cockpit"],
+    "Locator_horizontal_1": ["cockpit"],
+    "Locator_horizontal_-1": ["cockpit"],
+    "Locator_target": ["cockpit"],
+    "Locator_vertical_1": ["cockpit"],
+    "Locator_vertical_-1": ["cockpit"],
+    "Target_direction_face": ["cockpit"],
+    "Target_direction_mount": ["cockpit"],
+    "TargetDirection_bezel": ["cockpit"],
+    "TargetDirection_bezel_fastener": ["cockpit"],
+    "TargetDirection_bezel_fastener.001": ["cockpit"],
+    "TargetDirection_bezel_fastener.002": ["cockpit"],
+    "TargetDirection_bezel_fastener.003": ["cockpit"],
+    "TargetDirection_inset": ["cockpit"],
+    "WindshieldSurface": ["cockpit", "exterior"],
+    "Junction_collar_LowerLeft": ["cockpit"],
+    "Junction_collar_LowerRight": ["cockpit"],
+    "Junction_collar_UpperLeft": ["cockpit"],
+    "Junction_collar_UpperRight": ["cockpit"],
+    "Windshield_inner_square_roll_cage": ["cockpit", "computer-room"],
+    "Windshield_outer_pressure_frame": [
+      "Galley_common",
+      "Science_lab",
+      "cockpit",
+      "computer-room",
+      "exterior",
+      "ladder",
+      "upper-corridor-0"
+    ],
+    "Brow_left_master_lamp": ["cockpit"],
+    "Brow_left_master": ["cockpit"],
+    "Brow_left_module_bezel": ["cockpit"],
+    "Brow_left_module_bezel_fastener": ["cockpit"],
+    "Brow_left_module_bezel_fastener.001": ["cockpit"],
+    "Brow_left_module_bezel_fastener.002": ["cockpit"],
+    "Brow_left_module_bezel_fastener.003": ["cockpit"],
+    "Brow_right_master_lamp": ["cockpit"],
+    "Brow_right_master": ["cockpit"],
+    "Brow_right_module_bezel": ["cockpit"],
+    "Brow_right_module_bezel_fastener": ["cockpit"],
+    "Brow_right_module_bezel_fastener.001": ["cockpit"],
+    "Brow_right_module_bezel_fastener.002": ["cockpit"],
+    "Brow_right_module_bezel_fastener.003": ["cockpit"],
+    "DisplayOverhead01_bezel": ["cockpit"],
+    "DisplayOverhead01_bezel_fastener": ["cockpit"],
+    "DisplayOverhead01_bezel_fastener.001": ["cockpit"],
+    "DisplayOverhead01_bezel_fastener.002": ["cockpit"],
+    "DisplayOverhead01_bezel_fastener.003": ["cockpit"],
+    "DisplayOverhead01": ["cockpit"],
+    "DisplayOverhead01_backing": ["cockpit"],
+    "DisplayOverhead02_bezel": ["cockpit"],
+    "DisplayOverhead02_bezel_fastener": ["cockpit"],
+    "DisplayOverhead02_bezel_fastener.001": ["cockpit"],
+    "DisplayOverhead02_bezel_fastener.002": ["cockpit"],
+    "DisplayOverhead02_bezel_fastener.003": ["cockpit"],
+    "DisplayOverhead02": ["cockpit"],
+    "DisplayOverhead02_backing": ["cockpit"],
+    "DisplayOverhead03_bezel": ["cockpit"],
+    "DisplayOverhead03_bezel_fastener": ["cockpit"],
+    "DisplayOverhead03_bezel_fastener.001": ["cockpit"],
+    "DisplayOverhead03_bezel_fastener.002": ["cockpit"],
+    "DisplayOverhead03_bezel_fastener.003": ["cockpit"],
+    "DisplayOverhead03": ["cockpit"],
+    "DisplayOverhead03_backing": ["cockpit"],
+    "Overhead_large_indicator": ["cockpit"],
+    "Overhead_large_indicator.001": ["cockpit"],
+    "Overhead_lens": ["cockpit"],
+    "Overhead_lens.001": ["cockpit"],
+    "RoundLamp_Red_bezel": ["cockpit"],
+    "RoundLamp_Red_bezel_fastener": ["cockpit"],
+    "RoundLamp_Red_bezel_fastener.001": ["cockpit"],
+    "RoundLamp_Red_bezel_fastener.002": ["cockpit"],
+    "RoundLamp_Red_bezel_fastener.003": ["cockpit"],
+    "RoundLamp_Red_inset": ["cockpit"],
+    "RoundLamp_Yellow_bezel": ["cockpit"],
+    "RoundLamp_Yellow_bezel_fastener": ["cockpit"],
+    "RoundLamp_Yellow_bezel_fastener.001": ["cockpit"],
+    "RoundLamp_Yellow_bezel_fastener.002": ["cockpit"],
+    "RoundLamp_Yellow_bezel_fastener.003": ["cockpit"],
+    "RoundLamp_Yellow_inset": ["cockpit"],
+    "Counter_digit_0_segment_0": ["cockpit"],
+    "Counter_digit_0_segment_1": ["cockpit"],
+    "Counter_digit_0_segment_2": ["cockpit"],
+    "Counter_digit_0_segment_3": ["cockpit"],
+    "Counter_digit_0_segment_4": ["cockpit"],
+    "Counter_digit_0_segment_5": ["cockpit"],
+    "Counter_digit_0_segment_6": ["cockpit"],
+    "Counter_digit_1_segment_0": ["cockpit"],
+    "Counter_digit_1_segment_1": ["cockpit"],
+    "Counter_digit_1_segment_2": ["cockpit"],
+    "Counter_digit_1_segment_3": ["cockpit"],
+    "Counter_digit_1_segment_4": ["cockpit"],
+    "Counter_digit_1_segment_5": ["cockpit"],
+    "Counter_digit_1_segment_6": ["cockpit"],
+    "Counter_digit_2_segment_0": ["cockpit"],
+    "Counter_digit_2_segment_1": ["cockpit"],
+    "Counter_digit_2_segment_2": ["cockpit"],
+    "Counter_digit_2_segment_3": ["cockpit"],
+    "Counter_digit_2_segment_4": ["cockpit"],
+    "Counter_digit_2_segment_5": ["cockpit"],
+    "Counter_digit_2_segment_6": ["cockpit"],
+    "Counter_digit_3_segment_0": ["cockpit"],
+    "Counter_digit_3_segment_1": ["cockpit"],
+    "Counter_digit_3_segment_2": ["cockpit"],
+    "Counter_digit_3_segment_3": ["cockpit"],
+    "Counter_digit_3_segment_4": ["cockpit"],
+    "Counter_digit_3_segment_5": ["cockpit"],
+    "Counter_digit_3_segment_6": ["cockpit"],
+    "Counter_face": ["cockpit"],
+    "SegmentCounter_bezel": ["cockpit"],
+    "SegmentCounter_bezel_fastener": ["cockpit"],
+    "SegmentCounter_bezel_fastener.001": ["cockpit"],
+    "SegmentCounter_bezel_fastener.002": ["cockpit"],
+    "SegmentCounter_bezel_fastener.003": ["cockpit"],
+    "Switch_01_lamp_rim": ["cockpit"],
+    "Switch_01_lever": ["cockpit"],
+    "Switch_01_mount": ["cockpit"],
+    "Switch_01_slot_label": ["cockpit"],
+    "Switch_01_socket": ["cockpit"],
+    "Switch_01_status_lamp": ["cockpit"],
+    "Switch_01_tip": ["cockpit"],
+    "Switch_02_lamp_rim": ["cockpit"],
+    "Switch_02_lever": ["cockpit"],
+    "Switch_02_mount": ["cockpit"],
+    "Switch_02_slot_label": ["cockpit"],
+    "Switch_02_socket": ["cockpit"],
+    "Switch_02_status_lamp": ["cockpit"],
+    "Switch_02_tip": ["cockpit"],
+    "Switch_03_lamp_rim": ["cockpit"],
+    "Switch_03_lever": ["cockpit"],
+    "Switch_03_mount": ["cockpit"],
+    "Switch_03_slot_label": ["cockpit"],
+    "Switch_03_socket": ["cockpit"],
+    "Switch_03_status_lamp": ["cockpit"],
+    "Switch_03_tip": ["cockpit"],
+    "Switch_04_lamp_rim": ["cockpit"],
+    "Switch_04_lever": ["cockpit"],
+    "Switch_04_mount": ["cockpit"],
+    "Switch_04_slot_label": ["cockpit"],
+    "Switch_04_socket": ["cockpit"],
+    "Switch_04_status_lamp": ["cockpit"],
+    "Switch_04_tip": ["cockpit"],
+    "Switch_05_lamp_rim": ["cockpit"],
+    "Switch_05_lever": ["cockpit"],
+    "Switch_05_mount": ["cockpit"],
+    "Switch_05_slot_label": ["cockpit"],
+    "Switch_05_socket": ["cockpit"],
+    "Switch_05_status_lamp": ["cockpit"],
+    "Switch_05_tip": ["cockpit"],
+    "Switch_06_lamp_rim": ["cockpit"],
+    "Switch_06_lever": ["cockpit"],
+    "Switch_06_mount": ["cockpit"],
+    "Switch_06_slot_label": ["cockpit"],
+    "Switch_06_socket": ["cockpit"],
+    "Switch_06_status_lamp": ["cockpit"],
+    "Switch_06_tip": ["cockpit"],
+    "SwitchBank_06_bezel": ["cockpit"],
+    "SwitchBank_06_bezel_fastener": ["cockpit"],
+    "SwitchBank_06_bezel_fastener.001": ["cockpit"],
+    "SwitchBank_06_bezel_fastener.002": ["cockpit"],
+    "SwitchBank_06_bezel_fastener.003": ["cockpit"],
+    "SwitchBank_inset_panel": ["cockpit"],
+    "Computer_status_line": ["computer-room"],
+    "Computer_status_line.001": ["computer-room"],
+    "Computer_status_line.002": ["computer-room"],
+    "Computer_status_line.003": ["computer-room"],
+    "Computer_status_line.004": ["computer-room"],
+    "Computer_status_line.005": ["computer-room"],
+    "Computer_status_line.006": ["computer-room"],
+    "Computer_status_line.007": ["computer-room"],
+    "Ladder_opening_guard": ["computer-room", "ladder"],
+    "Ladder_opening_guard.001": ["computer-room", "ladder"],
+    "Ladder_opening_guard.002": ["computer-room", "ladder"],
+    "Proposed_Forward_ladder_rail": [
+      "computer-room",
+      "front-vestibule",
+      "ladder"
+    ],
+    "Proposed_Forward_ladder_rail.001": [
+      "computer-room",
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.001": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.002": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.003": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.004": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.005": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.006": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.007": [
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Proposed_Forward_ladder_rung.008": [
+      "computer-room",
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Rear_door_jamb": ["Science_lab", "computer-room", "upper-corridor-0"],
+    "Rear_door_jamb.001": [
+      "Galley_common",
+      "computer-room",
+      "upper-corridor-0"
+    ],
+    "Room_computer_case_0": ["computer-room"],
+    "Room_computer_case_1": ["computer-room"],
+    "Room_computer_face_0": ["computer-room"],
+    "Room_computer_face_1": ["computer-room"],
+    "Room_computer_plinth": ["computer-room"],
+    "Room_floor_0": [
+      "Lower_cabin_01",
+      "Science_lab",
+      "cockpit",
+      "computer-room",
+      "front-vestibule",
+      "ladder"
+    ],
+    "Room_floor_1": [
+      "Galley_common",
+      "Lower_cabin_02",
+      "cockpit",
+      "computer-room",
+      "ladder",
+      "lower-corridor-0",
+      "upper-corridor-0"
+    ],
+    "Room_floor_2": [
+      "cockpit",
+      "computer-room",
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Room_floor_3": [
+      "Lower_cabin_01",
+      "Science_lab",
+      "computer-room",
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0",
+      "upper-corridor-0"
+    ],
+    "Continuous_solid_room_roof": [
+      "Galley_common",
+      "Science_lab",
+      "cockpit",
+      "computer-room",
+      "exterior",
+      "upper-corridor-0"
+    ],
+    "Rear_room_door_header": ["computer-room", "exterior", "upper-corridor-0"],
+    "Rear_room_wall_Left": [
+      "Science_lab",
+      "computer-room",
+      "exterior",
+      "upper-corridor-0"
+    ],
+    "Rear_room_wall_Right": [
+      "Galley_common",
+      "computer-room",
+      "exterior",
+      "upper-corridor-0"
+    ],
+    "Room_side_wall_Left": [
+      "Science_lab",
+      "cockpit",
+      "computer-room",
+      "exterior"
+    ],
+    "Room_side_wall_Right": [
+      "Galley_common",
+      "cockpit",
+      "computer-room",
+      "exterior"
+    ],
     "Port_Cockpit_weapon_barrel": [],
     "Port_Cockpit_weapon_lip": [],
     "Port_Cockpit_weapon_muzzle": [],
@@ -2617,161 +2482,330 @@
     "Guide_Rear_seat_right_Back": [],
     "Guide_Rear_seat_right_Base": [],
     "Guide_Rear_seat_right_Cushion": [],
-    "Armory_light_diffuser": [],
-    "Armory_light_housing": [],
-    "Cabin03_light_diffuser": [],
-    "Cabin03_light_housing": [],
-    "Cabin04_light_diffuser": [],
-    "Cabin04_light_housing": [],
-    "Cabin05_light_diffuser": [],
-    "Cabin05_light_housing": [],
-    "Cabin06_light_diffuser": [],
-    "Cabin06_light_housing": [],
-    "Captain_light_diffuser": [],
-    "Captain_light_housing": [],
-    "Cargo_light_2_diffuser": [],
-    "Cargo_light_2_housing": [],
-    "Cargo_light_diffuser": [],
-    "Cargo_light_housing": [],
-    "Engineering_light_2_diffuser": [],
-    "Engineering_light_2_housing": [],
-    "Engineering_light_diffuser": [],
-    "Engineering_light_housing": [],
-    "Fitting_light_diffuser": [],
-    "Fitting_light_housing": [],
-    "Galley_light_2_diffuser": [],
-    "Galley_light_2_housing": [],
-    "Galley_light_diffuser": [],
-    "Galley_light_housing": [],
-    "Guest_light_diffuser": [],
-    "Guest_light_housing": [],
-    "Infirmary_light_diffuser": [],
-    "Infirmary_light_housing": [],
-    "Lift_shaft_light_diffuser": [],
-    "Lift_shaft_light_housing": [],
-    "Lower_corridor_light_4_diffuser": [],
-    "Lower_corridor_light_4_housing": [],
-    "Lower_corridor_light_8_diffuser": [],
-    "Lower_corridor_light_8_housing": [],
-    "Lower_corridor_light_11_diffuser": [],
-    "Lower_corridor_light_11_housing": [],
-    "Lower_corridor_light_14_diffuser": [],
-    "Lower_corridor_light_14_housing": [],
-    "Lower_corridor_light_24_diffuser": [],
-    "Lower_corridor_light_24_housing": [],
-    "lower_guide_4.8_1": [],
-    "lower_guide_4.8_-1": [],
-    "lower_guide_7.8_1": [],
-    "lower_guide_7.8_-1": [],
-    "lower_guide_10.8_1": [],
-    "lower_guide_10.8_-1": [],
-    "Production_light_diffuser": [],
-    "Production_light_housing": [],
-    "Science_light_diffuser": [],
-    "Science_light_housing": [],
-    "Situation_light_diffuser": [],
-    "Situation_light_housing": [],
-    "Stair_landing_light_diffuser": [],
-    "Stair_landing_light_housing": [],
-    "Upper_corridor_light_5.5_diffuser": [],
-    "Upper_corridor_light_5.5_housing": [],
-    "Upper_corridor_light_10_diffuser": [],
-    "Upper_corridor_light_10_housing": [],
-    "Upper_corridor_light_14.1_diffuser": [],
-    "Upper_corridor_light_14.1_housing": [],
-    "Upper_corridor_light_17.9_diffuser": [],
-    "Upper_corridor_light_17.9_housing": [],
-    "upper_guide_4.8_1": [],
-    "upper_guide_4.8_-1": [],
-    "upper_guide_7.8_1": [],
-    "upper_guide_7.8_-1": [],
-    "upper_guide_10.8_1": [],
-    "upper_guide_10.8_-1": [],
-    "Washroom_light_diffuser": [],
-    "Washroom_light_housing": [],
-    "Armory_Ceiling": [],
-    "Armory_Door_header": [],
-    "Armory_Door_header_Infill": [],
-    "Armory_Door_jamb": [],
-    "Armory_Door_jamb.001": [],
-    "Armory_Partition": [],
-    "Armory_Partition.001": [],
-    "Armory_Partition.002": [],
-    "Armory_Partition.003": [],
-    "Armory_Partition.004": [],
+    "Armory_light_diffuser": ["Armory"],
+    "Armory_light_housing": ["Armory"],
+    "Cabin03_light_diffuser": ["Lower_cabin_03"],
+    "Cabin03_light_housing": ["Lower_cabin_03"],
+    "Cabin04_light_diffuser": ["Lower_cabin_04"],
+    "Cabin04_light_housing": ["Lower_cabin_04"],
+    "Cabin05_light_diffuser": ["Lower_cabin_05"],
+    "Cabin05_light_housing": ["Lower_cabin_05"],
+    "Cabin06_light_diffuser": ["Lower_cabin_06"],
+    "Cabin06_light_housing": ["Lower_cabin_06"],
+    "Captain_light_diffuser": ["Captain_cabin"],
+    "Captain_light_housing": ["Captain_cabin"],
+    "Cargo_light_2_diffuser": ["cargo"],
+    "Cargo_light_2_housing": ["cargo"],
+    "Cargo_light_diffuser": ["cargo"],
+    "Cargo_light_housing": ["cargo"],
+    "Engineering_light_2_diffuser": ["engineering"],
+    "Engineering_light_2_housing": ["engineering"],
+    "Engineering_light_diffuser": ["engineering"],
+    "Engineering_light_housing": ["engineering"],
+    "Fitting_light_diffuser": ["Fitting_room"],
+    "Fitting_light_housing": ["Fitting_room"],
+    "Galley_light_2_diffuser": ["Galley_common"],
+    "Galley_light_2_housing": ["Galley_common"],
+    "Galley_light_diffuser": ["Galley_common"],
+    "Galley_light_housing": ["Galley_common"],
+    "Guest_light_diffuser": ["Lower_cabin_02"],
+    "Guest_light_housing": ["Lower_cabin_02"],
+    "Infirmary_light_diffuser": ["Lower_cabin_01"],
+    "Infirmary_light_housing": ["Lower_cabin_01"],
+    "Lift_shaft_light_diffuser": ["lift"],
+    "Lift_shaft_light_housing": ["lift"],
+    "Lower_corridor_light_4_diffuser": ["lower-corridor-0"],
+    "Lower_corridor_light_4_housing": ["computer-room", "lower-corridor-0"],
+    "Lower_corridor_light_8_diffuser": ["lower-corridor-1"],
+    "Lower_corridor_light_8_housing": ["lower-corridor-1"],
+    "Lower_corridor_light_11_diffuser": ["lower-corridor-1"],
+    "Lower_corridor_light_11_housing": ["lower-corridor-1"],
+    "Lower_corridor_light_14_diffuser": [
+      "lower-corridor-2",
+      "lower-corridor-3"
+    ],
+    "Lower_corridor_light_14_housing": ["lower-corridor-2", "lower-corridor-3"],
+    "Lower_corridor_light_24_diffuser": ["lower-reactor-lane"],
+    "Lower_corridor_light_24_housing": ["lower-reactor-lane"],
+    "lower_guide_4.8_1": ["Lower_cabin_02", "lower-corridor-0"],
+    "lower_guide_4.8_-1": ["Lower_cabin_01", "lower-corridor-0"],
+    "lower_guide_7.8_1": ["Lower_cabin_04", "lower-corridor-1"],
+    "lower_guide_7.8_-1": ["Lower_cabin_03", "lower-corridor-1"],
+    "lower_guide_10.8_1": ["Lower_cabin_06", "lower-corridor-1"],
+    "lower_guide_10.8_-1": ["Lower_cabin_05", "lower-corridor-1"],
+    "Production_light_diffuser": ["Production"],
+    "Production_light_housing": ["Production"],
+    "Science_light_diffuser": ["Science_lab"],
+    "Science_light_housing": ["Science_lab"],
+    "Situation_light_diffuser": ["Situation_room"],
+    "Situation_light_housing": ["Situation_room"],
+    "Stair_landing_light_diffuser": ["stairwell"],
+    "Stair_landing_light_housing": ["stairwell"],
+    "Upper_corridor_light_5.5_diffuser": ["upper-corridor-0"],
+    "Upper_corridor_light_5.5_housing": ["upper-corridor-0"],
+    "Upper_corridor_light_10_diffuser": ["upper-corridor-1"],
+    "Upper_corridor_light_10_housing": ["upper-corridor-1"],
+    "Upper_corridor_light_14.1_diffuser": ["upper-corridor-2"],
+    "Upper_corridor_light_14.1_housing": ["upper-corridor-2"],
+    "Upper_corridor_light_17.9_diffuser": ["upper-crosspass"],
+    "Upper_corridor_light_17.9_housing": ["upper-crosspass"],
+    "upper_guide_4.8_1": ["Galley_common", "upper-corridor-0"],
+    "upper_guide_4.8_-1": ["Science_lab", "upper-corridor-0"],
+    "upper_guide_7.8_1": ["Galley_common", "upper-corridor-0"],
+    "upper_guide_7.8_-1": ["Science_lab", "upper-corridor-0"],
+    "upper_guide_10.8_1": ["Galley_common", "upper-corridor-1"],
+    "upper_guide_10.8_-1": ["Captain_cabin", "upper-corridor-1"],
+    "Washroom_light_diffuser": ["Washroom"],
+    "Washroom_light_housing": ["Washroom"],
+    "Armory_Ceiling": [
+      "Armory",
+      "lift",
+      "lower-corridor-2",
+      "lower-corridor-3",
+      "reactor",
+      "stairwell"
+    ],
+    "Armory_Door_header": ["Armory", "lower-corridor-3"],
+    "Armory_Door_header_Infill": ["Armory", "lower-corridor-3"],
+    "Armory_Door_jamb": ["Armory", "lower-corridor-3"],
+    "Armory_Door_jamb.001": ["Armory", "lower-corridor-3"],
+    "Armory_Partition": [
+      "Armory",
+      "lower-corridor-2",
+      "lower-corridor-3",
+      "stairwell"
+    ],
+    "Armory_Partition.001": ["Armory", "lift", "stairwell"],
+    "Armory_Partition.002": ["Armory", "lift", "lower-corridor-3", "reactor"],
+    "Armory_Partition.003": [
+      "Armory",
+      "lower-corridor-2",
+      "lower-corridor-3",
+      "stairwell"
+    ],
+    "Armory_Partition.004": ["Armory", "lower-corridor-3", "reactor"],
     "Armory_storage_rack": ["Armory"],
     "Armory_storage_rack.001": ["Armory"],
-    "Armory_worktop": ["Armory"],
-    "Armory_Zone": [],
-    "Cargo_opening_rim": [],
-    "Cargo_opening_rim.001": [],
-    "Fitting_aft_door_header": [],
-    "Fitting_aft_door_header_Infill": [],
-    "Fitting_aft_door_jamb": [],
-    "Fitting_aft_door_jamb.001": [],
-    "Fitting_aft_wall": ["Fitting_room"],
-    "Fitting_aft_wall.001": ["Fitting_room"],
-    "Fitting_bench": ["Fitting_room"],
-    "Fitting_room_Ceiling": [],
-    "Fitting_room_Door_header": [],
-    "Fitting_room_Door_header_Infill": [],
-    "Fitting_room_Door_jamb": [],
-    "Fitting_room_Door_jamb.001": [],
-    "Fitting_room_Partition": [],
-    "Fitting_room_Partition.001": [],
-    "Fitting_room_Partition.002": [],
-    "Fitting_room_Partition.004": [],
-    "Fitting_room_Zone": [],
+    "Armory_worktop": ["Armory", "reactor"],
+    "Armory_Zone": [
+      "Armory",
+      "lift",
+      "lower-corridor-2",
+      "lower-corridor-3",
+      "reactor",
+      "stairwell"
+    ],
+    "Cargo_opening_rim": ["cargo", "exterior"],
+    "Cargo_opening_rim.001": ["cargo", "exterior"],
+    "Fitting_aft_door_header": ["Fitting_room", "lower-reactor-lane"],
+    "Fitting_aft_door_header_Infill": ["Fitting_room", "lower-reactor-lane"],
+    "Fitting_aft_door_jamb": ["Fitting_room", "lower-reactor-lane"],
+    "Fitting_aft_door_jamb.001": ["Fitting_room", "lower-reactor-lane"],
+    "Fitting_aft_wall": ["Fitting_room", "lower-reactor-lane"],
+    "Fitting_aft_wall.001": [
+      "Fitting_room",
+      "lower-corridor-3",
+      "lower-reactor-lane",
+      "reactor"
+    ],
+    "Fitting_bench": ["Fitting_room", "Washroom"],
+    "Fitting_room_Ceiling": [
+      "Fitting_room",
+      "Washroom",
+      "lower-corridor-2",
+      "lower-corridor-3",
+      "lower-reactor-lane",
+      "reactor"
+    ],
+    "Fitting_room_Door_header": ["Fitting_room", "lower-corridor-3"],
+    "Fitting_room_Door_header_Infill": ["Fitting_room", "lower-corridor-3"],
+    "Fitting_room_Door_jamb": ["Fitting_room", "lower-corridor-3"],
+    "Fitting_room_Door_jamb.001": ["Fitting_room", "lower-corridor-3"],
+    "Fitting_room_Partition": [
+      "Fitting_room",
+      "Washroom",
+      "lower-corridor-2",
+      "lower-corridor-3"
+    ],
+    "Fitting_room_Partition.001": [
+      "Fitting_room",
+      "Washroom",
+      "lower-corridor-2",
+      "lower-corridor-3"
+    ],
+    "Fitting_room_Partition.002": [
+      "Fitting_room",
+      "lower-corridor-3",
+      "reactor"
+    ],
+    "Fitting_room_Partition.004": [
+      "Fitting_room",
+      "Washroom",
+      "lower-reactor-lane"
+    ],
+    "Fitting_room_Zone": [
+      "Fitting_room",
+      "Washroom",
+      "lower-corridor-2",
+      "lower-corridor-3",
+      "lower-reactor-lane",
+      "reactor"
+    ],
     "Suit_lockers": ["Fitting_room"],
-    "Fore_access_rim": [],
-    "Fore_access_rim.001": [],
-    "Forward_ladder_vestibule_Ceiling": [],
-    "Forward_ladder_vestibule_Zone": [],
+    "Fore_access_rim": [
+      "cockpit",
+      "exterior",
+      "front-vestibule",
+      "lower-corridor-0"
+    ],
+    "Fore_access_rim.001": [
+      "Lower_cabin_02",
+      "cockpit",
+      "exterior",
+      "lower-corridor-0"
+    ],
+    "Forward_ladder_vestibule_Ceiling": [
+      "Lower_cabin_01",
+      "computer-room",
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Forward_ladder_vestibule_Zone": [
+      "Lower_cabin_01",
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
     "Lift_reservation_Zone": [],
-    "Lower_cabin_01_Angled_window_1_Frame": [],
-    "Lower_cabin_01_Angled_window_2_Frame": [],
-    "Lower_cabin_01_Ceiling": [],
-    "Lower_cabin_01_Door_header": [],
-    "Lower_cabin_01_Door_header_Infill": [],
-    "Lower_cabin_01_Door_jamb": [],
-    "Lower_cabin_01_Door_jamb.001": [],
-    "Lower_cabin_01_Locker": ["Lower_cabin_01"],
-    "Lower_cabin_01_Partition": [],
-    "Lower_cabin_01_Partition.001": [],
-    "Lower_cabin_01_Partition.002": [],
-    "Lower_cabin_01_Partition.003": [],
-    "Lower_cabin_01_Partition.004": [],
-    "Lower_cabin_01_Partition.005": [],
-    "Lower_cabin_01_Zone": [],
-    "Medical_work_desk": ["Lower_cabin_01"],
-    "Treatment_bed": ["Lower_cabin_01"],
+    "Lower_cabin_01_Angled_window_1_Frame": ["cockpit", "front-vestibule"],
+    "Lower_cabin_01_Angled_window_2_Frame": ["Lower_cabin_01"],
+    "Lower_cabin_01_Ceiling": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "computer-room",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_01_Door_header": ["Lower_cabin_01", "lower-corridor-0"],
+    "Lower_cabin_01_Door_header_Infill": [
+      "Lower_cabin_01",
+      "computer-room",
+      "lower-corridor-0"
+    ],
+    "Lower_cabin_01_Door_jamb": ["Lower_cabin_01", "lower-corridor-0"],
+    "Lower_cabin_01_Door_jamb.001": ["Lower_cabin_01", "lower-corridor-0"],
+    "Lower_cabin_01_Locker": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_01_Partition": [
+      "Lower_cabin_01",
+      "computer-room",
+      "front-vestibule",
+      "ladder",
+      "lower-corridor-0"
+    ],
+    "Lower_cabin_01_Partition.001": ["Lower_cabin_01", "front-vestibule"],
+    "Lower_cabin_01_Partition.002": ["Lower_cabin_01", "Lower_cabin_03"],
+    "Lower_cabin_01_Partition.003": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_01_Partition.004": [
+      "Lower_cabin_01",
+      "computer-room",
+      "lower-corridor-0"
+    ],
+    "Lower_cabin_01_Partition.005": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_01_Zone": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Medical_work_desk": ["Lower_cabin_01", "front-vestibule"],
+    "Treatment_bed": ["Lower_cabin_01", "Lower_cabin_03"],
     "Guest_chair_back": ["Lower_cabin_02"],
     "Guest_chair_base": ["Lower_cabin_02"],
     "Guest_chair_cushion": ["Lower_cabin_02"],
     "Guest_desk_display": ["Lower_cabin_02"],
-    "Guest_desk_support": ["Lower_cabin_02"],
+    "Guest_desk_support": ["Lower_cabin_02", "lower-corridor-0"],
     "Guest_desk_support.001": ["Lower_cabin_02"],
-    "Guest_desk_top": ["Lower_cabin_02"],
-    "Lower_cabin_02_Angled_window_1_Frame": [],
-    "Lower_cabin_02_Angled_window_2_Frame": [],
-    "Lower_cabin_02_Berth_1": ["Lower_cabin_02"],
+    "Guest_desk_top": ["Lower_cabin_02", "lower-corridor-0"],
+    "Lower_cabin_02_Angled_window_1_Frame": ["Lower_cabin_02", "cockpit"],
+    "Lower_cabin_02_Angled_window_2_Frame": ["Lower_cabin_02"],
+    "Lower_cabin_02_Berth_1": ["Lower_cabin_02", "Lower_cabin_04"],
     "Lower_cabin_02_Bunk_post": ["Lower_cabin_02"],
-    "Lower_cabin_02_Bunk_post.001": ["Lower_cabin_02"],
+    "Lower_cabin_02_Bunk_post.001": ["Lower_cabin_02", "Lower_cabin_04"],
     "Lower_cabin_02_Bunk_post.002": ["Lower_cabin_02"],
-    "Lower_cabin_02_Bunk_post.003": ["Lower_cabin_02"],
-    "Lower_cabin_02_Ceiling": [],
-    "Lower_cabin_02_Door_header": [],
-    "Lower_cabin_02_Door_header_Infill": [],
-    "Lower_cabin_02_Door_jamb": [],
-    "Lower_cabin_02_Door_jamb.001": [],
-    "Lower_cabin_02_Locker": ["Lower_cabin_02"],
-    "Lower_cabin_02_Partition": [],
-    "Lower_cabin_02_Partition.001": [],
-    "Lower_cabin_02_Partition.002": [],
-    "Lower_cabin_02_Partition.003": [],
-    "Lower_cabin_02_Partition.004": [],
-    "Lower_cabin_02_Partition.005": [],
-    "Lower_cabin_02_Zone": [],
+    "Lower_cabin_02_Bunk_post.003": ["Lower_cabin_02", "Lower_cabin_04"],
+    "Lower_cabin_02_Ceiling": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "cockpit",
+      "computer-room",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_02_Door_header": ["Lower_cabin_02", "lower-corridor-0"],
+    "Lower_cabin_02_Door_header_Infill": [
+      "Lower_cabin_02",
+      "computer-room",
+      "lower-corridor-0"
+    ],
+    "Lower_cabin_02_Door_jamb": ["Lower_cabin_02", "lower-corridor-0"],
+    "Lower_cabin_02_Door_jamb.001": ["Lower_cabin_02", "lower-corridor-0"],
+    "Lower_cabin_02_Locker": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_02_Partition": [
+      "Lower_cabin_02",
+      "cockpit",
+      "lower-corridor-0"
+    ],
+    "Lower_cabin_02_Partition.001": [
+      "Lower_cabin_02",
+      "cockpit",
+      "computer-room"
+    ],
+    "Lower_cabin_02_Partition.002": ["Lower_cabin_02", "Lower_cabin_04"],
+    "Lower_cabin_02_Partition.003": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_02_Partition.004": [
+      "Lower_cabin_02",
+      "cockpit",
+      "computer-room",
+      "lower-corridor-0"
+    ],
+    "Lower_cabin_02_Partition.005": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_02_Zone": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
     "Lower_cabin_03_Berth_1": ["Lower_cabin_03"],
     "Lower_cabin_03_Berth_2": ["Lower_cabin_03"],
     "Lower_cabin_03_Bunk_post": ["Lower_cabin_03"],
@@ -2781,37 +2815,143 @@
     "Lower_cabin_03_Bunk_rung": ["Lower_cabin_03"],
     "Lower_cabin_03_Bunk_rung.001": ["Lower_cabin_03"],
     "Lower_cabin_03_Bunk_rung.002": ["Lower_cabin_03"],
-    "Lower_cabin_03_Ceiling": [],
-    "Lower_cabin_03_Door_header": [],
-    "Lower_cabin_03_Door_header_Infill": [],
-    "Lower_cabin_03_Door_jamb": [],
-    "Lower_cabin_03_Door_jamb.001": [],
-    "Lower_cabin_03_Locker": ["Lower_cabin_03"],
-    "Lower_cabin_03_Partition": [],
-    "Lower_cabin_03_Partition.001": [],
-    "Lower_cabin_03_Partition.002": [],
-    "Lower_cabin_03_Partition.003": [],
-    "Lower_cabin_03_Partition.004": [],
-    "Lower_cabin_03_Window_Frame": [],
-    "Lower_cabin_03_Zone": [],
+    "Lower_cabin_03_Ceiling": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Door_header": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Door_header_Infill": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Door_jamb": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Door_jamb.001": ["Lower_cabin_03", "lower-corridor-1"],
+    "Lower_cabin_03_Locker": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Partition": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Partition.001": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "Lower_cabin_05"
+    ],
+    "Lower_cabin_03_Partition.002": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Partition.003": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Partition.004": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_03_Window_Frame": ["Lower_cabin_03"],
+    "Lower_cabin_03_Zone": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
     "Lower_cabin_04_Berth_1": ["Lower_cabin_04"],
     "Lower_cabin_04_Bunk_post": ["Lower_cabin_04"],
     "Lower_cabin_04_Bunk_post.001": ["Lower_cabin_04"],
     "Lower_cabin_04_Bunk_post.002": ["Lower_cabin_04"],
     "Lower_cabin_04_Bunk_post.003": ["Lower_cabin_04"],
-    "Lower_cabin_04_Ceiling": [],
-    "Lower_cabin_04_Door_header": [],
-    "Lower_cabin_04_Door_header_Infill": [],
-    "Lower_cabin_04_Door_jamb": [],
-    "Lower_cabin_04_Door_jamb.001": [],
-    "Lower_cabin_04_Locker": ["Lower_cabin_04"],
-    "Lower_cabin_04_Partition": [],
-    "Lower_cabin_04_Partition.001": [],
-    "Lower_cabin_04_Partition.002": [],
-    "Lower_cabin_04_Partition.003": [],
-    "Lower_cabin_04_Partition.004": [],
-    "Lower_cabin_04_Window_Frame": [],
-    "Lower_cabin_04_Zone": [],
+    "Lower_cabin_04_Ceiling": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Door_header": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Door_header_Infill": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Door_jamb": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Door_jamb.001": ["Lower_cabin_04", "lower-corridor-1"],
+    "Lower_cabin_04_Locker": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Partition": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Partition.001": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "Lower_cabin_06"
+    ],
+    "Lower_cabin_04_Partition.002": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Partition.003": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Partition.004": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_04_Window_Frame": ["Lower_cabin_04"],
+    "Lower_cabin_04_Zone": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-0",
+      "lower-corridor-1"
+    ],
     "Lower_cabin_05_Berth_1": ["Lower_cabin_05"],
     "Lower_cabin_05_Berth_2": ["Lower_cabin_05"],
     "Lower_cabin_05_Bunk_post": ["Lower_cabin_05"],
@@ -2821,19 +2961,66 @@
     "Lower_cabin_05_Bunk_rung": ["Lower_cabin_05"],
     "Lower_cabin_05_Bunk_rung.001": ["Lower_cabin_05"],
     "Lower_cabin_05_Bunk_rung.002": ["Lower_cabin_05"],
-    "Lower_cabin_05_Ceiling": [],
-    "Lower_cabin_05_Door_header": [],
-    "Lower_cabin_05_Door_header_Infill": [],
-    "Lower_cabin_05_Door_jamb": [],
-    "Lower_cabin_05_Door_jamb.001": [],
-    "Lower_cabin_05_Locker": ["Lower_cabin_05"],
-    "Lower_cabin_05_Partition": [],
-    "Lower_cabin_05_Partition.001": [],
-    "Lower_cabin_05_Partition.002": [],
-    "Lower_cabin_05_Partition.003": [],
-    "Lower_cabin_05_Partition.004": [],
-    "Lower_cabin_05_Window_Frame": [],
-    "Lower_cabin_05_Zone": [],
+    "Lower_cabin_05_Ceiling": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2"
+    ],
+    "Lower_cabin_05_Door_header": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_05_Door_header_Infill": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_05_Door_jamb": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_05_Door_jamb.001": ["Lower_cabin_05", "lower-corridor-1"],
+    "Lower_cabin_05_Locker": [
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2"
+    ],
+    "Lower_cabin_05_Partition": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_05_Partition.001": ["Lower_cabin_03", "Lower_cabin_05"],
+    "Lower_cabin_05_Partition.002": [
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2"
+    ],
+    "Lower_cabin_05_Partition.003": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_05_Partition.004": [
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2"
+    ],
+    "Lower_cabin_05_Window_Frame": ["Lower_cabin_05"],
+    "Lower_cabin_05_Zone": [
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2"
+    ],
     "Lower_cabin_06_Berth_1": ["Lower_cabin_06"],
     "Lower_cabin_06_Berth_2": ["Lower_cabin_06"],
     "Lower_cabin_06_Bunk_post": ["Lower_cabin_06"],
@@ -2843,23 +3030,86 @@
     "Lower_cabin_06_Bunk_rung": ["Lower_cabin_06"],
     "Lower_cabin_06_Bunk_rung.001": ["Lower_cabin_06"],
     "Lower_cabin_06_Bunk_rung.002": ["Lower_cabin_06"],
-    "Lower_cabin_06_Ceiling": [],
-    "Lower_cabin_06_Door_header": [],
-    "Lower_cabin_06_Door_header_Infill": [],
-    "Lower_cabin_06_Door_jamb": [],
-    "Lower_cabin_06_Door_jamb.001": [],
-    "Lower_cabin_06_Locker": ["Lower_cabin_06"],
-    "Lower_cabin_06_Partition": [],
-    "Lower_cabin_06_Partition.001": [],
-    "Lower_cabin_06_Partition.002": [],
-    "Lower_cabin_06_Partition.003": [],
-    "Lower_cabin_06_Partition.004": [],
-    "Lower_cabin_06_Window_Frame": [],
-    "Lower_cabin_06_Zone": [],
-    "Cargo_sample_crate": [],
-    "Cargo_sample_crate.001": [],
-    "Lower_cargo_Ceiling": [],
-    "Lower_cargo_Zone": [],
+    "Lower_cabin_06_Ceiling": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "stairwell"
+    ],
+    "Lower_cabin_06_Door_header": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_06_Door_header_Infill": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_06_Door_jamb": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_06_Door_jamb.001": ["Lower_cabin_06", "lower-corridor-1"],
+    "Lower_cabin_06_Locker": [
+      "Lower_cabin_06",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "stairwell"
+    ],
+    "Lower_cabin_06_Partition": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_06_Partition.001": ["Lower_cabin_04", "Lower_cabin_06"],
+    "Lower_cabin_06_Partition.002": [
+      "Lower_cabin_06",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "stairwell"
+    ],
+    "Lower_cabin_06_Partition.003": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1"
+    ],
+    "Lower_cabin_06_Partition.004": [
+      "Lower_cabin_06",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "stairwell"
+    ],
+    "Lower_cabin_06_Window_Frame": ["Lower_cabin_06"],
+    "Lower_cabin_06_Zone": [
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "stairwell"
+    ],
+    "Cargo_sample_crate": ["cargo"],
+    "Cargo_sample_crate.001": ["cargo"],
+    "Lower_cargo_Ceiling": [
+      "Armory",
+      "Fitting_room",
+      "cargo",
+      "lift",
+      "lower-corridor-3",
+      "lower-reactor-lane",
+      "reactor"
+    ],
+    "Lower_cargo_Zone": [
+      "Armory",
+      "Fitting_room",
+      "cargo",
+      "lift",
+      "lower-corridor-3",
+      "lower-reactor-lane",
+      "reactor"
+    ],
     "Lower_corridor_Ceiling": [],
     "Lower_corridor_zone": [],
     "Lower_deck_floor": [],
@@ -2867,31 +3117,90 @@
     "Lower_human_Leg": [],
     "Lower_human_Leg.001": [],
     "Lower_human_Torso": [],
-    "Lower_perimeter.001": [],
-    "Lower_perimeter.002": [],
-    "Lower_perimeter.003": [],
-    "Lower_perimeter.004": [],
-    "Lower_perimeter.006": [],
-    "Lower_perimeter.007": [],
-    "Lower_perimeter.008": [],
-    "Lower_perimeter.009": [],
+    "Lower_perimeter.001": [
+      "Lower_cabin_02",
+      "cockpit",
+      "computer-room",
+      "exterior"
+    ],
+    "Lower_perimeter.002": [
+      "Lower_cabin_02",
+      "Lower_cabin_04",
+      "Lower_cabin_06",
+      "exterior"
+    ],
+    "Lower_perimeter.003": ["Lower_cabin_06", "exterior", "stairwell"],
+    "Lower_perimeter.004": [
+      "Armory",
+      "Lower_cabin_06",
+      "cargo",
+      "exterior",
+      "lift",
+      "stairwell"
+    ],
+    "Lower_perimeter.006": [
+      "Fitting_room",
+      "Lower_cabin_05",
+      "Washroom",
+      "cargo",
+      "exterior",
+      "lower-reactor-lane"
+    ],
+    "Lower_perimeter.007": ["Lower_cabin_05", "Washroom", "exterior"],
+    "Lower_perimeter.008": [
+      "Lower_cabin_01",
+      "Lower_cabin_03",
+      "Lower_cabin_05",
+      "exterior"
+    ],
+    "Lower_perimeter.009": [
+      "Lower_cabin_01",
+      "cockpit",
+      "computer-room",
+      "exterior",
+      "front-vestibule"
+    ],
     "Reactor_reservation_Zone": [],
-    "Basin_bowl": ["Washroom"],
-    "Basin_cabinet": ["Washroom"],
+    "Basin_bowl": ["Lower_cabin_05", "Washroom"],
+    "Basin_cabinet": ["Lower_cabin_05", "Washroom"],
     "Basin_tap": ["Washroom"],
-    "Shower_post": ["Washroom"],
+    "Shower_post": ["Lower_cabin_05", "Washroom"],
     "Shower_post.001": ["Washroom"],
-    "Shower_post.002": ["Washroom"],
+    "Shower_post.002": ["Lower_cabin_05", "Washroom"],
     "Shower_post.003": ["Washroom"],
-    "Shower_tray": ["Washroom"],
-    "Washroom_Ceiling": [],
-    "Washroom_DoorHeader": [],
-    "Washroom_DoorHeader_Infill": [],
-    "Washroom_DoorJamb": [],
-    "Washroom_DoorJamb.001": [],
-    "Washroom_DoorSide": [],
-    "Washroom_DoorSide.001": [],
-    "Washroom_Zone": [],
+    "Shower_tray": ["Lower_cabin_05", "Washroom"],
+    "Washroom_Ceiling": [
+      "Fitting_room",
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "lower-corridor-3"
+    ],
+    "Washroom_DoorHeader": ["Washroom", "lower-corridor-2"],
+    "Washroom_DoorHeader_Infill": ["Washroom", "lower-corridor-2"],
+    "Washroom_DoorJamb": ["Washroom", "lower-corridor-2"],
+    "Washroom_DoorJamb.001": ["Washroom", "lower-corridor-2"],
+    "Washroom_DoorSide": [
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2"
+    ],
+    "Washroom_DoorSide.001": [
+      "Fitting_room",
+      "Washroom",
+      "lower-corridor-2",
+      "lower-corridor-3"
+    ],
+    "Washroom_Zone": [
+      "Fitting_room",
+      "Lower_cabin_05",
+      "Washroom",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "lower-corridor-3"
+    ],
     "WC_base": ["Washroom"],
     "WC_cistern": ["Washroom"],
     "WC_seat": ["Washroom"],
@@ -3102,166 +3411,382 @@
     "Cannon_top_inset": [],
     "Cannon_top_plate": [],
     "Cannon_top_rim": [],
-    "Lift_label": [],
-    "Lift_reactor_side_wall": [],
-    "Lift_Roof": [],
-    "Reactor_Roof": [],
-    "Lift_guide_rail": [],
-    "Lift_guide_rail.001": [],
-    "Lift_guide_rail.002": [],
-    "Lift_guide_rail.003": [],
-    "Lift_platform": [],
-    "Reactor_aft_control_jamb": [],
-    "Reactor_aft_header": [],
-    "Reactor_aft_midbeam": [],
-    "Reactor_aft_port_jamb": [],
-    "Reactor_aft_sill": [],
-    "Reactor_band": [],
+    "Lift_label": ["lift"],
+    "Lift_reactor_side_wall": [
+      "Armory",
+      "Production",
+      "cargo",
+      "engineering",
+      "lift",
+      "reactor"
+    ],
+    "Lift_Roof": ["Production", "engineering", "lift", "reactor"],
+    "Reactor_Roof": [
+      "Production",
+      "engineering",
+      "lift",
+      "reactor",
+      "upper-crosspass",
+      "upper-reactor-lane"
+    ],
+    "Lift_guide_rail": ["Armory", "Production", "lift", "reactor"],
+    "Lift_guide_rail.001": ["cargo", "engineering", "lift", "reactor"],
+    "Lift_guide_rail.002": ["Armory", "Production", "lift"],
+    "Lift_guide_rail.003": ["cargo", "engineering", "lift"],
+    "Lift_platform": ["Armory", "lift", "reactor"],
+    "Reactor_aft_control_jamb": ["cargo", "engineering", "lift", "reactor"],
+    "Reactor_aft_header": [
+      "engineering",
+      "lift",
+      "reactor",
+      "upper-reactor-lane"
+    ],
+    "Reactor_aft_midbeam": [
+      "cargo",
+      "engineering",
+      "lift",
+      "lower-reactor-lane",
+      "reactor",
+      "upper-reactor-lane"
+    ],
+    "Reactor_aft_port_jamb": [
+      "cargo",
+      "engineering",
+      "lower-reactor-lane",
+      "reactor",
+      "upper-reactor-lane"
+    ],
+    "Reactor_aft_sill": ["cargo", "lift", "lower-reactor-lane", "reactor"],
+    "Reactor_band": [
+      "Armory",
+      "Fitting_room",
+      "cargo",
+      "lift",
+      "lower-corridor-3",
+      "lower-reactor-lane",
+      "reactor"
+    ],
     "Reactor_band.001": [],
-    "Reactor_band.002": [],
-    "Reactor_base": [],
-    "Reactor_control_face": [],
-    "Reactor_control_housing": [],
-    "Reactor_core": [],
-    "Reactor_corridor_frame_lower_header": [],
-    "Reactor_corridor_frame_lower_port": [],
-    "Reactor_corridor_frame_lower_sill": [],
-    "Reactor_corridor_frame_lower_starboard": [],
-    "Reactor_corridor_frame_upper_header": [],
-    "Reactor_corridor_frame_upper_port": [],
-    "Reactor_corridor_frame_upper_sill": [],
-    "Reactor_corridor_frame_upper_starboard": [],
-    "Reactor_corridor_glass_lower": [],
-    "Reactor_corridor_glass_upper": [],
-    "Reactor_frame": [],
-    "Reactor_frame.001": [],
-    "Reactor_frame.002": [],
-    "Reactor_frame.003": [],
+    "Reactor_band.002": [
+      "Production",
+      "engineering",
+      "lift",
+      "reactor",
+      "upper-crosspass",
+      "upper-reactor-lane"
+    ],
+    "Reactor_base": [
+      "Armory",
+      "Fitting_room",
+      "cargo",
+      "lift",
+      "lower-corridor-3",
+      "lower-reactor-lane",
+      "reactor"
+    ],
+    "Reactor_control_face": ["engineering", "lift", "reactor"],
+    "Reactor_control_housing": ["engineering", "lift", "reactor"],
+    "Reactor_core": ["reactor"],
+    "Reactor_corridor_frame_lower_header": ["lower-corridor-3", "reactor"],
+    "Reactor_corridor_frame_lower_port": ["lower-corridor-3", "reactor"],
+    "Reactor_corridor_frame_lower_sill": ["lower-corridor-3", "reactor"],
+    "Reactor_corridor_frame_lower_starboard": ["lower-corridor-3", "reactor"],
+    "Reactor_corridor_frame_upper_header": ["reactor", "upper-crosspass"],
+    "Reactor_corridor_frame_upper_port": ["reactor", "upper-crosspass"],
+    "Reactor_corridor_frame_upper_sill": ["reactor", "upper-crosspass"],
+    "Reactor_corridor_frame_upper_starboard": ["reactor", "upper-crosspass"],
+    "Reactor_corridor_glass_lower": ["lower-corridor-3", "reactor"],
+    "Reactor_corridor_glass_upper": ["reactor", "upper-crosspass"],
+    "Reactor_frame": [
+      "Fitting_room",
+      "lower-reactor-lane",
+      "reactor",
+      "upper-crosspass",
+      "upper-reactor-lane"
+    ],
+    "Reactor_frame.001": [
+      "cargo",
+      "engineering",
+      "lower-reactor-lane",
+      "reactor",
+      "upper-reactor-lane"
+    ],
+    "Reactor_frame.002": ["Armory", "Production", "lift", "reactor"],
+    "Reactor_frame.003": ["cargo", "engineering", "lift", "reactor"],
     "Reactor_front_casing": [],
-    "Reactor_left_bulkhead": [],
-    "Reactor_right_casing": [],
-    "Reactor_viewing_glass_lower": [],
-    "Reactor_viewing_glass_upper": [],
-    "Shared_reactor_label": [],
-    "Lower_stair_guard_post_0": [],
-    "Lower_stair_guard_post_1": [],
-    "Lower_stair_guard_post_2": [],
-    "Lower_stair_guard_post_3": [],
-    "Lower_stair_guard_post_4": [],
-    "Lower_stair_inner_handrail": [],
-    "Lower_U_stair_tread": [],
-    "Lower_U_stair_tread.001": [],
-    "Lower_U_stair_tread.002": [],
-    "Lower_U_stair_tread.003": [],
-    "Lower_U_stair_tread.004": [],
-    "Lower_U_stair_tread.005": [],
-    "Lower_U_stair_tread.006": [],
-    "Stair_corner_toprail": [],
-    "Stair_side_guard_post_0": [],
-    "Stair_side_guard_post_1": [],
-    "Stair_side_guard_post_2": [],
-    "Stair_side_guard_post_3": [],
-    "Stair_side_midrail": [],
-    "Stair_side_toprail": [],
-    "U_stair_half_landing": [],
-    "Upper_stair_guard_post_0": [],
-    "Upper_stair_guard_post_1": [],
-    "Upper_stair_guard_post_2": [],
-    "Upper_stair_guard_post_3": [],
-    "Upper_stair_guard_post_4": [],
-    "Upper_stair_inner_handrail": [],
-    "Upper_U_stair_tread": [],
-    "Upper_U_stair_tread.001": [],
-    "Upper_U_stair_tread.002": [],
-    "Upper_U_stair_tread.003": [],
-    "Upper_U_stair_tread.004": [],
-    "Upper_U_stair_tread.005": [],
-    "Upper_U_stair_tread.006": [],
-    "Upper_U_stair_tread.007": [],
+    "Reactor_left_bulkhead": [
+      "Fitting_room",
+      "cargo",
+      "engineering",
+      "lower-reactor-lane",
+      "reactor",
+      "upper-crosspass",
+      "upper-reactor-lane"
+    ],
+    "Reactor_right_casing": [
+      "Armory",
+      "Production",
+      "cargo",
+      "engineering",
+      "lift",
+      "reactor"
+    ],
+    "Reactor_viewing_glass_lower": ["cargo", "reactor"],
+    "Reactor_viewing_glass_upper": ["engineering", "reactor"],
+    "Shared_reactor_label": ["reactor"],
+    "Lower_stair_guard_post_0": ["stairwell"],
+    "Lower_stair_guard_post_1": ["stairwell"],
+    "Lower_stair_guard_post_2": ["stairwell"],
+    "Lower_stair_guard_post_3": ["stairwell"],
+    "Lower_stair_guard_post_4": ["stairwell"],
+    "Lower_stair_inner_handrail": ["stairwell"],
+    "Lower_U_stair_tread": ["Armory", "stairwell"],
+    "Lower_U_stair_tread.001": ["Armory", "stairwell"],
+    "Lower_U_stair_tread.002": ["Armory", "stairwell"],
+    "Lower_U_stair_tread.003": ["Armory", "stairwell"],
+    "Lower_U_stair_tread.004": ["Armory", "stairwell"],
+    "Lower_U_stair_tread.005": ["Armory", "stairwell"],
+    "Lower_U_stair_tread.006": ["Armory", "stairwell"],
+    "Stair_corner_toprail": ["stairwell", "upper-corridor-2"],
+    "Stair_side_guard_post_0": ["stairwell", "upper-corridor-2"],
+    "Stair_side_guard_post_1": ["stairwell", "upper-corridor-2"],
+    "Stair_side_guard_post_2": ["stairwell", "upper-corridor-2"],
+    "Stair_side_guard_post_3": ["Production", "stairwell", "upper-corridor-2"],
+    "Stair_side_midrail": ["Production", "stairwell", "upper-corridor-2"],
+    "Stair_side_toprail": ["Production", "stairwell", "upper-corridor-2"],
+    "U_stair_half_landing": ["Armory", "Lower_cabin_06", "stairwell"],
+    "Upper_stair_guard_post_0": ["stairwell"],
+    "Upper_stair_guard_post_1": ["stairwell"],
+    "Upper_stair_guard_post_2": ["stairwell"],
+    "Upper_stair_guard_post_3": ["stairwell"],
+    "Upper_stair_guard_post_4": ["stairwell"],
+    "Upper_stair_inner_handrail": ["stairwell"],
+    "Upper_U_stair_tread": ["Lower_cabin_06", "stairwell"],
+    "Upper_U_stair_tread.001": ["Lower_cabin_06", "stairwell"],
+    "Upper_U_stair_tread.002": ["Lower_cabin_06", "stairwell"],
+    "Upper_U_stair_tread.003": ["Lower_cabin_06", "stairwell"],
+    "Upper_U_stair_tread.004": ["Lower_cabin_06", "stairwell"],
+    "Upper_U_stair_tread.005": ["Lower_cabin_06", "stairwell"],
+    "Upper_U_stair_tread.006": ["Lower_cabin_06", "stairwell"],
+    "Upper_U_stair_tread.007": ["Lower_cabin_06", "stairwell"],
     "Captain_bed": ["Captain_cabin"],
-    "Captain_cabin_Ceiling": [],
-    "Captain_cabin_DoorHeader": [],
-    "Captain_cabin_DoorHeader_Infill": [],
-    "Captain_cabin_DoorJamb": [],
-    "Captain_cabin_DoorJamb.001": [],
-    "Captain_cabin_DoorSide": [],
-    "Captain_cabin_DoorSide.001": [],
-    "Captain_cabin_EndBoundary": [],
-    "Captain_cabin_EndBoundary.001": [],
+    "Captain_cabin_Ceiling": [
+      "Captain_cabin",
+      "Science_lab",
+      "Situation_room",
+      "upper-corridor-0",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Captain_cabin_DoorHeader": ["Captain_cabin", "upper-corridor-1"],
+    "Captain_cabin_DoorHeader_Infill": ["Captain_cabin", "upper-corridor-1"],
+    "Captain_cabin_DoorJamb": ["Captain_cabin", "upper-corridor-1"],
+    "Captain_cabin_DoorJamb.001": ["Captain_cabin", "upper-corridor-1"],
+    "Captain_cabin_DoorSide": [
+      "Captain_cabin",
+      "Science_lab",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Captain_cabin_DoorSide.001": [
+      "Captain_cabin",
+      "Situation_room",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Captain_cabin_EndBoundary": [
+      "Captain_cabin",
+      "Science_lab",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Captain_cabin_EndBoundary.001": [
+      "Captain_cabin",
+      "Situation_room",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
     "Captain_cabin_Floor": [],
-    "Captain_cabin_SideBoundary": [],
-    "Captain_storage": ["Captain_cabin"],
-    "Captain_work_desk": ["Captain_cabin"],
-    "Engine_service_hatch_marker": [],
-    "Engine_service_hatch_marker.001": [],
-    "Engineering_access_Boundary.001": [],
-    "Engineering_access_Boundary.005": [],
-    "Engineering_access_Boundary.006": [],
-    "Engineering_access_Boundary.007": [],
-    "Engineering_access_Boundary.008": [],
-    "Engineering_access_Boundary.009": [],
+    "Captain_cabin_SideBoundary": ["Captain_cabin", "Science_lab"],
+    "Captain_storage": ["Captain_cabin", "upper-corridor-1"],
+    "Captain_work_desk": ["Captain_cabin", "Situation_room"],
+    "Engine_service_hatch_marker": ["engineering"],
+    "Engine_service_hatch_marker.001": ["engineering"],
+    "Engineering_access_Boundary.001": [
+      "Production",
+      "reactor",
+      "stairwell",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
+    "Engineering_access_Boundary.005": ["engineering", "lift"],
+    "Engineering_access_Boundary.006": ["engineering"],
+    "Engineering_access_Boundary.007": [
+      "Situation_room",
+      "engineering",
+      "upper-crosspass",
+      "upper-reactor-lane"
+    ],
+    "Engineering_access_Boundary.008": [
+      "Situation_room",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
+    "Engineering_access_Boundary.009": [
+      "Captain_cabin",
+      "Situation_room",
+      "upper-corridor-1",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
     "Engineering_access_Ceiling": [],
     "Engineering_access_Floor": [],
     "Dining_bench": ["Galley_common"],
     "Dining_bench.001": ["Galley_common"],
-    "Fridge": ["Galley_common"],
-    "Galley_common_Boundary": [],
-    "Galley_common_Boundary.001": [],
-    "Galley_common_Boundary.002": [],
-    "Galley_common_Boundary.003": [],
-    "Galley_common_Boundary.004": [],
-    "Galley_common_Boundary.005": [],
-    "Galley_common_Ceiling": [],
-    "Galley_common_DoorHeader": [],
-    "Galley_common_DoorHeader_Infill": [],
-    "Galley_common_DoorJamb": [],
-    "Galley_common_DoorJamb.001": [],
+    "Fridge": ["Galley_common", "upper-corridor-1"],
+    "Galley_common_Boundary": [
+      "Galley_common",
+      "computer-room",
+      "upper-corridor-0"
+    ],
+    "Galley_common_Boundary.001": ["Galley_common", "computer-room"],
+    "Galley_common_Boundary.002": ["Galley_common"],
+    "Galley_common_Boundary.003": [
+      "Galley_common",
+      "stairwell",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Galley_common_Boundary.004": [
+      "Galley_common",
+      "stairwell",
+      "upper-corridor-0",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Galley_common_Boundary.005": [
+      "Galley_common",
+      "computer-room",
+      "upper-corridor-0"
+    ],
+    "Galley_common_Ceiling": [
+      "Galley_common",
+      "computer-room",
+      "stairwell",
+      "upper-corridor-0",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Galley_common_DoorHeader": [
+      "Galley_common",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Galley_common_DoorHeader_Infill": [
+      "Galley_common",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Galley_common_DoorJamb": [
+      "Galley_common",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Galley_common_DoorJamb.001": ["Galley_common", "upper-corridor-0"],
     "Galley_common_Floor": [],
-    "Galley_front_storage": ["Galley_common"],
-    "Galley_L_aft_run": ["Galley_common"],
-    "Galley_L_inner_run": ["Galley_common"],
+    "Galley_front_storage": ["Galley_common", "computer-room"],
+    "Galley_L_aft_run": ["Galley_common", "stairwell", "upper-corridor-1"],
+    "Galley_L_inner_run": ["Galley_common", "upper-corridor-1"],
     "Shared_table": ["Galley_common"],
-    "Sofa_back": [],
-    "Sofa_base": [],
-    "Sofa_cushion": [],
-    "Lift_outer_wall": [],
+    "Sofa_back": ["Galley_common"],
+    "Sofa_base": ["Galley_common"],
+    "Sofa_cushion": ["Galley_common"],
+    "Lift_outer_wall": [
+      "Armory",
+      "Production",
+      "cargo",
+      "engineering",
+      "exterior",
+      "lift"
+    ],
     "Fabricator_Control_housing": ["Production"],
-    "Fabricator_envelope": ["Production"],
-    "Fabricator_Lower_plinth": ["Production"],
+    "Fabricator_envelope": ["Production", "stairwell"],
+    "Fabricator_Lower_plinth": ["Production", "stairwell"],
     "Fabricator_work_face": ["Production"],
-    "Production_Ceiling": [],
-    "Production_DoorHeader": [],
-    "Production_DoorHeader_Infill": [],
-    "Production_DoorJamb": [],
-    "Production_DoorJamb.001": [],
-    "Production_DoorSide": [],
-    "Production_DoorSide.001": [],
-    "Production_EndBoundary": [],
-    "Production_EndBoundary.001": [],
+    "Production_Ceiling": [
+      "Production",
+      "lift",
+      "reactor",
+      "stairwell",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
+    "Production_DoorHeader": ["Production", "upper-corridor-2"],
+    "Production_DoorHeader_Infill": ["Production", "upper-corridor-2"],
+    "Production_DoorJamb": ["Production", "upper-corridor-2"],
+    "Production_DoorJamb.001": ["Production", "upper-corridor-2"],
+    "Production_DoorSide": ["Production", "stairwell", "upper-corridor-2"],
+    "Production_DoorSide.001": [
+      "Production",
+      "reactor",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
+    "Production_EndBoundary": ["Production", "stairwell", "upper-corridor-2"],
+    "Production_EndBoundary.001": [
+      "Production",
+      "lift",
+      "reactor",
+      "upper-crosspass"
+    ],
     "Production_Floor": [],
-    "Production_SideBoundary.001": [],
-    "Production_workbench": ["Production"],
+    "Production_SideBoundary.001": ["Production", "lift", "stairwell"],
+    "Production_workbench": ["Production", "upper-crosspass"],
     "Refinery_Control_housing": ["Production"],
-    "Refinery_envelope": ["Production"],
-    "Refinery_Lower_plinth": ["Production"],
+    "Refinery_envelope": ["Production", "lift"],
+    "Refinery_Lower_plinth": ["Production", "lift"],
     "Refinery_service_face": ["Production"],
     "Science_instrument_A": ["Science_lab"],
     "Science_instrument_B": ["Science_lab"],
-    "Science_L_aft_run": ["Science_lab"],
+    "Science_L_aft_run": ["Captain_cabin", "Science_lab"],
     "Science_L_outer_run": ["Science_lab"],
-    "Science_lab_Boundary": [],
-    "Science_lab_Boundary.001": [],
-    "Science_lab_Boundary.002": [],
-    "Science_lab_Boundary.003": [],
-    "Science_lab_Boundary.004": [],
-    "Science_lab_Boundary.005": [],
-    "Science_lab_Ceiling": [],
-    "Science_lab_DoorHeader": [],
-    "Science_lab_DoorHeader_Infill": [],
-    "Science_lab_DoorJamb": [],
-    "Science_lab_DoorJamb.001": [],
+    "Science_lab_Boundary": [
+      "Science_lab",
+      "computer-room",
+      "upper-corridor-0"
+    ],
+    "Science_lab_Boundary.001": ["Science_lab", "computer-room"],
+    "Science_lab_Boundary.002": ["Captain_cabin", "Science_lab"],
+    "Science_lab_Boundary.003": [
+      "Captain_cabin",
+      "Science_lab",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Science_lab_Boundary.004": [
+      "Captain_cabin",
+      "Science_lab",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Science_lab_Boundary.005": [
+      "Science_lab",
+      "computer-room",
+      "upper-corridor-0"
+    ],
+    "Science_lab_Ceiling": [
+      "Captain_cabin",
+      "Science_lab",
+      "computer-room",
+      "upper-corridor-0",
+      "upper-corridor-1"
+    ],
+    "Science_lab_DoorHeader": ["Science_lab", "upper-corridor-0"],
+    "Science_lab_DoorHeader_Infill": ["Science_lab", "upper-corridor-0"],
+    "Science_lab_DoorJamb": ["Science_lab", "upper-corridor-0"],
+    "Science_lab_DoorJamb.001": ["Science_lab", "upper-corridor-0"],
     "Science_lab_Floor": [],
-    "Science_storage": ["Science_lab"],
+    "Science_storage": ["Science_lab", "upper-corridor-0"],
     "Briefing_seat_port_1_Back": ["Situation_room"],
     "Briefing_seat_port_1_Base": ["Situation_room"],
     "Briefing_seat_port_1_Cushion": ["Situation_room"],
@@ -3282,21 +3807,70 @@
     "Briefing_seat_starboard_3_Cushion": ["Situation_room"],
     "Briefing_table": ["Situation_room"],
     "Briefing_table_pedestal": ["Situation_room"],
-    "Situation_room_Ceiling": [],
-    "Situation_room_DoorHeader": [],
-    "Situation_room_DoorHeader_Infill": [],
-    "Situation_room_DoorJamb": [],
-    "Situation_room_DoorJamb.001": [],
-    "Situation_room_DoorSide": [],
-    "Situation_room_DoorSide.001": [],
-    "Situation_room_EndBoundary": [],
-    "Situation_room_EndBoundary.001": [],
+    "Situation_room_Ceiling": [
+      "Captain_cabin",
+      "Situation_room",
+      "upper-corridor-1",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
+    "Situation_room_DoorHeader": ["Situation_room", "upper-corridor-2"],
+    "Situation_room_DoorHeader_Infill": ["Situation_room", "upper-corridor-2"],
+    "Situation_room_DoorJamb": ["Situation_room", "upper-corridor-2"],
+    "Situation_room_DoorJamb.001": ["Situation_room", "upper-corridor-2"],
+    "Situation_room_DoorSide": [
+      "Captain_cabin",
+      "Situation_room",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Situation_room_DoorSide.001": [
+      "Situation_room",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
+    "Situation_room_EndBoundary": [
+      "Captain_cabin",
+      "Situation_room",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Situation_room_EndBoundary.001": [
+      "Situation_room",
+      "upper-corridor-2",
+      "upper-crosspass"
+    ],
     "Situation_room_Floor": [],
-    "Situation_room_SideBoundary": [],
-    "Situation_wall_display": ["Situation_room"],
-    "Stair_entry_threshold": [],
-    "Stairwell_Ceiling": [],
-    "Stairwell_outer_wall": [],
+    "Situation_room_SideBoundary": [
+      "Captain_cabin",
+      "Situation_room",
+      "upper-crosspass"
+    ],
+    "Situation_wall_display": ["Captain_cabin", "Situation_room"],
+    "Stair_entry_threshold": [
+      "Galley_common",
+      "Lower_cabin_06",
+      "lower-corridor-1",
+      "lower-corridor-2",
+      "stairwell",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Stairwell_Ceiling": [
+      "Galley_common",
+      "Production",
+      "stairwell",
+      "upper-corridor-1",
+      "upper-corridor-2"
+    ],
+    "Stairwell_outer_wall": [
+      "Armory",
+      "Galley_common",
+      "Lower_cabin_06",
+      "Production",
+      "exterior",
+      "stairwell"
+    ],
     "Upper_corridor": [],
     "Upper_corridor_Ceiling": [],
     "Upper_human_Head": [],

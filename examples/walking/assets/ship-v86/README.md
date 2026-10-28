@@ -8,20 +8,27 @@ Preparation: `python3 scripts/ship-walking/prepare.py v86 /path/to/decks-layout.
 
 This is the static walking demo delivery. FARWAKE flight integration is a separate consumer; this asset receipt alone does not claim gameplay acceptance.
 
-## Visibility pilot
+## Visibility cells
 
-`visibility.json` is Bart's separate `farwake.visibility/1` sidecar, tied to the
-runtime GLB hash. It does not change mesh, light, collision or material data.
-The delivery has 25 cells and explicit ownership for all 1,397 authored
-mesh owners. Only enclosed-room furnishings are culled; shared structure and
-complex circulation remain global. Camera coverage deliberately overlaps, so
-this is a conservative pilot rather than a fully segmented ship topology.
+`visibility.json` is Bart's `farwake.visibility/1` sidecar, tied to the runtime
+GLB hash. Geometry, lights, collision and materials are unchanged. The tightened
+map has 34 cells and 147 portals, with explicit ownership for all 1,397 mesh
+owners: 839 assigned to viewing cells and 558 conservatively global.
 
-Source authoring and measurement evidence:
-`madhouse/agents/bart/farwake-artwork/handoffs/v86-visibility/` (`build.py`,
-`check.py`, `opening-evidence.json`, `mesh-bounds.json`). Geometry comes from
-this pinned runtime asset, not historical room dimensions. The importer and
-engine contracts are documented in `docs/STATIC-SCENE-RENDERING.md`.
+Separate deck corridors, crosspass, reactor lanes, shafts, cockpit and computer
+room replace the original whole-ship circulation cell. Structural owners include
+all touching viewing cells. Broad slabs and merged pieces that span many spaces
+remain global; Bart lists 15 candidates for a future source split. Window/canopy
+portals still use conservative local bounding envelopes.
 
-Exterior links are local canopy, front-vestibule, cargo and room-window envelopes;
-there is no whole-ship shared-circulation/exterior shortcut.
+Authoring and measurement evidence:
+`madhouse/agents/bart/farwake-artwork/handoffs/v86-visibility-tight/`
+(`build.py`, `check.py`, `ownership-evidence.json`, `opening-evidence.json`,
+`mesh-bounds.json`, `split-candidates.json`). The original pilot remains in
+`handoffs/v86-visibility/` and repository commit `7b5a472` for comparison.
+Measurements use this exact runtime asset rather than historical room dimensions.
+
+Consumer checks cover camera coverage and nearest visible geometry at authored
+route/spawn points in twelve viewing directions, plus coverage along the physics
+walking route and repeated sit/stand transitions. See
+`docs/STATIC-SCENE-RENDERING.md` for matched browser comparisons and limitations.

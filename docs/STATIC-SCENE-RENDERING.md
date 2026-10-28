@@ -147,3 +147,37 @@ mesh simplification is not part of this change.
 The matched upper-corridor check reduced 838 → 756 draws and 209,442 → 207,858
 triangles, again with identical scene pixels outside the diagnostic UI. Browser
 checks also crossed the galley doorway in both directions with collision active.
+
+### Tightened structural ownership, 28 October 2026
+
+Bart's `handoffs/v86-visibility-tight/` keeps the same pinned V86 geometry and
+replaces the broad circulation overlap with 34 cells / 147 portals. The importer
+and engine need no additional special cases. Explicitly assigned owners increase
+from 115 to 839; global owners decrease from 1,282 to 558. Adjacent cells share
+boundary structures; 15 broad merged pieces remain candidates for source splits.
+The original map is retained in commit `7b5a472` and Bart's original handoff.
+
+Matched browser samples at 2452×1846 (same new batches, culling toggled):
+
+| Pose           | Culling off draws | Culling on draws | Off triangles | On triangles |
+| -------------- | ----------------: | ---------------: | ------------: | -----------: |
+| Lower corridor |               868 |              516 |       197,770 |      192,526 |
+| Upper corridor |               846 |              494 |       209,442 |      204,554 |
+
+This removes roughly 41% of draw submissions in these two views. The previous
+pilot submitted 772 / 756 draws respectively. Lower-corridor CPU submission was
+12.19 ms off versus 8.94 ms on in this run; timings vary and are not GPU timings
+or a whole-ship FPS guarantee. Finer ownership increases the prepared mesh count
+from 769 to 792, so the disabled baseline differs slightly from the pilot.
+
+Both fixed corridor screenshots were pixel-identical with culling on/off after
+excluding UI. A browser walk also crossed the galley door, corridor segment joins,
+upper crosspass and reactor lane into engineering. Galley and reactor-window
+comparisons retained their surfaces (small 2–4/255 raster differences after
+walking); cockpit sit/stand and error-log checks accompany the asset tests.
+The consumer test independently picks nearest geometry at every authored
+route/spawn pose in four yaw directions and three pitches, and requires that
+surface to survive cell/bounds culling. Physics-route samples must stay inside
+coverage instead of invoking the conservative fallback. These are sampled
+acceptance checks, not exhaustive proof for every possible viewpoint. Local
+window/canopy envelopes and broad global slabs remain deliberately conservative.

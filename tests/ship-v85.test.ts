@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import {
   matrixPoint,
+  pickMesh3D,
   PerspectiveCamera,
   parseGlb,
   TextureImage,
@@ -94,6 +95,7 @@ for (const version of ['v85', 'v86'] as const)
     const ship = installWalkingShip(instance);
     if (visibility) {
       const all = new Set(visibility.graph.cells.map((c) => c.id));
+      assert.equal(all.has('shared-circulation'), false);
       let cullable = 0;
       instance.root.traverse((node) => {
         if (!node.mesh) return;
@@ -102,19 +104,42 @@ for (const version of ['v85', 'v86'] as const)
         if (!visibility.visible(key, new Set())) cullable++;
       });
       assert.ok(
-        cullable > 100,
-        'delivery classifies enclosed-room furnishings',
+        cullable > 800,
+        'delivery classifies structure and cockpit as well as furnishings',
       );
       for (const point of [...ship.spawns, ...ship.route]) {
         const eye = new PerspectiveCamera();
         Object.assign(eye, { ...point.feet, y: point.feet.y + 1.62 });
         for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
           eye.yaw = yaw;
-          assert.equal(
-            visibility.graph.visible(eye, 800, 600).conservative,
-            false,
-            point.id,
-          );
+          for (const pitch of [-0.7, 0, 0.7]) {
+            eye.pitch = pitch;
+            const view = visibility.graph.visible(eye, 800, 600);
+            assert.equal(view.conservative, false, point.id);
+            // Independent geometry query: the surface directly in sight must never
+            // disappear because its room was culled (especially walls/ceilings).
+            const hit = pickMesh3D(instance.root, eye, 800, 600, 400, 300);
+            if (hit) {
+              const min = { x: Infinity, y: Infinity, z: Infinity };
+              const max = { x: -Infinity, y: -Infinity, z: -Infinity };
+              const matrix = hit.node.worldMatrix();
+              for (const vertex of hit.node.mesh!.geometry.vertices) {
+                const p = matrixPoint(matrix, vertex);
+                for (const axis of ['x', 'y', 'z'] as const) {
+                  min[axis] = Math.min(min[axis], p[axis]);
+                  max[axis] = Math.max(max[axis], p[axis]);
+                }
+              }
+              assert.ok(
+                visibility.visibleBounds(
+                  visibility.partitionForNode(hit.node),
+                  view,
+                  { min, max },
+                ),
+                `${point.id}: visible ${hit.node.name} culled at ${yaw}/${pitch}`,
+              );
+            }
+          }
         }
       }
     }
@@ -171,6 +196,16 @@ for (const version of ['v85', 'v86'] as const)
             dx = target.x - here.x,
             dz = target.z - here.z;
           const distance = Math.hypot(dx, dz);
+          if (visibility && i % 30 === 0) {
+            const eye = new PerspectiveCamera();
+            Object.assign(eye, { ...here, y: here.y + 1.62 });
+            eye.yaw = Math.atan2(dx, dz);
+            assert.equal(
+              visibility.graph.visible(eye, 800, 600).conservative,
+              false,
+              `${label}: missing coverage along walking path`,
+            );
+          }
           if (distance < 0.025) break;
           ship.world.step(1 / 60);
           actor.step(1 / 60, {
