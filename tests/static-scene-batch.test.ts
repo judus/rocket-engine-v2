@@ -117,3 +117,41 @@ void test('light ranking order does not prevent batching the same selected light
     second,
   ]);
 });
+
+void test('static batch partitions keep visibility ownership distinct', () => {
+  const root = new Node3D();
+  root.add(part('a', 0)).add(part('b', 0));
+  const batch = staticSceneBatches(root, {
+    cellSize: 4,
+    lightsForNode: () => [],
+    partitionForNode: (n) => n.name,
+  });
+  assert.equal(batch.renderMeshes, 2);
+  assert.deepEqual(
+    batch.root.children.map((n) => batch.partitionForNode(n)),
+    ['a', 'b'],
+  );
+  assert.throws(() => batch.partitionForNode(root), /Unowned/);
+});
+
+void test('prepared batch bounds include baked transforms and retained transparent primitives', () => {
+  const root = new Node3D(),
+    a = part('a', 2),
+    b = part('glass', -4, 0.5);
+  root.add(a).add(b);
+  const batch = staticSceneBatches(root, {
+    cellSize: 4,
+    lightsForNode: () => [],
+  });
+  const glass = batch.root.children.find((n) => n.name === 'glass')!;
+  assert.deepEqual(batch.boundsForNode(glass), {
+    min: { x: -4, y: 0, z: 0 },
+    max: { x: -3, y: 1, z: 0 },
+  });
+  const opaque = batch.root.children.find((n) => n !== glass)!;
+  assert.deepEqual(batch.boundsForNode(opaque), {
+    min: { x: 2, y: 0, z: 0 },
+    max: { x: 3, y: 1, z: 0 },
+  });
+  assert.throws(() => batch.boundsForNode(root), /Unowned/);
+});

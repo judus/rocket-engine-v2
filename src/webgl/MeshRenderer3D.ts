@@ -199,6 +199,8 @@ export class WebGLMeshRenderer3D {
       /** Conservative mesh AABB culling, independent for camera and shadow view. */
       readonly frustumCulling?: boolean;
       readonly lights?: readonly Light3D[];
+      /** Color visibility only. Shadow capture and GPU resource retention remain independent. */
+      readonly colorVisible?: (node: Node3D) => boolean;
       readonly lightsForNode?: (node: Node3D) => readonly Light3D[] | undefined;
       readonly lightingEnabled?: boolean;
       readonly materialResponseEnabled?: boolean;
@@ -262,8 +264,9 @@ export class WebGLMeshRenderer3D {
       used.add(node.mesh);
       const transform = multiplyMatrices(clip, world);
       const colorVisible =
-        !options.frustumCulling ||
-        meshIntersectsClip(node.mesh.geometry, transform);
+        (options.colorVisible?.(node) ?? true) &&
+        (!options.frustumCulling ||
+          meshIntersectsClip(node.mesh.geometry, transform));
       const shadow = options.shadow;
       if (
         !colorVisible &&

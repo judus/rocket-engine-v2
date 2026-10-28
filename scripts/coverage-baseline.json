@@ -584,6 +584,11 @@
       "coveredLinePercent": 100,
       "coveredBranchPercent": 96,
       "coveredFunctionPercent": 100
+    },
+    "3d/PortalVisibility.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 100,
+      "coveredFunctionPercent": 100
     }
   }
 }

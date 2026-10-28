@@ -3012,3 +3012,48 @@ void test('material environment response is independent per draw, keeps the shar
   );
   renderer.dispose();
 });
+
+void test('portal-hidden geometry retains resources and casts shadows on cache rebuilds', () => {
+  const f = fixture(),
+    renderer = new WebGLMeshRenderer3D(f.gl, {
+      lighting: true,
+      pointShadows: true,
+    });
+  const root = new Node3D(),
+    hidden = new Node3D('hidden');
+  hidden.mesh = new Mesh3D(
+    new MeshGeometry(
+      [
+        { x: -1, y: -1, z: 3 },
+        { x: 1, y: -1, z: 3 },
+        { x: 0, y: 1, z: 3 },
+      ],
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  root.add(hidden);
+  const camera = new PerspectiveCamera(),
+    source = { lights: [shadowLamp], revision: 0, resolution: 64 };
+  const frame = {
+    lights: [shadowLamp],
+    pointShadows: source,
+    colorVisible: () => false,
+  };
+  assert.equal(renderer.render(root, camera, 640, 360, frame).drawCalls, 0);
+  assert.equal(renderer.pointShadowStats!.drawCalls, 6);
+  assert.equal(renderer.render(root, camera, 640, 360, frame).cachedMeshes, 1);
+  assert.equal(renderer.pointShadowStats!.builds, 1);
+  source.revision++;
+  renderer.render(root, camera, 640, 360, frame);
+  assert.equal(renderer.pointShadowStats!.builds, 2);
+  assert.equal(renderer.pointShadowStats!.drawCalls, 6);
+  assert.equal(
+    renderer.render(root, camera, 640, 360, {
+      ...frame,
+      colorVisible: () => true,
+    }).drawCalls,
+    1,
+  );
+  renderer.dispose();
+});

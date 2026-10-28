@@ -72,3 +72,12 @@ export type { StaticMeshPart } from './StaticMeshBatch.js';
 export type { PointShadows3D } from './PointShadow.js';
 
 export { staticSceneBatches } from './StaticSceneBatch.js';
+
+export { PortalVisibility3D } from './PortalVisibility.js';
+export type {
+  PortalVisibilityResult3D,
+  VisibilityCell3D,
+  VisibilityPortal3D,
+} from './PortalVisibility.js';
+
+export type { StaticMeshBounds3D } from './StaticSceneBatch.js';
