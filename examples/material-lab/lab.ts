@@ -8,7 +8,7 @@ import {
   loadTextureImage,
 } from '../../src/webgl/index.js';
 import { KinematicCharacter3D } from '../../src/physics/3d/index.js';
-import { shipIndirectLight } from '../walking/ShipIndirect.js';
+import { shipIndirectLight } from '../../games/farwake/interior/ShipIndirect.js';
 import { readCatalog } from './Materials.js';
 import type { LabMaterial } from './Materials.js';
 import {

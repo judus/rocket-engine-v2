@@ -21,8 +21,8 @@ void test('Windshield navigation selects four pages and rejects invalid destinat
 void test('Windshield tab picking uses authored glass UV and ignores gaps and page contents', () => {
   const pages = new WindshieldPages();
   for (let i = 0; i < 4; i++)
-    assert.equal(pages.hit((319 + i * 360 + 165) / 2048, 1 - 145 / 1408), i);
-  assert.equal(pages.hit(664 / 2048, 1 - 145 / 1408), null);
+    assert.equal(pages.hit((319 + i * 360 + 165) / 2048, 145 / 1408), i);
+  assert.equal(pages.hit(664 / 2048, 145 / 1408), null);
   assert.equal(pages.hit(0.5, 0.5), null);
   assert.equal(pages.hit(-1, 1), null);
 });

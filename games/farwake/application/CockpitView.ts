@@ -58,6 +58,7 @@ export async function createCockpitView(
     onError,
   });
   const assets = new WebGLAssets({
+    maxImages: 64,
     maxTexturePixels: 67108864,
     maxTextureDimension: surface.gl.getParameter(
       surface.gl.MAX_TEXTURE_SIZE,
@@ -111,10 +112,7 @@ export async function createCockpitView(
     });
     const [model, sky] = await Promise.all([
       assets.acquireModel(
-        new URL(
-          'games/farwake/assets/cockpit-medium-dark-test/cockpit.glb',
-          base,
-        ).href,
+        new URL('games/farwake/assets/ship-v86/cockpit.glb', base).href,
         { signal: assetSignal },
       ),
       assets.acquireTexture(

@@ -2,15 +2,15 @@ import {
   glbWorldLights,
   matrixPoint,
   normalMatrix,
-} from '../../src/3d/index.js';
+} from '../../../src/3d/index.js';
 import type {
   GlbInstance,
   Light3D,
   Node3D,
   Vec3,
   PointShadows3D,
-} from '../../src/3d/index.js';
-import { maxGpuLights } from '../../src/webgl/LightUniforms.js';
+} from '../../../src/3d/index.js';
+import { maxGpuLights } from '../../../src/webgl/LightUniforms.js';
 // Presentation calibration for Rocket's unitless preview before its display transform.
 // Keep the exported physical intensities intact; this is not a unit conversion.
 export const shipLampScale = 0.004;

@@ -1,12 +1,16 @@
 import {
   WebGLBloomPipeline,
   WebGLRenderTarget,
-} from '../../src/webgl/index.js';
+} from '../../../src/webgl/index.js';
 import type {
   BloomOptions,
   WebGLMeshRenderer3D,
-} from '../../src/webgl/index.js';
-import type { Light3D, Node3D, PerspectiveCamera } from '../../src/3d/index.js';
+} from '../../../src/webgl/index.js';
+import type {
+  Light3D,
+  Node3D,
+  PerspectiveCamera,
+} from '../../../src/3d/index.js';
 
 export const shipGlow: BloomOptions = Object.freeze({
   threshold: 0.5,

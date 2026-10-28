@@ -1,3 +1,4 @@
+import { createWalkingView } from './application/WalkingView.js';
 import { FlightGuide } from './presentation/FlightGuide.js';
 import { HotasInput } from './input/HotasInput.js';
 import {
@@ -65,6 +66,8 @@ function fail(error: unknown): void {
   settingsButton.disabled = true;
   settingsRoot.hidden = true;
   element('#interior-scene').hidden = true;
+  element('#walking-viewport').hidden = true;
+  element('#flight-aboard').hidden = true;
   element('#station-scene').hidden = true;
   element('#docking-transition').hidden = true;
   loading.textContent = error instanceof Error ? error.message : String(error);
@@ -126,6 +129,8 @@ async function start(): Promise<void> {
     },
   });
   let interiors: ReturnType<typeof createShipInteriors> | undefined;
+  let walking: Awaited<ReturnType<typeof createWalkingView>> | undefined;
+  let resumeWalking = false;
   const session = new FarwakeSession(
     setup.profile,
     setup.initialState,
@@ -215,6 +220,10 @@ async function start(): Promise<void> {
         onChange() {
           engine.refreshScenes();
           const inFlight = navigator.current === 'flight';
+          const inWalking = navigator.current === 'aboard:walk';
+          walking?.show(inWalking);
+          element('#flight-aboard').hidden = !inFlight;
+          element('#viewport').hidden = inWalking;
           const inDocking = navigator.current === 'docking';
           const inStation = navigator.current === 'station';
           element('#station-scene').hidden = !inStation;
@@ -228,6 +237,12 @@ async function start(): Promise<void> {
           actions.setEnabled(inFlight);
           element('#viewport').inert = !inFlight;
           entry.hidden = navigator.current !== 'menu';
+          if (navigator.current === 'menu' && launched) {
+            fly.textContent = resumeWalking ? 'Resume aboard' : 'Resume flight';
+            loading.textContent =
+              preferenceError() ||
+              (resumeWalking ? 'Aboard paused.' : 'Flight paused.');
+          }
           settingsRoot.hidden = navigator.current !== 'settings';
           touch.hidden = !inFlight || activeVirtualMode() === 'off';
           element('#rotate-hint').hidden = !inFlight;
@@ -244,7 +259,8 @@ async function start(): Promise<void> {
               selectSettingsPage('controls');
               hotasPanel.open();
               element<HTMLButtonElement>('#settings-back').focus();
-            } else if (inRoom) interiors!.focus();
+            } else if (inWalking) walking!.focus();
+            else if (inRoom) interiors!.focus();
             else if (inStation)
               element<HTMLButtonElement>('#station-depart').focus();
             else if (!inDocking) fly.focus();
@@ -313,7 +329,10 @@ async function start(): Promise<void> {
       },
     },
     {
-      aboard: () => navigate(interiors!.lastRoute),
+      aboard: () => {
+        walking!.enterFromHelm();
+        navigate('aboard:walk');
+      },
       openMap: () => ship.navigation.selectDestination(stationLocation.id),
     },
   );
@@ -436,12 +455,14 @@ async function start(): Promise<void> {
     actions.setEnabled(navigator.current === 'flight');
   };
   const navigate = (route: string) => {
+    if (route === 'menu') resumeWalking = navigator.current === 'aboard:walk';
     actions.setEnabled(false);
     binding.capture?.release();
     void navigator
       .run(route)
       .then(() => {
         if (route === 'flight') actions.activate();
+        if (route === 'aboard:walk') walking!.activate();
       })
       .catch(fail);
   };
@@ -453,6 +474,25 @@ async function start(): Promise<void> {
     onboardProduction,
     navigate,
     lifetime.signal,
+  );
+  walking = await createWalkingView(
+    engine,
+    navigator,
+    element('#walking-viewport'),
+    lifetime.signal,
+    navigate,
+    () => navigate(interiors!.lastRoute),
+    fail,
+    view.instruments,
+  );
+  walking.show(false);
+  element('#flight-aboard').addEventListener(
+    'click',
+    () => {
+      walking!.enterFromHelm();
+      navigate('aboard:walk');
+    },
+    { signal: lifetime.signal },
   );
   const depart = () => dockingFlow.depart();
   element('#station-depart').addEventListener('click', depart, {
@@ -666,6 +706,11 @@ async function start(): Promise<void> {
   settingsButton.disabled = false;
   loading.textContent = preferenceError() || 'Your ship is ready.';
   const launch = () => {
+    if (resumeWalking) {
+      resumeWalking = false;
+      navigate('aboard:walk');
+      return;
+    }
     void gunAudio.player.unlock().catch((error: unknown) => {
       loading.textContent = `Audio unavailable: ${error instanceof Error ? error.message : String(error)}`;
     });

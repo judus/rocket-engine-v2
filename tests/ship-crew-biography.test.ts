@@ -107,16 +107,16 @@ void test('Initial knowledge points to real public sections in every imported pr
 void test('Crew Details and biography navigation use distinct hit regions', () => {
   for (let i = 0; i < 4; i++)
     assert.deepEqual(
-      crewControlAt((319 + i * 360 + 165) / 2048, 1 - 1025 / 1408, false),
+      crewControlAt((319 + i * 360 + 165) / 2048, 1025 / 1408, false),
       { kind: 'details', member: i },
     );
-  assert.deepEqual(crewControlAt(400 / 2048, 1 - 275 / 1408, true), {
+  assert.deepEqual(crewControlAt(400 / 2048, 275 / 1408, true), {
     kind: 'back',
   });
-  assert.deepEqual(crewControlAt(850 / 2048, 1 - 1017 / 1408, true), {
+  assert.deepEqual(crewControlAt(850 / 2048, 1017 / 1408, true), {
     kind: 'previous',
   });
-  assert.deepEqual(crewControlAt(1550 / 2048, 1 - 1017 / 1408, true), {
+  assert.deepEqual(crewControlAt(1550 / 2048, 1017 / 1408, true), {
     kind: 'next',
   });
   assert.equal(crewControlAt(0.5, 0.5, true), null);

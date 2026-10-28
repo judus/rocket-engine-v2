@@ -1,5 +1,5 @@
-import { bakeEnvironment } from '../../src/3d/index.js';
-import type { EnvironmentLight3D } from '../../src/3d/index.js';
+import { bakeEnvironment } from '../../../src/3d/index.js';
+import type { EnvironmentLight3D } from '../../../src/3d/index.js';
 
 type ShipIndirect = EnvironmentLight3D & { readonly intensity: number };
 let cached: ShipIndirect | undefined;

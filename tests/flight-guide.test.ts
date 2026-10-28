@@ -17,7 +17,7 @@ void test('flight guide is shown by default and only a persisted boolean suppres
   );
 });
 void test('Aboard hit region uses the same authored UV convention as the Ship display button', () => {
-  assert.equal(aboardControlAt(500 / 2048, 1 - 460 / 1408), true);
-  assert.equal(aboardControlAt(500 / 2048, 1 - 300 / 1408), false);
-  assert.equal(aboardControlAt(1200 / 2048, 1 - 460 / 1408), false);
+  assert.equal(aboardControlAt(500 / 2048, 460 / 1408), true);
+  assert.equal(aboardControlAt(500 / 2048, 300 / 1408), false);
+  assert.equal(aboardControlAt(1200 / 2048, 460 / 1408), false);
 });

@@ -6,8 +6,8 @@ import {
   KinematicCharacter3D,
 } from '../src/physics/3d/index.js';
 import { cubeGeometry, cubeMaterials } from '../examples/3d/CubeGeometry.js';
-import { SeatTransition } from '../examples/walking/SeatTransition.js';
-import type { SeatAnchors } from '../examples/walking/SeatTransition.js';
+import { SeatTransition } from '../games/farwake/interior/SeatTransition.js';
+import type { SeatAnchors } from '../games/farwake/interior/SeatTransition.js';
 const anchors: SeatAnchors = {
   id: 'pilot',
   label: 'Pilot seat',
@@ -150,9 +150,9 @@ for (const version of ['v43', 'v45', 'v46', 'v47', 'v48', 'v49'] as const)
     const { createHash } = await import('node:crypto');
     const { parseGlb, TextureImage } = await import('../src/3d/index.js');
     const { installWalkingShip } =
-      await import('../examples/walking/ShipAsset.js');
+      await import('../games/farwake/interior/ShipAsset.js');
     const { readSeatAnchors, seatCameraGeometry } =
-      await import('../examples/walking/SeatAnchors.js');
+      await import('../games/farwake/interior/SeatAnchors.js');
     const { shipVersions } =
       await import('../examples/walking/ShipVersions.js');
     const source = await readFile(
@@ -281,3 +281,32 @@ for (const version of ['v43', 'v45', 'v46', 'v47', 'v48', 'v49'] as const)
     ship.world.dispose();
     camera.dispose();
   });
+
+void test('flight handoff stands from the authored seated pose and can repeat on the same actor', () => {
+  const { world, actor, seat } = fixture();
+  for (let cycle = 0; cycle < 3; cycle++) {
+    seat.leaveHelm();
+    assert.equal(seat.mode, 'standing');
+    assert.deepEqual(seat.pose, anchors.seated);
+    assert.throws(() => seat.leaveHelm(), /transition/);
+    const paused = seat.pose;
+    seat.advance(0);
+    assert.deepEqual(seat.pose, paused);
+    seat.advance(1.2);
+    world.step(1 / 60);
+    actor.step(1 / 60, idle);
+    assert.equal(seat.walking, true);
+    assert.equal(actor.telemetry.grounded, true);
+    assert.ok(
+      seat.request({
+        eye: anchors.eyePath[0]!,
+        yaw: anchors.exit.yaw,
+        pitch: 0,
+      }),
+    );
+    seat.advance(1.2);
+    assert.equal(seat.mode, 'seated');
+  }
+  actor.dispose();
+  world.dispose();
+});

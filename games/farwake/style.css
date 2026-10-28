@@ -1389,3 +1389,38 @@ output {
   border-radius: 0;
   font: inherit;
 }
+
+#walking-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #020508;
+}
+#walking-viewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.aboard-toolbar {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.aboard-toolbar output {
+  color: #c7d8d4;
+  background: #071315c9;
+  padding: 8px;
+  font-size: 12px;
+}
+#flight-aboard {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  z-index: 3;
+  opacity: 0.8;
+}

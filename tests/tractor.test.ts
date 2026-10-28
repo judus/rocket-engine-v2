@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { miningFixture } from './helpers/miningSetup.js';
 import { gunshipSetup } from './helpers/shipSetup.js';
+import { gunHardpoints } from '../games/farwake/combat/ShipGunfire.js';
 import { ShipTractor } from '../games/farwake/cargo/ShipTractor.js';
 import { tractorDefinition } from '../games/farwake/cargo/TractorDefinition.js';
 import { miningLaser } from '../games/farwake/mining/MiningDefinition.js';
@@ -296,12 +297,24 @@ void test('tractor cone includes all forward candidates, rejects sides/rear and 
   const f = pickup();
   try {
     const tangent = Math.tan(tractorDefinition.halfAngleRad);
+    const muzzles = gunHardpoints['mount-6']!;
+    const origin = {
+      x: muzzles[0]!.x,
+      y: (muzzles[0]!.y + muzzles[1]!.y) / 2,
+      z: muzzles[0]!.z,
+    };
     const placements = [
-      ['centre', { x: 8.5, y: 0.5, z: 102 }],
-      ['inside-edge', { x: 8.5 + 100 * tangent - 0.01, y: 0.5, z: 102 }],
-      ['outside-edge', { x: 8.5 + 100 * tangent + 0.01, y: 0.5, z: 102 }],
-      ['behind', { x: 8.5, y: 0.5, z: -98 }],
-      ['beside-intake', { x: 18.5, y: 0.5, z: 3 }],
+      ['centre', { ...origin, z: origin.z + 100 }],
+      [
+        'inside-edge',
+        { ...origin, x: origin.x + 100 * tangent - 0.01, z: origin.z + 100 },
+      ],
+      [
+        'outside-edge',
+        { ...origin, x: origin.x + 100 * tangent + 0.01, z: origin.z + 100 },
+      ],
+      ['behind', { ...origin, z: origin.z - 100 }],
+      ['beside-intake', { ...origin, x: origin.x + 10, z: origin.z + 1 }],
     ] as const;
     for (const [id, position] of placements) {
       f.session.ship.production.createInventory({

@@ -67,13 +67,13 @@ void test('Call playback loads only the selected crew member and pauses when hid
   call.dispose();
 });
 void test('Call, dialogue choices and End call use their own hit regions', () => {
-  assert.deepEqual(crewControlAt(480 / 2048, 1 - 1110 / 1408, false), {
+  assert.deepEqual(crewControlAt(480 / 2048, 1110 / 1408, false), {
     kind: 'call',
     member: 0,
   });
-  assert.equal(crewControlAt(480 / 2048, 1 - 1110 / 1408, true), null);
+  assert.equal(crewControlAt(480 / 2048, 1110 / 1408, true), null);
   for (let i = 0; i < 3; i++)
-    assert.equal(commsControlAt(1300 / 2048, 1 - (450 + i * 150) / 1408), i);
-  assert.equal(commsControlAt(450 / 2048, 1 - 1140 / 1408), 'end');
+    assert.equal(commsControlAt(1300 / 2048, (450 + i * 150) / 1408), i);
+  assert.equal(commsControlAt(450 / 2048, 1140 / 1408), 'end');
   assert.equal(commsControlAt(0.5, 0.5), null);
 });

@@ -1,8 +1,8 @@
-import type { Vec3 } from '../../src/3d/index.js';
+import type { Vec3 } from '../../../src/3d/index.js';
 import type {
   CollisionWorld3D,
   KinematicCharacter3D,
-} from '../../src/physics/3d/index.js';
+} from '../../../src/physics/3d/index.js';
 
 export interface SeatPose {
   readonly eye: Readonly<Vec3>;
@@ -33,7 +33,7 @@ const angle = (a: number, b: number, t: number) =>
 const cameraCapsule = { radius: 0.1, height: 0.2 };
 const cameraFeet = (eye: Readonly<Vec3>) => ({ ...eye, y: eye.y - 0.1 });
 
-/** Demo-owned seat interaction, driven by the host's existing update interval.
+/** Ship-owned seat interaction, driven by the host's existing update interval.
  * The walking capsule stays parked while seated; no second simulation. */
 export class SeatTransition {
   mode: SeatMode = 'walking';
@@ -85,6 +85,15 @@ export class SeatTransition {
   }
   get walking(): boolean {
     return this.mode === 'walking';
+  }
+  /** Restore the authored seated pose when leaving the game's flight view. */
+  leaveHelm(): void {
+    if (this.transitioning)
+      throw new Error('Cannot leave helm during a seat transition');
+    this.actor.teleport(this.anchors.approach.feet);
+    this.mode = 'seated';
+    this.pose = this.anchors.seated;
+    if (!this.request(this.pose)) throw new Error(this.reason);
   }
   get transitioning(): boolean {
     return this.mode === 'sitting' || this.mode === 'standing';

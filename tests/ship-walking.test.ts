@@ -17,7 +17,7 @@ import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 import {
   installWalkingShip,
   shipToRocket,
-} from '../examples/walking/ShipAsset.js';
+} from '../games/farwake/interior/ShipAsset.js';
 import {
   shipVersions,
   resolveShipVersion,
@@ -25,10 +25,10 @@ import {
 import {
   shipLighting,
   shipLampScale,
-} from '../examples/walking/ShipLighting.js';
-import { shipPresentation } from '../examples/walking/ShipPresentation.js';
-import { shipIndirectLight } from '../examples/walking/ShipIndirect.js';
-import { shipShadowCasters } from '../examples/walking/ShipShadows.js';
+} from '../games/farwake/interior/ShipLighting.js';
+import { shipPresentation } from '../games/farwake/interior/ShipPresentation.js';
+import { shipIndirectLight } from '../games/farwake/interior/ShipIndirect.js';
+import { shipShadowCasters } from '../games/farwake/interior/ShipShadows.js';
 import { lightUniforms, maxGpuLights } from '../src/webgl/LightUniforms.js';
 const shipAssetHash = shipVersions.v32.sha256;
 const bytes = await readFile(

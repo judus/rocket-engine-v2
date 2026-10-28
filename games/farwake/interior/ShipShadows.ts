@@ -1,4 +1,4 @@
-import type { GlbInstance, Node3D } from '../../src/3d/index.js';
+import type { GlbInstance, Node3D } from '../../../src/3d/index.js';
 
 /** Validate every authored owner before mutating render state. Generated material
  * primitives inherit only their direct owner; authored descendants never do. */

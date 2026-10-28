@@ -4,7 +4,7 @@ The ship proof uses the existing prefiltered image-based lighting (IBL) pipeline
 as a first approximation of bounced light. It is not a scene capture, ray tracing,
 real-time global illumination or a physical room light-transport solution.
 
-`examples/walking/ShipIndirect.ts` lazily bakes a small low-frequency interior
+`games/farwake/interior/ShipIndirect.ts` lazily bakes a small low-frequency interior
 radiance field once and retains it across scene rebuilds. Muted wall, floor and
 overhead values supply diffuse irradiance and rough specular response through the
 existing material shader. This also lifts metal, which a diffuse ambient-only

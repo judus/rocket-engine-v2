@@ -1,11 +1,14 @@
-import { Mesh3D } from '../../src/3d/index.js';
-import { readSeatAnchors, seatCameraGeometry } from './SeatAnchors.js';
+import { shipMood } from '../../games/farwake/interior/ShipMood.js';
+import {
+  readSeatAnchors,
+  seatCameraGeometry,
+} from '../../games/farwake/interior/SeatAnchors.js';
 import { decodeTexturedGlb } from '../../src/webgl/index.js';
 import type { Node3D } from '../../src/3d/index.js';
 import { runWalkingDemo } from './WalkingDemo.js';
-import { installWalkingShip } from './ShipAsset.js';
-import { shipShadowCasters } from './ShipShadows.js';
-import { shipPresentation } from './ShipPresentation.js';
+import { installWalkingShip } from '../../games/farwake/interior/ShipAsset.js';
+import { shipShadowCasters } from '../../games/farwake/interior/ShipShadows.js';
+import { shipPresentation } from '../../games/farwake/interior/ShipPresentation.js';
 import { resolveShipVersion } from './ShipVersions.js';
 const antialias = document.querySelector<HTMLInputElement>('#ship-aa')!;
 const contact = document.querySelector<HTMLInputElement>('#ship-contact')!;
@@ -117,67 +120,10 @@ runWalkingDemo(async () => {
     for (const child of node.children) classifyCaster(child, policy);
   }
   if (version.lighting !== 'spot') classifyCaster(instance.root, undefined);
-  // V46 onward mood pass: retain authored assets and older comparison lighting.
-  // Corridors at 30%; galley, engineering and cargo at 160%.
-  // Direct lighting and shadow sources share this calibration.
-  const brighterRooms = new Set(
-    ['Galley', 'Engineering', 'Cargo'].flatMap((room) => [
-      `${room}_light_source`,
-      `${room}_light_2_source`,
-    ]),
-  );
-  const lightingInstance =
-    version.id === 'v46' ||
-    version.id === 'v47' ||
-    version.id === 'v48' ||
-    version.id === 'v49' ||
-    version.id === 'v85' ||
-    version.id === 'v86'
-      ? {
-          ...instance,
-          lights: instance.lights.map((light) => ({
-            ...light,
-            intensity:
-              light.intensity *
-              (/^(Lower|Upper)_corridor_light_.*_source$/.test(light.node.name)
-                ? 0.3
-                : brighterRooms.has(light.node.name)
-                  ? 1.6
-                  : 1),
-          })),
-        }
-      : instance;
-  if (
-    version.id === 'v47' ||
-    version.id === 'v48' ||
-    version.id === 'v49' ||
-    version.id === 'v85' ||
-    version.id === 'v86'
-  ) {
-    // Restore ceiling IBL to its readable 0.25 response, retaining 0.08 elsewhere.
-    // Clone material bindings only; geometry, textures and collision stay shared.
-    const authored = new Set(instance.nodes);
-    for (const node of instance.nodes) {
-      if (
-        node.extras.walkingRole !== 'ceiling-finish' &&
-        node.extras.walkingRole !== 'roof'
-      )
-        continue;
-      for (const part of [
-        node,
-        ...node.children.filter((child) => !authored.has(child)),
-      ]) {
-        if (!part.mesh) continue;
-        part.mesh = new Mesh3D(
-          part.mesh.geometry,
-          part.mesh.materials.map((material) => ({
-            ...material,
-            environmentIntensityScale: 0.25 / 0.08,
-          })),
-        );
-      }
-    }
-  }
+  const mood = ['v46', 'v47', 'v48', 'v49', 'v85', 'v86'].includes(version.id);
+  const lightingInstance = mood
+    ? shipMood(instance, version.id !== 'v46')
+    : instance;
   const presentation =
     version.lighting !== 'legacy'
       ? shipPresentation(

@@ -11,7 +11,6 @@ import {
 import {
   WindshieldSurface,
   cockpitPaneNames,
-  frontWindshieldExtraTiltDegrees,
 } from '../games/farwake/presentation/WindshieldSurface.js';
 import {
   WindshieldHud,
@@ -21,7 +20,7 @@ import { surfaceVariantSwitcher } from '../games/farwake/presentation/SurfaceVar
 import { cockpitModel } from './helpers/cockpitModel.js';
 
 const rasterize = () => hudGlyphGeometry(1, 1, new Uint8ClampedArray(4));
-const eye = { x: 0, y: 1.48, z: -3.37 };
+const eye = { x: 0, y: 3.01, z: 1.35 };
 
 void test('Authored five-pane glass keeps full hierarchy and separate runtime materials across modes and quality switches', async () => {
   const { modelRoot, assembly } = await cockpitModel();
@@ -43,7 +42,7 @@ void test('Authored five-pane glass keeps full hierarchy and separate runtime ma
   const glass = new WindshieldSurface(modelRoot, hud, eye);
   assert.deepEqual(
     glass.panes.map((p) => p.name),
-    cockpitPaneNames,
+    cockpitPaneNames.map((name) => `${name}__UIProjection`),
   );
   assert.equal(glass.screens.length, cockpitPaneNames.length);
   for (const [index, screen] of glass.screens.entries()) {
@@ -55,21 +54,13 @@ void test('Authored five-pane glass keeps full hierarchy and separate runtime ma
   assert.equal(hud.root.parent, glass.pane);
   assert.equal(hud.root.transform.rotation.x, 0);
   assert.equal(hud.reticle.visible, true);
-  for (const pane of glass.panes) {
-    const original = originals.get(pane.name)!.world;
-    if (pane === glass.pane) {
-      const adjusted = pane.worldMatrix();
-      const delta =
-        Math.atan2(-adjusted[6], adjusted[5]) -
-        Math.atan2(-original[6], original[5]);
-      assert.ok(
-        Math.abs(delta - (frontWindshieldExtraTiltDegrees * Math.PI) / 180) <
-          1e-10,
-      );
-    } else assert.deepEqual(pane.worldMatrix(), original);
-    assert.equal(pane.mesh!.geometry, originals.get(pane.name)!.geometry);
-    assert.equal(pane.mesh!.materials[0]!.opacity, 0.025);
-    assert.equal(pane.castsShadow, false);
+  for (const [name, original] of originals) {
+    let physical: Node3D | undefined;
+    modelRoot.traverse((node) => {
+      if (node.name === name) physical = node;
+    });
+    assert.deepEqual(physical!.worldMatrix(), original.world);
+    assert.equal(physical!.mesh!.geometry, original.geometry);
   }
   assert.equal(new Set(glass.panes.map((p) => p.mesh!.materials[0])).size, 5);
   const select = surfaceVariantSwitcher(assembly);
@@ -80,7 +71,7 @@ void test('Authored five-pane glass keeps full hierarchy and separate runtime ma
   const meshes = glass.panes.map((p) => p.mesh);
   assert.equal(hud.reticle.visible, false);
   for (const pane of glass.panes)
-    assert.equal(pane.mesh!.materials[0]!.opacity, 0.025);
+    assert.equal(pane.mesh!.materials[0]!.opacity, 0);
   for (const variant of ['scalar-pbr', 'no-normal', 'full'] as const) {
     select(variant);
     assert.deepEqual(
@@ -166,7 +157,7 @@ void test('Real GLB HUD sightline remains centered at 16:9 and 4:3, under full s
   }
 });
 
-void test('Real GLB panes support triangle UV picking after head turn, with nearer frame occluding buried borders', async () => {
+void test('Authored UI patches support UV picking after head turn and keep front borders inside the canopy opening', async () => {
   const { modelRoot, assembly } = await cockpitModel();
   const hud = new WindshieldHud(rasterize);
   const glass = new WindshieldSurface(modelRoot, hud, eye);
@@ -178,8 +169,8 @@ void test('Real GLB panes support triangle UV picking after head turn, with near
       (i) => geometry.vertices[i]!,
     );
     const local = {
-      x: positions.reduce((s, p) => s + p.x, 0) / 3,
-      y: positions.reduce((s, p) => s + p.y, 0) / 3,
+      x: positions.reduce((s, p) => s + p.x, 0) / positions.length,
+      y: positions.reduce((s, p) => s + p.y, 0) / positions.length,
       z: 0,
     };
     const target = matrixPoint(pane.worldMatrix(), local);
@@ -227,9 +218,10 @@ void test('Real GLB panes support triangle UV picking after head turn, with near
     if (hit && hit.node !== glass.pane) buried++;
     if (hit?.node === glass.pane) open++;
   }
-  assert.ok(
-    buried > 0,
-    'at least one buried front border loses to frame geometry',
+  assert.equal(
+    buried,
+    0,
+    'inscribed UI patch must not bury its border behind the frame',
   );
   assert.ok(open > 0, 'front glass remains selectable in the opening');
 });

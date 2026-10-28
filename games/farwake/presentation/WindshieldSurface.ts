@@ -1,10 +1,5 @@
-import {
-  Mesh3D,
-  MeshGeometry,
-  Node3D,
-  multiplyMatrices,
-  transformMatrix,
-} from '../../../src/3d/index.js';
+import { Mesh3D, MeshGeometry, Node3D } from '../../../src/3d/index.js';
+import { cockpitProjectionData } from './CockpitProjectionData.js';
 import type { Vec3, DynamicTextureImage } from '../../../src/3d/index.js';
 import { localPoint } from '../combat/AimProjection.js';
 import type { VideoTextureImage } from '../../../src/3d/index.js';
@@ -21,9 +16,8 @@ export const cockpitPaneNames = [
 export type WindshieldMode = 'clear' | 'display';
 export const windshieldMesh = { repeat: [480, 340] as const, fill: 0.8 };
 const transitionSeconds = 0.55;
-export const frontWindshieldExtraTiltDegrees = 1.5;
 
-/** Game presentation on authored GLB panes, with a small explicit front-pane tilt adjustment. */
+/** UI projection is separate from the authored physical glazing. */
 export class WindshieldSurface {
   readonly panes: readonly Node3D[];
   readonly pane: Node3D;
@@ -45,40 +39,28 @@ export class WindshieldSurface {
       nodes.set(node.name, entries);
     });
     this.panes = Object.freeze(
-      cockpitPaneNames.map((name) => {
-        const matches = nodes.get(name);
-        if (matches?.length !== 1 || !matches[0]!.mesh)
-          throw new Error(`Cockpit requires one mesh named ${name}`);
-        const pane = matches[0]!;
-        const geometry = pane.mesh!.geometry;
-        if (
-          !geometry.faces.length ||
-          geometry.texCoords.length !== geometry.vertices.length ||
-          geometry.vertices.some((v) => Math.abs(v.z) > 1e-6)
-        )
-          throw new Error(`Invalid planar cockpit surface: ${name}`);
+      cockpitProjectionData.panes.map((record) => {
+        const physical = nodes.get(record.physicalPane);
+        if (physical?.length !== 1 || !physical[0]!.mesh)
+          throw new Error(
+            `Cockpit requires one glass mesh: ${record.physicalPane}`,
+          );
+        const pane = new Node3D(record.projectionName);
+        pane.matrix = record.matrixColumnMajor;
+        pane.mesh = new Mesh3D(
+          new MeshGeometry(
+            record.positions.map(([x, y, z]) => ({ x, y, z })),
+            [{ id: 'projection', indices: [0, 1, 2, 3], material: 0 }],
+            [],
+            { texCoords: record.uv0 },
+          ),
+          [{ color: '#ffffff', opacity: 0, unlit: true }],
+        );
+        modelRoot.add(pane);
         return pane;
       }),
     );
     this.pane = this.panes[0]!;
-    const authored = this.pane.worldMatrix();
-    const targetTilt =
-      Math.atan2(-authored[6], authored[5]) +
-      (frontWindshieldExtraTiltDegrees * Math.PI) / 180;
-    // Convert the requested game-space tilt through the GLB's nonuniform scale.
-    const slope = Math.tan(targetTilt);
-    const localTilt = Math.atan(
-      -(authored[6] + slope * authored[5]) /
-        (authored[10] + slope * authored[9]),
-    );
-    this.pane.matrix = multiplyMatrices(
-      this.pane.matrix ?? transformMatrix(this.pane.transform),
-      transformMatrix({
-        position: { x: 0, y: 0, z: 0 },
-        rotation: { x: localTilt, y: 0, z: 0 },
-        scale: { x: 1, y: 1, z: 1 },
-      }),
-    );
     const world = this.pane.worldMatrix();
     // Place the fixed aiming mark at the pilot's forward sightline on this actual plane.
     // The local +Z offset moves projection toward the pilot, away from the glass.
@@ -98,8 +80,8 @@ export class WindshieldSurface {
       },
       rotation: { x: 0, y: 0, z: 0 },
       scale: {
-        x: 1 / Math.hypot(world[0], world[1], world[2]),
-        y: 1 / Math.hypot(world[4], world[5], world[6]),
+        x: 0.15 / Math.hypot(world[0], world[1], world[2]),
+        y: 0.15 / Math.hypot(world[4], world[5], world[6]),
         z: 1,
       },
     };
@@ -108,7 +90,7 @@ export class WindshieldSurface {
       pane.castsShadow = pane.receivesShadow = false;
     for (const pane of this.panes)
       pane.mesh = new Mesh3D(pane.mesh!.geometry, [
-        { color: '#86b9bd', opacity: 0.025, unlit: true },
+        { color: '#ffffff', opacity: 0, unlit: true },
       ]);
     this.screens = Object.freeze(
       this.panes.map((pane, index) => {

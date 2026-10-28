@@ -8,14 +8,14 @@ import {
   TextureImage,
   embeddedGlbImages,
 } from '../src/3d/index.js';
-import { installWalkingShip } from '../examples/walking/ShipAsset.js';
+import { installWalkingShip } from '../games/farwake/interior/ShipAsset.js';
 import {
   readSeatAnchors,
   seatCameraGeometry,
-} from '../examples/walking/SeatAnchors.js';
-import { SeatTransition } from '../examples/walking/SeatTransition.js';
+} from '../games/farwake/interior/SeatAnchors.js';
+import { SeatTransition } from '../games/farwake/interior/SeatTransition.js';
 import { shipVersions } from '../examples/walking/ShipVersions.js';
-import { shipShadowCasters } from '../examples/walking/ShipShadows.js';
+import { shipShadowCasters } from '../games/farwake/interior/ShipShadows.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 
 for (const version of ['v85', 'v86'] as const)

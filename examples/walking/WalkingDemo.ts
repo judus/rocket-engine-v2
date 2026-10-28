@@ -1,5 +1,5 @@
-import { SeatTransition } from './SeatTransition.js';
-import type { SeatAnchors } from './SeatTransition.js';
+import { SeatTransition } from '../../games/farwake/interior/SeatTransition.js';
+import type { SeatAnchors } from '../../games/farwake/interior/SeatTransition.js';
 import { Rocket, Scene2D, Input, firstPersonInput } from '../../src/index.js';
 import { PerspectiveCamera } from '../../src/3d/index.js';
 import { WebGLSurface, WebGLMeshRenderer3D } from '../../src/webgl/index.js';
@@ -8,7 +8,7 @@ import {
   KinematicCharacter3D,
 } from '../../src/physics/3d/index.js';
 import { ShipMetrics } from './ShipMetrics.js';
-import { ShipGlow } from './ShipGlow.js';
+import { ShipGlow } from '../../games/farwake/interior/ShipGlow.js';
 import type { BloomOptions, ToneMapping3D } from '../../src/webgl/index.js';
 import { MovingCourse } from './MovingCourse.js';
 import type {

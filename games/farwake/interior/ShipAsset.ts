@@ -1,10 +1,15 @@
-import { Node3D, multiplyMatrices } from '../../src/3d/index.js';
-import type { GlbInstance, Vec3 } from '../../src/3d/index.js';
+import { Node3D, multiplyMatrices } from '../../../src/3d/index.js';
+import type { GlbInstance, Vec3 } from '../../../src/3d/index.js';
 import {
   CollisionWorld3D,
   KinematicCharacter3D,
-} from '../../src/physics/3d/index.js';
-import type { WalkingLocation } from './WalkingDemo.js';
+} from '../../../src/physics/3d/index.js';
+export interface WalkingLocation {
+  readonly id: string;
+  readonly label: string;
+  readonly feet: Readonly<Vec3>;
+  readonly yaw: number;
+}
 // glTF is right-handed. Rocket's +Z-forward camera is left-handed.
 // Reflect depth once at this asset boundary; points/headings and geometry agree.
 export function shipToRocket(point: Readonly<Vec3>): Readonly<Vec3> {

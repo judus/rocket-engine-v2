@@ -1,4 +1,5 @@
 import { stationLocation } from '../stations/StationDocking.js';
+import { cockpitAlerts } from './CockpitAlerts.js';
 import { aimProjection } from '../combat/AimProjection.js';
 import { miningLaser } from '../mining/MiningDefinition.js';
 import { miningView } from '../visuals/MiningView.js';
@@ -25,8 +26,10 @@ import type {
   WebGLRenderTarget,
   WebGLMeshRenderer3D,
 } from '../../../src/webgl/index.js';
-import { hi3dCockpitDisplays } from '../visuals/Hi3dCockpitDisplays.js';
-import { hi3dCockpitLamps } from '../visuals/Hi3dCockpitLamps.js';
+import {
+  bindAuthoredCockpitDisplays,
+  authoredDisplayNames,
+} from './AuthoredCockpitDisplays.js';
 import { cockpitScreenLights } from '../visuals/CockpitScreenLights.js';
 import {
   cockpitShadowFit,
@@ -61,7 +64,7 @@ export function createCockpitScene(
   const root = new Node3D('flight world'),
     rig = new Node3D('ship cockpit');
   const response = new CockpitResponse(ship);
-  const { assembly, fit } = mountCockpitModel(modelRoot);
+  const { assembly } = mountCockpitModel(modelRoot);
   const field = world.field;
   root.add(field).add(rig);
   if (world.station) root.add(world.station);
@@ -75,77 +78,18 @@ export function createCockpitScene(
   rig.add(response.root);
   response.root.add(assembly);
   const instruments = new CockpitInstruments(ship, gunfire);
-  const displays = hi3dCockpitDisplays(
+  const alerts = cockpitAlerts(modelRoot);
+  const displays = bindAuthoredCockpitDisplays(modelRoot, [
     { image: instruments.navigation.image },
     { image: instruments.computer.image },
-    instruments.overhead.map((d) => ({ image: d.image })) as [
-      { image: typeof instruments.navigation.image },
-      { image: typeof instruments.navigation.image },
-      { image: typeof instruments.navigation.image },
-    ],
-  );
-  displays.transform = {
-    ...displays.transform,
-    position: { x: 0, y: -1.5, z: 0 },
-  };
-  // Final hand-fitted calibration from the rendering testbed, in source units.
-  // These are asset placement values, independent of camera/viewport size.
-  const displayOffsets = [
-    [-0.01, 0.011], // navigation
-    [-0.079, 0.011], // systems
-    [0, -0.03], // attitude
-    [0, -0.03], // speed
-    [-0.007, -0.03], // position
-  ] as const;
-  displayOffsets.forEach(([x, y], index) => {
-    const node = displays.children[index]!;
-    node.transform = {
-      ...node.transform,
-      position: {
-        x: node.transform.position.x + x,
-        y: node.transform.position.y + y,
-        z: node.transform.position.z,
-      },
-    };
-  });
-  fit.add(displays);
+    ...instruments.overhead.map((display) => ({ image: display.image })),
+  ]);
   const screenLights = cockpitScreenLights(
-    displays,
-    [
-      'Hi3D radar',
-      'Hi3D flight',
-      'Hi3D attitude',
-      'Hi3D speed',
-      'Hi3D position',
-    ],
+    modelRoot,
+    authoredDisplayNames,
     'soft-cyan',
   );
-  const lamps = hi3dCockpitLamps();
-  lamps.root.transform = displays.transform;
-  lamps.setCockpitScale(0.8, 0.93);
-  const lampOffsets = [
-    [0.008, -0.015], // overhead left
-    [-0.014, -0.012], // overhead right
-    [0.003, 0.01], // centre console
-    [-0.021, 0.035], // right console
-    [0.009, -0.058], // amber alert
-    [-0.038, -0.058], // red alert
-  ] as const;
-  lampOffsets.forEach(([x, y], index) => {
-    const node = lamps.root.children[index]!;
-    node.transform = {
-      ...node.transform,
-      position: {
-        x: node.transform.position.x + x,
-        y: node.transform.position.y + y,
-        z: node.transform.position.z,
-      },
-    };
-  });
-  lamps.setSize(4, 0.686);
-  lamps.setSize(5, 0.686);
-  fit.add(lamps.root);
-  const pilotEye = { x: 0, y: 1.48, z: -3.37 };
+  const pilotEye = { x: 0, y: 3.01, z: 1.35 };
   const hud = new WindshieldHud();
   const windshield = new WindshieldSurface(modelRoot, hud, pilotEye);
   hud.stabilizeInnerReticle(rig);
@@ -154,10 +98,8 @@ export function createCockpitScene(
   hud.stableReticle.add(steeringCue.root);
   if (app) windshield.setDisplayImage(app.image);
   const camera = new PerspectiveCamera();
-  // The fitted cockpit starts >1.4 m ahead of the pilot. Reserving depth to
-  // 5 cm wastes distant precision and makes the kilometre-scale station fight
-  // with its thin dock details. Keep clearance for the cosmetic cockpit motion.
-  camera.near = 1;
+  // Metre-sized cockpit near the authored pilot eye; logarithmic depth retains exterior range.
+  camera.near = 0.04;
   camera.far = 100000;
   const sun = distantSun();
   root.add(sun.node);
@@ -231,17 +173,13 @@ export function createCockpitScene(
       camera.pitch = b.pitchRadians;
       camera.roll = b.rollRadians;
       sun.update(eye, sunDirection);
-      lamps.setPowered(0, true);
-      lamps.setPowered(1, true);
-      lamps.setPowered(2, ship.telemetry.engine.activityFraction > 0);
-      lamps.setPowered(3, ship.telemetry.dampers.activityFraction > 0);
-      lamps.setPowered(
-        4,
-        ship.computer.telemetry.alerts.some((a) => a.severity === 'warning'),
-      );
-      lamps.setPowered(
-        5,
-        ship.computer.telemetry.alerts.some((a) => a.severity === 'critical'),
+      alerts(
+        ship.computer.telemetry.alerts.some(
+          (alert) => alert.severity === 'warning',
+        ),
+        ship.computer.telemetry.alerts.some(
+          (alert) => alert.severity === 'critical',
+        ),
       );
       const targeting = gunfire?.telemetry.targeting;
       const miningReading = mining?.telemetry;
@@ -328,8 +266,6 @@ export function createCockpitScene(
             intensity: 0.7,
             minimumDistance: 1.5,
           },
-          ...lamps.buttonLights(),
-          ...lamps.alertLights(),
           ...screenLights(0.25, true),
         ],
         lightingEnabled: true,
@@ -360,12 +296,12 @@ export function createCockpitScene(
         windshield.mode === 'display'
       )
         app?.click(hit.uv[0], hit.uv[1]);
-      if (hit && hit.node === displays.children[1] && hit.uv)
+      if (hit && hit.node === displays[1] && hit.uv)
         instruments.clickComputer(
           hit.uv[0] * instruments.computer.image.width,
           hit.uv[1] * instruments.computer.image.height,
         );
-      if (hit?.node === displays.children[0]) instruments.nextDestination();
+      if (hit?.node === displays[0]) instruments.nextDestination();
     },
   };
 }

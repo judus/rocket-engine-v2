@@ -1,6 +1,6 @@
-import { Node3D } from '../../src/3d/index.js';
-import type { GlbInstance } from '../../src/3d/index.js';
-import { CollisionWorld3D } from '../../src/physics/3d/index.js';
+import { Node3D } from '../../../src/3d/index.js';
+import type { GlbInstance } from '../../../src/3d/index.js';
+import { CollisionWorld3D } from '../../../src/physics/3d/index.js';
 import { shipToRocket } from './ShipAsset.js';
 import type { SeatAnchors } from './SeatTransition.js';
 

@@ -1,4 +1,4 @@
-import type { GlbInstance } from '../../src/3d/index.js';
+import type { GlbInstance } from '../../../src/3d/index.js';
 import { shipLighting } from './ShipLighting.js';
 import { shipIndirectLight } from './ShipIndirect.js';
 import { shipGlow } from './ShipGlow.js';

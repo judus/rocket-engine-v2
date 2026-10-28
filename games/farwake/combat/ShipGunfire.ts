@@ -15,23 +15,24 @@ import type { GunWorld } from './CombatWorld.js';
 export const gunHardpoints: Readonly<
   Record<string, readonly Readonly<Vec3>[]>
 > = {
-  // Muzzle tips, not mount bases: forward of the glass/frame, outside the cabin.
-  'mount-1': [{ x: -3.5, y: 1.5, z: 3.2 }],
-  'mount-2': [{ x: 3.5, y: 1.5, z: 3.2 }],
-  'mount-3': [{ x: -5.5, y: 0.7, z: 2.6 }],
-  'mount-4': [{ x: 5.5, y: 0.7, z: 2.6 }],
+  // V86 cockpit bounds: front 2.67 m, roof 4.67 m. Keep tips clear
+  // of the shell plus cosmetic sway and the full tracer radius.
+  'mount-1': [{ x: -3.5, y: 1.5, z: 4.7 }],
+  'mount-2': [{ x: 3.5, y: 1.5, z: 4.7 }],
+  'mount-3': [{ x: -5.5, y: 0.7, z: 4.1 }],
+  'mount-4': [{ x: 5.5, y: 0.7, z: 4.1 }],
   // Compact vertical outer doubles: upper/lower barrels, no wide X-wing split.
   'mount-5': [
-    { x: -8.5, y: 1.75, z: 2 },
-    { x: -8.5, y: -0.75, z: 2 },
+    { x: -8.5, y: 1.75, z: 3.5 },
+    { x: -8.5, y: -0.75, z: 3.5 },
   ],
   'mount-6': [
-    { x: 8.5, y: 1.75, z: 2 },
-    { x: 8.5, y: -0.75, z: 2 },
+    { x: 8.5, y: 1.75, z: 3.5 },
+    { x: 8.5, y: -0.75, z: 3.5 },
   ],
   'mount-7': [
-    { x: -1.2, y: 4.4, z: 2 },
-    { x: 1.2, y: 4.4, z: 2 },
+    { x: -1.2, y: 5.93, z: 3.5 },
+    { x: 1.2, y: 5.93, z: 3.5 },
   ],
 };
 export interface GunBolt {

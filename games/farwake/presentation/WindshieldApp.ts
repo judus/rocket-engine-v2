@@ -17,7 +17,7 @@ export interface WindshieldActions {
 const aboardButton = { x: 319, y: 420, width: 630, height: 90 };
 export function aboardControlAt(u: number, v: number): boolean {
   const x = u * 2048,
-    y = (1 - v) * 1408;
+    y = v * 1408;
   return (
     x >= aboardButton.x &&
     x <= aboardButton.x + aboardButton.width &&
@@ -49,7 +49,7 @@ export function crewControlAt(
   details: boolean,
 ): CrewControl | null {
   const x = u * width,
-    y = (1 - v) * height;
+    y = v * height;
   const inside = (r: { x: number; y: number; width: number; height: number }) =>
     x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height;
   if (details) {
@@ -85,7 +85,7 @@ const dialogueChoices = [
 ] as const;
 export function commsControlAt(u: number, v: number): 'end' | number | null {
   const x = u * width,
-    y = (1 - v) * height;
+    y = v * height;
   if (
     x >= callEnd.x &&
     x <= callEnd.x + callEnd.width &&
@@ -114,10 +114,10 @@ export class WindshieldPages {
       throw new Error('Invalid windshield page');
     this.#selected = index;
   }
-  /** Authored pane UV has its origin at the bottom-left. */
+  /** Authored pane UV has its origin at the top-left. */
   hit(u: number, v: number): number | null {
     const x = u * width,
-      y = (1 - v) * height;
+      y = v * height;
     if (y < tabs.top || y > tabs.top + tabs.height) return null;
     for (let i = 0; i < windshieldPages.length; i++) {
       const left = tabs.left + i * (tabs.width + tabs.gap);
@@ -195,7 +195,7 @@ export class WindshieldApp {
     }
     if (this.pages.selected === 1) {
       const x = u * width,
-        y = (1 - v) * height;
+        y = v * height;
       if (
         x >= tabs.left &&
         x <= tabs.left + 630 &&
@@ -436,15 +436,9 @@ export class WindshieldApp {
         });
       });
     }
-    // The authored glass UV runs bottom-to-top; texture rows run top-to-bottom.
-    const rgba = ctx.getImageData(0, 0, width, height).data;
-    const pixels = new Uint8Array(rgba.length);
-    const stride = width * 4;
-    for (let row = 0; row < height; row++)
-      pixels.set(
-        rgba.subarray(row * stride, (row + 1) * stride),
-        (height - row - 1) * stride,
-      );
-    this.image.update(pixels);
+    // The projection contract uses top-left UVs, matching canvas row order.
+    this.image.update(
+      new Uint8Array(ctx.getImageData(0, 0, width, height).data),
+    );
   }
 }

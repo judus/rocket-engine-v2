@@ -2649,7 +2649,7 @@ void test('selective bloom extracts only from its caller-owned source and reject
 });
 void test('ship glow shares scene meshes, clears illumination for its mask and retains post resources until resize/disposal', async () => {
   const { ShipGlow, shipGlow } =
-    await import('../examples/walking/ShipGlow.js');
+    await import('../games/farwake/interior/ShipGlow.js');
   const f = fixture(),
     renderer = new WebGLMeshRenderer3D(f.gl, {
       lighting: true,
@@ -2831,7 +2831,7 @@ void test('contact shading validates projection/depth boundaries and AA without 
 });
 void test('ship post skips its emission scene when only AA is enabled, and profile windows reset by configuration', async () => {
   const { ShipGlow, shipGlow } =
-    await import('../examples/walking/ShipGlow.js');
+    await import('../games/farwake/interior/ShipGlow.js');
   const { ShipMetrics } = await import('../examples/walking/ShipMetrics.js');
   const f = fixture(),
     renderer = new WebGLMeshRenderer3D(f.gl, {

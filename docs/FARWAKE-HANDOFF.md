@@ -96,3 +96,37 @@ These considerations, without measurements, were sent to Bart in **Artwork → F
 - Julien's reference, not an instruction to copy: <https://github.com/simondevyoutube?tab=repositories>.
 
 Work in small, explicit slices. Preserve accepted behaviour, distinguish implemented/proposed/unverified, and avoid speculative redesign or extra ceremony.
+
+## 2026-10-28 — V86 cockpit and aboard walking
+
+The game now consumes Bart's V86 cockpit at authored metre scale and pilot eye
+(Rocket coordinates `0, 3.01, 1.35`). `scripts/ship-walking/cockpit.py v86`
+reproduces the cockpit-only GLB, preserving the CockpitRoot subtree, transforms,
+geometry and textures while pruning the rest of the ship. Source/runtime hashes
+are in `games/farwake/assets/ship-v86/receipt.json`. The independent canopy UI
+contract is pinned to the same source; curved physical glass remains intact.
+Projection patches are intentionally smaller than the full glazing, so this
+first integration dims UI patches rather than the whole canopy. Canvas and
+picking both use top-left UVs. Five authored display faces use existing live
+instrument textures. Confirmed amber/red lens owners show existing warning and
+critical predicates; generic numbered switches remain decorative/unassigned.
+
+`Stand up · Aboard` (also Systems → Ship → Aboard) transitions from the pilot eye
+to the validated standing exit. WASD/arrows or captured mouse move/look; E or
+`Take the helm` seats the player and returns to flight. `Use keyboard look`
+provides a capture-free alternative. Pause resumes the same aboard pose.
+Compartments still opens the existing production/inventory views. The walking
+route is `aboard:walk`, driven by the same Rocket runtime/fixed interval, and
+FarwakeSession remains the only owner of ship simulation/economy progression.
+Leaving flight clears flight/fire input; walking never steps the session itself.
+
+Shared asset, collision, seat and lighting presentation code moved from
+`examples/walking` to `games/farwake/interior`; the walking demo consumes the same
+implementation. The older demo asset versions remain available for comparison.
+The flight view draws only the cockpit cell. Walking draws the static full
+interior with accepted corridor/workroom lighting and live dashboard textures.
+The exterior flight world is currently drawn only at the helm: walking windows
+show a dark background, not the moving asteroid/station scene. There is no
+seamless exterior traversal or operational interior lift in this slice.
+Prototype muzzle tips were moved clear of the new measured shell bounds (front
+2.67 m, roof 4.67 m); this does not bind them to Bart's exterior weapon artwork.

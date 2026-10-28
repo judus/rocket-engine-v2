@@ -4,7 +4,7 @@ V42's Glow switch uses the existing `WebGLBloomPipeline` and `WebGLBloomPass`.
 The source asset, lighting/exposure, indirect-fill calibration and simulation
 remain the same. Older asset presentations do not enable this optional path.
 
-`examples/walking/ShipGlow.ts` renders the normal scene to the pipeline's retained
+`games/farwake/interior/ShipGlow.ts` renders the normal scene to the pipeline's retained
 RGBA8/depth target. Before that, it renders a lightless image of the same geometry into a
 second retained target: no direct lights and environment intensity zero. Authored
 emission remains, and opaque non-emissive geometry writes black with normal depth
