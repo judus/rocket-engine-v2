@@ -485,6 +485,7 @@ async function start(): Promise<void> {
     () => navigate(interiors!.lastRoute),
     fail,
     view.instruments,
+    () => videoPreferences,
   );
   walking.show(false);
   const fpsCounter = element('#fps-counter');

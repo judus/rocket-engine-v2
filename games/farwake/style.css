@@ -1430,3 +1430,15 @@ output {
   top: auto;
   bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
+
+.aboard-metrics {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  z-index: 3;
+  background: #03090cee;
+  color: #bfeee4;
+  padding: 8px;
+  font: 12px monospace;
+  pointer-events: none;
+}

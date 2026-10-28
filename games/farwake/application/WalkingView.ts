@@ -1,3 +1,6 @@
+import { staticSceneBatches } from '../../../src/3d/index.js';
+import { videoSurfaceScale } from '../settings/VideoSettings.js';
+import type { VideoSettings } from '../settings/VideoSettings.js';
 import { Input, firstPersonInput } from '../../../src/index.js';
 import type { Rocket } from '../../../src/index.js';
 import { Stage2D } from '../../../src/experimental/index.js';
@@ -34,6 +37,7 @@ export async function createWalkingView(
   compartments: () => void,
   onError: (error: unknown) => void,
   instruments: CockpitInstruments,
+  video: () => VideoSettings,
 ) {
   const base = new URL(
     '../../../../examples/walking/assets/ship-v86/',
@@ -86,6 +90,10 @@ export async function createWalkingView(
     true,
     0.08,
   );
+  const renderShip = staticSceneBatches(ship.root, {
+    cellSize: 4,
+    lightsForNode: presentation.lightsForNode,
+  });
   const actor = new KinematicCharacter3D(ship.world, anchors.approach.feet);
   const cameraGeometry = seatCameraGeometry(instance);
   const seat = new SeatTransition(anchors, ship.world, actor, cameraGeometry);
@@ -97,6 +105,14 @@ export async function createWalkingView(
     pitch = 0,
     jump = false,
     eyeY = anchors.exit.feet.y + 1.62;
+  const profile = new URLSearchParams(location.search).has('profile');
+  const metrics = document.createElement('output');
+  metrics.className = 'aboard-metrics';
+  metrics.hidden = !profile;
+  host.append(metrics);
+  let samples = 0,
+    submitMs = 0,
+    reportAt = 0;
   const toolbar = document.createElement('div');
   toolbar.className = 'aboard-toolbar';
   const interact = document.createElement('button');
@@ -247,10 +263,14 @@ export async function createWalkingView(
     scene: navigator,
     render() {
       if (navigator.current !== 'aboard:walk' || !gpu.current) return;
-      surface.resize(1, host.clientWidth / Math.max(1, host.clientHeight));
-      gpu.current.glow.render(
+      surface.resize(
+        videoSurfaceScale(video(), window.devicePixelRatio || 1),
+        host.clientWidth / Math.max(1, host.clientHeight),
+      );
+      const started = performance.now();
+      const stats = gpu.current.glow.render(
         gpu.current.renderer,
-        ship.root,
+        renderShip.root,
         camera,
         surface.canvas.width,
         surface.canvas.height,
@@ -258,7 +278,7 @@ export async function createWalkingView(
           clearColor: [0.005, 0.009, 0.015],
           frustumCulling: true,
           lights: presentation.lights,
-          lightsForNode: presentation.lightsForNode,
+          lightsForNode: renderShip.lightsForNode,
           pointShadows: presentation.pointShadows,
           ...(presentation.environment
             ? { environment: presentation.environment }
@@ -269,8 +289,18 @@ export async function createWalkingView(
         { ...presentation.bloom, antialias: true },
         true,
       );
+      if (profile) {
+        submitMs += performance.now() - started;
+        samples++;
+        if (started - reportAt >= 1000) {
+          metrics.textContent = `${renderShip.sourceMeshes} → ${renderShip.renderMeshes} meshes · ${stats.drawCalls} draws · ${stats.triangles} triangles · CPU submit ${(submitMs / samples).toFixed(2)} ms · ${surface.canvas.width}×${surface.canvas.height}`;
+          reportAt = started;
+          samples = submitMs = 0;
+        }
+      }
     },
     dispose() {
+      metrics.remove();
       surface.dispose();
       actor.dispose();
       ship.world.dispose();
