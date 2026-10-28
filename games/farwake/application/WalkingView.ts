@@ -20,6 +20,7 @@ import {
   seatCameraGeometry,
 } from '../interior/SeatAnchors.js';
 import { SeatTransition } from '../interior/SeatTransition.js';
+import { shipVisibility } from '../interior/ShipVisibility.js';
 import { shipMood } from '../interior/ShipMood.js';
 import { shipShadowCasters } from '../interior/ShipShadows.js';
 import { shipPresentation } from '../interior/ShipPresentation.js';
@@ -43,12 +44,13 @@ export async function createWalkingView(
     '../../../../examples/walking/assets/ship-v86/',
     import.meta.url,
   );
-  const [asset, anchorResponse] = await Promise.all([
+  const [asset, anchorResponse, visibilityResponse] = await Promise.all([
     fetch(new URL('ship-walking.glb', base), { signal }),
     fetch(new URL('pilot-seat.json', base), { signal }),
+    fetch(new URL('visibility.json', base), { signal }),
   ]);
-  if (!asset.ok || !anchorResponse.ok)
-    throw new Error('Cannot load aboard ship and seat anchors');
+  if (!asset.ok || !anchorResponse.ok || !visibilityResponse.ok)
+    throw new Error('Cannot load aboard ship, seat anchors and visibility map');
   const bytes = await asset.arrayBuffer();
   const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
     .map((n) => n.toString(16).padStart(2, '0'))
@@ -65,6 +67,12 @@ export async function createWalkingView(
     ...instruments.overhead.map((display) => ({ image: display.image })),
   ]);
   shipShadowCasters(instance);
+  const visibility = shipVisibility(
+    await visibilityResponse.json(),
+    hash,
+    instance.root,
+    instance.nodes,
+  );
   const ship = installWalkingShip(instance);
   for (const node of instance.nodes)
     if (
@@ -92,8 +100,10 @@ export async function createWalkingView(
   );
   const renderShip = staticSceneBatches(ship.root, {
     cellSize: 4,
+    partitionForNode: visibility.partitionForNode,
     lightsForNode: presentation.lightsForNode,
   });
+  let portalCulling = true;
   const actor = new KinematicCharacter3D(ship.world, anchors.approach.feet);
   const cameraGeometry = seatCameraGeometry(instance);
   const seat = new SeatTransition(anchors, ship.world, actor, cameraGeometry);
@@ -125,6 +135,44 @@ export async function createWalkingView(
   pause.textContent = 'Pause';
   pause.addEventListener('click', () => navigate('menu'), { signal });
   toolbar.append(interact, rooms, lookMode, pause, status);
+  const profilePositions: HTMLButtonElement[] = [];
+  if (profile) {
+    const culling = document.createElement('button');
+    culling.textContent = 'Room culling: on';
+    culling.addEventListener(
+      'click',
+      () => {
+        portalCulling = !portalCulling;
+        culling.textContent = `Room culling: ${portalCulling ? 'on' : 'off'}`;
+        samples = submitMs = 0;
+        reportAt = performance.now();
+      },
+      { signal },
+    );
+    toolbar.append(culling);
+    for (const location of [
+      { id: 'pilot exit', feet: anchors.exit.feet, yaw: anchors.exit.yaw },
+      ...ship.spawns,
+    ]) {
+      const button = document.createElement('button');
+      button.textContent = `Profile: ${location.id}`;
+      button.disabled = true;
+      button.addEventListener(
+        'click',
+        () => {
+          actor.teleport(location.feet);
+          yaw = location.yaw;
+          pitch = 0;
+          eyeY = location.feet.y + 1.62;
+          samples = submitMs = 0;
+          reportAt = performance.now();
+        },
+        { signal },
+      );
+      profilePositions.push(button);
+      toolbar.append(button);
+    }
+  }
   host.append(toolbar);
   const scene = new Stage2D({
     fixed: true,
@@ -181,6 +229,7 @@ export async function createWalkingView(
           ? { ...seat.pose.eye, yaw: seat.pose.yaw, pitch: seat.pose.pitch }
           : { x: feet.x, y: eyeY, z: feet.z, yaw, pitch },
       );
+      for (const button of profilePositions) button.disabled = !seat.walking;
       interact.hidden = seat.walking && !seat.available;
       interact.disabled = seat.transitioning;
       interact.textContent = seat.transitioning
@@ -268,6 +317,13 @@ export async function createWalkingView(
         host.clientWidth / Math.max(1, host.clientHeight),
       );
       const started = performance.now();
+      const view = portalCulling
+        ? visibility.graph.visible(
+            camera,
+            surface.canvas.width,
+            surface.canvas.height,
+          )
+        : null;
       const stats = gpu.current.glow.render(
         gpu.current.renderer,
         renderShip.root,
@@ -277,6 +333,13 @@ export async function createWalkingView(
         {
           clearColor: [0.005, 0.009, 0.015],
           frustumCulling: true,
+          colorVisible: (node) =>
+            !view ||
+            visibility.visibleBounds(
+              renderShip.partitionForNode(node),
+              view,
+              renderShip.boundsForNode(node),
+            ),
           lights: presentation.lights,
           lightsForNode: renderShip.lightsForNode,
           pointShadows: presentation.pointShadows,
@@ -293,7 +356,7 @@ export async function createWalkingView(
         submitMs += performance.now() - started;
         samples++;
         if (started - reportAt >= 1000) {
-          metrics.textContent = `${renderShip.sourceMeshes} → ${renderShip.renderMeshes} meshes · ${stats.drawCalls} draws · ${stats.triangles} triangles · CPU submit ${(submitMs / samples).toFixed(2)} ms · ${surface.canvas.width}×${surface.canvas.height}`;
+          metrics.textContent = `${view ? `${view.cells.size}/${visibility.graph.cells.length} cells${view.conservative ? ' (conservative)' : ''}` : 'Room culling OFF'} · ${renderShip.sourceMeshes} → ${renderShip.renderMeshes} meshes · ${stats.drawCalls} draws · ${stats.triangles} triangles · CPU submit ${(submitMs / samples).toFixed(2)} ms · ${surface.canvas.width}×${surface.canvas.height}`;
           reportAt = started;
           samples = submitMs = 0;
         }

@@ -1411,6 +1411,7 @@ output {
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
 }
 .aboard-toolbar output {
   color: #c7d8d4;
@@ -1441,4 +1442,5 @@ output {
   padding: 8px;
   font: 12px monospace;
   pointer-events: none;
+  max-width: calc(100% - 10rem);
 }

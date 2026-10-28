@@ -4,10 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import {
   matrixPoint,
+  PerspectiveCamera,
   parseGlb,
   TextureImage,
   embeddedGlbImages,
 } from '../src/3d/index.js';
+import { shipVisibility } from '../games/farwake/interior/ShipVisibility.js';
 import { installWalkingShip } from '../games/farwake/interior/ShipAsset.js';
 import {
   readSeatAnchors,
@@ -78,7 +80,44 @@ for (const version of ['v85', 'v86'] as const)
         }
     });
     assert.ok(emissive > 0);
+    const visibility =
+      version === 'v86'
+        ? shipVisibility(
+            JSON.parse(
+              await readFile(new URL('visibility.json', base), 'utf8'),
+            ),
+            shipVersions[version].sha256,
+            instance.root,
+            instance.nodes,
+          )
+        : null;
     const ship = installWalkingShip(instance);
+    if (visibility) {
+      const all = new Set(visibility.graph.cells.map((c) => c.id));
+      let cullable = 0;
+      instance.root.traverse((node) => {
+        if (!node.mesh) return;
+        const key = visibility.partitionForNode(node);
+        assert.ok(visibility.visible(key, all));
+        if (!visibility.visible(key, new Set())) cullable++;
+      });
+      assert.ok(
+        cullable > 100,
+        'delivery classifies enclosed-room furnishings',
+      );
+      for (const point of [...ship.spawns, ...ship.route]) {
+        const eye = new PerspectiveCamera();
+        Object.assign(eye, { ...point.feet, y: point.feet.y + 1.62 });
+        for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+          eye.yaw = yaw;
+          assert.equal(
+            visibility.graph.visible(eye, 800, 600).conservative,
+            false,
+            point.id,
+          );
+        }
+      }
+    }
     const camera = seatCameraGeometry(instance);
     const anchors = readSeatAnchors(
       JSON.parse(await readFile(new URL('pilot-seat.json', base), 'utf8')),

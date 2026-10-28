@@ -71,3 +71,79 @@ Batch bounds conservatively include a few extra triangles. The corridor remains
 more expensive: one walk-through sample reached roughly 1,180 draw calls,
 15 ms submission and 59 FPS. Room/portal visibility remains future work; the
 current renderer still submits camera-frustum geometry behind opaque walls.
+
+## Authored visibility cells and portals
+
+`PortalVisibility3D` accepts world-space AABB cells and convex planar opening
+polygons connecting pairs of cells. Doors, windows and stair openings are all
+portals. It clips openings against the camera frustum and the openings already
+crossed along each path. Different paths into the same room remain independent;
+a per-path visited set prevents cycles. The near plane is intentionally excluded
+from portal clipping, so an opening closer than the near plane remains usable.
+At an opening plane the traversal stays conservative. Cameras outside cell
+coverage and graphs exceeding 4096 traversal states return all cells explicitly
+(`conservative: true`) rather than dropping geometry.
+
+Cell volumes must cover navigable space, with portals for **every** sightline.
+Overlapping volumes seed every containing cell. An optional `isOpen` predicate
+supports closed opaque doors; glass doors must keep visibility open. This API
+has no collision, animation or simulation ownership.
+
+Pass a stable `partitionForNode` to `staticSceneBatches` to prevent batches from
+merging different cell memberships. Its returned `partitionForNode` retrieves
+that ownership for prepared nodes. Pass the frame's visibility predicate as
+`colorVisible` to the WebGL renderer, **not** as `Node3D.visible`. The latter
+removes nodes from all passes; `colorVisible` leaves shadow capture and retained
+GPU allocations intact. Bloom and depth/color consumers use the same predicate.
+
+A cell with `{ id, exterior: true }` is an unseeded endpoint for windows and
+canopies. It never becomes a starting cell merely by enclosing the ship. Rays
+may continue through it into another visible window. Exterior and shared
+structural meshes can remain always visible independently of this topology.
+
+The FARWAKE sidecar contract is `farwake.visibility/1`, pinned by `assetSha256`.
+Finite `cells` use glTF-world `[x,y,z]` `min`/`max`; exterior cells have
+`exterior: true`. Each portal has an ID, a pair of cell IDs and convex planar
+`vertices`. Optional `nodeCells` maps authored node names to cell ID arrays;
+`[]` explicitly keeps a subtree global. The closest named ancestor wins.
+Boundary walls need all viewing cells or global ownership, never just their
+room. Unspecified primitives are classified only when their complete bounds
+fit inside a finite cell, with membership in every intersecting cell; all
+others stay global. The importer converts depth once before physics installation.
+
+In profiling mode, the position buttons reset to collision-validated ship
+spawns or the pilot exit. The room-culling switch changes only the color
+visibility predicate, preserving the same batches, geometry, lighting and shadow
+atlas for A/B comparisons. It is not a change to the ship simulation.
+
+The switch also skips graph traversal when off, so its CPU comparison includes
+the visibility computation cost when enabled, not only saved draw submissions.
+
+`visible()` returns an `intersects(cellId, min, max)` query as well as the visible
+cell set. Use it for each batch's precomputed `boundsForNode`, not just the room
+ID: a visible doorway does not make furnishings hidden behind the rest of that
+wall visible. Bounds are tested against every clipped aperture path into the
+cell. This remains conservative AABB culling; it is not per-triangle clipping.
+
+### Portal pilot acceptance, 28 October 2026
+
+The current V86 sidecar has 25 cells, 179 conservative opening quads and 115
+room-owned furnishings. Shared structure, cockpit and complex circulation
+remain global; this is not yet a complete tightly segmented interior.
+
+Matched lower-corridor profile pose, 2452×1846, same batches and lighting:
+
+| Room culling | Draw calls | Triangles | CPU submission | Observed FPS |
+| ------------ | ---------: | --------: | -------------: | -----------: |
+| Off          |        860 |   197,770 |       11.86 ms |         70.7 |
+| On           |        772 |   196,018 |       10.84 ms |         80.7 |
+
+These are viewpoint samples, not an average or a hardware guarantee. The saved
+on/off screenshots have identical scene pixels after excluding the diagnostic
+UI. This measured gain is modest because architectural surfaces retain global
+ownership. Tightening measured cell/structural ownership is further asset work;
+mesh simplification is not part of this change.
+
+The matched upper-corridor check reduced 838 → 756 draws and 209,442 → 207,858
+triangles, again with identical scene pixels outside the diagnostic UI. Browser
+checks also crossed the galley doorway in both directions with collision active.
