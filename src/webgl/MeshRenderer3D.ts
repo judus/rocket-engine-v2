@@ -231,6 +231,9 @@ export class WebGLMeshRenderer3D {
     const background = options.background
       ? skyBackgroundView(options.background, camera, width, height)
       : undefined;
+    const capturePointShadows =
+      options.pointShadows &&
+      this.#renderer.pointShadowNeedsUpdate(options.pointShadows);
     const depths = new Map<ColorDraw, number>();
     const used = new Set<Mesh3D>(),
       draws: ColorDraw[] = [];
@@ -265,7 +268,7 @@ export class WebGLMeshRenderer3D {
       if (
         !colorVisible &&
         !(
-          options.pointShadows &&
+          capturePointShadows &&
           node.castsShadow &&
           opacity === 1 &&
           !material.screenDoor &&

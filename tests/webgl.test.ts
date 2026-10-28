@@ -2498,14 +2498,21 @@ void test('point shadows include off-camera casters, map reordered local lamp se
   };
   const source = { lights: [shadowLamp, other], revision: 0, resolution: 64 };
   const lights = [ambient, other, shadowLamp];
+  const prepared: string[] = [];
+  const localLights = (node: Node3D) => {
+    prepared.push(node.name);
+    return lights;
+  };
   renderer.render(root, camera, 640, 360, {
     frustumCulling: true,
     lights: [ambient],
-    lightsForNode: () => lights,
+    lightsForNode: localLights,
     pointShadows: source,
     exposure: 0.8,
     toneMapping: 'aces',
   });
+  assert.deepEqual(prepared, ['receiver', 'off-camera caster']);
+  prepared.length = 0;
   assert.equal(renderer.pointShadowStats!.drawCalls, 12);
   assert.equal(f.draws, 13);
   const indices = f.calls.find((c) => c.name === 'uniform1iv')!
@@ -2516,7 +2523,10 @@ void test('point shadows include off-camera casters, map reordered local lamp se
     lights: [ambient],
     pointShadows: source,
     pointShadowsEnabled: false,
+    lightsForNode: localLights,
   });
+  assert.deepEqual(prepared, ['receiver']);
+  prepared.length = 0;
   assert.equal(renderer.pointShadowStats!.builds, 1);
   assert.equal(f.draws, 14);
   source.revision++;
@@ -2525,7 +2535,9 @@ void test('point shadows include off-camera casters, map reordered local lamp se
     frustumCulling: true,
     lights: [ambient],
     pointShadows: source,
+    lightsForNode: localLights,
   });
+  assert.deepEqual(prepared, ['receiver', 'off-camera caster']);
   assert.equal(renderer.pointShadowStats!.builds, 2);
   assert.throws(
     () => renderer.render(root, camera, 640, 360, { lights: [] }),

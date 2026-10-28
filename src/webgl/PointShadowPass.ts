@@ -27,10 +27,13 @@ export class WebGLPointShadowPass {
     this.#program = resource.program;
     this.#transform = resource.transform;
   }
+  needsUpdate(source: PointShadows3D): boolean {
+    return this.#source !== source || this.#revision !== source.revision;
+  }
   render(draws: readonly ShadowDraw[], source: PointShadows3D): void {
     if (this.#disposed || this.gl.isContextLost())
       throw new Error('Point shadow pass unavailable');
-    if (this.#source === source && this.#revision === source.revision) return;
+    if (!this.needsUpdate(source)) return;
     validatePointShadows(source);
     const gl = this.gl,
       size = source.resolution ?? 256,

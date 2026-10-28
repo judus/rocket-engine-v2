@@ -1195,6 +1195,10 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
   get backgroundStats() {
     return this.#skyPass?.stats;
   }
+  /** Whether off-camera casters are needed for a new static atlas capture. */
+  pointShadowNeedsUpdate(source: PointShadows3D): boolean {
+    return this.#pointShadowPass?.needsUpdate(source) ?? true;
+  }
   get pointShadowStats() {
     return this.#pointShadowPass?.stats;
   }

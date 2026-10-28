@@ -70,3 +70,5 @@ export { staticMeshBatches } from './StaticMeshBatch.js';
 export type { StaticMeshPart } from './StaticMeshBatch.js';
 
 export type { PointShadows3D } from './PointShadow.js';
+
+export { staticSceneBatches } from './StaticSceneBatch.js';
