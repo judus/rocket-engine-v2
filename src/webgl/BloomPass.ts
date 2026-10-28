@@ -17,6 +17,8 @@ export interface ContactShading {
   readonly strength?: number;
 }
 export interface BloomOptions {
+  /** Optional non-nesting instrumentation around individual GPU draw passes. */
+  readonly profilePass?: (name: string, draw: () => void) => void;
   /** Edge-adaptive post AA in display space; no temporal history. */
   readonly antialias?: boolean;
   /** Short-range screen-space contact approximation, with emissive protection. */
@@ -368,9 +370,13 @@ export class WebGLBloomPass {
       gl.bindSampler(unit, null);
       gl.bindTexture(gl.TEXTURE_2D, texture);
     };
-    const draw = () => {
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      this.#draws++;
+    const draw = (name: string) => {
+      const submit = () => {
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        this.#draws++;
+      };
+      if (options.profilePass) options.profilePass(name, submit);
+      else submit();
     };
     let glow = scene.texture;
     try {
@@ -379,18 +385,18 @@ export class WebGLBloomPass {
         a.bind(gl);
         bind(0, source.texture);
         gl.uniform1i(this.#uniforms.mode!, 0);
-        draw();
+        draw('extract');
         if (view !== 2) {
           gl.uniform1i(this.#uniforms.mode!, 1);
           for (let pair = 0; pair < 2; pair++) {
             b.bind(gl);
             bind(0, a.texture);
             gl.uniform2f(this.#uniforms.direction!, radius / width, 0);
-            draw();
+            draw(`blur-${pair}-x`);
             a.bind(gl);
             bind(0, b.texture);
             gl.uniform2f(this.#uniforms.direction!, 0, radius / height);
-            draw();
+            draw(`blur-${pair}-y`);
           }
         }
         glow = a.texture;
@@ -402,7 +408,7 @@ export class WebGLBloomPass {
       bind(1, scene.texture);
       bind(2, contact ? contact.source.depthTexture : scene.texture);
       bind(3, source.texture);
-      draw();
+      draw('composite');
     } finally {
       for (const unit of [0, 1, 2, 3]) {
         gl.activeTexture(gl.TEXTURE0 + unit);

@@ -22,7 +22,7 @@ float pointTap(vec2 uv,vec3 receiver,vec2 gradient,float layer){
   float reference=receiver.z+dot(gradient,centre-receiver.xy);
   return reference<=texture(pointShadowDepth,vec3(uv,layer)).r?1.0:0.0;
 }
-float pointVisibility(int index,vec3 normal,vec3 towardLight){
+float pointVisibility(int index,vec3 normal,vec3 towardLight,float contribution){
   int slot=pointShadowIndices[index];
   if(slot<0 || !receivePointShadow)return 1.0;
   vec3 d=worldPosition-lightVectors[index].xyz, a=abs(d);
@@ -40,6 +40,10 @@ float pointVisibility(int index,vec3 normal,vec3 towardLight){
   vec3 plane=vec3(uv,unbiassed), dx=dFdx(plane),dy=dFdy(plane);
   float determinant=dx.x*dy.y-dx.y*dy.x;
   vec2 gradient=abs(determinant)>1e-20?vec2(dy.y*dx.z-dx.y*dy.z,dx.x*dy.z-dy.x*dx.z)/determinant:vec2(0.0);
+  // Derivatives above must execute before any per-fragment contribution branch.
+  // A light outside its cone/range or behind the shaded normal adds exactly zero.
+  // Avoid all nine depth taps in that case without changing receiver gradients.
+  if(contribution<=0.0)return 1.0;
   vec3 receiverPlane=vec3(uv,reference);
   float layer=float(slot*6+face), visibility=0.0;
   if(!pointShadowPcf)return pointTap(uv,receiverPlane,gradient,layer);
@@ -53,10 +57,10 @@ float pointVisibility(int index,vec3 normal,vec3 towardLight){
   return material
     ? source.replace(
         'radiance+=energy*(materialResponseEnabled',
-        'radiance+=energy*pointVisibility(i,safeUnit(worldNormal),l)*(materialResponseEnabled',
+        'radiance+=energy*pointVisibility(i,safeUnit(worldNormal),l,max(energy.r,max(energy.g,energy.b))*max(dot(n,l),0.0))*(materialResponseEnabled',
       )
     : source.replace(
         'illumination+=lightColors[i].rgb*lightColors[i].a*diffuse*attenuation;',
-        'illumination+=lightColors[i].rgb*lightColors[i].a*diffuse*attenuation*pointVisibility(i,n,source.w>=2.0?normalize(source.xyz-worldPosition):source.xyz);',
+        'illumination+=lightColors[i].rgb*lightColors[i].a*diffuse*attenuation*pointVisibility(i,n,source.w>=2.0?normalize(source.xyz-worldPosition):source.xyz,diffuse*attenuation);',
       );
 }

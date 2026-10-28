@@ -1,5 +1,6 @@
 import {
   WebGLBloomPipeline,
+  WebGLGpuTimer,
   WebGLRenderTarget,
 } from '../../../src/webgl/index.js';
 import type {
@@ -27,7 +28,11 @@ const emissionLights = () => noLights;
 export class ShipGlow {
   readonly pipeline: WebGLBloomPipeline;
   readonly emission: WebGLRenderTarget;
-  constructor(gl: WebGL2RenderingContext) {
+  readonly timers = new Map<string, WebGLGpuTimer>();
+  constructor(
+    readonly gl: WebGL2RenderingContext,
+    readonly profile = false,
+  ) {
     this.pipeline = new WebGLBloomPipeline(gl);
     try {
       this.emission = new WebGLRenderTarget(gl, 1, 1, true, {
@@ -36,6 +41,21 @@ export class ShipGlow {
     } catch (error) {
       this.pipeline.dispose();
       throw error;
+    }
+  }
+  measure<T>(name: string, draw: () => T): T {
+    if (!this.profile) return draw();
+    let timer = this.timers.get(name);
+    if (!timer) {
+      timer = new WebGLGpuTimer(this.gl);
+      this.timers.set(name, timer);
+    }
+    timer.poll();
+    const active = timer.begin();
+    try {
+      return draw();
+    } finally {
+      if (active) timer.end();
     }
   }
   render(
@@ -55,22 +75,26 @@ export class ShipGlow {
       height,
       (target) => {
         const emission = needsMask
-          ? renderer.render(root, camera, width, height, {
-              ...frame,
-              target: this.emission,
-              clearColor: [0, 0, 0],
-              lights: noLights,
-              lightsForNode: emissionLights,
-              pointShadowsEnabled: false,
-              ...(frame.environment
-                ? { environment: { ...frame.environment, intensity: 0 } }
-                : {}),
-            })
+          ? this.measure('emission', () =>
+              renderer.render(root, camera, width, height, {
+                ...frame,
+                target: this.emission,
+                clearColor: [0, 0, 0],
+                lights: noLights,
+                lightsForNode: emissionLights,
+                pointShadowsEnabled: false,
+                ...(frame.environment
+                  ? { environment: { ...frame.environment, intensity: 0 } }
+                  : {}),
+              }),
+            )
           : undefined;
-        const scene = renderer.render(root, camera, width, height, {
-          ...frame,
-          target,
-        });
+        const scene = this.measure('scene', () =>
+          renderer.render(root, camera, width, height, {
+            ...frame,
+            target,
+          }),
+        );
         return {
           ...scene,
           drawCalls: scene.drawCalls + (emission?.drawCalls ?? 0),
@@ -79,6 +103,12 @@ export class ShipGlow {
       },
       {
         ...options,
+        ...(this.profile
+          ? {
+              profilePass: (name: string, draw: () => void) =>
+                this.measure(name, draw),
+            }
+          : {}),
         ...(needsMask ? { glowSource: this.emission } : {}),
         ...(contact
           ? {
@@ -101,6 +131,8 @@ export class ShipGlow {
     };
   }
   dispose(): undefined {
+    for (const timer of this.timers.values()) timer.dispose();
+    this.timers.clear();
     this.emission.dispose();
     this.pipeline.dispose();
   }

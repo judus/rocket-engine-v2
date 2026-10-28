@@ -299,7 +299,7 @@ export async function createWalkingView(
       pointShadows: true,
       environment: true,
     });
-    const glow = new ShipGlow(gl);
+    const glow = new ShipGlow(gl, profile);
     return {
       value: { renderer, glow },
       dispose() {
@@ -357,6 +357,14 @@ export async function createWalkingView(
         samples++;
         if (started - reportAt >= 1000) {
           metrics.textContent = `${view ? `${view.cells.size}/${visibility.graph.cells.length} cells${view.conservative ? ' (conservative)' : ''}` : 'Room culling OFF'} · ${renderShip.sourceMeshes} → ${renderShip.renderMeshes} meshes · ${stats.drawCalls} draws · ${stats.triangles} triangles · CPU submit ${(submitMs / samples).toFixed(2)} ms · ${surface.canvas.width}×${surface.canvas.height}`;
+          metrics.textContent +=
+            ' · GPU ' +
+            [...gpu.current.glow.timers]
+              .map(([name, timer]) => {
+                const timing = timer.stats;
+                return `${name}: ${timing.averageMs === null ? timing.status : timing.averageMs.toFixed(2) + ' ms'}`;
+              })
+              .join(' / ');
           reportAt = started;
           samples = submitMs = 0;
         }

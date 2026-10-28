@@ -181,3 +181,31 @@ surface to survive cell/bounds culling. Physics-route samples must stay inside
 coverage instead of invoking the conservative fallback. These are sampled
 acceptance checks, not exhaustive proof for every possible viewpoint. Local
 window/canopy envelopes and broad global slabs remain deliberately conservative.
+
+## GPU pass measurements at approximately 4K
+
+The aboard `?profile` overlay now reports asynchronous GPU query timings for the
+emission pass, lit scene, bloom extraction, each blur direction and final
+composite. Unsupported timers remain explicitly unavailable; queries never wait
+for GPU completion. Profiling is opt-in and queries are disposed with the view.
+
+Settled lower-corridor samples at 3850×2166, with 562 draws / 200,902 triangles:
+
+| Pass                              |       Before |   After |
+| --------------------------------- | -----------: | ------: |
+| Lit scene                         | 5.03–5.36 ms | 4.73 ms |
+| Emission                          | 0.63–0.84 ms | 0.64 ms |
+| Bloom extraction                  |      0.04 ms | 0.05 ms |
+| Each of four blur passes          | 0.02–0.03 ms | 0.02 ms |
+| Composite, contact shading and AA | 0.53–0.54 ms | 0.53 ms |
+
+Point shadows now skip nine depth taps when the light contributes zero because
+of its cone, range or shaded normal. Receiver derivatives still execute before
+this per-fragment branch. Full-resolution ship rendering, shadow filtering and
+post-processing quality are unchanged; matched scene screenshots were
+pixel-identical. Startup compilation/upload samples were excluded. These are
+local samples, not a frame-rate guarantee: CPU submission remained about 9 ms,
+so the remaining frame cost cannot be attributed entirely to GPU work.
+
+An emission-depth reuse experiment reduced lit-pass cost further but changed
+coplanar surface ordering. It was rejected and is not part of the implementation.

@@ -2356,6 +2356,15 @@ void test('point shadow contracts validate budgets and all six cube views share 
   const sourceCode = pointShadowFragmentSource(litFragmentSource, false);
   assert.match(sourceCode, /pointVisibility\(i/);
   assert.match(sourceCode, /centre-receiver.xy/);
+  assert.ok(
+    sourceCode.indexOf('dFdx(plane)') <
+      sourceCode.indexOf('if(contribution<=0.0)'),
+  );
+  assert.ok(
+    sourceCode.indexOf('if(contribution<=0.0)') <
+      sourceCode.indexOf('for(int y=-1'),
+  );
+  assert.match(sourceCode, /diffuse\*attenuation\);/);
   assert.deepEqual(displaySettings(), { exposure: 1, mode: 0 });
   assert.deepEqual(displaySettings(0.8, 'aces'), { exposure: 0.8, mode: 1 });
   assert.throws(() => displaySettings(0), /exposure/);
@@ -2629,7 +2638,22 @@ void test('selective bloom extracts only from its caller-owned source and reject
     source = new WebGLRenderTarget(f.gl, 64, 32),
     bloom = new WebGLBloomPass(f.gl);
   const before = f.calls.length;
-  bloom.render(scene, { glowSource: source });
+  const passes: string[] = [];
+  bloom.render(scene, {
+    glowSource: source,
+    profilePass: (name, draw) => {
+      passes.push(name);
+      draw();
+    },
+  });
+  assert.deepEqual(passes, [
+    'extract',
+    'blur-0-x',
+    'blur-0-y',
+    'blur-1-x',
+    'blur-1-y',
+    'composite',
+  ]);
   const binds = f.calls.slice(before).filter((c) => c.name === 'bindTexture');
   assert.ok(
     binds.some((c) => c.args[1] === source.texture),
@@ -3056,4 +3080,57 @@ void test('portal-hidden geometry retains resources and casts shadows on cache r
     1,
   );
   renderer.dispose();
+});
+
+void test('ship pass profiling remains asynchronous, sequential and closes queries when a draw fails', async () => {
+  const { ShipGlow } = await import('../games/farwake/interior/ShipGlow.js');
+  const f = fixture();
+  let active = false,
+    ended = 0,
+    deleted = 0;
+  const gl = new Proxy(f.gl, {
+    get(target, key) {
+      if (key === 'getExtension')
+        return () => ({ TIME_ELAPSED_EXT: 1, GPU_DISJOINT_EXT: 2 });
+      if (key === 'getParameter')
+        return (p: number): unknown =>
+          p === 2 ? false : target.getParameter(p);
+      if (key === 'createQuery') return () => ({});
+      if (key === 'beginQuery')
+        return () => {
+          assert.equal(active, false);
+          active = true;
+        };
+      if (key === 'endQuery')
+        return () => {
+          assert.equal(active, true);
+          active = false;
+          ended++;
+        };
+      if (key === 'getQueryParameter') return () => false;
+      if (key === 'deleteQuery')
+        return () => {
+          deleted++;
+        };
+      return Reflect.get(target, key) as unknown;
+    },
+  });
+  const glow = new ShipGlow(gl, true);
+  assert.equal(
+    glow.measure('scene', () => 42),
+    42,
+  );
+  assert.throws(
+    () =>
+      glow.measure('scene', () => {
+        throw new Error('draw failed');
+      }),
+    /draw failed/,
+  );
+  assert.equal(active, false);
+  for (let i = 0; i < 5; i++) glow.measure('scene', () => undefined);
+  assert.equal(ended, 4, 'pending GPU work is bounded without blocking draws');
+  assert.equal(glow.timers.get('scene')!.stats.averageMs, null);
+  glow.dispose();
+  assert.equal(deleted, 4);
 });
