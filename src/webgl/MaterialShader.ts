@@ -45,7 +45,7 @@ in vec2 surface;
 ${textures ? 'in vec2 uv; uniform sampler2D baseColorMap;' : ''}
 ${detailMapping ? 'uniform bool detailEnabled; uniform sampler2D detailColorMap; uniform vec4 detailParameters; uniform vec2 detailResponse;' : ''}
 ${detailMapping && normalMapping ? 'uniform sampler2D detailNormalMap;' : ''}
-${maps ? 'uniform sampler2D metallicRoughnessMap; uniform sampler2D occlusionMap; uniform float occlusionStrength; uniform int materialDebug;' : ''}
+${maps ? 'uniform sampler2D metallicRoughnessMap; uniform sampler2D occlusionMap; uniform sampler2D emissiveMap; uniform float occlusionStrength; uniform int materialDebug;' : ''}
 ${normalMapping ? 'in vec4 worldTangent; uniform sampler2D normalMap; uniform float normalScale; uniform bool normalMapEnabled; uniform bool normalDebug;' : ''}
 ${environment ? 'uniform samplerCube environmentSpecular; uniform samplerCube environmentDiffuse; uniform sampler2D environmentBrdf; uniform float environmentIntensity; uniform float environmentRotation; uniform float environmentMaxLod;' : ''}
 uniform vec3 cameraPosition;
@@ -168,7 +168,7 @@ void main(){
   }`
       : ''
   }
-  radiance=lightingEnabled ? radiance+emissiveColor : base;
+  radiance=lightingEnabled ? radiance+emissiveColor${maps ? '*texture(emissiveMap,uv).rgb' : ''} : base;
   vec3 c=clamp(radiance,0.0,1.0);
   vec3 srgb=mix(1.055*pow(c,vec3(1.0/2.4))-0.055,12.92*c,lessThanEqual(c,vec3(0.0031308)));
   pixel=vec4(srgb,1.0);

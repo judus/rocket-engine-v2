@@ -288,6 +288,7 @@ export class WebGLMeshRenderer3D {
       const texture = material.baseColorTexture,
         metallicRoughnessTexture = material.metallicRoughnessTexture,
         occlusionTexture = material.occlusionTexture,
+        emissiveTexture = material.emissiveTexture,
         normalTexture = material.normalTexture;
       used.add(node.mesh);
       let mesh = this.#cache.get(node.mesh);
@@ -336,6 +337,7 @@ export class WebGLMeshRenderer3D {
           'baseColorTexture',
           'metallicRoughnessTexture',
           'occlusionTexture',
+          'emissiveTexture',
           'normalTexture',
         ] as const) {
           const first = material[key];
@@ -386,7 +388,7 @@ export class WebGLMeshRenderer3D {
             'Split different occlusion strengths into separate primitives',
           );
         if (
-          (metallicRoughnessTexture || occlusionTexture) &&
+          (metallicRoughnessTexture || occlusionTexture || emissiveTexture) &&
           !this.#materialMaps
         )
           throw new Error('Material-map pipeline is not enabled');
@@ -396,6 +398,7 @@ export class WebGLMeshRenderer3D {
             texture ||
             metallicRoughnessTexture ||
             occlusionTexture ||
+            emissiveTexture ||
             normalTexture) &&
           (!this.#textures ||
             node.mesh.geometry.texCoords.length !==
@@ -445,6 +448,7 @@ export class WebGLMeshRenderer3D {
           ? { normalScale: material.normalScale }
           : {}),
         ...(metallicRoughnessTexture ? { metallicRoughnessTexture } : {}),
+        ...(emissiveTexture ? { emissiveTexture } : {}),
         ...(occlusionTexture ? { occlusionTexture } : {}),
         ...(material.environmentIntensityScale !== undefined
           ? { environmentIntensityScale: material.environmentIntensityScale }

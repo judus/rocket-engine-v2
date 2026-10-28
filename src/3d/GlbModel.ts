@@ -284,8 +284,9 @@ export function parseGlb(
   ).map((value, i): Material3D => {
     const m = object(value);
     absent(m, [
-      ...(options.resolveImage ? [] : ['normalTexture', 'occlusionTexture']),
-      'emissiveTexture',
+      ...(options.resolveImage
+        ? []
+        : ['normalTexture', 'occlusionTexture', 'emissiveTexture']),
     ]);
     const alphaMode = m.alphaMode ?? 'OPAQUE';
     if (alphaMode !== 'OPAQUE' && alphaMode !== 'BLEND')
@@ -327,6 +328,9 @@ export function parseGlb(
       metallicFactor: unit(p.metallicFactor ?? 1),
       roughnessFactor: unit(p.roughnessFactor ?? 1),
       emissiveFactor: emissive,
+      ...(m.emissiveTexture !== undefined
+        ? { emissiveTexture: binding(m.emissiveTexture, 'srgb') }
+        : {}),
       ...(p.baseColorTexture !== undefined
         ? { baseColorTexture: binding(p.baseColorTexture, 'srgb') }
         : {}),
@@ -416,7 +420,8 @@ export function parseGlb(
           tangents: meshTangents(geometry),
         });
       if (
-        (material.baseColorTexture ||
+        (material.emissiveTexture ||
+          material.baseColorTexture ||
           material.metallicRoughnessTexture ||
           material.occlusionTexture) &&
         !texCoords.length

@@ -81,6 +81,7 @@ export interface ColorDraw {
   readonly texture?: TextureBinding3D;
   readonly detailSurface?: DetailSurface3D;
   readonly metallicRoughnessTexture?: TextureBinding3D;
+  readonly emissiveTexture?: TextureBinding3D;
   readonly occlusionTexture?: TextureBinding3D;
   readonly occlusionStrength?: number;
   readonly environmentIntensityScale?: number;
@@ -307,6 +308,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         for (const name of [
           'metallicRoughnessMap',
           'occlusionMap',
+          'emissiveMap',
           'occlusionStrength',
           'materialDebug',
         ]) {
@@ -766,6 +768,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       texture,
       metallicRoughnessTexture,
       occlusionTexture,
+      emissiveTexture,
       occlusionStrength,
       normalTexture,
       normalScale,
@@ -782,7 +785,10 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         (!Number.isFinite(normalScale) || Math.abs(normalScale) > 1e6)
       )
         throw new Error('Invalid normal scale');
-      if ((metallicRoughnessTexture || occlusionTexture) && !this.#materialMaps)
+      if (
+        (metallicRoughnessTexture || occlusionTexture || emissiveTexture) &&
+        !this.#materialMaps
+      )
         throw new Error('Material-map pipeline is not enabled');
       if (
         occlusionStrength !== undefined &&
@@ -889,6 +895,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     if (this.#materialMaps) {
       gl.uniform1i(this.#litUniforms.metallicRoughnessMap!, 1);
       gl.uniform1i(this.#litUniforms.occlusionMap!, 2);
+      gl.uniform1i(this.#litUniforms.emissiveMap!, 11);
       gl.uniform1i(this.#litUniforms.materialDebug!, debug);
     }
     if (this.#normalMapping) {
@@ -990,6 +997,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           texture,
           metallicRoughnessTexture,
           occlusionTexture,
+          emissiveTexture,
           occlusionStrength,
           normalTexture,
           normalScale,
@@ -1126,6 +1134,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         if (this.#materialMaps) {
           this.#textureStore!.bind(metallicRoughnessTexture, 1, 'linear');
           this.#textureStore!.bind(occlusionTexture, 2, 'linear');
+          this.#textureStore!.bind(emissiveTexture, 11, 'srgb');
           gl.uniform1f(
             this.#litUniforms.occlusionStrength!,
             occlusionStrength ?? 1,

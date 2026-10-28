@@ -58,6 +58,8 @@ export interface Material3D {
   readonly baseColorFactor?: readonly number[];
   readonly metallicFactor?: number;
   readonly roughnessFactor?: number;
+  /** sRGB emissive color, multiplied by the linear emissive factor. */
+  readonly emissiveTexture?: TextureBinding3D;
   readonly emissiveFactor?: readonly number[];
 }
 
@@ -175,6 +177,8 @@ export class Mesh3D {
           m.baseColorTexture.image.colorSpace !== 'srgb'
         )
           throw new Error('Base color requires sRGB texture data');
+        if (m.emissiveTexture && m.emissiveTexture.image.colorSpace !== 'srgb')
+          throw new Error('Emission requires sRGB texture data');
         for (const binding of [m.metallicRoughnessTexture, m.occlusionTexture])
           if (binding && binding.image.colorSpace !== 'linear')
             throw new Error('Material maps require linear texture data');
@@ -257,6 +261,9 @@ export class Mesh3D {
             : {}),
           ...(m.baseColorFactor
             ? { baseColorFactor: Object.freeze([...m.baseColorFactor]) }
+            : {}),
+          ...(m.emissiveTexture
+            ? { emissiveTexture: textureBinding(m.emissiveTexture) }
             : {}),
           ...(m.emissiveFactor
             ? { emissiveFactor: Object.freeze([...m.emissiveFactor]) }

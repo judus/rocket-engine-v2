@@ -37,6 +37,7 @@ export function staticMeshBatches(
       binding(m.normalTexture),
       binding(m.metallicRoughnessTexture),
       binding(m.occlusionTexture),
+      binding(m.emissiveTexture),
     ]);
   const groups = new Map<
     string,

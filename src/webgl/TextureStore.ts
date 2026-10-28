@@ -48,10 +48,10 @@ export class WebGLTextureStore {
     // An active sampler must always have a complete texture, including untextured draws.
     if (
       !Number.isInteger(unit) ||
-      !((unit >= 0 && unit <= 3) || unit === 8 || unit === 9)
+      !((unit >= 0 && unit <= 3) || unit === 8 || unit === 9 || unit === 11)
     )
       throw new Error(
-        'Texture unit must be 0..3 or detail unit 8..9; 4..7 are reserved',
+        'Texture unit must be 0..3 or detail units 8..9 or emission unit 11; 4..7 and 10 are reserved',
       );
     const binding = textureBinding(
         source ?? { image: colorSpace === 'linear' ? linearWhite : white },

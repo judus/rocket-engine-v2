@@ -630,6 +630,22 @@ void test('packed maps require the opted-in pipeline and UVs; shared ORM binds o
   assert.equal(f.calls.filter((c) => c.name === 'texImage2D').length, 2); // one neutral base + one shared ORM
   assert.equal(f.calls.filter((c) => c.name === 'bufferData').length, 1);
   assert.equal(renderer.textureStats!.textures, 2);
+  const emission = new TextureImage(1, 1, new Uint8Array([80, 140, 220, 255]));
+  root.mesh = new Mesh3D(geometry, [
+    {
+      ...material,
+      emissiveTexture: { image: emission },
+      emissiveFactor: [4, 2, 1],
+    },
+  ]);
+  renderer.render(root, camera, 640, 360);
+  assert.ok(
+    f.calls.some(
+      (c) => c.name === 'bindSampler' && c.args[0] === 11 && c.args[1] !== null,
+    ),
+  );
+  assert.equal(renderer.textureStats!.textures, 3);
+
   assert.throws(
     () =>
       renderer.render(root, camera, 640, 360, {

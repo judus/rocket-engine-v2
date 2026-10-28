@@ -637,3 +637,44 @@ void test('display saturation and screen-door offsets validate and freeze at mat
     /coverage/,
   );
 });
+
+void test('emissive textures retain sRGB and use a unit separate from shadow and detail maps', () => {
+  const f = fixture(),
+    store = new WebGLTextureStore(f.gl),
+    binding = { image: image() };
+  store.begin();
+  store.bind(binding, 11, 'srgb');
+  assert.equal(
+    f.calls.filter((c) => c.name === 'bindSampler').at(-1)!.args[0],
+    11,
+  );
+  assert.throws(() => store.bind(binding, 10), /reserved/);
+  const geometry = new MeshGeometry(
+    [
+      { x: 0, y: 0, z: 0 },
+      { x: 1, y: 0, z: 0 },
+      { x: 0, y: 1, z: 0 },
+    ],
+    [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+  );
+  const mesh = new Mesh3D(geometry, [
+    { color: '#fff', emissiveTexture: binding, emissiveFactor: [4, 2, 1] },
+  ]);
+  assert.equal(mesh.materials[0]!.emissiveTexture!.image, binding.image);
+  assert.notEqual(mesh.materials[0]!.emissiveTexture, binding);
+  assert.throws(
+    () =>
+      new Mesh3D(geometry, [
+        {
+          color: '#fff',
+          emissiveTexture: {
+            image: new TextureImage(1, 1, new Uint8Array([0, 0, 0, 255]), {
+              colorSpace: 'linear',
+            }),
+          },
+        },
+      ]),
+    /sRGB/,
+  );
+  store.dispose();
+});
