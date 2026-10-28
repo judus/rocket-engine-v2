@@ -29,9 +29,10 @@ export class CockpitInstruments {
   readonly navigation = display();
   readonly computer = display();
   readonly overhead = [
-    display(448, 96),
-    display(384, 96),
-    display(512, 96),
+    // V86 authored faces are 0.1248 × 0.0494 m (48:19), with full-face UVs.
+    display(480, 190),
+    display(480, 190),
+    display(480, 190),
   ] as const;
   #elapsed = 1;
   readonly dashboard: CockpitDashboard;
@@ -127,17 +128,17 @@ export class CockpitInstruments {
       ctx.fillStyle = color;
       ctx.font = 'bold 30px monospace';
       ctx.textAlign = 'left';
-      ctx.fillText(reading.label, 18, 30);
+      ctx.fillText(reading.label, 18, 60);
       ctx.textAlign = 'right';
       ctx.fillText(
         `${(reading.fraction * 100).toFixed(0)}%`,
         canvas.width - 18,
-        30,
+        60,
       );
       ctx.fillStyle = instrumentPalette.gaugeTrack;
-      ctx.fillRect(18, 61, canvas.width - 36, 17);
+      ctx.fillRect(18, 118, canvas.width - 36, 32);
       ctx.fillStyle = color;
-      ctx.fillRect(18, 61, (canvas.width - 36) * reading.fraction, 17);
+      ctx.fillRect(18, 118, (canvas.width - 36) * reading.fraction, 32);
     });
     if (computer.alerts.length) {
       ctx.fillStyle = amber;
