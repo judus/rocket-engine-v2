@@ -209,3 +209,26 @@ so the remaining frame cost cannot be attributed entirely to GPU work.
 
 An emission-depth reuse experiment reduced lit-pass cost further but changed
 coplanar surface ordering. It was rejected and is not part of the implementation.
+
+## CPU preparation and transform reuse
+
+The optional `profileCpu(stage, milliseconds)` renderer callback separates
+`prepare` (traversal, visibility, draw construction and sorting), `validate`,
+`shadows`, `setup`, and `submit`. These are wall-clock CPU measurements, not GPU
+queries. FARWAKE aggregates the emission and lit pass stages per frame and shows
+a rolling 64-frame average under `?profile`. Initialization and concurrent build
+or test activity must settle before comparing results.
+
+The largest measured corridor cost was preparation, about 5.0 ms of an 8.5 ms
+render call at 2452×1846. Unchanged nodes now reuse local and world matrices.
+The cache compares all nine TRS components, so replacement transforms and edits
+through mutable vector aliases remain observable. Imported affine matrix
+assignment, ancestor edits, detach and reparenting invalidate by dependency;
+there is no caller-driven update phase. Returned cached matrices are immutable.
+Moving nodes still recompute; fixed-size matrix multiplication also avoids the
+old per-element array-construction callbacks while retaining arithmetic order.
+
+The same corridor still submits 516 draws and 192,526 triangles, and matched
+scene screenshots are pixel-identical. After the test workload stopped, the final lower-corridor sample measured
+2.06 ms preparation and 5.73 ms total CPU submission (baseline 8.48 ms). This is an engine computation reduction; geometry, visibility maps,
+resolution, materials, lights and shadow settings are unchanged.

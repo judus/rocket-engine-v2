@@ -151,3 +151,42 @@ void test('public renderer works without a DOM, clips geometry, returns counts a
   );
   assert.equal(calls.at(-1), 'restore');
 });
+
+void test('world matrices reuse unchanged work and observe nested edits, ancestors, reparenting and matrix overrides', () => {
+  const root = new Node3D(),
+    child = new Node3D(),
+    leaf = new Node3D();
+  root.add(child);
+  child.add(leaf);
+  const initial = leaf.worldMatrix();
+  assert.equal(leaf.worldMatrix(), initial);
+  assert.ok(Object.isFrozen(initial));
+  Object.assign(root.transform.position, { x: 4 });
+  const moved = leaf.worldMatrix();
+  assert.equal(moved[12], 4);
+  assert.notEqual(moved, initial);
+  assert.equal(leaf.worldMatrix(), moved);
+  Object.assign(child.transform.scale, { y: 3 });
+  assert.equal(leaf.worldMatrix()[5], 3);
+  Object.assign(child.transform.rotation, { z: Math.PI / 2 });
+  assert.ok(Math.abs(leaf.worldMatrix()[4] + 3) < 1e-10);
+  child.matrix = initial;
+  assert.equal(leaf.worldMatrix()[5], 1);
+  Object.assign(child.transform.position, { z: 7 });
+  assert.equal(leaf.worldMatrix()[14], 0);
+  child.matrix = null;
+  assert.equal(leaf.worldMatrix()[14], 7);
+  const other = new Node3D();
+  Object.assign(other.transform.position, { x: 10 });
+  other.add(child);
+  assert.equal(leaf.worldMatrix()[12], 10);
+  other.remove(child);
+  assert.equal(leaf.worldMatrix()[12], 0);
+  Object.assign(leaf.transform.position, { x: NaN });
+  assert.throws(() => leaf.worldMatrix(), /finite/);
+  Object.assign(leaf.transform.position, { x: 2 });
+  const expected = leaf.worldMatrix();
+  child.traverse((node, world) => {
+    if (node === leaf) assert.equal(world, expected);
+  });
+});

@@ -598,6 +598,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     draws: readonly ColorDraw[],
     depthTest = true,
     lighting: {
+      readonly profileCpu?: (stage: string, milliseconds: number) => void;
       readonly target?: WebGLRenderTarget;
       readonly logarithmicDepthFar?: number;
       readonly clearColor?: readonly [number, number, number];
@@ -618,6 +619,13 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       readonly shadowDebug?: boolean;
     } = { lights: [] },
   ): number {
+    let checkpoint = lighting.profileCpu ? performance.now() : 0;
+    const report = (stage: string) => {
+      if (!lighting.profileCpu) return;
+      const now = performance.now();
+      lighting.profileCpu(stage, now - checkpoint);
+      checkpoint = now;
+    };
     this.#live();
     const far = lighting.logarithmicDepthFar;
     if (this.#logDepth && (!Number.isFinite(far) || far! <= 0 || far! > 1e9))
@@ -809,6 +817,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       )
         throw new Error('Transform must be Float32-finite');
     }
+    report('validate');
     const gl = this.gl;
     if (pointShadows)
       this.#pointShadowPass!.render(
@@ -841,6 +850,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         })),
       shadow,
     );
+    report('shadows');
     draws = draws.filter((d) => d.colorVisible !== false);
     if (lighting.target) lighting.target.bind(gl);
     else {
@@ -987,6 +997,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           pointShadows.filter === 'hard' ? 0 : 1,
         );
       }
+      report('setup');
       let currentLights = uniforms;
       for (const [
         index,
@@ -1173,6 +1184,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       gl.useProgram(null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
+    report('submit');
     return triangles;
   }
   /** Diagnostic only; synchronous readback can stall the GPU. Call directly after draw. Bottom-left origin. */

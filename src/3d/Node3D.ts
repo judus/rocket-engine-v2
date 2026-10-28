@@ -92,13 +92,49 @@ export class Node3D {
     if (this.#children.delete(child)) child.#parent = null;
     return this;
   }
-  worldMatrix(): Matrix4 {
-    return multiplyMatrices(
-      this.#parent?.worldMatrix() ?? identityMatrix,
-      this.#matrix ?? transformMatrix(this.transform),
-    );
+  #trs: readonly number[] = [];
+  #local: Matrix4 | null = null;
+  #world: Matrix4 | null = null;
+  #worldLocal: Matrix4 | null = null;
+  #worldParent: Matrix4 | null = null;
+  #resolveWorld(parent: Matrix4): Matrix4 {
+    let local = this.#matrix;
+    if (!local) {
+      const { position: p, rotation: r, scale: s } = this.transform;
+      const old = this.#trs;
+      if (
+        !this.#local ||
+        !Object.is(p.x, old[0]) ||
+        !Object.is(p.y, old[1]) ||
+        !Object.is(p.z, old[2]) ||
+        !Object.is(r.x, old[3]) ||
+        !Object.is(r.y, old[4]) ||
+        !Object.is(r.z, old[5]) ||
+        !Object.is(s.x, old[6]) ||
+        !Object.is(s.y, old[7]) ||
+        !Object.is(s.z, old[8])
+      ) {
+        // Validate before publishing: nested vector edits remain immediately visible.
+        this.#local = Object.freeze(transformMatrix(this.transform));
+        this.#trs = [p.x, p.y, p.z, r.x, r.y, r.z, s.x, s.y, s.z];
+      }
+      local = this.#local;
+    }
+    if (
+      !this.#world ||
+      local !== this.#worldLocal ||
+      parent !== this.#worldParent
+    ) {
+      this.#world = Object.freeze(multiplyMatrices(parent, local));
+      this.#worldLocal = local;
+      this.#worldParent = parent;
+    }
+    return this.#world;
   }
-  /** Reads current transforms; no stale world-matrix cache or update ordering contract. */
+  worldMatrix(): Matrix4 {
+    return this.#resolveWorld(this.#parent?.worldMatrix() ?? identityMatrix);
+  }
+  /** Reads current transforms lazily; unchanged matrices are reused without an update-order contract. */
   traverse(visitor: (node: Node3D, world: Matrix4) => void): void {
     this.#visit(visitor, this.#parent?.worldMatrix() ?? identityMatrix);
   }
@@ -107,10 +143,7 @@ export class Node3D {
     parent: Matrix4,
   ): void {
     if (!this.visible) return;
-    const world = multiplyMatrices(
-      parent,
-      this.#matrix ?? transformMatrix(this.transform),
-    );
+    const world = this.#resolveWorld(parent);
     visitor(this, world);
     for (const child of this.#children) child.#visit(visitor, world);
   }

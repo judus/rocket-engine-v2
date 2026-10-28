@@ -36,17 +36,25 @@ export function matrixPoint(m: Matrix4, p: Vec3): Vec3 {
 
 /** Parent * local. Affine matrices preserve nested nonuniform scale/shear. */
 export function multiplyMatrices(a: Matrix4, b: Matrix4): Matrix4 {
-  const values = Array.from({ length: 16 }, (_, i) => {
-    const row = i % 4,
-      column = Math.floor(i / 4) * 4;
-    return (
-      a[row]! * b[column]! +
-      a[row + 4]! * b[column + 1]! +
-      a[row + 8]! * b[column + 2]! +
-      a[row + 12]! * b[column + 3]!
-    );
-  });
-  return values as unknown as Matrix4;
+  // Fixed-size arithmetic avoids per-element callbacks and preserves operation order.
+  return [
+    a[0] * b[0] + a[4] * b[1] + a[8] * b[2] + a[12] * b[3],
+    a[1] * b[0] + a[5] * b[1] + a[9] * b[2] + a[13] * b[3],
+    a[2] * b[0] + a[6] * b[1] + a[10] * b[2] + a[14] * b[3],
+    a[3] * b[0] + a[7] * b[1] + a[11] * b[2] + a[15] * b[3],
+    a[0] * b[4] + a[4] * b[5] + a[8] * b[6] + a[12] * b[7],
+    a[1] * b[4] + a[5] * b[5] + a[9] * b[6] + a[13] * b[7],
+    a[2] * b[4] + a[6] * b[5] + a[10] * b[6] + a[14] * b[7],
+    a[3] * b[4] + a[7] * b[5] + a[11] * b[6] + a[15] * b[7],
+    a[0] * b[8] + a[4] * b[9] + a[8] * b[10] + a[12] * b[11],
+    a[1] * b[8] + a[5] * b[9] + a[9] * b[10] + a[13] * b[11],
+    a[2] * b[8] + a[6] * b[9] + a[10] * b[10] + a[14] * b[11],
+    a[3] * b[8] + a[7] * b[9] + a[11] * b[10] + a[15] * b[11],
+    a[0] * b[12] + a[4] * b[13] + a[8] * b[14] + a[12] * b[15],
+    a[1] * b[12] + a[5] * b[13] + a[9] * b[14] + a[13] * b[15],
+    a[2] * b[12] + a[6] * b[13] + a[10] * b[14] + a[14] * b[15],
+    a[3] * b[12] + a[7] * b[13] + a[11] * b[14] + a[15] * b[15],
+  ];
 }
 
 export function transformMatrix(transform: Transform3D): Matrix4 {

@@ -3134,3 +3134,34 @@ void test('ship pass profiling remains asynchronous, sequential and closes queri
   glow.dispose();
   assert.equal(deleted, 4);
 });
+
+void test('CPU profiling reports ordered finite stages without changing submissions', () => {
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl);
+  const root = new Node3D();
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'triangle', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  const stages: string[] = [];
+  const camera = new PerspectiveCamera();
+  const baseline = renderer.render(root, camera, 640, 360);
+  const profiled = renderer.render(root, camera, 640, 360, {
+    profileCpu(stage, milliseconds) {
+      stages.push(stage);
+      assert.ok(Number.isFinite(milliseconds) && milliseconds >= 0);
+    },
+  });
+  assert.deepEqual(profiled, baseline);
+  assert.deepEqual(stages, [
+    'prepare',
+    'validate',
+    'shadows',
+    'setup',
+    'submit',
+  ]);
+  renderer.dispose();
+});

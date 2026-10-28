@@ -28,6 +28,11 @@ const emissionLights = () => noLights;
 export class ShipGlow {
   readonly pipeline: WebGLBloomPipeline;
   readonly emission: WebGLRenderTarget;
+  readonly cpu = new Map<string, number[]>();
+  readonly #frameCpu = new Map<string, number>();
+  readonly #recordCpu = (stage: string, milliseconds: number): void => {
+    this.#frameCpu.set(stage, (this.#frameCpu.get(stage) ?? 0) + milliseconds);
+  };
   readonly timers = new Map<string, WebGLGpuTimer>();
   constructor(
     readonly gl: WebGL2RenderingContext,
@@ -68,6 +73,8 @@ export class ShipGlow {
     options: BloomOptions,
     contact = false,
   ) {
+    this.#frameCpu.clear();
+    if (this.profile) frame = { ...frame, profileCpu: this.#recordCpu };
     const needsMask = (options.strength ?? 0.6) > 0 || contact;
     if (needsMask) this.emission.resize(width, height);
     const stats = this.pipeline.render(
@@ -124,6 +131,12 @@ export class ShipGlow {
           : {}),
       },
     );
+    for (const [stage, milliseconds] of this.#frameCpu) {
+      const samples = this.cpu.get(stage) ?? [];
+      samples.push(milliseconds);
+      if (samples.length > 64) samples.shift();
+      this.cpu.set(stage, samples);
+    }
     return {
       ...stats,
       drawCalls: stats.drawCalls + this.pipeline.bloom.stats.drawCalls,

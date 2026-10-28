@@ -358,6 +358,13 @@ export async function createWalkingView(
         if (started - reportAt >= 1000) {
           metrics.textContent = `${view ? `${view.cells.size}/${visibility.graph.cells.length} cells${view.conservative ? ' (conservative)' : ''}` : 'Room culling OFF'} · ${renderShip.sourceMeshes} → ${renderShip.renderMeshes} meshes · ${stats.drawCalls} draws · ${stats.triangles} triangles · CPU submit ${(submitMs / samples).toFixed(2)} ms · ${surface.canvas.width}×${surface.canvas.height}`;
           metrics.textContent +=
+            ' · CPU stages ' +
+            [...gpu.current.glow.cpu]
+              .map(
+                ([stage, samples]) =>
+                  `${stage}: ${(samples.reduce((sum, n) => sum + n, 0) / samples.length).toFixed(2)}`,
+              )
+              .join(' / ') +
             ' · GPU ' +
             [...gpu.current.glow.timers]
               .map(([name, timer]) => {

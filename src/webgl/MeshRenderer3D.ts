@@ -191,6 +191,8 @@ export class WebGLMeshRenderer3D {
     width: number,
     height: number,
     options: {
+      /** Optional CPU stage timings; never waits for GPU completion. */
+      readonly profileCpu?: (stage: string, milliseconds: number) => void;
       readonly target?: WebGLRenderTarget;
       readonly clearColor?: readonly [number, number, number];
       readonly background?: SkyBackground3D;
@@ -216,6 +218,7 @@ export class WebGLMeshRenderer3D {
       readonly shadowDebug?: boolean;
     } = {},
   ): MeshRenderStats {
+    const started = options.profileCpu ? performance.now() : 0;
     if (this.#disposed) throw new Error('WebGL mesh renderer is disposed');
     options.target?.assertContext(this.#renderer.gl);
     if (
@@ -509,10 +512,12 @@ export class WebGLMeshRenderer3D {
         orders.get(a)! - orders.get(b)! || depths.get(b)! - depths.get(a)!,
     );
     draws.splice(0, draws.length, ...opaque, ...translucent);
+    options.profileCpu?.('prepare', performance.now() - started);
     const triangles = this.#renderer.drawFrame(
       draws,
       options.depthTest ?? true,
       {
+        ...(options.profileCpu ? { profileCpu: options.profileCpu } : {}),
         ...(options.target ? { target: options.target } : {}),
         ...(options.clearColor ? { clearColor: options.clearColor } : {}),
         ...(background ? { background } : {}),
