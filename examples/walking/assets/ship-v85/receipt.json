@@ -1,0 +1,12 @@
+{
+  "sourceSha256": "cf3f19b7593989372e9d88d5267298fe8cd09fd306d7f59c06298e48836b8b38",
+  "walkingSha256": "f697d009fd128b8907e8eced844a9c3c389d9a41d3a16d637b79ec64de4fb10f",
+  "sourceBytes": 143533684,
+  "runtimeBytes": 64578608,
+  "images": 120,
+  "decodedPixels": 31326208,
+  "maxTextureEdge": 512,
+  "geometry": "Positions, transforms, UV0 and KHR lights unchanged; zero-area faces removed; tangents regenerated; unused UV1 omitted",
+  "canopy": "Six named panes use explicit preview glass; collision remains static",
+  "knownDefect": "V85 white accent source bake looks green; retained deliberately"
+}

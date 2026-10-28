@@ -51,7 +51,8 @@ const asset = (async () => {
     version.id === 'v46' ||
     version.id === 'v47' ||
     version.id === 'v48' ||
-    version.id === 'v49'
+    version.id === 'v49' ||
+    version.id === 'v85'
   ) {
     const response = await fetch(
       new URL(
@@ -65,13 +66,15 @@ const asset = (async () => {
   return {
     model: await decodeTexturedGlb(bytes, {
       maxImages:
-        version.id === 'v45' ||
-        version.id === 'v46' ||
-        version.id === 'v47' ||
-        version.id === 'v48' ||
-        version.id === 'v49'
-          ? 64
-          : 32,
+        version.id === 'v85'
+          ? 128
+          : version.id === 'v45' ||
+              version.id === 'v46' ||
+              version.id === 'v47' ||
+              version.id === 'v48' ||
+              version.id === 'v49'
+            ? 64
+            : 32,
     }),
     version,
     seatAnchors,
@@ -126,7 +129,8 @@ runWalkingDemo(async () => {
     version.id === 'v46' ||
     version.id === 'v47' ||
     version.id === 'v48' ||
-    version.id === 'v49'
+    version.id === 'v49' ||
+    version.id === 'v85'
       ? {
           ...instance,
           lights: instance.lights.map((light) => ({
@@ -141,7 +145,12 @@ runWalkingDemo(async () => {
           })),
         }
       : instance;
-  if (version.id === 'v47' || version.id === 'v48' || version.id === 'v49') {
+  if (
+    version.id === 'v47' ||
+    version.id === 'v48' ||
+    version.id === 'v49' ||
+    version.id === 'v85'
+  ) {
     // Restore ceiling IBL to its readable 0.25 response, retaining 0.08 elsewhere.
     // Clone material bindings only; geometry, textures and collision stay shared.
     const authored = new Set(instance.nodes);
@@ -173,7 +182,10 @@ runWalkingDemo(async () => {
           version.lighting,
           { shadows, tone, indirect, glow, antialias, contact, profile },
           version.indirectFill,
-          version.id === 'v47' || version.id === 'v48' || version.id === 'v49'
+          version.id === 'v47' ||
+            version.id === 'v48' ||
+            version.id === 'v49' ||
+            version.id === 'v85'
             ? 0.08
             : 0.25,
         )

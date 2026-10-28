@@ -1,0 +1,482 @@
+[
+  {
+    "mesh": 2,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 2
+  },
+  {
+    "mesh": 146,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 16
+  },
+  {
+    "mesh": 147,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 16
+  },
+  {
+    "mesh": 160,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 20
+  },
+  {
+    "mesh": 161,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 20
+  },
+  {
+    "mesh": 162,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 20
+  },
+  {
+    "mesh": 167,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 16
+  },
+  {
+    "mesh": 168,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 16
+  },
+  {
+    "mesh": 187,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 20
+  },
+  {
+    "mesh": 188,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 20
+  },
+  {
+    "mesh": 189,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 20
+  },
+  {
+    "mesh": 207,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 1
+  },
+  {
+    "mesh": 263,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 264,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 265,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 266,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 267,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 268,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 269,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 270,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 271,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 272,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 273,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 274,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 275,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 276,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 277,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 278,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 279,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 280,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 281,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 282,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 283,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 284,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 285,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 286,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 287,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 288,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 289,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 290,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 24
+  },
+  {
+    "mesh": 399,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 400,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 401,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 402,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 12
+  },
+  {
+    "mesh": 403,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 406,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 408,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 2
+  },
+  {
+    "mesh": 419,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 16
+  },
+  {
+    "mesh": 421,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 422,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 12
+  },
+  {
+    "mesh": 423,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 12
+  },
+  {
+    "mesh": 424,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 425,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 426,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 427,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 428,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 430,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 441,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 40
+  },
+  {
+    "mesh": 483,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 32
+  },
+  {
+    "mesh": 484,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 32
+  },
+  {
+    "mesh": 485,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 32
+  },
+  {
+    "mesh": 509,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 511,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 513,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 518,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 520,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 522,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 543,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 544,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 545,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 546,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 12
+  },
+  {
+    "mesh": 547,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 550,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 552,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 2
+  },
+  {
+    "mesh": 563,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 16
+  },
+  {
+    "mesh": 565,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 566,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 12
+  },
+  {
+    "mesh": 567,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 12
+  },
+  {
+    "mesh": 568,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 569,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 570,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 571,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 4
+  },
+  {
+    "mesh": 572,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 574,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 585,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 40
+  },
+  {
+    "mesh": 627,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 32
+  },
+  {
+    "mesh": 628,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 32
+  },
+  {
+    "mesh": 629,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 32
+  },
+  {
+    "mesh": 653,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 655,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 657,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 662,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 664,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 666,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 8
+  },
+  {
+    "mesh": 1175,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 128
+  },
+  {
+    "mesh": 1176,
+    "primitive": 0,
+    "removedZeroAreaTriangles": 128
+  }
+]
