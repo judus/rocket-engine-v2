@@ -1,0 +1,8387 @@
+{
+  "sourceSha256": "00ba1d9b0d4553bf29a3bc37f89e369c4078937744ec2814ea5003263e2ff8d5",
+  "meshes": [
+    {
+      "node": 0,
+      "name": "Canopy_to_room_arch",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 1,
+      "name": "Rear_roof_arch",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 3,
+      "name": "Continuous_tub_shell",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 4,
+      "name": "Fitted_central_roof_glass",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 5,
+      "name": "WindowSurfaceLeft",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 6,
+      "name": "WindowSurfaceRight",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 7,
+      "name": "WindowSurfaceTopLeft",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 8,
+      "name": "WindowSurfaceTopRight",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 10,
+      "name": "Docking_camera_aperture",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 11,
+      "name": "Footwell_deck",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 12,
+      "name": "Nose_sensor_panel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 13,
+      "name": "Pedal_heel_stop_Left",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 14,
+      "name": "Pedal_heel_stop_Right",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 15,
+      "name": "Pedal_track_Left",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 16,
+      "name": "Pedal_track_Right",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 17,
+      "name": "Rudder_pedal_Left",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 18,
+      "name": "Rudder_pedal_Right",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 19,
+      "name": "Sensor_bay_bulkhead",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 20,
+      "name": "Tub_front_apron",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 23,
+      "name": "Flight_divider_header",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 24,
+      "name": "Flight_divider_Left",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 25,
+      "name": "Flight_divider_Right",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 26,
+      "name": "Flight_passage_jamb",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 27,
+      "name": "Flight_passage_jamb.001",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 29,
+      "name": "Central_step_0",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 30,
+      "name": "Central_step_1",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 31,
+      "name": "Central_step_2",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 32,
+      "name": "Central_step_3",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 33,
+      "name": "Central_tread_marking_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 34,
+      "name": "Central_tread_marking_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 35,
+      "name": "Central_tread_marking_2",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 36,
+      "name": "Central_tread_marking_3",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 37,
+      "name": "Crew_platform_Left",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 38,
+      "name": "Crew_platform_Right",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 39,
+      "name": "Crew_platform_riser_Left",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 40,
+      "name": "Crew_platform_riser_Right",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 41,
+      "name": "Pilot_well_concept_deck",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 43,
+      "name": "Crew_dashboard_Left",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 44,
+      "name": "Crew_dashboard_Right",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 45,
+      "name": "Crew_desk_leg_Left",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 46,
+      "name": "Crew_desk_leg_Left.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 47,
+      "name": "Crew_desk_leg_Right",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 48,
+      "name": "Crew_desk_leg_Right.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 49,
+      "name": "Crew_desktop_Left",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 50,
+      "name": "Crew_desktop_Right",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 51,
+      "name": "Crew_keyboard_Left",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 52,
+      "name": "Crew_keyboard_Right",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 53,
+      "name": "Crew_screen_case_Left",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 54,
+      "name": "Crew_screen_case_Right",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 55,
+      "name": "Crew_screen_face_Left",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 56,
+      "name": "Crew_screen_face_Right",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 58,
+      "name": "Dashboard_continuous_housing",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 61,
+      "name": "AuxDial_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 62,
+      "name": "AuxDial_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 63,
+      "name": "AuxDial_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 64,
+      "name": "AuxDial_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 65,
+      "name": "AuxDial_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 66,
+      "name": "AuxDial_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 67,
+      "name": "Dial_grip",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 68,
+      "name": "Dial_index",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 69,
+      "name": "Dial_knurl",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 70,
+      "name": "Dial_knurl.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 71,
+      "name": "Dial_knurl.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 72,
+      "name": "Dial_knurl.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 73,
+      "name": "Dial_knurl.004",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 74,
+      "name": "Dial_knurl.005",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 75,
+      "name": "Dial_knurl.006",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 76,
+      "name": "Dial_knurl.007",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 77,
+      "name": "Dial_knurl.008",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 78,
+      "name": "Dial_knurl.009",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 79,
+      "name": "Dial_knurl.010",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 80,
+      "name": "Dial_knurl.011",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 81,
+      "name": "Dial_knurl.012",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 82,
+      "name": "Dial_knurl.013",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 83,
+      "name": "Dial_knurl.014",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 84,
+      "name": "Dial_knurl.015",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 85,
+      "name": "Dial_knurl.016",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 86,
+      "name": "Dial_knurl.017",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 87,
+      "name": "Dial_knurl.018",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 88,
+      "name": "Dial_knurl.019",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 89,
+      "name": "Dial_metal_face",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 90,
+      "name": "Dial_scale_recess",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 91,
+      "name": "Dial_scale_tick",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 92,
+      "name": "Dial_scale_tick.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 93,
+      "name": "Dial_scale_tick.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 94,
+      "name": "Dial_scale_tick.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 95,
+      "name": "Dial_scale_tick.004",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 96,
+      "name": "Dial_scale_tick.005",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 97,
+      "name": "Dial_scale_tick.006",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 98,
+      "name": "Dial_scale_tick.007",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 99,
+      "name": "Dial_scale_tick.008",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 100,
+      "name": "Dial_scale_tick.009",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 101,
+      "name": "Dial_scale_tick.010",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 102,
+      "name": "Dial_scale_tick.011",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 103,
+      "name": "Dial_scale_tick.012",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 104,
+      "name": "Dial_scale_tick.013",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 105,
+      "name": "Dial_scale_tick.014",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 106,
+      "name": "Dial_scale_tick.015",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 107,
+      "name": "Dial_scale_tick.016",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 108,
+      "name": "Dial_scale_tick.017",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 109,
+      "name": "Dial_scale_tick.018",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 110,
+      "name": "Legend_AUX LEVEL",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 111,
+      "name": "Legend_MIN       MAX",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 113,
+      "name": "Centre_caution_lens",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 114,
+      "name": "Centre_caution_socket",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 115,
+      "name": "Centre_guard_bridge",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 116,
+      "name": "Centre_guard_side",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 117,
+      "name": "Centre_guard_side.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 118,
+      "name": "Centre_recessed_key",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 119,
+      "name": "Centre_recessed_key.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 120,
+      "name": "Centre_service_toggle",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 121,
+      "name": "Centre_toggle_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 122,
+      "name": "CentreService_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 123,
+      "name": "CentreService_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 124,
+      "name": "CentreService_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 125,
+      "name": "CentreService_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 126,
+      "name": "CentreService_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 127,
+      "name": "CentreService_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 128,
+      "name": "Legend_A     B",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 129,
+      "name": "Legend_CHECK",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 130,
+      "name": "Legend_SAFE",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 131,
+      "name": "Legend_SERVICE",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 133,
+      "name": "DisplayMainLeft_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 134,
+      "name": "DisplayMainLeft_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 135,
+      "name": "DisplayMainLeft_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 136,
+      "name": "DisplayMainLeft_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 137,
+      "name": "DisplayMainLeft_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 138,
+      "name": "DisplayMainLeft",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 139,
+      "name": "DisplayMainLeft_backing",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 140,
+      "name": "DisplayMainRight_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 141,
+      "name": "DisplayMainRight_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 142,
+      "name": "DisplayMainRight_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 143,
+      "name": "DisplayMainRight_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 144,
+      "name": "DisplayMainRight_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 145,
+      "name": "DisplayMainRight",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 146,
+      "name": "DisplayMainRight_backing",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 147,
+      "name": "LeftButtons_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 148,
+      "name": "LeftButtons_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 149,
+      "name": "LeftButtons_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 150,
+      "name": "LeftButtons_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 151,
+      "name": "LeftButtons_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 152,
+      "name": "LeftButtons_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 153,
+      "name": "Legend_<",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 154,
+      "name": "Legend_>",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 155,
+      "name": "Target_button_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 156,
+      "name": "Target_button_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 157,
+      "name": "Target_button_socket_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 158,
+      "name": "Target_button_socket_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 160,
+      "name": "LeftVent_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 161,
+      "name": "LeftVent_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 162,
+      "name": "LeftVent_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 163,
+      "name": "LeftVent_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 164,
+      "name": "LeftVent_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 165,
+      "name": "LeftVent_dark_duct",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 166,
+      "name": "LeftVent_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 167,
+      "name": "LeftVent_louver_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 168,
+      "name": "LeftVent_louver_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 169,
+      "name": "LeftVent_louver_2",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 170,
+      "name": "LeftVent_louver_3",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 171,
+      "name": "LeftVent_louver_4",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 172,
+      "name": "LeftVent_rear_brace",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 173,
+      "name": "LeftVent_rear_brace.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 174,
+      "name": "LeftVent_rear_brace.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 176,
+      "name": "Legend_I",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 177,
+      "name": "Legend_II",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 178,
+      "name": "Rect_button_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 179,
+      "name": "Rect_button_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 180,
+      "name": "Rect_button_socket_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 181,
+      "name": "Rect_button_socket_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 182,
+      "name": "RightButtons_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 183,
+      "name": "RightButtons_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 184,
+      "name": "RightButtons_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 185,
+      "name": "RightButtons_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 186,
+      "name": "RightButtons_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 187,
+      "name": "RightButtons_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 189,
+      "name": "RightVent_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 190,
+      "name": "RightVent_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 191,
+      "name": "RightVent_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 192,
+      "name": "RightVent_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 193,
+      "name": "RightVent_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 194,
+      "name": "RightVent_dark_duct",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 195,
+      "name": "RightVent_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 196,
+      "name": "RightVent_louver_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 197,
+      "name": "RightVent_louver_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 198,
+      "name": "RightVent_louver_2",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 199,
+      "name": "RightVent_louver_3",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 200,
+      "name": "RightVent_louver_4",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 201,
+      "name": "RightVent_rear_brace",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 202,
+      "name": "RightVent_rear_brace.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 203,
+      "name": "RightVent_rear_brace.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 205,
+      "name": "Locator_boundary",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 206,
+      "name": "Locator_centre",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 207,
+      "name": "Locator_horizontal_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 208,
+      "name": "Locator_horizontal_-1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 209,
+      "name": "Locator_target",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 210,
+      "name": "Locator_vertical_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 211,
+      "name": "Locator_vertical_-1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 212,
+      "name": "Target_direction_face",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 213,
+      "name": "Target_direction_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 214,
+      "name": "TargetDirection_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 215,
+      "name": "TargetDirection_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 216,
+      "name": "TargetDirection_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 217,
+      "name": "TargetDirection_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 218,
+      "name": "TargetDirection_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 219,
+      "name": "TargetDirection_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 222,
+      "name": "WindshieldSurface",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 224,
+      "name": "Junction_collar_LowerLeft",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 225,
+      "name": "Junction_collar_LowerRight",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 226,
+      "name": "Junction_collar_UpperLeft",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 227,
+      "name": "Junction_collar_UpperRight",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 228,
+      "name": "Windshield_inner_square_roll_cage",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 230,
+      "name": "Windshield_outer_pressure_frame",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 232,
+      "name": "Brow_left_master_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 233,
+      "name": "Brow_left_master",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 234,
+      "name": "Brow_left_module_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 235,
+      "name": "Brow_left_module_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 236,
+      "name": "Brow_left_module_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 237,
+      "name": "Brow_left_module_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 238,
+      "name": "Brow_left_module_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 240,
+      "name": "Brow_right_master_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 241,
+      "name": "Brow_right_master",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 242,
+      "name": "Brow_right_module_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 243,
+      "name": "Brow_right_module_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 244,
+      "name": "Brow_right_module_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 245,
+      "name": "Brow_right_module_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 246,
+      "name": "Brow_right_module_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 248,
+      "name": "DisplayOverhead01_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 249,
+      "name": "DisplayOverhead01_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 250,
+      "name": "DisplayOverhead01_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 251,
+      "name": "DisplayOverhead01_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 252,
+      "name": "DisplayOverhead01_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 253,
+      "name": "DisplayOverhead01",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 254,
+      "name": "DisplayOverhead01_backing",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 255,
+      "name": "DisplayOverhead02_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 256,
+      "name": "DisplayOverhead02_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 257,
+      "name": "DisplayOverhead02_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 258,
+      "name": "DisplayOverhead02_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 259,
+      "name": "DisplayOverhead02_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 260,
+      "name": "DisplayOverhead02",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 261,
+      "name": "DisplayOverhead02_backing",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 262,
+      "name": "DisplayOverhead03_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 263,
+      "name": "DisplayOverhead03_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 264,
+      "name": "DisplayOverhead03_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 265,
+      "name": "DisplayOverhead03_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 266,
+      "name": "DisplayOverhead03_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 267,
+      "name": "DisplayOverhead03",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 268,
+      "name": "DisplayOverhead03_backing",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 269,
+      "name": "Overhead_large_indicator",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 270,
+      "name": "Overhead_large_indicator.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 271,
+      "name": "Overhead_lens",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 272,
+      "name": "Overhead_lens.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 273,
+      "name": "RoundLamp_Red_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 274,
+      "name": "RoundLamp_Red_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 275,
+      "name": "RoundLamp_Red_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 276,
+      "name": "RoundLamp_Red_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 277,
+      "name": "RoundLamp_Red_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 278,
+      "name": "RoundLamp_Red_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 280,
+      "name": "RoundLamp_Yellow_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 281,
+      "name": "RoundLamp_Yellow_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 282,
+      "name": "RoundLamp_Yellow_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 283,
+      "name": "RoundLamp_Yellow_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 284,
+      "name": "RoundLamp_Yellow_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 285,
+      "name": "RoundLamp_Yellow_inset",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 287,
+      "name": "Counter_digit_0_segment_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 288,
+      "name": "Counter_digit_0_segment_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 289,
+      "name": "Counter_digit_0_segment_2",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 290,
+      "name": "Counter_digit_0_segment_3",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 291,
+      "name": "Counter_digit_0_segment_4",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 292,
+      "name": "Counter_digit_0_segment_5",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 293,
+      "name": "Counter_digit_0_segment_6",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 294,
+      "name": "Counter_digit_1_segment_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 295,
+      "name": "Counter_digit_1_segment_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 296,
+      "name": "Counter_digit_1_segment_2",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 297,
+      "name": "Counter_digit_1_segment_3",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 298,
+      "name": "Counter_digit_1_segment_4",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 299,
+      "name": "Counter_digit_1_segment_5",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 300,
+      "name": "Counter_digit_1_segment_6",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 301,
+      "name": "Counter_digit_2_segment_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 302,
+      "name": "Counter_digit_2_segment_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 303,
+      "name": "Counter_digit_2_segment_2",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 304,
+      "name": "Counter_digit_2_segment_3",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 305,
+      "name": "Counter_digit_2_segment_4",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 306,
+      "name": "Counter_digit_2_segment_5",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 307,
+      "name": "Counter_digit_2_segment_6",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 308,
+      "name": "Counter_digit_3_segment_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 309,
+      "name": "Counter_digit_3_segment_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 310,
+      "name": "Counter_digit_3_segment_2",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 311,
+      "name": "Counter_digit_3_segment_3",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 312,
+      "name": "Counter_digit_3_segment_4",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 313,
+      "name": "Counter_digit_3_segment_5",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 314,
+      "name": "Counter_digit_3_segment_6",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 315,
+      "name": "Counter_face",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 316,
+      "name": "SegmentCounter_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 317,
+      "name": "SegmentCounter_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 318,
+      "name": "SegmentCounter_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 319,
+      "name": "SegmentCounter_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 320,
+      "name": "SegmentCounter_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 322,
+      "name": "Switch_01_lamp_rim",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 323,
+      "name": "Switch_01_lever",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 324,
+      "name": "Switch_01_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 325,
+      "name": "Switch_01_slot_label",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 326,
+      "name": "Switch_01_socket",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 327,
+      "name": "Switch_01_status_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 328,
+      "name": "Switch_01_tip",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 329,
+      "name": "Switch_02_lamp_rim",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 330,
+      "name": "Switch_02_lever",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 331,
+      "name": "Switch_02_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 332,
+      "name": "Switch_02_slot_label",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 333,
+      "name": "Switch_02_socket",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 334,
+      "name": "Switch_02_status_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 335,
+      "name": "Switch_02_tip",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 336,
+      "name": "Switch_03_lamp_rim",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 337,
+      "name": "Switch_03_lever",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 338,
+      "name": "Switch_03_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 339,
+      "name": "Switch_03_slot_label",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 340,
+      "name": "Switch_03_socket",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 341,
+      "name": "Switch_03_status_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 342,
+      "name": "Switch_03_tip",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 343,
+      "name": "Switch_04_lamp_rim",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 344,
+      "name": "Switch_04_lever",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 345,
+      "name": "Switch_04_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 346,
+      "name": "Switch_04_slot_label",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 347,
+      "name": "Switch_04_socket",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 348,
+      "name": "Switch_04_status_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 349,
+      "name": "Switch_04_tip",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 350,
+      "name": "Switch_05_lamp_rim",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 351,
+      "name": "Switch_05_lever",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 352,
+      "name": "Switch_05_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 353,
+      "name": "Switch_05_slot_label",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 354,
+      "name": "Switch_05_socket",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 355,
+      "name": "Switch_05_status_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 356,
+      "name": "Switch_05_tip",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 357,
+      "name": "Switch_06_lamp_rim",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 358,
+      "name": "Switch_06_lever",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 359,
+      "name": "Switch_06_mount",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 360,
+      "name": "Switch_06_slot_label",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 361,
+      "name": "Switch_06_socket",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 362,
+      "name": "Switch_06_status_lamp",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 363,
+      "name": "Switch_06_tip",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 364,
+      "name": "SwitchBank_06_bezel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 365,
+      "name": "SwitchBank_06_bezel_fastener",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 366,
+      "name": "SwitchBank_06_bezel_fastener.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 367,
+      "name": "SwitchBank_06_bezel_fastener.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 368,
+      "name": "SwitchBank_06_bezel_fastener.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 369,
+      "name": "SwitchBank_inset_panel",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 376,
+      "name": "Computer_status_line",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 377,
+      "name": "Computer_status_line.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 378,
+      "name": "Computer_status_line.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 379,
+      "name": "Computer_status_line.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 380,
+      "name": "Computer_status_line.004",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 381,
+      "name": "Computer_status_line.005",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 382,
+      "name": "Computer_status_line.006",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 383,
+      "name": "Computer_status_line.007",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 384,
+      "name": "Ladder_opening_guard",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 385,
+      "name": "Ladder_opening_guard.001",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 386,
+      "name": "Ladder_opening_guard.002",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 387,
+      "name": "Proposed_Forward_ladder_rail",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 388,
+      "name": "Proposed_Forward_ladder_rail.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 389,
+      "name": "Proposed_Forward_ladder_rung",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 390,
+      "name": "Proposed_Forward_ladder_rung.001",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 391,
+      "name": "Proposed_Forward_ladder_rung.002",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 392,
+      "name": "Proposed_Forward_ladder_rung.003",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 393,
+      "name": "Proposed_Forward_ladder_rung.004",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 394,
+      "name": "Proposed_Forward_ladder_rung.005",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 395,
+      "name": "Proposed_Forward_ladder_rung.006",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 396,
+      "name": "Proposed_Forward_ladder_rung.007",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 397,
+      "name": "Proposed_Forward_ladder_rung.008",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 399,
+      "name": "Rear_door_jamb",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 400,
+      "name": "Rear_door_jamb.001",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 401,
+      "name": "Room_computer_case_0",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 402,
+      "name": "Room_computer_case_1",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 403,
+      "name": "Room_computer_face_0",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 404,
+      "name": "Room_computer_face_1",
+      "collision": "none",
+      "role": "cockpit-detail"
+    },
+    {
+      "node": 405,
+      "name": "Room_computer_plinth",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 406,
+      "name": "Room_floor_0",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 407,
+      "name": "Room_floor_1",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 408,
+      "name": "Room_floor_2",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 409,
+      "name": "Room_floor_3",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 411,
+      "name": "Continuous_solid_room_roof",
+      "collision": "static",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 413,
+      "name": "Rear_room_door_header",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 414,
+      "name": "Rear_room_wall_Left",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 415,
+      "name": "Rear_room_wall_Right",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 416,
+      "name": "Room_side_wall_Left",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 417,
+      "name": "Room_side_wall_Right",
+      "collision": "static",
+      "role": "cockpit-structure"
+    },
+    {
+      "node": 421,
+      "name": "Port_Cockpit_weapon_barrel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 422,
+      "name": "Port_Cockpit_weapon_lip",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 423,
+      "name": "Port_Cockpit_weapon_muzzle",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 424,
+      "name": "Port_Cockpit_weapon_receiver",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 425,
+      "name": "Starboard_Cockpit_weapon_barrel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 426,
+      "name": "Starboard_Cockpit_weapon_lip",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 427,
+      "name": "Starboard_Cockpit_weapon_muzzle",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 428,
+      "name": "Starboard_Cockpit_weapon_receiver",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 430,
+      "name": "Engine_exhaust",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 431,
+      "name": "Engine_exhaust.001",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 432,
+      "name": "Port_aux_exhaust_lower",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 433,
+      "name": "Port_aux_exhaust_upper",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 434,
+      "name": "Port_aux_thruster_lower",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 435,
+      "name": "Port_aux_thruster_upper",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 436,
+      "name": "Port_engine",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 437,
+      "name": "PortDetail_Aux_lower_armour_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 438,
+      "name": "PortDetail_Aux_lower_armour_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 439,
+      "name": "PortDetail_Aux_lower_armour_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 440,
+      "name": "PortDetail_Aux_lower_armour_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 441,
+      "name": "PortDetail_Aux_lower_armour_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 442,
+      "name": "PortDetail_Aux_lower_armour_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 443,
+      "name": "PortDetail_Aux_lower_armour_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 444,
+      "name": "PortDetail_Aux_lower_armour_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 445,
+      "name": "PortDetail_Aux_lower_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 446,
+      "name": "PortDetail_Aux_lower_front_cowling",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 447,
+      "name": "PortDetail_Aux_lower_mount_brace",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 448,
+      "name": "PortDetail_Aux_lower_nozzle_liner",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 449,
+      "name": "PortDetail_Aux_lower_nozzle_petal_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 450,
+      "name": "PortDetail_Aux_lower_nozzle_petal_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 451,
+      "name": "PortDetail_Aux_lower_nozzle_petal_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 452,
+      "name": "PortDetail_Aux_lower_nozzle_petal_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 453,
+      "name": "PortDetail_Aux_lower_nozzle_petal_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 454,
+      "name": "PortDetail_Aux_lower_nozzle_petal_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 455,
+      "name": "PortDetail_Aux_lower_nozzle_petal_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 456,
+      "name": "PortDetail_Aux_lower_nozzle_petal_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 457,
+      "name": "PortDetail_Aux_lower_offwhite_band",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 458,
+      "name": "PortDetail_Aux_lower_throat",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 459,
+      "name": "PortDetail_Aux_upper_armour_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 460,
+      "name": "PortDetail_Aux_upper_armour_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 461,
+      "name": "PortDetail_Aux_upper_armour_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 462,
+      "name": "PortDetail_Aux_upper_armour_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 463,
+      "name": "PortDetail_Aux_upper_armour_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 464,
+      "name": "PortDetail_Aux_upper_armour_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 465,
+      "name": "PortDetail_Aux_upper_armour_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 466,
+      "name": "PortDetail_Aux_upper_armour_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 467,
+      "name": "PortDetail_Aux_upper_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 468,
+      "name": "PortDetail_Aux_upper_front_cowling",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 469,
+      "name": "PortDetail_Aux_upper_mount_brace",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 470,
+      "name": "PortDetail_Aux_upper_nozzle_liner",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 471,
+      "name": "PortDetail_Aux_upper_nozzle_petal_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 472,
+      "name": "PortDetail_Aux_upper_nozzle_petal_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 473,
+      "name": "PortDetail_Aux_upper_nozzle_petal_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 474,
+      "name": "PortDetail_Aux_upper_nozzle_petal_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 475,
+      "name": "PortDetail_Aux_upper_nozzle_petal_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 476,
+      "name": "PortDetail_Aux_upper_nozzle_petal_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 477,
+      "name": "PortDetail_Aux_upper_nozzle_petal_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 478,
+      "name": "PortDetail_Aux_upper_nozzle_petal_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 479,
+      "name": "PortDetail_Aux_upper_offwhite_band",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 480,
+      "name": "PortDetail_Aux_upper_throat",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 481,
+      "name": "PortDetail_Main_aft_structural_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 482,
+      "name": "PortDetail_Main_armour_0_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 483,
+      "name": "PortDetail_Main_armour_0_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 484,
+      "name": "PortDetail_Main_armour_0_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 485,
+      "name": "PortDetail_Main_armour_0_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 486,
+      "name": "PortDetail_Main_armour_0_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 487,
+      "name": "PortDetail_Main_armour_0_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 488,
+      "name": "PortDetail_Main_armour_1_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 489,
+      "name": "PortDetail_Main_armour_1_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 490,
+      "name": "PortDetail_Main_armour_1_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 491,
+      "name": "PortDetail_Main_armour_1_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 492,
+      "name": "PortDetail_Main_armour_1_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 493,
+      "name": "PortDetail_Main_armour_1_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 494,
+      "name": "PortDetail_Main_armour_2_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 495,
+      "name": "PortDetail_Main_armour_2_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 496,
+      "name": "PortDetail_Main_armour_2_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 497,
+      "name": "PortDetail_Main_armour_2_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 498,
+      "name": "PortDetail_Main_armour_2_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 499,
+      "name": "PortDetail_Main_armour_2_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 500,
+      "name": "PortDetail_Main_armour_3_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 501,
+      "name": "PortDetail_Main_armour_3_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 502,
+      "name": "PortDetail_Main_armour_3_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 503,
+      "name": "PortDetail_Main_armour_3_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 504,
+      "name": "PortDetail_Main_armour_3_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 505,
+      "name": "PortDetail_Main_armour_3_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 506,
+      "name": "PortDetail_Main_front_faceted_cowling",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 507,
+      "name": "PortDetail_Main_nozzle_liner",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 508,
+      "name": "PortDetail_Main_nozzle_petal_00",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 509,
+      "name": "PortDetail_Main_nozzle_petal_01",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 510,
+      "name": "PortDetail_Main_nozzle_petal_02",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 511,
+      "name": "PortDetail_Main_nozzle_petal_03",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 512,
+      "name": "PortDetail_Main_nozzle_petal_04",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 513,
+      "name": "PortDetail_Main_nozzle_petal_05",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 514,
+      "name": "PortDetail_Main_nozzle_petal_06",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 515,
+      "name": "PortDetail_Main_nozzle_petal_07",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 516,
+      "name": "PortDetail_Main_nozzle_petal_08",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 517,
+      "name": "PortDetail_Main_nozzle_petal_09",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 518,
+      "name": "PortDetail_Main_nozzle_petal_10",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 519,
+      "name": "PortDetail_Main_nozzle_petal_11",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 520,
+      "name": "PortDetail_Main_offwhite_identification_band",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 521,
+      "name": "PortDetail_Main_recessed_service_band_17.15",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 522,
+      "name": "PortDetail_Main_recessed_service_band_21.05",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 523,
+      "name": "PortDetail_Main_recessed_service_band_24.85",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 524,
+      "name": "PortDetail_Main_recessed_throat",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 525,
+      "name": "PortDetail_Main_service_rib_17.15_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 526,
+      "name": "PortDetail_Main_service_rib_17.15_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 527,
+      "name": "PortDetail_Main_service_rib_17.15_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 528,
+      "name": "PortDetail_Main_service_rib_17.15_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 529,
+      "name": "PortDetail_Main_service_rib_17.15_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 530,
+      "name": "PortDetail_Main_service_rib_17.15_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 531,
+      "name": "PortDetail_Main_service_rib_17.15_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 532,
+      "name": "PortDetail_Main_service_rib_21.05_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 533,
+      "name": "PortDetail_Main_service_rib_21.05_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 534,
+      "name": "PortDetail_Main_service_rib_21.05_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 535,
+      "name": "PortDetail_Main_service_rib_21.05_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 536,
+      "name": "PortDetail_Main_service_rib_21.05_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 537,
+      "name": "PortDetail_Main_service_rib_21.05_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 538,
+      "name": "PortDetail_Main_service_rib_21.05_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 539,
+      "name": "PortDetail_Main_service_rib_24.85_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 540,
+      "name": "PortDetail_Main_service_rib_24.85_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 541,
+      "name": "PortDetail_Main_service_rib_24.85_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 542,
+      "name": "PortDetail_Main_service_rib_24.85_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 543,
+      "name": "PortDetail_Main_service_rib_24.85_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 544,
+      "name": "PortDetail_Main_service_rib_24.85_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 545,
+      "name": "PortDetail_Main_service_rib_24.85_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 546,
+      "name": "PortDetail_Aux_lower_front_bezel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 547,
+      "name": "PortDetail_Aux_lower_front_fastener_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 548,
+      "name": "PortDetail_Aux_lower_front_fastener_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 549,
+      "name": "PortDetail_Aux_lower_front_fastener_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 550,
+      "name": "PortDetail_Aux_lower_front_fastener_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 551,
+      "name": "PortDetail_Aux_lower_front_fastener_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 552,
+      "name": "PortDetail_Aux_lower_front_fastener_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 553,
+      "name": "PortDetail_Aux_lower_front_service_plate",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 554,
+      "name": "PortDetail_Aux_lower_sealed_armoured_dome",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 555,
+      "name": "PortDetail_Aux_upper_front_bezel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 556,
+      "name": "PortDetail_Aux_upper_front_fastener_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 557,
+      "name": "PortDetail_Aux_upper_front_fastener_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 558,
+      "name": "PortDetail_Aux_upper_front_fastener_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 559,
+      "name": "PortDetail_Aux_upper_front_fastener_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 560,
+      "name": "PortDetail_Aux_upper_front_fastener_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 561,
+      "name": "PortDetail_Aux_upper_front_fastener_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 562,
+      "name": "PortDetail_Aux_upper_front_service_plate",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 563,
+      "name": "PortDetail_Aux_upper_sealed_armoured_dome",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 564,
+      "name": "PortDetail_Main_front_bezel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 565,
+      "name": "PortDetail_Main_front_fastener_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 566,
+      "name": "PortDetail_Main_front_fastener_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 567,
+      "name": "PortDetail_Main_front_fastener_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 568,
+      "name": "PortDetail_Main_front_fastener_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 569,
+      "name": "PortDetail_Main_front_fastener_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 570,
+      "name": "PortDetail_Main_front_fastener_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 571,
+      "name": "PortDetail_Main_front_fastener_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 572,
+      "name": "PortDetail_Main_front_fastener_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 573,
+      "name": "PortDetail_Main_front_service_plate",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 574,
+      "name": "PortDetail_Main_inboard_power_coolant_fairing",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 575,
+      "name": "PortDetail_Main_sealed_armoured_dome",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 578,
+      "name": "Starboard_aux_exhaust_lower",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 579,
+      "name": "Starboard_aux_exhaust_upper",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 580,
+      "name": "Starboard_aux_thruster_lower",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 581,
+      "name": "Starboard_aux_thruster_upper",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 582,
+      "name": "Starboard_engine",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 583,
+      "name": "Aux_lower_armour_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 584,
+      "name": "Aux_lower_armour_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 585,
+      "name": "Aux_lower_armour_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 586,
+      "name": "Aux_lower_armour_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 587,
+      "name": "Aux_lower_armour_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 588,
+      "name": "Aux_lower_armour_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 589,
+      "name": "Aux_lower_armour_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 590,
+      "name": "Aux_lower_armour_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 591,
+      "name": "Aux_lower_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 592,
+      "name": "Aux_lower_front_cowling",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 593,
+      "name": "Aux_lower_mount_brace",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 594,
+      "name": "Aux_lower_nozzle_liner",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 595,
+      "name": "Aux_lower_nozzle_petal_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 596,
+      "name": "Aux_lower_nozzle_petal_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 597,
+      "name": "Aux_lower_nozzle_petal_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 598,
+      "name": "Aux_lower_nozzle_petal_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 599,
+      "name": "Aux_lower_nozzle_petal_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 600,
+      "name": "Aux_lower_nozzle_petal_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 601,
+      "name": "Aux_lower_nozzle_petal_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 602,
+      "name": "Aux_lower_nozzle_petal_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 603,
+      "name": "Aux_lower_offwhite_band",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 604,
+      "name": "Aux_lower_throat",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 605,
+      "name": "Aux_upper_armour_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 606,
+      "name": "Aux_upper_armour_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 607,
+      "name": "Aux_upper_armour_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 608,
+      "name": "Aux_upper_armour_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 609,
+      "name": "Aux_upper_armour_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 610,
+      "name": "Aux_upper_armour_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 611,
+      "name": "Aux_upper_armour_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 612,
+      "name": "Aux_upper_armour_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 613,
+      "name": "Aux_upper_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 614,
+      "name": "Aux_upper_front_cowling",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 615,
+      "name": "Aux_upper_mount_brace",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 616,
+      "name": "Aux_upper_nozzle_liner",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 617,
+      "name": "Aux_upper_nozzle_petal_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 618,
+      "name": "Aux_upper_nozzle_petal_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 619,
+      "name": "Aux_upper_nozzle_petal_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 620,
+      "name": "Aux_upper_nozzle_petal_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 621,
+      "name": "Aux_upper_nozzle_petal_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 622,
+      "name": "Aux_upper_nozzle_petal_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 623,
+      "name": "Aux_upper_nozzle_petal_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 624,
+      "name": "Aux_upper_nozzle_petal_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 625,
+      "name": "Aux_upper_offwhite_band",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 626,
+      "name": "Aux_upper_throat",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 627,
+      "name": "Main_aft_structural_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 628,
+      "name": "Main_armour_0_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 629,
+      "name": "Main_armour_0_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 630,
+      "name": "Main_armour_0_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 631,
+      "name": "Main_armour_0_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 632,
+      "name": "Main_armour_0_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 633,
+      "name": "Main_armour_0_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 634,
+      "name": "Main_armour_1_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 635,
+      "name": "Main_armour_1_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 636,
+      "name": "Main_armour_1_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 637,
+      "name": "Main_armour_1_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 638,
+      "name": "Main_armour_1_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 639,
+      "name": "Main_armour_1_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 640,
+      "name": "Main_armour_2_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 641,
+      "name": "Main_armour_2_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 642,
+      "name": "Main_armour_2_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 643,
+      "name": "Main_armour_2_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 644,
+      "name": "Main_armour_2_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 645,
+      "name": "Main_armour_2_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 646,
+      "name": "Main_armour_3_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 647,
+      "name": "Main_armour_3_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 648,
+      "name": "Main_armour_3_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 649,
+      "name": "Main_armour_3_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 650,
+      "name": "Main_armour_3_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 651,
+      "name": "Main_armour_3_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 652,
+      "name": "Main_front_faceted_cowling",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 653,
+      "name": "Main_nozzle_liner",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 654,
+      "name": "Main_nozzle_petal_00",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 655,
+      "name": "Main_nozzle_petal_01",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 656,
+      "name": "Main_nozzle_petal_02",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 657,
+      "name": "Main_nozzle_petal_03",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 658,
+      "name": "Main_nozzle_petal_04",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 659,
+      "name": "Main_nozzle_petal_05",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 660,
+      "name": "Main_nozzle_petal_06",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 661,
+      "name": "Main_nozzle_petal_07",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 662,
+      "name": "Main_nozzle_petal_08",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 663,
+      "name": "Main_nozzle_petal_09",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 664,
+      "name": "Main_nozzle_petal_10",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 665,
+      "name": "Main_nozzle_petal_11",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 666,
+      "name": "Main_offwhite_identification_band",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 667,
+      "name": "Main_recessed_service_band_17.15",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 668,
+      "name": "Main_recessed_service_band_21.05",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 669,
+      "name": "Main_recessed_service_band_24.85",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 670,
+      "name": "Main_recessed_throat",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 671,
+      "name": "Main_service_rib_17.15_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 672,
+      "name": "Main_service_rib_17.15_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 673,
+      "name": "Main_service_rib_17.15_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 674,
+      "name": "Main_service_rib_17.15_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 675,
+      "name": "Main_service_rib_17.15_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 676,
+      "name": "Main_service_rib_17.15_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 677,
+      "name": "Main_service_rib_17.15_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 678,
+      "name": "Main_service_rib_21.05_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 679,
+      "name": "Main_service_rib_21.05_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 680,
+      "name": "Main_service_rib_21.05_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 681,
+      "name": "Main_service_rib_21.05_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 682,
+      "name": "Main_service_rib_21.05_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 683,
+      "name": "Main_service_rib_21.05_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 684,
+      "name": "Main_service_rib_21.05_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 685,
+      "name": "Main_service_rib_24.85_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 686,
+      "name": "Main_service_rib_24.85_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 687,
+      "name": "Main_service_rib_24.85_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 688,
+      "name": "Main_service_rib_24.85_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 689,
+      "name": "Main_service_rib_24.85_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 690,
+      "name": "Main_service_rib_24.85_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 691,
+      "name": "Main_service_rib_24.85_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 692,
+      "name": "Aux_lower_front_bezel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 693,
+      "name": "Aux_lower_front_fastener_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 694,
+      "name": "Aux_lower_front_fastener_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 695,
+      "name": "Aux_lower_front_fastener_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 696,
+      "name": "Aux_lower_front_fastener_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 697,
+      "name": "Aux_lower_front_fastener_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 698,
+      "name": "Aux_lower_front_fastener_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 699,
+      "name": "Aux_lower_front_service_plate",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 700,
+      "name": "Aux_lower_sealed_armoured_dome",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 701,
+      "name": "Aux_upper_front_bezel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 702,
+      "name": "Aux_upper_front_fastener_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 703,
+      "name": "Aux_upper_front_fastener_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 704,
+      "name": "Aux_upper_front_fastener_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 705,
+      "name": "Aux_upper_front_fastener_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 706,
+      "name": "Aux_upper_front_fastener_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 707,
+      "name": "Aux_upper_front_fastener_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 708,
+      "name": "Aux_upper_front_service_plate",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 709,
+      "name": "Aux_upper_sealed_armoured_dome",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 710,
+      "name": "Main_front_bezel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 711,
+      "name": "Main_front_fastener_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 712,
+      "name": "Main_front_fastener_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 713,
+      "name": "Main_front_fastener_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 714,
+      "name": "Main_front_fastener_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 715,
+      "name": "Main_front_fastener_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 716,
+      "name": "Main_front_fastener_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 717,
+      "name": "Main_front_fastener_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 718,
+      "name": "Main_front_fastener_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 719,
+      "name": "Main_front_service_plate",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 720,
+      "name": "Main_inboard_power_coolant_fairing",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 721,
+      "name": "Main_sealed_armoured_dome",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 725,
+      "name": "Guide_Pilot_seat_Armrest",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 726,
+      "name": "Guide_Pilot_seat_Armrest.001",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 727,
+      "name": "Guide_Pilot_seat_Back",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 728,
+      "name": "Guide_Pilot_seat_Base",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 729,
+      "name": "Guide_Pilot_seat_Cushion",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 730,
+      "name": "Guide_Rear_seat_left_Armrest",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 731,
+      "name": "Guide_Rear_seat_left_Armrest.001",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 732,
+      "name": "Guide_Rear_seat_left_Back",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 733,
+      "name": "Guide_Rear_seat_left_Base",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 734,
+      "name": "Guide_Rear_seat_left_Cushion",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 735,
+      "name": "Guide_Rear_seat_right_Armrest",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 736,
+      "name": "Guide_Rear_seat_right_Armrest.001",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 737,
+      "name": "Guide_Rear_seat_right_Back",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 738,
+      "name": "Guide_Rear_seat_right_Base",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 739,
+      "name": "Guide_Rear_seat_right_Cushion",
+      "collision": "static",
+      "role": "seat"
+    },
+    {
+      "node": 740,
+      "name": "Armory_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 741,
+      "name": "Armory_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 743,
+      "name": "Cabin03_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 744,
+      "name": "Cabin03_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 746,
+      "name": "Cabin04_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 747,
+      "name": "Cabin04_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 749,
+      "name": "Cabin05_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 750,
+      "name": "Cabin05_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 752,
+      "name": "Cabin06_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 753,
+      "name": "Cabin06_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 755,
+      "name": "Captain_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 756,
+      "name": "Captain_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 758,
+      "name": "Cargo_light_2_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 759,
+      "name": "Cargo_light_2_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 761,
+      "name": "Cargo_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 762,
+      "name": "Cargo_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 764,
+      "name": "Engineering_light_2_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 765,
+      "name": "Engineering_light_2_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 767,
+      "name": "Engineering_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 768,
+      "name": "Engineering_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 770,
+      "name": "Fitting_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 771,
+      "name": "Fitting_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 773,
+      "name": "Galley_light_2_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 774,
+      "name": "Galley_light_2_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 776,
+      "name": "Galley_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 777,
+      "name": "Galley_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 779,
+      "name": "Guest_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 780,
+      "name": "Guest_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 782,
+      "name": "Infirmary_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 783,
+      "name": "Infirmary_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 785,
+      "name": "Lift_shaft_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 786,
+      "name": "Lift_shaft_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 788,
+      "name": "Lower_corridor_light_4_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 789,
+      "name": "Lower_corridor_light_4_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 791,
+      "name": "Lower_corridor_light_8_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 792,
+      "name": "Lower_corridor_light_8_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 794,
+      "name": "Lower_corridor_light_11_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 795,
+      "name": "Lower_corridor_light_11_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 797,
+      "name": "Lower_corridor_light_14_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 798,
+      "name": "Lower_corridor_light_14_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 800,
+      "name": "Lower_corridor_light_24_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 801,
+      "name": "Lower_corridor_light_24_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 803,
+      "name": "lower_guide_4.8_1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 804,
+      "name": "lower_guide_4.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 805,
+      "name": "lower_guide_7.8_1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 806,
+      "name": "lower_guide_7.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 807,
+      "name": "lower_guide_10.8_1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 808,
+      "name": "lower_guide_10.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 809,
+      "name": "Production_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 810,
+      "name": "Production_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 812,
+      "name": "Science_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 813,
+      "name": "Science_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 815,
+      "name": "Situation_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 816,
+      "name": "Situation_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 818,
+      "name": "Stair_landing_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 819,
+      "name": "Stair_landing_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 821,
+      "name": "Upper_corridor_light_5.5_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 822,
+      "name": "Upper_corridor_light_5.5_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 824,
+      "name": "Upper_corridor_light_10_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 825,
+      "name": "Upper_corridor_light_10_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 827,
+      "name": "Upper_corridor_light_14.1_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 828,
+      "name": "Upper_corridor_light_14.1_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 830,
+      "name": "Upper_corridor_light_17.9_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 831,
+      "name": "Upper_corridor_light_17.9_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 833,
+      "name": "upper_guide_4.8_1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 834,
+      "name": "upper_guide_4.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 835,
+      "name": "upper_guide_7.8_1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 836,
+      "name": "upper_guide_7.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 837,
+      "name": "upper_guide_10.8_1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 838,
+      "name": "upper_guide_10.8_-1",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 839,
+      "name": "Washroom_light_diffuser",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 840,
+      "name": "Washroom_light_housing",
+      "collision": "none",
+      "role": "lighting-fixture"
+    },
+    {
+      "node": 843,
+      "name": "Armory_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 844,
+      "name": "Armory_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 845,
+      "name": "Armory_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 846,
+      "name": "Armory_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 847,
+      "name": "Armory_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 848,
+      "name": "Armory_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 849,
+      "name": "Armory_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 850,
+      "name": "Armory_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 851,
+      "name": "Armory_Partition.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 852,
+      "name": "Armory_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 853,
+      "name": "Armory_storage_rack",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 854,
+      "name": "Armory_storage_rack.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 855,
+      "name": "Armory_worktop",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 856,
+      "name": "Armory_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 858,
+      "name": "Cargo_opening_rim",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 859,
+      "name": "Cargo_opening_rim.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 860,
+      "name": "Fitting_aft_door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 861,
+      "name": "Fitting_aft_door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 862,
+      "name": "Fitting_aft_door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 863,
+      "name": "Fitting_aft_door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 864,
+      "name": "Fitting_aft_wall",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 865,
+      "name": "Fitting_aft_wall.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 866,
+      "name": "Fitting_bench",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 867,
+      "name": "Fitting_room_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 868,
+      "name": "Fitting_room_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 869,
+      "name": "Fitting_room_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 870,
+      "name": "Fitting_room_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 871,
+      "name": "Fitting_room_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 872,
+      "name": "Fitting_room_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 873,
+      "name": "Fitting_room_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 874,
+      "name": "Fitting_room_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 875,
+      "name": "Fitting_room_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 876,
+      "name": "Fitting_room_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 877,
+      "name": "Suit_lockers",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 879,
+      "name": "Fore_access_rim",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 880,
+      "name": "Fore_access_rim.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 881,
+      "name": "Forward_ladder_vestibule_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 882,
+      "name": "Forward_ladder_vestibule_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 884,
+      "name": "Lift_reservation_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 886,
+      "name": "Lower_cabin_01_Angled_window_1_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 887,
+      "name": "Lower_cabin_01_Angled_window_2_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 888,
+      "name": "Lower_cabin_01_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 889,
+      "name": "Lower_cabin_01_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 890,
+      "name": "Lower_cabin_01_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 891,
+      "name": "Lower_cabin_01_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 892,
+      "name": "Lower_cabin_01_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 893,
+      "name": "Lower_cabin_01_Locker",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 894,
+      "name": "Lower_cabin_01_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 895,
+      "name": "Lower_cabin_01_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 896,
+      "name": "Lower_cabin_01_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 897,
+      "name": "Lower_cabin_01_Partition.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 898,
+      "name": "Lower_cabin_01_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 899,
+      "name": "Lower_cabin_01_Partition.005",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 900,
+      "name": "Lower_cabin_01_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 901,
+      "name": "Medical_work_desk",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 902,
+      "name": "Treatment_bed",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 904,
+      "name": "Guest_chair_back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 905,
+      "name": "Guest_chair_base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 906,
+      "name": "Guest_chair_cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 907,
+      "name": "Guest_desk_display",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 908,
+      "name": "Guest_desk_support",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 909,
+      "name": "Guest_desk_support.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 910,
+      "name": "Guest_desk_top",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 911,
+      "name": "Lower_cabin_02_Angled_window_1_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 912,
+      "name": "Lower_cabin_02_Angled_window_2_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 913,
+      "name": "Lower_cabin_02_Berth_1",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 914,
+      "name": "Lower_cabin_02_Bunk_post",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 915,
+      "name": "Lower_cabin_02_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 916,
+      "name": "Lower_cabin_02_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 917,
+      "name": "Lower_cabin_02_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 918,
+      "name": "Lower_cabin_02_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 919,
+      "name": "Lower_cabin_02_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 920,
+      "name": "Lower_cabin_02_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 921,
+      "name": "Lower_cabin_02_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 922,
+      "name": "Lower_cabin_02_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 923,
+      "name": "Lower_cabin_02_Locker",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 924,
+      "name": "Lower_cabin_02_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 925,
+      "name": "Lower_cabin_02_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 926,
+      "name": "Lower_cabin_02_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 927,
+      "name": "Lower_cabin_02_Partition.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 928,
+      "name": "Lower_cabin_02_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 929,
+      "name": "Lower_cabin_02_Partition.005",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 930,
+      "name": "Lower_cabin_02_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 932,
+      "name": "Lower_cabin_03_Berth_1",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 933,
+      "name": "Lower_cabin_03_Berth_2",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 934,
+      "name": "Lower_cabin_03_Bunk_post",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 935,
+      "name": "Lower_cabin_03_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 936,
+      "name": "Lower_cabin_03_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 937,
+      "name": "Lower_cabin_03_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 938,
+      "name": "Lower_cabin_03_Bunk_rung",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 939,
+      "name": "Lower_cabin_03_Bunk_rung.001",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 940,
+      "name": "Lower_cabin_03_Bunk_rung.002",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 941,
+      "name": "Lower_cabin_03_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 942,
+      "name": "Lower_cabin_03_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 943,
+      "name": "Lower_cabin_03_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 944,
+      "name": "Lower_cabin_03_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 945,
+      "name": "Lower_cabin_03_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 946,
+      "name": "Lower_cabin_03_Locker",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 947,
+      "name": "Lower_cabin_03_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 948,
+      "name": "Lower_cabin_03_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 949,
+      "name": "Lower_cabin_03_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 950,
+      "name": "Lower_cabin_03_Partition.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 951,
+      "name": "Lower_cabin_03_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 952,
+      "name": "Lower_cabin_03_Window_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 953,
+      "name": "Lower_cabin_03_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 955,
+      "name": "Lower_cabin_04_Berth_1",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 956,
+      "name": "Lower_cabin_04_Bunk_post",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 957,
+      "name": "Lower_cabin_04_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 958,
+      "name": "Lower_cabin_04_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 959,
+      "name": "Lower_cabin_04_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 960,
+      "name": "Lower_cabin_04_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 961,
+      "name": "Lower_cabin_04_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 962,
+      "name": "Lower_cabin_04_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 963,
+      "name": "Lower_cabin_04_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 964,
+      "name": "Lower_cabin_04_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 965,
+      "name": "Lower_cabin_04_Locker",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 966,
+      "name": "Lower_cabin_04_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 967,
+      "name": "Lower_cabin_04_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 968,
+      "name": "Lower_cabin_04_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 969,
+      "name": "Lower_cabin_04_Partition.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 970,
+      "name": "Lower_cabin_04_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 971,
+      "name": "Lower_cabin_04_Window_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 972,
+      "name": "Lower_cabin_04_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 974,
+      "name": "Lower_cabin_05_Berth_1",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 975,
+      "name": "Lower_cabin_05_Berth_2",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 976,
+      "name": "Lower_cabin_05_Bunk_post",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 977,
+      "name": "Lower_cabin_05_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 978,
+      "name": "Lower_cabin_05_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 979,
+      "name": "Lower_cabin_05_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 980,
+      "name": "Lower_cabin_05_Bunk_rung",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 981,
+      "name": "Lower_cabin_05_Bunk_rung.001",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 982,
+      "name": "Lower_cabin_05_Bunk_rung.002",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 983,
+      "name": "Lower_cabin_05_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 984,
+      "name": "Lower_cabin_05_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 985,
+      "name": "Lower_cabin_05_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 986,
+      "name": "Lower_cabin_05_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 987,
+      "name": "Lower_cabin_05_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 988,
+      "name": "Lower_cabin_05_Locker",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 989,
+      "name": "Lower_cabin_05_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 990,
+      "name": "Lower_cabin_05_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 991,
+      "name": "Lower_cabin_05_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 992,
+      "name": "Lower_cabin_05_Partition.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 993,
+      "name": "Lower_cabin_05_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 994,
+      "name": "Lower_cabin_05_Window_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 995,
+      "name": "Lower_cabin_05_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 997,
+      "name": "Lower_cabin_06_Berth_1",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 998,
+      "name": "Lower_cabin_06_Berth_2",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 999,
+      "name": "Lower_cabin_06_Bunk_post",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1000,
+      "name": "Lower_cabin_06_Bunk_post.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1001,
+      "name": "Lower_cabin_06_Bunk_post.002",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1002,
+      "name": "Lower_cabin_06_Bunk_post.003",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1003,
+      "name": "Lower_cabin_06_Bunk_rung",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 1004,
+      "name": "Lower_cabin_06_Bunk_rung.001",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 1005,
+      "name": "Lower_cabin_06_Bunk_rung.002",
+      "collision": "none",
+      "role": "ladder-reservation"
+    },
+    {
+      "node": 1006,
+      "name": "Lower_cabin_06_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 1007,
+      "name": "Lower_cabin_06_Door_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1008,
+      "name": "Lower_cabin_06_Door_header_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1009,
+      "name": "Lower_cabin_06_Door_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1010,
+      "name": "Lower_cabin_06_Door_jamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1011,
+      "name": "Lower_cabin_06_Locker",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1012,
+      "name": "Lower_cabin_06_Partition",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1013,
+      "name": "Lower_cabin_06_Partition.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1014,
+      "name": "Lower_cabin_06_Partition.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1015,
+      "name": "Lower_cabin_06_Partition.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1016,
+      "name": "Lower_cabin_06_Partition.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1017,
+      "name": "Lower_cabin_06_Window_Frame",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1018,
+      "name": "Lower_cabin_06_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1020,
+      "name": "Cargo_sample_crate",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1021,
+      "name": "Cargo_sample_crate.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1022,
+      "name": "Lower_cargo_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 1023,
+      "name": "Lower_cargo_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1025,
+      "name": "Lower_corridor_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 1026,
+      "name": "Lower_corridor_zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1027,
+      "name": "Lower_deck_floor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1028,
+      "name": "Lower_human_Head",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1029,
+      "name": "Lower_human_Leg",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1030,
+      "name": "Lower_human_Leg.001",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1031,
+      "name": "Lower_human_Torso",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1033,
+      "name": "Lower_perimeter.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1034,
+      "name": "Lower_perimeter.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1035,
+      "name": "Lower_perimeter.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1036,
+      "name": "Lower_perimeter.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1037,
+      "name": "Lower_perimeter.006",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1038,
+      "name": "Lower_perimeter.007",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1039,
+      "name": "Lower_perimeter.008",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1040,
+      "name": "Lower_perimeter.009",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1041,
+      "name": "Reactor_reservation_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1043,
+      "name": "Basin_bowl",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1044,
+      "name": "Basin_cabinet",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1045,
+      "name": "Basin_tap",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1046,
+      "name": "Shower_post",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1047,
+      "name": "Shower_post.001",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1048,
+      "name": "Shower_post.002",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1049,
+      "name": "Shower_post.003",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1050,
+      "name": "Shower_tray",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1051,
+      "name": "Washroom_Ceiling",
+      "collision": "none",
+      "role": "ceiling-finish"
+    },
+    {
+      "node": 1052,
+      "name": "Washroom_DoorHeader",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1053,
+      "name": "Washroom_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1054,
+      "name": "Washroom_DoorJamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1055,
+      "name": "Washroom_DoorJamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1056,
+      "name": "Washroom_DoorSide",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1057,
+      "name": "Washroom_DoorSide.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1058,
+      "name": "Washroom_Zone",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1059,
+      "name": "WC_base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1060,
+      "name": "WC_cistern",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1061,
+      "name": "WC_seat",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1064,
+      "name": "Armory_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1065,
+      "name": "Cargo_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1066,
+      "name": "Fitting_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1067,
+      "name": "Ladder_access_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1068,
+      "name": "Landing_access_guide",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1069,
+      "name": "Landing_access_guide.001",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1070,
+      "name": "Landing_access_guide.002",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1071,
+      "name": "Landing_access_guide.003",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1072,
+      "name": "Lower_cabin_01_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1073,
+      "name": "Lower_cabin_02_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1074,
+      "name": "Lower_cabin_03_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1075,
+      "name": "Lower_cabin_04_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1076,
+      "name": "Lower_cabin_05_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1077,
+      "name": "Lower_cabin_06_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1078,
+      "name": "Lower_corridor_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1079,
+      "name": "Lower_landing_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1080,
+      "name": "Rear_loading_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1081,
+      "name": "Washroom_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1083,
+      "name": "Port_Middle_anchor",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1084,
+      "name": "Port_Middle_dummy_utility",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1085,
+      "name": "Port_Middle_emitter",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1086,
+      "name": "Port_Middle_front_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1087,
+      "name": "Port_Middle_offset_bracket",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1088,
+      "name": "Port_Middle_rear_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1089,
+      "name": "Port_Middle_universal_mount",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1090,
+      "name": "Starboard_Middle_anchor",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1091,
+      "name": "Starboard_Middle_dummy_utility",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1092,
+      "name": "Starboard_Middle_emitter",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1093,
+      "name": "Starboard_Middle_front_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1094,
+      "name": "Starboard_Middle_offset_bracket",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1095,
+      "name": "Starboard_Middle_rear_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1096,
+      "name": "Starboard_Middle_universal_mount",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1098,
+      "name": "Canted_fin_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1099,
+      "name": "Canted_fin_-1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1100,
+      "name": "Lower_shell_front",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1101,
+      "name": "Lower_shell_panel_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1102,
+      "name": "Lower_shell_panel_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1103,
+      "name": "Lower_shell_panel_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1104,
+      "name": "Lower_shell_panel_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1105,
+      "name": "Lower_shell_panel_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1106,
+      "name": "Lower_shell_panel_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1107,
+      "name": "Lower_shell_panel_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1108,
+      "name": "Lower_shell_panel_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1109,
+      "name": "Lower_outer_frame_Lower_cabin_01_Angled_window_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1110,
+      "name": "Lower_outer_frame_Lower_cabin_01_Angled_window_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1111,
+      "name": "Lower_outer_frame_Lower_cabin_02_Angled_window_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1112,
+      "name": "Lower_outer_frame_Lower_cabin_02_Angled_window_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1113,
+      "name": "Lower_outer_frame_Lower_cabin_03_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1114,
+      "name": "Lower_outer_frame_Lower_cabin_04_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1115,
+      "name": "Lower_outer_frame_Lower_cabin_05_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1116,
+      "name": "Lower_outer_frame_Lower_cabin_06_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1117,
+      "name": "Lower_outer_glass_Lower_cabin_01_Angled_window_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1118,
+      "name": "Lower_outer_glass_Lower_cabin_01_Angled_window_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1119,
+      "name": "Lower_outer_glass_Lower_cabin_02_Angled_window_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1120,
+      "name": "Lower_outer_glass_Lower_cabin_02_Angled_window_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1121,
+      "name": "Lower_outer_glass_Lower_cabin_03_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1122,
+      "name": "Lower_outer_glass_Lower_cabin_04_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1123,
+      "name": "Lower_outer_glass_Lower_cabin_05_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1124,
+      "name": "Lower_outer_glass_Lower_cabin_06_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1125,
+      "name": "Lower_wedge_belly_return_1_0",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1126,
+      "name": "Lower_wedge_belly_return_1_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1127,
+      "name": "Lower_wedge_belly_return_1_3",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1128,
+      "name": "Lower_wedge_belly_return_1_4",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1129,
+      "name": "Lower_wedge_belly_return_1_5",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1130,
+      "name": "Lower_wedge_belly_return_1_6",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1131,
+      "name": "Lower_wedge_belly_return_-1_0",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1132,
+      "name": "Lower_wedge_belly_return_-1_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1133,
+      "name": "Lower_wedge_belly_return_-1_3",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1134,
+      "name": "Lower_wedge_belly_return_-1_4",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1135,
+      "name": "Lower_wedge_belly_return_-1_5",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1136,
+      "name": "Lower_wedge_belly_return_-1_6",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1137,
+      "name": "Lower_wedge_fore",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1138,
+      "name": "Lower_wedge_panel_1_0",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1139,
+      "name": "Lower_wedge_panel_1_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1140,
+      "name": "Lower_wedge_panel_1_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1141,
+      "name": "Lower_wedge_panel_1_3",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1142,
+      "name": "Lower_wedge_panel_1_4",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1143,
+      "name": "Lower_wedge_panel_1_5",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1144,
+      "name": "Lower_wedge_panel_1_6",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1145,
+      "name": "Lower_wedge_panel_-1_0",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1146,
+      "name": "Lower_wedge_panel_-1_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1147,
+      "name": "Lower_wedge_panel_-1_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1148,
+      "name": "Lower_wedge_panel_-1_3",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1149,
+      "name": "Lower_wedge_panel_-1_4",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1150,
+      "name": "Lower_wedge_panel_-1_5",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1151,
+      "name": "Lower_wedge_panel_-1_6",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1152,
+      "name": "Lower_wedge_stern",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1153,
+      "name": "Lower_window_tunnel_Lower_cabin_01_Angled_window_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1154,
+      "name": "Lower_window_tunnel_Lower_cabin_01_Angled_window_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1155,
+      "name": "Lower_window_tunnel_Lower_cabin_02_Angled_window_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1156,
+      "name": "Lower_window_tunnel_Lower_cabin_02_Angled_window_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1157,
+      "name": "Lower_window_tunnel_Lower_cabin_03_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1158,
+      "name": "Lower_window_tunnel_Lower_cabin_04_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1159,
+      "name": "Lower_window_tunnel_Lower_cabin_05_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1160,
+      "name": "Lower_window_tunnel_Lower_cabin_06_Window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1162,
+      "name": "Stern_slope",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1163,
+      "name": "Upper_shell_aft",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1164,
+      "name": "Upper_shell_panel_0",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1165,
+      "name": "Upper_shell_panel_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1166,
+      "name": "Upper_shell_panel_2",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1167,
+      "name": "Upper_shell_panel_3",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1168,
+      "name": "Upper_shell_panel_4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1169,
+      "name": "Upper_shell_panel_5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1170,
+      "name": "Upper_shell_panel_6",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1171,
+      "name": "Upper_shell_panel_7",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1172,
+      "name": "Upper_outer_frame_Captain_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1173,
+      "name": "Upper_outer_frame_Galley_side_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1174,
+      "name": "Upper_outer_frame_Shoulder_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1175,
+      "name": "Upper_outer_frame_Shoulder_window.001",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1176,
+      "name": "Upper_outer_glass_Captain_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1177,
+      "name": "Upper_outer_glass_Galley_side_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1178,
+      "name": "Upper_outer_glass_Shoulder_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1179,
+      "name": "Upper_outer_glass_Shoulder_window.001",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1180,
+      "name": "Upper_wedge_flat_cannon_roof",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1181,
+      "name": "Upper_wedge_fore_cheek_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1182,
+      "name": "Upper_wedge_fore_cheek_-1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1183,
+      "name": "Upper_wedge_fore_collar",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1184,
+      "name": "Upper_wedge_lower_return_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1185,
+      "name": "Upper_wedge_lower_return_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1186,
+      "name": "Upper_wedge_lower_return_3",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1187,
+      "name": "Upper_wedge_lower_return_4",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1188,
+      "name": "Upper_wedge_lower_return_5",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1189,
+      "name": "Upper_wedge_lower_return_6",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1190,
+      "name": "Upper_wedge_lower_return_7",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1191,
+      "name": "Upper_wedge_lower_return_8",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1192,
+      "name": "Upper_wedge_lower_return_9",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1193,
+      "name": "Upper_wedge_panel_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1194,
+      "name": "Upper_wedge_panel_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1195,
+      "name": "Upper_wedge_panel_3",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1196,
+      "name": "Upper_wedge_panel_4",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1197,
+      "name": "Upper_wedge_panel_5",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1198,
+      "name": "Upper_wedge_panel_6",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1199,
+      "name": "Upper_wedge_panel_7",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1200,
+      "name": "Upper_wedge_panel_8",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1201,
+      "name": "Upper_wedge_panel_9",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1202,
+      "name": "Upper_wedge_roof_cap_aft",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1203,
+      "name": "Upper_wedge_roof_edge_1",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1204,
+      "name": "Upper_wedge_roof_edge_2",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1205,
+      "name": "Upper_wedge_roof_edge_3",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1206,
+      "name": "Upper_wedge_roof_edge_4",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1207,
+      "name": "Upper_wedge_roof_edge_5",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1208,
+      "name": "Upper_wedge_roof_edge_6",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1209,
+      "name": "Upper_wedge_roof_edge_7",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1210,
+      "name": "Upper_wedge_roof_edge_8",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1211,
+      "name": "Upper_wedge_roof_edge_9",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1212,
+      "name": "Upper_window_tunnel_Captain_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1213,
+      "name": "Upper_window_tunnel_Galley_side_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1214,
+      "name": "Upper_window_tunnel_Shoulder_window",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1215,
+      "name": "Upper_window_tunnel_Shoulder_window.001",
+      "collision": "static",
+      "role": "hull"
+    },
+    {
+      "node": 1217,
+      "name": "Wing_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1218,
+      "name": "Wing_-1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1220,
+      "name": "Port_Lower_front_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1221,
+      "name": "Port_Lower_laser_barrel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1222,
+      "name": "Port_Lower_laser_receiver",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1223,
+      "name": "Port_Lower_mount",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1224,
+      "name": "Port_Lower_muzzle_lip",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1225,
+      "name": "Port_Lower_muzzle_sleeve",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1226,
+      "name": "Port_Lower_rear_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1227,
+      "name": "Port_Upper_front_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1228,
+      "name": "Port_Upper_laser_barrel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1229,
+      "name": "Port_Upper_laser_receiver",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1230,
+      "name": "Port_Upper_mount",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1231,
+      "name": "Port_Upper_muzzle_lip",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1232,
+      "name": "Port_Upper_muzzle_sleeve",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1233,
+      "name": "Port_Upper_rear_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1234,
+      "name": "Port_Wingtip_hardpoint",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1235,
+      "name": "Starboard_Lower_front_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1236,
+      "name": "Starboard_Lower_laser_barrel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1237,
+      "name": "Starboard_Lower_laser_receiver",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1238,
+      "name": "Starboard_Lower_mount",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1239,
+      "name": "Starboard_Lower_muzzle_lip",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1240,
+      "name": "Starboard_Lower_muzzle_sleeve",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1241,
+      "name": "Starboard_Lower_rear_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1242,
+      "name": "Starboard_Upper_front_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1243,
+      "name": "Starboard_Upper_laser_barrel",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1244,
+      "name": "Starboard_Upper_laser_receiver",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1245,
+      "name": "Starboard_Upper_mount",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1246,
+      "name": "Starboard_Upper_muzzle_lip",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1247,
+      "name": "Starboard_Upper_muzzle_sleeve",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1248,
+      "name": "Starboard_Upper_rear_collar",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1249,
+      "name": "Starboard_Wingtip_hardpoint",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1251,
+      "name": "Cannon_adapter_round",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1252,
+      "name": "Cannon_bearing_ring",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1253,
+      "name": "Cannon_fixed_stator",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1254,
+      "name": "Cannon_barrel_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1255,
+      "name": "Cannon_barrel_-1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1256,
+      "name": "Cannon_barrel_collar_1_7.15",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1257,
+      "name": "Cannon_barrel_collar_1_11.4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1258,
+      "name": "Cannon_barrel_collar_1_15.5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1259,
+      "name": "Cannon_barrel_collar_1_18.9",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1260,
+      "name": "Cannon_barrel_collar_-1_7.15",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1261,
+      "name": "Cannon_barrel_collar_-1_11.4",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1262,
+      "name": "Cannon_barrel_collar_-1_15.5",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1263,
+      "name": "Cannon_barrel_collar_-1_18.9",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1264,
+      "name": "Cannon_mount_bolt_0.55_21.95",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1265,
+      "name": "Cannon_mount_bolt_0.55_23.05",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1266,
+      "name": "Cannon_mount_bolt_-0.55_21.95",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1267,
+      "name": "Cannon_mount_bolt_-0.55_23.05",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1268,
+      "name": "Cannon_muzzle_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1269,
+      "name": "Cannon_muzzle_-1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1270,
+      "name": "Cannon_muzzle_bore_1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1271,
+      "name": "Cannon_muzzle_bore_-1",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1272,
+      "name": "Cannon_rotating_cap",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1273,
+      "name": "Cannon_round_receiver",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1274,
+      "name": "Cannon_top_inset",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1275,
+      "name": "Cannon_top_plate",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1276,
+      "name": "Cannon_top_rim",
+      "collision": "none",
+      "role": "exterior"
+    },
+    {
+      "node": 1279,
+      "name": "Lift_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1280,
+      "name": "Lift_reactor_side_wall",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1281,
+      "name": "Lift_Roof",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1282,
+      "name": "Reactor_Roof",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1283,
+      "name": "Lift_guide_rail",
+      "collision": "static",
+      "role": "fixed-lift"
+    },
+    {
+      "node": 1284,
+      "name": "Lift_guide_rail.001",
+      "collision": "static",
+      "role": "fixed-lift"
+    },
+    {
+      "node": 1285,
+      "name": "Lift_guide_rail.002",
+      "collision": "static",
+      "role": "fixed-lift"
+    },
+    {
+      "node": 1286,
+      "name": "Lift_guide_rail.003",
+      "collision": "static",
+      "role": "fixed-lift"
+    },
+    {
+      "node": 1287,
+      "name": "Lift_platform",
+      "collision": "static",
+      "role": "fixed-lift"
+    },
+    {
+      "node": 1289,
+      "name": "Reactor_aft_control_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1290,
+      "name": "Reactor_aft_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1291,
+      "name": "Reactor_aft_midbeam",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1292,
+      "name": "Reactor_aft_port_jamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1293,
+      "name": "Reactor_aft_sill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1294,
+      "name": "Reactor_band",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1295,
+      "name": "Reactor_band.001",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1296,
+      "name": "Reactor_band.002",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1297,
+      "name": "Reactor_base",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1298,
+      "name": "Reactor_control_face",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1299,
+      "name": "Reactor_control_housing",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1300,
+      "name": "Reactor_core",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1301,
+      "name": "Reactor_corridor_frame_lower_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1302,
+      "name": "Reactor_corridor_frame_lower_port",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1303,
+      "name": "Reactor_corridor_frame_lower_sill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1304,
+      "name": "Reactor_corridor_frame_lower_starboard",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1305,
+      "name": "Reactor_corridor_frame_upper_header",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1306,
+      "name": "Reactor_corridor_frame_upper_port",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1307,
+      "name": "Reactor_corridor_frame_upper_sill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1308,
+      "name": "Reactor_corridor_frame_upper_starboard",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1309,
+      "name": "Reactor_corridor_glass_lower",
+      "collision": "static",
+      "role": "glazing"
+    },
+    {
+      "node": 1310,
+      "name": "Reactor_corridor_glass_upper",
+      "collision": "static",
+      "role": "glazing"
+    },
+    {
+      "node": 1311,
+      "name": "Reactor_frame",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1312,
+      "name": "Reactor_frame.001",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1313,
+      "name": "Reactor_frame.002",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1314,
+      "name": "Reactor_frame.003",
+      "collision": "static",
+      "role": "machinery"
+    },
+    {
+      "node": 1315,
+      "name": "Reactor_front_casing",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1316,
+      "name": "Reactor_left_bulkhead",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1317,
+      "name": "Reactor_right_casing",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1318,
+      "name": "Reactor_viewing_glass_lower",
+      "collision": "static",
+      "role": "glazing"
+    },
+    {
+      "node": 1319,
+      "name": "Reactor_viewing_glass_upper",
+      "collision": "static",
+      "role": "glazing"
+    },
+    {
+      "node": 1321,
+      "name": "Shared_reactor_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1323,
+      "name": "Lower_stair_guard_post_0",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1324,
+      "name": "Lower_stair_guard_post_1",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1325,
+      "name": "Lower_stair_guard_post_2",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1326,
+      "name": "Lower_stair_guard_post_3",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1327,
+      "name": "Lower_stair_guard_post_4",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1328,
+      "name": "Lower_stair_inner_handrail",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1329,
+      "name": "Lower_U_stair_tread",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1330,
+      "name": "Lower_U_stair_tread.001",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1331,
+      "name": "Lower_U_stair_tread.002",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1332,
+      "name": "Lower_U_stair_tread.003",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1333,
+      "name": "Lower_U_stair_tread.004",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1334,
+      "name": "Lower_U_stair_tread.005",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1335,
+      "name": "Lower_U_stair_tread.006",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1336,
+      "name": "Stair_corner_toprail",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1337,
+      "name": "Stair_side_guard_post_0",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1338,
+      "name": "Stair_side_guard_post_1",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1339,
+      "name": "Stair_side_guard_post_2",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1340,
+      "name": "Stair_side_guard_post_3",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1341,
+      "name": "Stair_side_midrail",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1342,
+      "name": "Stair_side_toprail",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1343,
+      "name": "U_stair_half_landing",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1344,
+      "name": "Upper_stair_guard_post_0",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1345,
+      "name": "Upper_stair_guard_post_1",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1346,
+      "name": "Upper_stair_guard_post_2",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1347,
+      "name": "Upper_stair_guard_post_3",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1348,
+      "name": "Upper_stair_guard_post_4",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1349,
+      "name": "Upper_stair_inner_handrail",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1350,
+      "name": "Upper_U_stair_tread",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1351,
+      "name": "Upper_U_stair_tread.001",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1352,
+      "name": "Upper_U_stair_tread.002",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1353,
+      "name": "Upper_U_stair_tread.003",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1354,
+      "name": "Upper_U_stair_tread.004",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1355,
+      "name": "Upper_U_stair_tread.005",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1356,
+      "name": "Upper_U_stair_tread.006",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1357,
+      "name": "Upper_U_stair_tread.007",
+      "collision": "static",
+      "role": "stair"
+    },
+    {
+      "node": 1359,
+      "name": "Captain_bed",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1360,
+      "name": "Captain_cabin_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1361,
+      "name": "Captain_cabin_DoorHeader",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1362,
+      "name": "Captain_cabin_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1363,
+      "name": "Captain_cabin_DoorJamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1364,
+      "name": "Captain_cabin_DoorJamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1365,
+      "name": "Captain_cabin_DoorSide",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1366,
+      "name": "Captain_cabin_DoorSide.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1367,
+      "name": "Captain_cabin_EndBoundary",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1368,
+      "name": "Captain_cabin_EndBoundary.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1369,
+      "name": "Captain_cabin_Floor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1370,
+      "name": "Captain_cabin_SideBoundary",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1371,
+      "name": "Captain_storage",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1372,
+      "name": "Captain_work_desk",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1374,
+      "name": "Engine_service_hatch_marker",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1375,
+      "name": "Engine_service_hatch_marker.001",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1376,
+      "name": "Engineering_access_Boundary.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1377,
+      "name": "Engineering_access_Boundary.005",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1378,
+      "name": "Engineering_access_Boundary.006",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1379,
+      "name": "Engineering_access_Boundary.007",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1380,
+      "name": "Engineering_access_Boundary.008",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1381,
+      "name": "Engineering_access_Boundary.009",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1382,
+      "name": "Engineering_access_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1383,
+      "name": "Engineering_access_Floor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1385,
+      "name": "Dining_bench",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1386,
+      "name": "Dining_bench.001",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1387,
+      "name": "Fridge",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1388,
+      "name": "Galley_common_Boundary",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1389,
+      "name": "Galley_common_Boundary.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1390,
+      "name": "Galley_common_Boundary.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1391,
+      "name": "Galley_common_Boundary.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1392,
+      "name": "Galley_common_Boundary.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1393,
+      "name": "Galley_common_Boundary.005",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1394,
+      "name": "Galley_common_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1395,
+      "name": "Galley_common_DoorHeader",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1396,
+      "name": "Galley_common_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1397,
+      "name": "Galley_common_DoorJamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1398,
+      "name": "Galley_common_DoorJamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1399,
+      "name": "Galley_common_Floor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1400,
+      "name": "Galley_front_storage",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1401,
+      "name": "Galley_L_aft_run",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1402,
+      "name": "Galley_L_inner_run",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1403,
+      "name": "Shared_table",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1404,
+      "name": "Sofa_back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1405,
+      "name": "Sofa_base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1406,
+      "name": "Sofa_cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1409,
+      "name": "Lift_outer_wall",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1410,
+      "name": "Fabricator_Control_housing",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1411,
+      "name": "Fabricator_envelope",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1412,
+      "name": "Fabricator_Lower_plinth",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1413,
+      "name": "Fabricator_work_face",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1414,
+      "name": "Production_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1415,
+      "name": "Production_DoorHeader",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1416,
+      "name": "Production_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1417,
+      "name": "Production_DoorJamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1418,
+      "name": "Production_DoorJamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1419,
+      "name": "Production_DoorSide",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1420,
+      "name": "Production_DoorSide.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1421,
+      "name": "Production_EndBoundary",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1422,
+      "name": "Production_EndBoundary.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1423,
+      "name": "Production_Floor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1424,
+      "name": "Production_SideBoundary.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1425,
+      "name": "Production_workbench",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1426,
+      "name": "Refinery_Control_housing",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1427,
+      "name": "Refinery_envelope",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1428,
+      "name": "Refinery_Lower_plinth",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1429,
+      "name": "Refinery_service_face",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1431,
+      "name": "Science_instrument_A",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1432,
+      "name": "Science_instrument_B",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1433,
+      "name": "Science_L_aft_run",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1434,
+      "name": "Science_L_outer_run",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1435,
+      "name": "Science_lab_Boundary",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1436,
+      "name": "Science_lab_Boundary.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1437,
+      "name": "Science_lab_Boundary.002",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1438,
+      "name": "Science_lab_Boundary.003",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1439,
+      "name": "Science_lab_Boundary.004",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1440,
+      "name": "Science_lab_Boundary.005",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1441,
+      "name": "Science_lab_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1442,
+      "name": "Science_lab_DoorHeader",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1443,
+      "name": "Science_lab_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1444,
+      "name": "Science_lab_DoorJamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1445,
+      "name": "Science_lab_DoorJamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1446,
+      "name": "Science_lab_Floor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1447,
+      "name": "Science_storage",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1449,
+      "name": "Briefing_seat_port_1_Back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1450,
+      "name": "Briefing_seat_port_1_Base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1451,
+      "name": "Briefing_seat_port_1_Cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1452,
+      "name": "Briefing_seat_port_2_Back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1453,
+      "name": "Briefing_seat_port_2_Base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1454,
+      "name": "Briefing_seat_port_2_Cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1455,
+      "name": "Briefing_seat_port_3_Back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1456,
+      "name": "Briefing_seat_port_3_Base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1457,
+      "name": "Briefing_seat_port_3_Cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1458,
+      "name": "Briefing_seat_starboard_1_Back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1459,
+      "name": "Briefing_seat_starboard_1_Base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1460,
+      "name": "Briefing_seat_starboard_1_Cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1461,
+      "name": "Briefing_seat_starboard_2_Back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1462,
+      "name": "Briefing_seat_starboard_2_Base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1463,
+      "name": "Briefing_seat_starboard_2_Cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1464,
+      "name": "Briefing_seat_starboard_3_Back",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1465,
+      "name": "Briefing_seat_starboard_3_Base",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1466,
+      "name": "Briefing_seat_starboard_3_Cushion",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1467,
+      "name": "Briefing_table",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1468,
+      "name": "Briefing_table_pedestal",
+      "collision": "static",
+      "role": "furniture"
+    },
+    {
+      "node": 1469,
+      "name": "Situation_room_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1470,
+      "name": "Situation_room_DoorHeader",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1471,
+      "name": "Situation_room_DoorHeader_Infill",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1472,
+      "name": "Situation_room_DoorJamb",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1473,
+      "name": "Situation_room_DoorJamb.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1474,
+      "name": "Situation_room_DoorSide",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1475,
+      "name": "Situation_room_DoorSide.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1476,
+      "name": "Situation_room_EndBoundary",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1477,
+      "name": "Situation_room_EndBoundary.001",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1478,
+      "name": "Situation_room_Floor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1479,
+      "name": "Situation_room_SideBoundary",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1480,
+      "name": "Situation_wall_display",
+      "collision": "none",
+      "role": "detail"
+    },
+    {
+      "node": 1482,
+      "name": "Stair_entry_threshold",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1483,
+      "name": "Stairwell_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1484,
+      "name": "Stairwell_outer_wall",
+      "collision": "static",
+      "role": "structure"
+    },
+    {
+      "node": 1485,
+      "name": "Upper_corridor",
+      "collision": "static",
+      "role": "slab"
+    },
+    {
+      "node": 1486,
+      "name": "Upper_corridor_Ceiling",
+      "collision": "static",
+      "role": "roof"
+    },
+    {
+      "node": 1487,
+      "name": "Upper_human_Head",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1488,
+      "name": "Upper_human_Leg",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1489,
+      "name": "Upper_human_Leg.001",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1490,
+      "name": "Upper_human_Torso",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1492,
+      "name": "Upper_S_corridor",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1494,
+      "name": "Captain_cabin_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1495,
+      "name": "Cockpit_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1496,
+      "name": "Corridor_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1497,
+      "name": "Engine_service_route_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1498,
+      "name": "Engineering_access_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1499,
+      "name": "Galley_common_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1500,
+      "name": "Pilot_step_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1501,
+      "name": "Production_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1502,
+      "name": "S_corridor_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1503,
+      "name": "Science_lab_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1504,
+      "name": "Situation_capacity_label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1505,
+      "name": "Situation_room_Label",
+      "collision": "none",
+      "role": "review"
+    },
+    {
+      "node": 1506,
+      "name": "Stair_label",
+      "collision": "none",
+      "role": "review"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-"""Prepare the pinned V85 delivery without changing geometry, UVs or light values.
-Run with Python + Pillow: python3 scripts/ship-v85/prepare.py SOURCE.glb
+"""Prepare the pinned ship delivery without changing geometry, UVs or light values.
+Run with Python + Pillow: python3 scripts/ship-walking/prepare.py v86 SOURCE.glb
 Classification is a reviewed, exhaustive manifest, never a runtime name heuristic.
 """
 import hashlib
@@ -12,10 +12,12 @@ from PIL import Image
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DEST = ROOT / 'examples/walking/assets/ship-v85'
+version = sys.argv[1]
+assert version in {'v85', 'v86'}, 'Unsupported delivery'
+DEST = ROOT / f'examples/walking/assets/ship-{version}'
 manifest = json.loads((DEST / 'classification.json').read_text())
-source = Path(sys.argv[1]).read_bytes()
-assert hashlib.sha256(source).hexdigest() == manifest['sourceSha256'], 'Unexpected V85 source'
+source = Path(sys.argv[2]).read_bytes()
+assert hashlib.sha256(source).hexdigest() == manifest['sourceSha256'], 'Unexpected source hash'
 size = struct.unpack_from('<I', source, 12)[0]
 doc = json.loads(source[20:20 + size])
 binary = source[28 + size:]
@@ -102,5 +104,5 @@ result=struct.pack('<III',0x46546c67,2,28+len(encoded)+len(chunks))+struct.pack(
 assert len(result)<64*1024*1024
 assert len(images)<=128 and total<=67108864
 (DEST/'ship-walking.glb').write_bytes(result)
-receipt={'sourceSha256':manifest['sourceSha256'],'walkingSha256':hashlib.sha256(result).hexdigest(),'sourceBytes':len(source),'runtimeBytes':len(result),'images':len(images),'decodedPixels':total,'maxTextureEdge':512,'geometry':'Positions, transforms, UV0 and KHR lights unchanged; zero-area faces removed; tangents regenerated; unused UV1 omitted','canopy':'Six named panes use explicit preview glass; collision remains static','knownDefect':'V85 white accent source bake looks green; retained deliberately'}
+receipt={'sourceSha256':manifest['sourceSha256'],'walkingSha256':hashlib.sha256(result).hexdigest(),'sourceBytes':len(source),'runtimeBytes':len(result),'images':len(images),'decodedPixels':total,'maxTextureEdge':512,'geometry':'Positions, transforms, UV0 and KHR lights unchanged; zero-area faces removed; tangents regenerated; unused UV1 omitted','canopy':'Six named panes use explicit preview glass; collision remains static','knownDefect': 'V85 white accent source bake looks green; retained deliberately' if version == 'v85' else None}
 (DEST/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))

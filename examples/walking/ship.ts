@@ -52,7 +52,8 @@ const asset = (async () => {
     version.id === 'v47' ||
     version.id === 'v48' ||
     version.id === 'v49' ||
-    version.id === 'v85'
+    version.id === 'v85' ||
+    version.id === 'v86'
   ) {
     const response = await fetch(
       new URL(
@@ -66,7 +67,7 @@ const asset = (async () => {
   return {
     model: await decodeTexturedGlb(bytes, {
       maxImages:
-        version.id === 'v85'
+        version.id === 'v85' || version.id === 'v86'
           ? 128
           : version.id === 'v45' ||
               version.id === 'v46' ||
@@ -130,7 +131,8 @@ runWalkingDemo(async () => {
     version.id === 'v47' ||
     version.id === 'v48' ||
     version.id === 'v49' ||
-    version.id === 'v85'
+    version.id === 'v85' ||
+    version.id === 'v86'
       ? {
           ...instance,
           lights: instance.lights.map((light) => ({
@@ -149,7 +151,8 @@ runWalkingDemo(async () => {
     version.id === 'v47' ||
     version.id === 'v48' ||
     version.id === 'v49' ||
-    version.id === 'v85'
+    version.id === 'v85' ||
+    version.id === 'v86'
   ) {
     // Restore ceiling IBL to its readable 0.25 response, retaining 0.08 elsewhere.
     // Clone material bindings only; geometry, textures and collision stay shared.
@@ -185,7 +188,8 @@ runWalkingDemo(async () => {
           version.id === 'v47' ||
             version.id === 'v48' ||
             version.id === 'v49' ||
-            version.id === 'v85'
+            version.id === 'v85' ||
+            version.id === 'v86'
             ? 0.08
             : 0.25,
         )

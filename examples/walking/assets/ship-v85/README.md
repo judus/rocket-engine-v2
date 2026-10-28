@@ -3,7 +3,7 @@
 Exact Bart delivery: `metal-finishes-v85/decks-layout.glb`, SHA256 recorded in `receipt.json`.
 No placement correction: the +1.81 m cockpit registration is already baked in. Rocket reflects Z once at its existing asset boundary.
 
-Run `python3 scripts/ship-v85/prepare.py /path/to/decks-layout.glb` with Pillow and NumPy to reproduce the runtime GLB. The script requires the exact source hash and an exhaustive, node-index/name-checked collision manifest. It never infers collision from names at runtime.
+Run `python3 scripts/ship-walking/prepare.py v85 /path/to/decks-layout.glb` with Pillow and NumPy to reproduce the runtime GLB. The script requires the exact source hash and an exhaustive, node-index/name-checked collision manifest. It never infers collision from names at runtime.
 
 - All positions, transforms, UV0 and authored KHR lights retained. Old versions remain selectable.
 - Texture maximum edge 512 pixels, exact duplicate images coalesced: 120 images, 31,326,208 decoded pixels. This preview deliberately trades source texture resolution for browser memory. Original source is untouched.
