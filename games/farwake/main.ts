@@ -1,3 +1,4 @@
+import { FrameRate } from './presentation/FrameRate.js';
 import { createWalkingView } from './application/WalkingView.js';
 import { FlightGuide } from './presentation/FlightGuide.js';
 import { HotasInput } from './input/HotasInput.js';
@@ -486,6 +487,48 @@ async function start(): Promise<void> {
     view.instruments,
   );
   walking.show(false);
+  const fpsCounter = element('#fps-counter');
+  const frameRate = new FrameRate();
+  let fpsRoute: string | undefined;
+  const resetFps = () => {
+    frameRate.reset();
+    fpsCounter.textContent = 'FPS —';
+  };
+  document.addEventListener('visibilitychange', resetFps, {
+    signal: lifetime.signal,
+  });
+  for (const canvas of document.querySelectorAll(
+    '#viewport canvas, #walking-viewport canvas',
+  )) {
+    canvas.addEventListener('webglcontextlost', resetFps, {
+      signal: lifetime.signal,
+    });
+    canvas.addEventListener('webglcontextrestored', resetFps, {
+      signal: lifetime.signal,
+    });
+  }
+  // Sample after both presentations, sharing one counter across helm and walking.
+  engine.presentation({
+    scene: navigator,
+    render() {
+      const route = navigator.current;
+      const visible =
+        videoPreferences.showFps &&
+        (route === 'flight' ||
+          route === 'docking' ||
+          route === 'aboard:walk') &&
+        document.visibilityState !== 'hidden';
+      const nextRoute = visible ? route : undefined;
+      if (fpsRoute !== nextRoute) {
+        fpsRoute = nextRoute;
+        resetFps();
+      }
+      fpsCounter.hidden = !visible;
+      if (!visible) return;
+      const fps = frameRate.frame(performance.now());
+      if (fps !== null) fpsCounter.textContent = `FPS ${fps.toFixed(1)}`;
+    },
+  });
   element('#flight-aboard').addEventListener(
     'click',
     () => {

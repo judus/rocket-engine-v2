@@ -22,7 +22,6 @@ import {
   surfaceVariants,
   surfaceVariantSwitcher,
 } from '../presentation/SurfaceVariants.js';
-import { FrameRate } from '../presentation/FrameRate.js';
 import { videoSurfaceScale } from '../settings/VideoSettings.js';
 import type {
   VideoSettings,
@@ -63,23 +62,6 @@ export async function createCockpitView(
     maxTextureDimension: surface.gl.getParameter(
       surface.gl.MAX_TEXTURE_SIZE,
     ) as number,
-  });
-  const counter = document.querySelector<HTMLOutputElement>('#fps-counter');
-  if (!counter) throw new Error('Missing FPS counter');
-  const frameRate = new FrameRate();
-  let measuring = false;
-  const resetFps = () => {
-    frameRate.reset();
-    counter.textContent = 'FPS —';
-  };
-  document.addEventListener('visibilitychange', resetFps, {
-    signal: assetSignal,
-  });
-  surface.canvas.addEventListener('webglcontextlost', resetFps, {
-    signal: assetSignal,
-  });
-  surface.canvas.addEventListener('webglcontextrestored', resetFps, {
-    signal: assetSignal,
   });
   const base = new URL('../../../../', import.meta.url);
   const imageLeases: ImageLease[] = [];
@@ -204,12 +186,6 @@ export async function createCockpitView(
     const presentation = runtime.presentation({
       scene: navigator,
       render() {
-        const showFps = video().showFps && navigator.scene === scene;
-        if (showFps !== measuring) {
-          measuring = showFps;
-          counter.hidden = !showFps;
-          resetFps();
-        }
         app.setVisible(
           navigator.scene === scene &&
             cockpit.windshield.mode === 'display' &&
@@ -249,10 +225,6 @@ export async function createCockpitView(
             },
           },
         );
-        if (showFps) {
-          const fps = frameRate.frame(performance.now());
-          if (fps !== null) counter.textContent = `FPS ${fps.toFixed(1)}`;
-        }
       },
       dispose(): undefined {
         callVideo.dispose();

@@ -569,6 +569,7 @@ output {
 
 #fps-counter {
   position: absolute;
+  z-index: 4;
   top: max(0.75rem, env(safe-area-inset-top));
   left: max(0.75rem, env(safe-area-inset-left));
   padding: 0.4rem 0.6rem;
@@ -1423,4 +1424,9 @@ output {
   right: 16px;
   z-index: 3;
   opacity: 0.8;
+}
+
+#walking-viewport:not([hidden]) ~ #fps-counter {
+  top: auto;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
