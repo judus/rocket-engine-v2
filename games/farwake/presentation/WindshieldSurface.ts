@@ -19,7 +19,7 @@ export const cockpitPaneNames = [
   'WindowSurfaceTopRight',
 ] as const;
 export type WindshieldMode = 'clear' | 'display';
-export const windshieldMesh = { repeat: [480, 340] as const, fill: 0.8 };
+export const windshieldMesh = { repeat: [140, 89] as const, fill: 0.8 };
 const transitionSeconds = 0.55;
 
 /** UI projection is separate from the authored physical glazing. */
@@ -99,50 +99,44 @@ export class WindshieldSurface {
       ]);
     this.screens = Object.freeze(
       this.panes.map((pane, index) => {
-        const screen =
-          index === 0 ? this.screen : new Node3D(`${pane.name} mesh screen`);
-        let geometry = pane.mesh!.geometry;
-        if (index > 0) {
-          // The authored projection rectangle is only a UI patch. Shades follow
-          // the complete curved glazing, inset toward the pilot to avoid z-fighting.
-          const physical = nodes.get(
-            cockpitProjectionData.panes[index]!.physicalPane,
-          )![0]!;
-          const source = physical.mesh!.geometry;
-          const physicalWorld = physical.worldMatrix(),
-            paneWorld = pane.worldMatrix();
-          const positions = source.vertices.map((vertex) => {
-            const point = matrixPoint(physicalWorld, vertex);
-            const dx = pilotEye.x - point.x,
-              dy = pilotEye.y - point.y,
-              dz = pilotEye.z - point.z;
-            const length = Math.hypot(dx, dy, dz);
-            if (length < 0.001)
-              throw new Error('Pilot eye intersects cockpit glazing');
-            return localPoint(paneWorld, {
-              x: point.x + (dx / length) * 0.001,
-              y: point.y + (dy / length) * 0.001,
-              z: point.z + (dz / length) * 0.001,
-            });
+        const screen = new Node3D(`${pane.name} glass filaments`);
+        // The authored projection rectangle is only a UI patch. Shades follow
+        // the complete curved glazing, inset toward the pilot to avoid z-fighting.
+        const physical = nodes.get(
+          cockpitProjectionData.panes[index]!.physicalPane,
+        )![0]!;
+        const source = physical.mesh!.geometry;
+        const physicalWorld = physical.worldMatrix(),
+          paneWorld = pane.worldMatrix();
+        const positions = source.vertices.map((vertex) => {
+          const point = matrixPoint(physicalWorld, vertex);
+          const dx = pilotEye.x - point.x,
+            dy = pilotEye.y - point.y,
+            dz = pilotEye.z - point.z;
+          const length = Math.hypot(dx, dy, dz);
+          if (length < 0.001)
+            throw new Error('Pilot eye intersects cockpit glazing');
+          return localPoint(paneWorld, {
+            x: point.x + (dx / length) * 0.001,
+            y: point.y + (dy / length) * 0.001,
+            z: point.z + (dz / length) * 0.001,
           });
-          const minX = Math.min(...positions.map((p) => p.x)),
-            maxX = Math.max(...positions.map((p) => p.x));
-          const minY = Math.min(...positions.map((p) => p.y)),
-            maxY = Math.max(...positions.map((p) => p.y));
-          if (maxX <= minX || maxY <= minY)
-            throw new Error('Degenerate cockpit shade mapping');
-          geometry = new MeshGeometry(
-            positions,
-            source.faces.map((face) => ({ ...face, material: 0 })),
-            [],
-            {
-              texCoords: positions.map((p) => [
-                (p.x - minX) / (maxX - minX),
-                1 - (p.y - minY) / (maxY - minY),
-              ]),
-            },
-          );
-        }
+        });
+        // One metric grid: never normalize each differently sized pane to 0..1.
+        // Front coordinates also align with the independent UI content patch.
+        const { minX, maxX, minY, maxY } =
+          cockpitProjectionData.panes[0].bounds;
+        const geometry = new MeshGeometry(
+          positions,
+          source.faces.map((face) => ({ ...face, material: 0 })),
+          [],
+          {
+            texCoords: positions.map((p) => [
+              (p.x - minX) / (maxX - minX),
+              1 - (p.y - minY) / (maxY - minY),
+            ]),
+          },
+        );
         screen.mesh = new Mesh3D(geometry, [
           {
             color: '#080b0e',
@@ -153,13 +147,24 @@ export class WindshieldSurface {
         ]);
         screen.transform = {
           ...screen.transform,
-          position: { x: 0, y: 0, z: index === 0 ? 0.001 : 0 },
+          position: { x: 0, y: 0, z: 0 },
         };
         screen.castsShadow = screen.receivesShadow = false;
         pane.add(screen);
         return screen;
       }),
     );
+    // Text and controls occupy a safe rectangle; the glass covering does not.
+    this.screen.mesh = new Mesh3D(this.pane.mesh!.geometry, [
+      { color: '#ffffff', opacity: 0, unlit: true, screenDoor: windshieldMesh },
+    ]);
+    this.screen.transform = {
+      ...this.screen.transform,
+      position: { x: 0, y: 0, z: 0.002 },
+    };
+    this.screen.renderOrder = 1;
+    this.screen.castsShadow = this.screen.receivesShadow = false;
+    this.pane.add(this.screen);
     const vertices = this.pane.mesh!.geometry.vertices;
     hud.configureScreenDoor(windshieldMesh, {
       minX: Math.min(...vertices.map((v) => v.x)),
@@ -241,6 +246,7 @@ export class WindshieldSurface {
     this.screen.mesh = new Mesh3D(this.screen.mesh!.geometry, [
       {
         color: '#ffffff',
+        textureAlpha: true,
         baseColorTexture: {
           image,
           filter: 'linear',
@@ -283,6 +289,7 @@ export class WindshieldSurface {
   private apply(): void {
     const p = this.#progress;
     for (const screen of this.screens) screen.opacity = p * p * (3 - 2 * p);
+    this.screen.opacity = p * p * (3 - 2 * p);
     const display = p >= 0.35;
     this.hud.setDisplayMode(display);
     const alpha = display ? Math.min(1, (p - 0.35) / 0.5) : 1 - p / 0.35;

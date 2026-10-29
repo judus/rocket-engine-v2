@@ -278,6 +278,7 @@ export function createCockpitScene(
       // cockpit (including invisible panes) and dashboard compete by hit depth.
       const projection = new Set<Node3D>([
         ...windshield.screens,
+        windshield.screen,
         windshield.callScreen,
       ]);
       hud.root.traverse((node) => projection.add(node));

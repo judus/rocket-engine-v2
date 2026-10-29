@@ -678,3 +678,23 @@ void test('emissive textures retain sRGB and use a unit separate from shadow and
   );
   store.dispose();
 });
+
+void test('dynamic straight-alpha textures preserve transparent revisions and reject invalid updates atomically', () => {
+  const image = new DynamicTextureImage(1, 1, new Uint8Array([30, 60, 90, 0]), {
+    alpha: 'straight',
+  });
+  assert.equal(image.alpha, 'straight');
+  image.update(new Uint8Array([90, 60, 30, 128]));
+  assert.deepEqual(image.copyPixels(), new Uint8Array([90, 60, 30, 128]));
+  assert.equal(image.revision, 1);
+  assert.throws(() => image.update(new Uint8Array(3)), /dimensions/);
+  assert.equal(image.revision, 1);
+  assert.equal(image.copyPixels()[3], 128);
+  assert.throws(
+    () =>
+      new DynamicTextureImage(1, 1, new Uint8Array(4), {
+        alpha: 'invalid' as 'straight',
+      }),
+    /alpha/,
+  );
+});

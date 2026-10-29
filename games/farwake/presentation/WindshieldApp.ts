@@ -170,7 +170,9 @@ export class WindshieldApp {
     });
     const pixels = new Uint8Array(width * height * 4);
     for (let i = 3; i < pixels.length; i += 4) pixels[i] = 255;
-    this.image = new DynamicTextureImage(width, height, pixels);
+    this.image = new DynamicTextureImage(width, height, pixels, {
+      alpha: 'straight',
+    });
     this.draw();
   }
   select(index: number): void {
@@ -353,8 +355,7 @@ export class WindshieldApp {
   }
   private draw(): void {
     const ctx = this.ctx;
-    ctx.fillStyle = '#080b0e';
-    ctx.fillRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
     ctx.lineWidth = 3;
     ctx.font = '32px monospace';
     ctx.textAlign = 'center';

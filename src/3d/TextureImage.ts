@@ -58,7 +58,7 @@ export class TextureImage {
     return new Uint8Array(this.#pixels);
   }
 }
-/** Fixed-size opaque RGBA8 source. Caller publishes complete pixel revisions;
+/** Fixed-size RGBA8 source with explicit alpha. Caller publishes complete pixel revisions;
  * renderers independently upload the latest revision on the next visible use.
  * No DOM, GPU resources, renderer registration or clock ownership.
  */
@@ -66,16 +66,23 @@ export class DynamicTextureImage {
   #pixels: Uint8Array;
   #revision = 0;
   readonly colorSpace: 'srgb' | 'linear';
+  readonly alpha: 'opaque' | 'straight';
   constructor(
     readonly width: number,
     readonly height: number,
     pixels: Uint8Array,
-    options: { readonly colorSpace?: 'srgb' | 'linear' } = {},
+    options: {
+      readonly colorSpace?: 'srgb' | 'linear';
+      readonly alpha?: 'opaque' | 'straight';
+    } = {},
   ) {
+    this.alpha = options.alpha ?? 'opaque';
+    if (!['opaque', 'straight'].includes(this.alpha))
+      throw new Error('Invalid texture alpha');
     this.colorSpace = options.colorSpace ?? 'srgb';
     if (!['srgb', 'linear'].includes(this.colorSpace))
       throw new Error('Invalid texture color space');
-    validatePixels(width, height, pixels);
+    validatePixels(width, height, pixels, undefined, this.alpha);
     this.#pixels = new Uint8Array(pixels);
     Object.freeze(this);
   }
@@ -84,7 +91,7 @@ export class DynamicTextureImage {
   }
   /** Atomically publish a snapshot. Intermediate unseen revisions may coalesce. */
   update(pixels: Uint8Array): void {
-    validatePixels(this.width, this.height, pixels);
+    validatePixels(this.width, this.height, pixels, undefined, this.alpha);
     if (this.#revision === Number.MAX_SAFE_INTEGER)
       throw new Error('Texture revision exhausted');
     const next = new Uint8Array(pixels);

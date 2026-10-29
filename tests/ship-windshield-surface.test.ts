@@ -47,9 +47,7 @@ void test('Authored five-pane glass keeps full hierarchy and separate runtime ma
   assert.equal(glass.screens.length, cockpitPaneNames.length);
   for (const [index, screen] of glass.screens.entries()) {
     assert.equal(screen.parent, glass.panes[index]);
-    if (index === 0)
-      assert.equal(screen.mesh!.geometry, glass.panes[index]!.mesh!.geometry);
-    else {
+    {
       const physical = originals.get(cockpitPaneNames[index]!)!;
       const shade = screen.mesh!.geometry;
       assert.equal(shade.vertices.length, physical.geometry.vertices.length);
@@ -236,6 +234,7 @@ void test('Authored UI patches support UV picking after head turn and keep front
       screen.y,
       (n) =>
         n !== glass.screen &&
+        !glass.screens.includes(n) &&
         n !== hud.root &&
         !n.name.startsWith('HUD') &&
         !n.name.includes('ring') &&
@@ -335,8 +334,8 @@ void test('separate video projection inherits fade and geometry fit, while keepi
   assert.equal(mesh.materials[0]!.baseColorTexture!.image, image);
   assert.equal(mesh.materials[0]!.saturation, 0.25);
   const pattern = mesh.materials[0]!.screenDoor!;
-  assert.deepEqual(pattern.repeat, [(480 * 690) / 2048, (340 * 690) / 1408]);
-  assert.deepEqual(pattern.offset, [(480 * 319) / 2048, (340 * 390) / 1408]);
+  assert.deepEqual(pattern.repeat, [(140 * 690) / 2048, (89 * 690) / 1408]);
+  assert.deepEqual(pattern.offset, [(140 * 319) / 2048, (89 * 390) / 1408]);
   image.update();
   glass.setCallVideo(image);
   assert.equal(

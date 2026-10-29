@@ -228,8 +228,10 @@ float wireCoverage(){
   vec2 footprint=max(fwidth(cell),vec2(0.0001));
   float aperture=sqrt(1.0-screenDoor.z)*0.5;
   vec2 hole=1.0-smoothstep(vec2(aperture)-footprint*0.5,vec2(aperture)+footprint*0.5,abs(fract(cell)-0.5));
-  float resolved=1.0-smoothstep(0.3,1.0,max(footprint.x,footprint.y));
-  return mix(screenDoor.z,1.0-hole.x*hole.y,resolved);
+  // Resolve each filament direction independently at grazing angles.
+  vec2 resolved=1.0-smoothstep(vec2(0.3),vec2(1.0),footprint);
+  hole=mix(vec2(aperture*2.0),hole,resolved);
+  return 1.0-hole.x*hole.y;
 }
 void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?texture(baseColorMap,uv).a:1.0)*(screenDoor.z>0.0 ? wireCoverage() : 1.0);}`
               : 'void main(){surfaceMain();desaturate();pixel.a*=drawOpacity;}');
