@@ -51,7 +51,12 @@ void test('Authored five-pane glass keeps full hierarchy and separate runtime ma
       const physical = originals.get(cockpitPaneNames[index]!)!;
       const shade = screen.mesh!.geometry;
       assert.equal(shade.vertices.length, physical.geometry.vertices.length);
-      assert.equal(shade.faces.length, physical.geometry.faces.length);
+      if (index === 0)
+        assert.equal(shade.faces.length, physical.geometry.faces.length);
+      else {
+        assert.ok(shade.faces.length > physical.geometry.faces.length * 0.4);
+        assert.ok(shade.faces.length < physical.geometry.faces.length * 0.6);
+      }
       shade.vertices.forEach((vertex, i) => {
         const actual = matrixPoint(screen.worldMatrix(), vertex);
         const source = matrixPoint(
@@ -86,6 +91,8 @@ void test('Authored five-pane glass keeps full hierarchy and separate runtime ma
     });
     assert.deepEqual(physical!.worldMatrix(), original.world);
     assert.equal(physical!.mesh!.geometry, original.geometry);
+    assert.equal(physical!.mesh!.materials[0]!.opacity, 0.02);
+    assert.equal(physical!.mesh!.materials[0]!.color, '#ffffff');
   }
   assert.equal(new Set(glass.panes.map((p) => p.mesh!.materials[0])).size, 5);
   const select = surfaceVariantSwitcher(assembly);
@@ -334,8 +341,15 @@ void test('separate video projection inherits fade and geometry fit, while keepi
   assert.equal(mesh.materials[0]!.baseColorTexture!.image, image);
   assert.equal(mesh.materials[0]!.saturation, 0.25);
   const pattern = mesh.materials[0]!.screenDoor!;
-  assert.deepEqual(pattern.repeat, [(140 * 690) / 2048, (89 * 690) / 1408]);
-  assert.deepEqual(pattern.offset, [(140 * 319) / 2048, (89 * 390) / 1408]);
+  const expectedRepeat = [(308 * 690 * 1.2) / 2048, (196 * 690 * 1.2) / 1408];
+  const expectedOffset = [
+    (308 * (319 * 1.2 - 204.8)) / 2048,
+    (196 * (390 * 1.2 - 90)) / 1408,
+  ];
+  for (let axis = 0; axis < 2; axis++) {
+    assert.ok(Math.abs(pattern.repeat[axis]! - expectedRepeat[axis]!) < 1e-10);
+    assert.ok(Math.abs(pattern.offset![axis]! - expectedOffset[axis]!) < 1e-10);
+  }
   image.update();
   glass.setCallVideo(image);
   assert.equal(

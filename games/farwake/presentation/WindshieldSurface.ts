@@ -8,7 +8,7 @@ import { cockpitProjectionData } from './CockpitProjectionData.js';
 import type { Vec3, DynamicTextureImage } from '../../../src/3d/index.js';
 import { localPoint } from '../combat/AimProjection.js';
 import type { VideoTextureImage } from '../../../src/3d/index.js';
-import { callFrame } from './WindshieldApp.js';
+import { callFrame, windshieldLayout } from './WindshieldApp.js';
 import type { WindshieldHud } from './WindshieldHud.js';
 
 export const cockpitPaneNames = [
@@ -19,7 +19,7 @@ export const cockpitPaneNames = [
   'WindowSurfaceTopRight',
 ] as const;
 export type WindshieldMode = 'clear' | 'display';
-export const windshieldMesh = { repeat: [140, 89] as const, fill: 0.8 };
+export const windshieldMesh = { repeat: [308, 196] as const, fill: 0.8 };
 const transitionSeconds = 0.55;
 
 /** UI projection is separate from the authored physical glazing. */
@@ -50,6 +50,15 @@ export class WindshieldSurface {
           throw new Error(
             `Cockpit requires one glass mesh: ${record.physicalPane}`,
           );
+        const glass = physical[0]!;
+        glass.mesh = new Mesh3D(
+          glass.mesh!.geometry,
+          glass.mesh!.materials.map((material) => ({
+            ...material,
+            color: '#ffffff',
+            opacity: 0.02,
+          })),
+        );
         const pane = new Node3D(record.projectionName);
         pane.matrix = record.matrixColumnMajor;
         pane.mesh = new Mesh3D(
@@ -126,9 +135,35 @@ export class WindshieldSurface {
         // Front coordinates also align with the independent UI content patch.
         const { minX, maxX, minY, maxY } =
           cockpitProjectionData.panes[0].bounds;
+        // Curved side panes are closed glass shells. Only the cabin-facing
+        // skin carries filaments; copying both skins closes the holes and beats.
+        // Work in source space so the cockpit's reflected Z does not flip winding.
+        const localEye = localPoint(physicalWorld, pilotEye);
+        const faces =
+          index === 0
+            ? source.faces
+            : source.faces.filter((face) => {
+                const [a, b, c] = face.indices
+                  .slice(0, 3)
+                  .map((i) => source.vertices[i]!);
+                const ux = b!.x - a!.x,
+                  uy = b!.y - a!.y,
+                  uz = b!.z - a!.z;
+                const vx = c!.x - a!.x,
+                  vy = c!.y - a!.y,
+                  vz = c!.z - a!.z;
+                return (
+                  (uy * vz - uz * vy) * (localEye.x - a!.x) +
+                    (uz * vx - ux * vz) * (localEye.y - a!.y) +
+                    (ux * vy - uy * vx) * (localEye.z - a!.z) >
+                  0
+                );
+              });
+        if (!faces.length)
+          throw new Error(`No cabin-facing glazing: ${physical.name}`);
         const geometry = new MeshGeometry(
           positions,
-          source.faces.map((face) => ({ ...face, material: 0 })),
+          faces.map((face) => ({ ...face, material: 0 })),
           [],
           {
             texCoords: positions.map((p) => [
@@ -195,10 +230,11 @@ export class WindshieldSurface {
       maxX = Math.max(...points.map((v) => v.x));
     const minY = Math.min(...points.map((v) => v.y)),
       maxY = Math.max(...points.map((v) => v.y));
-    const x = callFrame.x / 2048,
-      y = callFrame.y / 1408;
-    const w = callFrame.size / 2048,
-      h = callFrame.size / 1408;
+    const { scale, x: offsetX, y: offsetY } = windshieldLayout;
+    const x = (callFrame.x * scale + offsetX) / 2048,
+      y = (callFrame.y * scale + offsetY) / 1408;
+    const w = (callFrame.size * scale) / 2048,
+      h = (callFrame.size * scale) / 1408;
     const point = (u: number, v: number) => ({
       x: minX + u * (maxX - minX),
       y: minY + v * (maxY - minY),

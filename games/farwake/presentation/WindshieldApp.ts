@@ -32,6 +32,18 @@ export interface CrewPortrait {
 const width = 2048,
   height = 1408;
 const tabs = { left: 319, top: 100, width: 330, height: 90, gap: 30 };
+// Enlarge content inside the fitted glass, independently of filament geometry.
+export const windshieldLayout = { scale: 1.2, x: -204.8, y: -90 };
+export function windshieldContentUv(
+  u: number,
+  v: number,
+): readonly [number, number] {
+  const { scale, x, y } = windshieldLayout;
+  return [
+    (u * width - x) / (scale * width),
+    (v * height - y) / (scale * height),
+  ];
+}
 
 type CrewControl =
   | { kind: 'details' | 'call'; member: number }
@@ -186,6 +198,7 @@ export class WindshieldApp {
     this.draw();
   }
   click(u: number, v: number): void {
+    [u, v] = windshieldContentUv(u, v);
     const page = this.pages.hit(u, v);
     if (page !== null) {
       this.select(page);
@@ -356,6 +369,9 @@ export class WindshieldApp {
   private draw(): void {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    const { scale, x, y } = windshieldLayout;
+    ctx.setTransform(scale, 0, 0, scale, x, y);
     ctx.lineWidth = 3;
     ctx.font = '32px monospace';
     ctx.textAlign = 'center';
@@ -437,6 +453,7 @@ export class WindshieldApp {
         });
       });
     }
+    ctx.restore();
     // The projection contract uses top-left UVs, matching canvas row order.
     this.image.update(
       new Uint8Array(ctx.getImageData(0, 0, width, height).data),
