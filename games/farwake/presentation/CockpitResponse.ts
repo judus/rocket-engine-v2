@@ -26,7 +26,11 @@ export class CockpitResponse {
     );
     this.root.transform = {
       ...this.root.transform,
-      position: { x: this.motion.x, y: this.motion.y, z: this.motion.z },
+      position: {
+        x: this.motion.x * 0.5,
+        y: this.motion.y * 0.5,
+        z: this.motion.z * 0.5,
+      },
     };
   }
 }
