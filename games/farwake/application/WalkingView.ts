@@ -366,6 +366,8 @@ export async function createWalkingView(
         {
           ...presentation.bloom,
           threshold: 1,
+          strength: 0.2,
+          radius: 3.6,
           toneMapping: presentation.toneMapping,
           exposure: 1,
           antialias: true,
