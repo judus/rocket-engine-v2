@@ -76,7 +76,10 @@ export class ShipGlow {
     if (this.profile) frame = { ...frame, profileCpu: this.#recordCpu };
     const needsMask = (options.strength ?? 0.6) > 0 || contact;
     if (needsMask) this.emission.resize(width, height);
-    const prepared = renderer.prepareFrame(root, camera, width, height, frame);
+    const prepared = renderer.prepareFrame(root, camera, width, height, {
+      ...frame,
+      ...(frame.pointShadows ? { automaticPointShadows: true } : {}),
+    });
     const stats = this.pipeline.render(
       width,
       height,

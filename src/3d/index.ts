@@ -81,3 +81,5 @@ export type {
 } from './PortalVisibility.js';
 
 export type { StaticMeshBounds3D } from './StaticSceneBatch.js';
+
+export { LocalLightSelection3D } from './LocalLightSelection3D.js';

@@ -1,3 +1,6 @@
+import { LocalLightSelection3D } from '../3d/LocalLightSelection3D.js';
+import { PointShadowTracker3D } from '../3d/PointShadowTracker3D.js';
+import { maxGpuLights } from './LightUniforms.js';
 import type { TextureBinding3D } from '../3d/TextureImage.js';
 import type { PointShadows3D } from '../3d/PointShadow.js';
 import type { ToneMapping3D } from './LightingDisplay.js';
@@ -143,6 +146,10 @@ export interface MeshRenderOptions {
   readonly lights?: readonly Light3D[];
   /** Color visibility only. Shadow capture and GPU resource retention remain independent. */
   readonly colorVisible?: (node: Node3D) => boolean;
+  /** Select a bounded light set from lights; exclusive with lightsForNode. */
+  readonly automaticLightSelection?: boolean;
+  /** Detect positional-light and opaque-caster changes before shadow capture. */
+  readonly automaticPointShadows?: boolean;
   readonly lightsForNode?: (node: Node3D) => readonly Light3D[] | undefined;
   readonly lightingEnabled?: boolean;
   readonly materialResponseEnabled?: boolean;
@@ -166,6 +173,8 @@ export type MeshRenderPassOptions = Omit<
   | 'frustumCulling'
   | 'colorVisible'
   | 'lightsForNode'
+  | 'automaticLightSelection'
+  | 'automaticPointShadows'
   | 'shadow'
   | 'pointShadows'
 > & {
@@ -191,6 +200,10 @@ export class WebGLMeshRenderer3D {
   #opacities = new WeakMap<Mesh3D, number>();
   #disposed = false;
   #generation = 0;
+  #lightSelection: LocalLightSelection3D | undefined;
+  #lightSources: readonly Light3D[] = [];
+  #lightSignature = '';
+  #shadowTracker: PointShadowTracker3D | undefined;
   #residentMeshes = new Set<Mesh3D>();
   #textureBindings = new WeakMap<Mesh3D, readonly TextureBinding3D[]>();
   readonly #lighting: boolean;
@@ -266,6 +279,47 @@ export class WebGLMeshRenderer3D {
     const background = options.background
       ? skyBackgroundView(options.background, camera, width, height)
       : undefined;
+    if (options.automaticLightSelection && options.lightsForNode)
+      throw new Error(
+        'Automatic light selection and lightsForNode are mutually exclusive',
+      );
+    let lightSelectionMs = 0;
+    const lightSelectionStarted =
+      options.automaticLightSelection && options.profileCpu
+        ? performance.now()
+        : 0;
+    if (options.automaticLightSelection) {
+      const lights = options.lights ?? [];
+      const signature = JSON.stringify(lights);
+      if (!this.#lightSelection)
+        this.#lightSelection = new LocalLightSelection3D(maxGpuLights, lights);
+      else if (
+        signature !== this.#lightSignature ||
+        lights.length !== this.#lightSources.length ||
+        lights.some((light, index) => light !== this.#lightSources[index])
+      )
+        this.#lightSelection.setLights(lights);
+      this.#lightSignature = signature;
+      this.#lightSources = Array.from(lights);
+      options = {
+        ...options,
+        lights: lights.filter(
+          (light) => light.kind === 'ambient' || light.kind === 'directional',
+        ),
+        lightsForNode: this.#lightSelection.lightsForNode,
+      };
+    }
+    if (options.automaticLightSelection && options.profileCpu)
+      lightSelectionMs += performance.now() - lightSelectionStarted;
+    if (options.automaticPointShadows) {
+      if (!options.pointShadows)
+        throw new Error('Automatic shadow tracking requires pointShadows');
+      this.#shadowTracker ??= new PointShadowTracker3D();
+      options = {
+        ...options,
+        pointShadows: this.#shadowTracker.update(root, options.pointShadows),
+      };
+    }
     const capturePointShadows =
       options.pointShadows &&
       this.#renderer.pointShadowNeedsUpdate(options.pointShadows);
@@ -464,7 +518,13 @@ export class WebGLMeshRenderer3D {
         throw new Error(
           'Split different detail surfaces into separate primitives',
         );
+      const selectionStarted =
+        options.automaticLightSelection && options.profileCpu
+          ? performance.now()
+          : 0;
       const localLights = options.lightsForNode?.(node);
+      if (options.automaticLightSelection && options.profileCpu)
+        lightSelectionMs += performance.now() - selectionStarted;
       const draw: ColorDraw = {
         ...(localLights ? { lights: localLights } : {}),
         mesh,
@@ -576,6 +636,8 @@ export class WebGLMeshRenderer3D {
         orders.get(a)! - orders.get(b)! || depths.get(b)! - depths.get(a)!,
     );
     draws.splice(0, draws.length, ...opaque, ...translucent);
+    if (options.automaticLightSelection)
+      options.profileCpu?.('light-selection', lightSelectionMs);
     options.profileCpu?.('prepare', performance.now() - started);
     const defaults = { ...options };
     const cameraPosition = { x: camera.x, y: camera.y, z: camera.z };
@@ -668,6 +730,10 @@ export class WebGLMeshRenderer3D {
       throw new Error('Depth testing requires a depth render target');
   }
 
+  get lightSelectionStats() {
+    return this.#lightSelection?.stats;
+  }
+
   get backgroundStats() {
     return this.#renderer.backgroundStats;
   }
@@ -696,6 +762,9 @@ export class WebGLMeshRenderer3D {
     this.#disposed = true;
     this.#cache.clear();
     this.#residentMeshes.clear();
+    this.#lightSelection = undefined;
+    this.#lightSources = [];
+    this.#shadowTracker = undefined;
     this.#renderer.dispose();
   }
 }

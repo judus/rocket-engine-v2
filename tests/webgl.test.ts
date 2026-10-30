@@ -3408,3 +3408,74 @@ void test('texture residency replacement is atomic and context-local', async () 
   assert.equal(restored.stats.textures, 0);
   restored.dispose();
 });
+
+void test('automatic light selection bounds large sets and refreshes mutated lights without stale shadow captures', () => {
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    pointShadows: true,
+  });
+  const root = new Node3D(),
+    camera = new PerspectiveCamera();
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => ({ ...v.position, z: 3 })),
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  const lamps = Array.from({ length: 20 }, (_, i) => ({
+    kind: 'point' as const,
+    position: { x: i * 10, y: 0, z: 2 },
+    color: [1, 1, 1] as const,
+    intensity: 1,
+    range: 5,
+  }));
+  const frame = {
+    lights: lamps,
+    automaticLightSelection: true,
+    automaticPointShadows: true,
+    pointShadows: { lights: [lamps[0]!], revision: 0, resolution: 64 },
+  };
+  renderer.render(root, camera, 640, 360, frame);
+  const selected = renderer.lightSelectionStats!.selections;
+  renderer.render(root, camera, 640, 360, frame);
+  assert.equal(renderer.lightSelectionStats!.selections, selected);
+  assert.equal(renderer.pointShadowStats!.builds, 1);
+  lamps[0]!.position.x = 2;
+  renderer.render(root, camera, 640, 360, frame);
+  assert.equal(renderer.lightSelectionStats!.selections, selected + 1);
+  assert.equal(renderer.pointShadowStats!.builds, 2);
+  root.transform = { ...root.transform, position: { x: 3, y: 0, z: 0 } };
+  renderer.render(root, camera, 640, 360, {
+    ...frame,
+    colorVisible: () => false,
+  });
+  assert.equal(
+    renderer.pointShadowStats!.builds,
+    3,
+    'camera-hidden moved caster updates atlas',
+  );
+  assert.equal(renderer.pointShadowStats!.drawCalls, 6);
+  camera.x = 1;
+  renderer.render(root, camera, 640, 360, frame);
+  assert.equal(
+    renderer.pointShadowStats!.builds,
+    3,
+    'camera does not invalidate world-space shadow atlas',
+  );
+  assert.throws(
+    () =>
+      renderer.render(root, camera, 640, 360, {
+        ...frame,
+        lightsForNode: () => [],
+      }),
+    /exclusive/,
+  );
+  assert.throws(
+    () =>
+      renderer.render(root, camera, 640, 360, { automaticPointShadows: true }),
+    /requires/,
+  );
+  renderer.dispose();
+});
