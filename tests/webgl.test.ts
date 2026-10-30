@@ -90,6 +90,8 @@ function fixture(failure = '') {
       'TEXTURE_WRAP_R',
       'SRGB8_ALPHA8',
       'RGBA8',
+      'RGBA16F',
+      'HALF_FLOAT',
       'UNPACK_ALIGNMENT',
       'UNPACK_FLIP_Y_WEBGL',
       'UNPACK_PREMULTIPLY_ALPHA_WEBGL',
@@ -108,6 +110,7 @@ function fixture(failure = '') {
     ].map((v, i) => [v, i + 1]),
   );
   const methods: Record<string, (...args: unknown[]) => unknown> = {
+    getExtension: () => (failure === 'hdr' ? {} : null),
     getParameter: () => 4096,
     createTexture: () => ({}),
     createRenderbuffer: () => ({}),
@@ -3478,4 +3481,91 @@ void test('automatic light selection bounds large sets and refreshes mutated lig
     /requires/,
   );
   renderer.dispose();
+});
+
+void test('HDR requires float attachments and retains linear storage through bloom', async () => {
+  const { WebGLRenderTarget, WebGLBloomPipeline } =
+    await import('../src/webgl/index.js');
+  assert.throws(
+    () =>
+      new WebGLRenderTarget(fixture().gl, 8, 8, true, { format: 'rgba16f' }),
+    /EXT_color_buffer_float/,
+  );
+  assert.throws(
+    () =>
+      new WebGLRenderTarget(fixture().gl, 8, 8, true, {
+        format: 'bad' as 'rgba8',
+      }),
+    /format/,
+  );
+  const f = fixture('hdr'),
+    pipeline = new WebGLBloomPipeline(f.gl, { format: 'rgba16f' });
+  assert.equal(pipeline.target.format, 'rgba16f');
+  const root = new Node3D(),
+    camera = new PerspectiveCamera();
+  const renderer = new WebGLMeshRenderer3D(f.gl, { lighting: true });
+  pipeline.render(
+    64,
+    32,
+    (target) => renderer.render(root, camera, 64, 32, { target }),
+    { threshold: 2, exposure: 0.125 },
+  );
+  assert.ok(
+    f.calls.some(
+      (c) =>
+        c.name === 'texImage2D' &&
+        c.args[2] === f.gl.RGBA16F &&
+        c.args[7] === f.gl.HALF_FLOAT,
+    ),
+  );
+  const count = f.calls.filter((c) => c.name === 'texImage2D').length;
+  pipeline.render(64, 32, () => {}, { strength: 0, toneMapping: 'none' });
+  assert.equal(f.calls.filter((c) => c.name === 'texImage2D').length, count);
+  assert.equal(pipeline.target.estimatedBytes, 64 * 32 * 12);
+  assert.equal(pipeline.bloom.stats.estimatedBytes, 2 * 32 * 16 * 8);
+  const ldr = new WebGLRenderTarget(f.gl, 64, 32);
+  assert.throws(
+    () => pipeline.bloom.render(ldr, { exposure: 1 }),
+    /linear HDR/,
+  );
+  assert.throws(
+    () => pipeline.bloom.render(pipeline.target, { antialias: true }),
+    /antialias/,
+  );
+  assert.throws(
+    () => pipeline.bloom.render(pipeline.target, { glowSource: ldr }),
+    /format/,
+  );
+  assert.throws(
+    () => pipeline.bloom.render(pipeline.target, { exposure: 0 }),
+    /exposure/,
+  );
+  assert.throws(
+    () =>
+      renderer.render(root, camera, 64, 32, {
+        target: pipeline.target,
+        exposure: 1,
+      }),
+    /final-pass/,
+  );
+  assert.throws(
+    () =>
+      renderer.render(root, camera, 64, 32, {
+        target: pipeline.target,
+        toneMapping: 'aces',
+      }),
+    /final-pass/,
+  );
+  const unlit = new WebGLMeshRenderer3D(f.gl);
+  assert.throws(
+    () => unlit.render(root, camera, 64, 32, { target: pipeline.target }),
+    /requires lighting/,
+  );
+  pipeline.bloom.render(ldr);
+  assert.ok(f.calls.filter((c) => c.name === 'texImage2D').length > count);
+  unlit.dispose();
+  renderer.dispose();
+  ldr.dispose();
+  pipeline.dispose();
+  assert.equal(f.programs.size, 0);
 });

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rocket · HDR lighting foundation</title>
+    <style>
+      body {
+        margin: 0;
+        background: #10151b;
+        color: #dce5ed;
+        font: 16px system-ui;
+      }
+      main {
+        max-width: 1400px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 12px;
+      }
+      section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin: 20px 0;
+      }
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      canvas {
+        width: 100%;
+        height: 65vh;
+        display: block;
+        background: black;
+      }
+      output {
+        display: block;
+        padding: 10px 0;
+        color: #9cd8c0;
+      }
+      p {
+        color: #aab9c7;
+        max-width: 900px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Light before display</h1>
+      <p>
+        Linear HDR scene → bright extraction → blur → addition → exposure → ACES
+        → sRGB. A generic room with a doorway, rough and polished blocks, and a
+        switchable fixture. This tests HDR transport, not global illumination,
+        area lights or shadows.
+      </p>
+      <section>
+        <label
+          >Exposure
+          <input
+            id="exposure"
+            type="range"
+            min="0.05"
+            max="4"
+            value="1"
+            step="0.05" /></label
+        ><label
+          >Bloom
+          <input
+            id="bloom"
+            type="range"
+            min="0"
+            max="2"
+            value="0.3"
+            step="0.05" /></label
+        ><label
+          >Radiance
+          <input
+            id="power"
+            type="range"
+            min="0"
+            max="16"
+            value="4"
+            step="0.25" /></label
+        ><label><input id="light" type="checkbox" checked />Light on</label
+        ><label><input id="moving" type="checkbox" checked />Rotate block</label
+        ><label
+          >View
+          <select id="view">
+            <option value="composite">Composite</option>
+            <option value="scene">Scene only</option>
+            <option value="bright">Bright extraction</option>
+            <option value="bloom">Bloom only</option>
+          </select></label
+        >
+      </section>
+      <output id="proof">Checking GPU radiance preservation…</output
+      ><canvas
+        width="960"
+        height="600"
+        aria-label="HDR lighting test room"
+      ></canvas
+      ><output id="status">Starting…</output>
+    </main>
+    <script type="module" src="../dist/examples/3d/hdr.js"></script>
+  </body>
+</html>

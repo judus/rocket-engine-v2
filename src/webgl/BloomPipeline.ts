@@ -5,8 +5,11 @@ import { WebGLRenderTarget } from './RenderTarget.js';
 export class WebGLBloomPipeline {
   readonly target: WebGLRenderTarget;
   readonly bloom: WebGLBloomPass;
-  constructor(gl: WebGL2RenderingContext) {
-    this.target = new WebGLRenderTarget(gl, 1, 1);
+  constructor(
+    gl: WebGL2RenderingContext,
+    options: { readonly format?: 'rgba8' | 'rgba16f' } = {},
+  ) {
+    this.target = new WebGLRenderTarget(gl, 1, 1, true, options);
     try {
       this.bloom = new WebGLBloomPass(gl);
     } catch (error) {

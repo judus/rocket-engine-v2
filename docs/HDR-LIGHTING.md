@@ -1,0 +1,39 @@
+# Linear HDR lighting
+
+Opt in with `new WebGLBloomPipeline(gl, { format: 'rgba16f' })`.
+Render a lit `WebGLMeshRenderer3D` into the pipeline target, then pass
+`exposure` and `toneMapping: 'aces'` to the pipeline's final options.
+RGBA8 remains the default, preserving existing consumers.
+
+The scene writes linear radiance, including emission above 1, into RGBA16F.
+Bright extraction and both half-resolution blur buffers retain that format.
+The final composite adds bloom, applies exposure and tone mapping once, then
+encodes sRGB. HDR defaults to exposure 1 and ACES; `toneMapping: 'none'`
+provides exposure plus clipping for inspection. Thresholds use linear radiance
+(0..64 for HDR, 0..1 for RGBA8). Exposure must be greater than zero and at most 64.
+Clear colors in HDR are linear; material color textures retain their normal sRGB decoding.
+
+Capability and ownership contracts:
+
+- RGBA16F requires WebGL2 `EXT_color_buffer_float`; allocation fails explicitly
+  if unsupported. There is no silent quality downgrade.
+- The scene renderer requires lighting and rejects scene-level exposure/tone mapping
+  for HDR targets. These belong to the final composite.
+- HDR sky backgrounds and post antialiasing are not supported in this initial slice;
+  requests fail explicitly. Existing RGBA8 functionality remains available.
+- Separate bloom sources must match context, dimensions and format.
+- Scene and bloom storage persist until resize, format change or disposal.
+  RGBA16F uses 8 bytes per color pixel versus 4 for RGBA8. One full-resolution
+  scene plus two half-resolution blur targets uses about 12 bytes per viewport
+  pixel, excluding depth and driver overhead.
+- This adds no light bouncing, reflection probes, area lights or shadow algorithm.
+  Farwake has not opted into HDR yet.
+
+Open [/demos/lighting-hdr.html](/demos/lighting-hdr.html) for the engine fixture:
+a generic room, doorway, rough/polished blocks, switchable light, exposure,
+radiance and bloom controls, diagnostic views, GPU time and color-buffer size.
+
+The fixture first runs a real GPU numerical check: radiance 4 at exposure 1/8
+must become approximately sRGB 188/255. Adding bloom 4 before exposure 1/16
+must produce the same result within two byte values. This detects premature
+clipping and bloom after tone mapping, which mocked GL tests cannot prove.

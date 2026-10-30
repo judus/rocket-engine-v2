@@ -1,3 +1,5 @@
+import { displaySettings } from './LightingDisplay.js';
+import type { ToneMapping3D } from './LightingDisplay.js';
 import { WebGLRenderTarget } from './RenderTarget.js';
 
 /** Display-referred tint multipliers, normalized to retain neutral luminance.
@@ -17,16 +19,19 @@ export interface ContactShading {
   readonly strength?: number;
 }
 export interface BloomOptions {
+  /** Final display transform for a linear RGBA16F scene only. */
+  readonly exposure?: number;
+  readonly toneMapping?: ToneMapping3D;
   /** Optional non-nesting instrumentation around individual GPU draw passes. */
   readonly profilePass?: (name: string, draw: () => void) => void;
   /** Edge-adaptive post AA in display space; no temporal history. */
   readonly antialias?: boolean;
   /** Short-range screen-space contact approximation, with emissive protection. */
   readonly contact?: ContactShading;
-  /** Optional sRGB extraction input (for example an emissive-only scene).
-   * Must share the scene's context and dimensions. Caller retains ownership. */
+  /** Optional extraction input with the same encoding as the scene (for example an emissive-only scene).
+   * Must share the scene's context, format and dimensions. Caller retains ownership. */
   readonly glowSource?: WebGLRenderTarget;
-  /** Linear RGB peak-channel threshold, 0..1, with a fixed 0.08 soft transition. */
+  /** Linear RGB peak-channel threshold (0..1 for RGBA8, 0..64 for HDR), with a fixed 0.08 soft transition. */
   readonly threshold?: number;
   readonly strength?: number;
   /** Gaussian sample spacing in half-resolution texels, 0..8. */
@@ -48,6 +53,9 @@ uniform sampler2D sourceMap;
 uniform sampler2D sceneMap;
 uniform highp sampler2D contactDepth;
 uniform sampler2D emissionMap;
+uniform bool linearInput;
+uniform float exposure;
+uniform int toneMapping;
 uniform bool antialiasEnabled;
 uniform bool contactEnabled;
 uniform vec4 contactProjection;
@@ -65,6 +73,14 @@ uniform vec3 highlightTint;
 out vec4 pixel;
 vec3 decode(vec3 c){return mix(pow((c+0.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(0.04045)));}
 vec3 encode(vec3 c){c=clamp(c,0.0,1.0);return mix(1.055*pow(c,vec3(1.0/2.4))-0.055,12.92*c,lessThanEqual(c,vec3(0.0031308)));}
+vec3 linearColor(vec3 c){return linearInput?c:decode(c);}
+vec3 displayColor(vec3 c){
+  if(linearInput){
+    c=max(c*exposure,vec3(0.0));
+    if(toneMapping==1)c=clamp((c*(2.51*c+0.03))/(c*(2.43*c+0.59)+0.14),0.0,1.0);
+  }
+  return encode(c);
+}
 vec3 sceneColor(vec2 at){
   vec3 m=texture(sceneMap,at).rgb;
   if(!antialiasEnabled)return m;
@@ -113,7 +129,7 @@ void main(){
     // Decode/extract each source tap before averaging into the half-size target.
     vec2 texel=1.0/vec2(textureSize(sourceMap,0));vec3 result=vec3(0.0);
     for(int y=0;y<2;y++)for(int x=0;x<2;x++){
-      vec3 c=decode(texture(sourceMap,uv+(vec2(float(x),float(y))-0.5)*texel).rgb);
+      vec3 c=linearColor(texture(sourceMap,uv+(vec2(float(x),float(y))-0.5)*texel).rgb);
       result+=c*smoothstep(threshold,threshold+0.08,max(c.r,max(c.g,c.b)))*0.25;
     }
     pixel=vec4(result,1.0);return;
@@ -126,11 +142,11 @@ void main(){
     pixel=vec4(c,1.0);return;
   }
   vec3 scene=view==0?sceneColor(uv):texture(sceneMap,uv).rgb;
-  if(view==1 || (view==0 && strength==0.0 && midtoneLift==0.0 && gradeStrength==0.0 && !antialiasEnabled && !contactEnabled)){pixel=vec4(scene,1.0);return;}
+  if(!linearInput && (view==1 || (view==0 && strength==0.0 && midtoneLift==0.0 && gradeStrength==0.0 && !antialiasEnabled && !contactEnabled))){pixel=vec4(scene,1.0);return;}
   vec3 glow=texture(sourceMap,uv).rgb;
-  vec3 base=decode(scene);
-  if(view==0 && contactEnabled){vec3 emission=min(base,decode(texture(emissionMap,uv).rgb));base=(base-emission)*contactVisibility(uv)+emission;}
-  vec3 c=encode(view>=2 ? glow : base+glow*strength);
+  vec3 base=linearColor(scene);
+  if(view==0 && contactEnabled){vec3 emission=min(base,linearColor(texture(emissionMap,uv).rgb));base=(base-emission)*contactVisibility(uv)+emission;}
+  vec3 c=displayColor(view>=2 ? glow : base+glow*(view==1?0.0:strength));
   // A bounded display-referred curve; exact endpoints keep black space black.
   if(view==0){
     c+=midtoneLift*c*(vec3(1.0)-c);
@@ -145,9 +161,10 @@ void main(){
   pixel=vec4(c,1.0);
 }`;
 
-/** Optional LDR bloom over an sRGB-encoded RGBA8 scene target.
+/** Optional bloom over sRGB RGBA8 or linear HDR RGBA16F scene targets.
  * Half-resolution linear bright pass, two horizontal/vertical Gaussian pairs,
- * then linear addition and sRGB output. Optional display-referred midtone lift; no HDR/exposure, scene, lights or clock.
+ * then linear addition, final HDR exposure/tone mapping and sRGB output.
+ * Optional display-referred midtone lift; no scene, lights or clock ownership.
  * Owns only its program/VAO/two scratch targets; caller owns the scene target.
  * Like other backends, owns GL state during the pass and presents to the default framebuffer.
  */
@@ -184,6 +201,9 @@ export class WebGLBloomPass {
           `Bloom program link: ${gl.getProgramInfoLog(this.#program)}`,
         );
       for (const name of [
+        'linearInput',
+        'exposure',
+        'toneMapping',
         'sourceMap',
         'sceneMap',
         'contactDepth',
@@ -224,7 +244,23 @@ export class WebGLBloomPass {
     if (this.#disposed) throw new Error('Bloom pass is disposed');
     const gl = this.gl;
     scene.assertContext(gl);
+    const hdr = scene.format === 'rgba16f';
+    if (
+      !hdr &&
+      (options.exposure !== undefined || options.toneMapping !== undefined)
+    )
+      throw new Error(
+        'Final exposure/tone mapping requires a linear HDR scene',
+      );
+    if (hdr && options.antialias)
+      throw new Error('HDR post antialias is not supported');
+    const display = displaySettings(
+      options.exposure,
+      options.toneMapping ?? (hdr ? 'aces' : 'none'),
+    );
     const source = options.glowSource ?? scene;
+    if (source.format !== scene.format)
+      throw new Error('Bloom source must match scene format');
     source.assertContext(gl);
     if (source.width !== scene.width || source.height !== scene.height)
       throw new Error('Bloom source must match scene dimensions');
@@ -262,7 +298,7 @@ export class WebGLBloomPass {
       radius = options.radius ?? 2,
       midtoneLift = options.midtoneLift ?? 0;
     for (const [value, max] of [
-      [threshold, 1],
+      [threshold, hdr ? 64 : 1],
       [strength, 4],
       [radius, 8],
       [midtoneLift, 1],
@@ -298,12 +334,17 @@ export class WebGLBloomPass {
       active &&
       (!this.#targets ||
         this.#targets[0].width !== width ||
-        this.#targets[0].height !== height)
+        this.#targets[0].height !== height ||
+        this.#targets[0].format !== scene.format)
     ) {
       let a: WebGLRenderTarget | undefined, b: WebGLRenderTarget | undefined;
       try {
-        a = new WebGLRenderTarget(gl, width, height, false);
-        b = new WebGLRenderTarget(gl, width, height, false);
+        a = new WebGLRenderTarget(gl, width, height, false, {
+          format: scene.format,
+        });
+        b = new WebGLRenderTarget(gl, width, height, false, {
+          format: scene.format,
+        });
       } catch (error) {
         a?.dispose();
         b?.dispose();
@@ -323,6 +364,9 @@ export class WebGLBloomPass {
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.colorMask(true, true, true, true);
     gl.depthMask(false);
+    gl.uniform1i(this.#uniforms.linearInput!, hdr ? 1 : 0);
+    gl.uniform1f(this.#uniforms.exposure!, display.exposure);
+    gl.uniform1i(this.#uniforms.toneMapping!, display.mode);
     gl.uniform1i(this.#uniforms.sourceMap!, 0);
     gl.uniform1i(this.#uniforms.sceneMap!, 1);
     gl.uniform1i(this.#uniforms.contactDepth!, 2);

@@ -286,6 +286,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           'lightCount',
           'lightingExposure',
           'lightingToneMapping',
+          'lightingLinearOutput',
           'lightVectors[0]',
           'lightColors[0]',
           'lightMinimums[0]',
@@ -644,6 +645,18 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       throw new RangeError(
         'Clear color must contain three finite channels in 0..1',
       );
+    lighting.target?.assertContext(this.gl);
+    const linearOutput = lighting.target?.format === 'rgba16f';
+    if (
+      linearOutput &&
+      (!this.#lighting ||
+        lighting.background ||
+        lighting.exposure !== undefined ||
+        lighting.toneMapping !== undefined)
+    )
+      throw new Error(
+        'Linear HDR requires lighting and final-pass display settings; sky backgrounds are not supported',
+      );
     if (lighting.background) {
       this.#skyPass ??= new WebGLSkyBackgroundPass(this.gl);
       this.#skyPass.validate(lighting.background);
@@ -651,7 +664,6 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       this.#skyPass.dispose();
       this.#skyPass = undefined;
     }
-    lighting.target?.assertContext(this.gl);
     if (lighting.target && depthTest && !lighting.target.hasDepth)
       throw new Error('Depth testing requires a depth render target');
     if (
@@ -880,6 +892,10 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     gl.useProgram(this.#program);
     if (this.#logDepth) gl.uniform1f(this.#logDepth, 1 / Math.log2(1 + far!));
     if (uniforms) {
+      gl.uniform1i(
+        this.#litUniforms.lightingLinearOutput!,
+        linearOutput ? 1 : 0,
+      );
       gl.uniform1f(this.#litUniforms.lightingExposure!, display.exposure);
       gl.uniform1i(this.#litUniforms.lightingToneMapping!, display.mode);
       gl.uniform1i(

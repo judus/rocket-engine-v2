@@ -1,4 +1,4 @@
-/** Context-owned RGBA8 render-to-texture surface, optionally with depth.
+/** Context-owned RGBA8 or linear RGBA16F render-to-texture surface, optionally with depth.
  * Color encoding is chosen by the producer (existing scene shaders write sRGB).
  * No canvas, scene, clock or sampler ownership. Resize replaces storage atomically.
  */
@@ -8,6 +8,7 @@ export class WebGLRenderTarget {
   #depth: WebGLRenderbuffer | null = null;
   #depthTexture: WebGLTexture | null = null;
   readonly readableDepth: boolean;
+  readonly format: 'rgba8' | 'rgba16f';
   #width = 0;
   #height = 0;
   #disposed = false;
@@ -16,8 +17,16 @@ export class WebGLRenderTarget {
     width: number,
     height: number,
     readonly hasDepth = true,
-    options: { readonly depthTexture?: boolean } = {},
+    options: {
+      readonly depthTexture?: boolean;
+      readonly format?: 'rgba8' | 'rgba16f';
+    } = {},
   ) {
+    this.format = options.format ?? 'rgba8';
+    if (!['rgba8', 'rgba16f'].includes(this.format))
+      throw new Error('Invalid render target format');
+    if (this.format === 'rgba16f' && !gl.getExtension('EXT_color_buffer_float'))
+      throw new Error('RGBA16F requires EXT_color_buffer_float');
     this.readableDepth = options.depthTexture ?? false;
     if (this.readableDepth && !hasDepth)
       throw new Error('Readable depth requires a depth target');
@@ -59,12 +68,12 @@ export class WebGLRenderTarget {
       gl.texImage2D(
         gl.TEXTURE_2D,
         0,
-        gl.RGBA8,
+        this.format === 'rgba16f' ? gl.RGBA16F : gl.RGBA8,
         width,
         height,
         0,
         gl.RGBA,
-        gl.UNSIGNED_BYTE,
+        this.format === 'rgba16f' ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE,
         null,
       );
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -163,7 +172,11 @@ export class WebGLRenderTarget {
     return this.#height;
   }
   get estimatedBytes(): number {
-    return this.#width * this.#height * (this.hasDepth ? 8 : 4);
+    return (
+      this.#width *
+      this.#height *
+      ((this.format === 'rgba16f' ? 8 : 4) + (this.hasDepth ? 4 : 0))
+    );
   }
   #release(): void {
     if (this.#texture) this.gl.deleteTexture(this.#texture);
