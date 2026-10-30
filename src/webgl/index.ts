@@ -3,7 +3,12 @@ export type { ColorVertex, ColorMesh } from './ColorRenderer.js';
 export { WebGLGpuTimer } from './GpuTimer.js';
 export type { GpuTimingStats } from './GpuTimer.js';
 export { WebGLMeshRenderer3D } from './MeshRenderer3D.js';
-export type { MeshRenderStats } from './MeshRenderer3D.js';
+export type {
+  MeshRenderStats,
+  MeshRenderOptions,
+  MeshRenderPassOptions,
+  PreparedMeshFrame,
+} from './MeshRenderer3D.js';
 export type { ColorDraw } from './ColorRenderer.js';
 
 export { loadTextureImage } from './TextureLoader.js';

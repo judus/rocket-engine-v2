@@ -3069,7 +3069,13 @@ void test('portal-hidden geometry retains resources and casts shadows on cache r
   assert.equal(renderer.render(root, camera, 640, 360, frame).cachedMeshes, 1);
   assert.equal(renderer.pointShadowStats!.builds, 1);
   source.revision++;
-  renderer.render(root, camera, 640, 360, frame);
+  const prepared = renderer.prepareFrame(root, camera, 640, 360, frame);
+  prepared.render({
+    lights: [],
+    useNodeLights: false,
+    pointShadowsEnabled: false,
+  });
+  prepared.render();
   assert.equal(renderer.pointShadowStats!.builds, 2);
   assert.equal(renderer.pointShadowStats!.drawCalls, 6);
   assert.equal(
@@ -3163,5 +3169,131 @@ void test('CPU profiling reports ordered finite stages without changing submissi
     'setup',
     'submit',
   ]);
+  renderer.dispose();
+});
+
+void test('prepared frames reuse visibility and lights, preserve pass order and reject stale frames', async () => {
+  const { WebGLRenderTarget } = await import('../src/webgl/index.js');
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl, { lighting: true });
+  const root = new Node3D();
+  const camera = new PerspectiveCamera();
+  camera.z = -3;
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'triangle', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  let visibility = 0,
+    lights = 0;
+  const stages: string[] = [];
+  const prepared = renderer.prepareFrame(root, camera, 640, 360, {
+    colorVisible() {
+      visibility++;
+      return true;
+    },
+    lightsForNode() {
+      lights++;
+      return [{ kind: 'ambient', color: [1, 1, 1], intensity: 1 }];
+    },
+    profileCpu(stage) {
+      stages.push(stage);
+    },
+  });
+  const emission = prepared.render({ lights: [], useNodeLights: false });
+  const lit = prepared.render();
+  assert.deepEqual(lit, emission);
+  assert.equal(visibility, 1);
+  assert.equal(lights, 1);
+  assert.equal(stages.filter((s) => s === 'prepare').length, 1);
+  assert.equal(stages.filter((s) => s === 'submit').length, 2);
+  const lightCounts = f.calls
+    .filter(
+      (c) =>
+        c.name === 'uniform1i' &&
+        (c.args[0] as { name: string }).name === 'lightCount',
+    )
+    .map((c) => c.args[1]);
+  assert.deepEqual(lightCounts, [0, 0, 1]);
+  const invalid = new WebGLRenderTarget(f.gl, 32, 32);
+  const draws = f.draws;
+  assert.throws(() => prepared.render({ target: invalid }), /viewport/);
+  assert.equal(f.draws, draws);
+  invalid.dispose();
+  root.visible = false;
+  const next = renderer.prepareFrame(root, camera, 640, 360);
+  assert.throws(() => prepared.render(), /no longer valid/);
+  assert.equal(next.render().drawCalls, 0);
+  assert.equal(f.buffers.size, 0);
+  assert.throws(
+    () => renderer.prepareFrame(root, camera, 0, 0),
+    /viewport|positive|dimensions/i,
+  );
+  assert.throws(() => next.render(), /no longer valid/);
+  const last = renderer.prepareFrame(root, camera, 640, 360);
+  renderer.dispose();
+  assert.throws(() => last.render(), /disposed/);
+});
+
+void test('prepared opaque and translucent passes preserve conventional GPU submission', () => {
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl, { lighting: true });
+  const root = new Node3D();
+  const camera = new PerspectiveCamera();
+  camera.z = -3;
+  const geometry = new MeshGeometry(
+    vertices.map((v) => v.position),
+    [{ id: 'triangle', indices: [0, 1, 2], material: 0 }],
+  );
+  for (const [z, opacity] of [
+    [1, 0.5],
+    [3, 0.5],
+    [2, 1],
+  ] as const) {
+    const node = new Node3D();
+    node.mesh = new Mesh3D(geometry, [{ color: '#ffffff', opacity }]);
+    node.transform = { ...node.transform, position: { x: 0, y: 0, z } };
+    root.add(node);
+  }
+  const ambient = [
+    { kind: 'ambient' as const, color: [1, 1, 1] as const, intensity: 1 },
+  ];
+  const frame = {
+    reverseOrder: true,
+    frustumCulling: true,
+    lightsForNode: () => ambient,
+  };
+  renderer.render(root, camera, 640, 360, frame);
+  f.calls.length = 0;
+  renderer.render(root, camera, 640, 360, {
+    ...frame,
+    lightsForNode: () => [],
+    clearColor: [0, 0, 0],
+  });
+  renderer.render(root, camera, 640, 360, frame);
+  const submission = () => {
+    const uniforms = new Map<string, unknown[]>();
+    const draws: unknown[] = [];
+    let depthMask: unknown;
+    for (const call of f.calls) {
+      if (call.name.startsWith('uniform'))
+        uniforms.set(
+          (call.args[0] as { name: string }).name,
+          call.args.slice(1),
+        );
+      if (call.name === 'depthMask') depthMask = call.args[0];
+      if (call.name === 'drawArrays')
+        draws.push({ uniforms: new Map(uniforms), depthMask, args: call.args });
+    }
+    return draws;
+  };
+  const expected = submission();
+  f.calls.length = 0;
+  const prepared = renderer.prepareFrame(root, camera, 640, 360, frame);
+  prepared.render({ lights: [], useNodeLights: false, clearColor: [0, 0, 0] });
+  prepared.render();
+  assert.deepEqual(submission(), expected);
   renderer.dispose();
 });

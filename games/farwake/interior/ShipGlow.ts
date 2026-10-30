@@ -20,7 +20,6 @@ export const shipGlow: BloomOptions = Object.freeze({
 });
 type Frame = NonNullable<Parameters<WebGLMeshRenderer3D['render']>[4]>;
 const noLights: readonly Light3D[] = Object.freeze([]);
-const emissionLights = () => noLights;
 
 /** Demo-owned composition of existing backends. The lightless pass retains
  * depth/occlusion and authored emission, excluding direct/indirect wall lighting.
@@ -77,18 +76,18 @@ export class ShipGlow {
     if (this.profile) frame = { ...frame, profileCpu: this.#recordCpu };
     const needsMask = (options.strength ?? 0.6) > 0 || contact;
     if (needsMask) this.emission.resize(width, height);
+    const prepared = renderer.prepareFrame(root, camera, width, height, frame);
     const stats = this.pipeline.render(
       width,
       height,
       (target) => {
         const emission = needsMask
           ? this.measure('emission', () =>
-              renderer.render(root, camera, width, height, {
-                ...frame,
+              prepared.render({
                 target: this.emission,
                 clearColor: [0, 0, 0],
                 lights: noLights,
-                lightsForNode: emissionLights,
+                useNodeLights: false,
                 pointShadowsEnabled: false,
                 ...(frame.environment
                   ? { environment: { ...frame.environment, intensity: 0 } }
@@ -97,8 +96,7 @@ export class ShipGlow {
             )
           : undefined;
         const scene = this.measure('scene', () =>
-          renderer.render(root, camera, width, height, {
-            ...frame,
+          prepared.render({
             target,
           }),
         );

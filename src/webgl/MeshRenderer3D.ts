@@ -129,6 +129,55 @@ export interface MeshRenderStats {
   readonly cachedMeshes: number;
   readonly uploadedBytes: number;
 }
+export interface MeshRenderOptions {
+  /** Optional CPU stage timings; never waits for GPU completion. */
+  readonly profileCpu?: (stage: string, milliseconds: number) => void;
+  readonly target?: WebGLRenderTarget;
+  readonly clearColor?: readonly [number, number, number];
+  readonly background?: SkyBackground3D;
+  readonly depthTest?: boolean;
+  readonly reverseOrder?: boolean;
+  /** Conservative mesh AABB culling, independent for camera and shadow view. */
+  readonly frustumCulling?: boolean;
+  readonly lights?: readonly Light3D[];
+  /** Color visibility only. Shadow capture and GPU resource retention remain independent. */
+  readonly colorVisible?: (node: Node3D) => boolean;
+  readonly lightsForNode?: (node: Node3D) => readonly Light3D[] | undefined;
+  readonly lightingEnabled?: boolean;
+  readonly materialResponseEnabled?: boolean;
+  readonly materialDebug?: 'none' | 'occlusion' | 'roughness' | 'metallic';
+  readonly normalMappingEnabled?: boolean;
+  readonly normalDebug?: boolean;
+  readonly environment?: EnvironmentLight3D;
+  readonly shadow?: DirectionalShadow3D;
+  readonly pointShadows?: PointShadows3D;
+  readonly pointShadowsEnabled?: boolean;
+  readonly exposure?: number;
+  readonly toneMapping?: ToneMapping3D;
+  readonly shadowDebug?: boolean;
+}
+
+/** Pass overrides cannot change the prepared camera, visibility or shadow set. */
+export type MeshRenderPassOptions = Omit<
+  MeshRenderOptions,
+  | 'background'
+  | 'reverseOrder'
+  | 'frustumCulling'
+  | 'colorVisible'
+  | 'lightsForNode'
+  | 'shadow'
+  | 'pointShadows'
+> & {
+  /** Ignore prepared per-node lights and use this pass's global lights instead. */
+  readonly useNodeLights?: boolean;
+};
+
+/** Valid until the renderer prepares another frame or is disposed.
+ * Render all passes synchronously before mutating scene, lights or texture data. */
+export interface PreparedMeshFrame {
+  render(options?: MeshRenderPassOptions): MeshRenderStats;
+}
+
 /** Optional unlit Node3D adapter, using existing mesh/material bindings and camera.
  * Context-local cache by immutable Mesh3D identity. Unused entries retire after each render.
  * No scene, camera, canvas, event or clock ownership. Recreate after context restoration.
@@ -140,6 +189,7 @@ export class WebGLMeshRenderer3D {
   #centers = new WeakMap<Mesh3D, Vec3>();
   #opacities = new WeakMap<Mesh3D, number>();
   #disposed = false;
+  #generation = 0;
   readonly #lighting: boolean;
   readonly #textures: boolean;
   readonly #materialResponse: boolean;
@@ -190,48 +240,25 @@ export class WebGLMeshRenderer3D {
     camera: PerspectiveCamera,
     width: number,
     height: number,
-    options: {
-      /** Optional CPU stage timings; never waits for GPU completion. */
-      readonly profileCpu?: (stage: string, milliseconds: number) => void;
-      readonly target?: WebGLRenderTarget;
-      readonly clearColor?: readonly [number, number, number];
-      readonly background?: SkyBackground3D;
-      readonly depthTest?: boolean;
-      readonly reverseOrder?: boolean;
-      /** Conservative mesh AABB culling, independent for camera and shadow view. */
-      readonly frustumCulling?: boolean;
-      readonly lights?: readonly Light3D[];
-      /** Color visibility only. Shadow capture and GPU resource retention remain independent. */
-      readonly colorVisible?: (node: Node3D) => boolean;
-      readonly lightsForNode?: (node: Node3D) => readonly Light3D[] | undefined;
-      readonly lightingEnabled?: boolean;
-      readonly materialResponseEnabled?: boolean;
-      readonly materialDebug?: 'none' | 'occlusion' | 'roughness' | 'metallic';
-      readonly normalMappingEnabled?: boolean;
-      readonly normalDebug?: boolean;
-      readonly environment?: EnvironmentLight3D;
-      readonly shadow?: DirectionalShadow3D;
-      readonly pointShadows?: PointShadows3D;
-      readonly pointShadowsEnabled?: boolean;
-      readonly exposure?: number;
-      readonly toneMapping?: ToneMapping3D;
-      readonly shadowDebug?: boolean;
-    } = {},
+    options: MeshRenderOptions = {},
   ): MeshRenderStats {
+    return this.prepareFrame(root, camera, width, height, options).render();
+  }
+
+  /** Traverse, cull, resolve bindings and sort once for multiple render passes.
+   * Shadow sources must include every shadow needed by any pass. Preparing again
+   * invalidates older frames, including when preparation fails. */
+  prepareFrame(
+    root: Node3D,
+    camera: PerspectiveCamera,
+    width: number,
+    height: number,
+    options: MeshRenderOptions = {},
+  ): PreparedMeshFrame {
+    const generation = ++this.#generation;
     const started = options.profileCpu ? performance.now() : 0;
     if (this.#disposed) throw new Error('WebGL mesh renderer is disposed');
-    options.target?.assertContext(this.#renderer.gl);
-    if (
-      options.target &&
-      (width !== options.target.width || height !== options.target.height)
-    )
-      throw new Error('Camera viewport must match render target dimensions');
-    if (
-      options.target &&
-      (options.depthTest ?? true) &&
-      !options.target.hasDepth
-    )
-      throw new Error('Depth testing requires a depth render target');
+    this.#validateTarget(width, height, options);
     const clip = camera.clipMatrix(width, height);
     const background = options.background
       ? skyBackgroundView(options.background, camera, width, height)
@@ -513,53 +540,95 @@ export class WebGLMeshRenderer3D {
     );
     draws.splice(0, draws.length, ...opaque, ...translucent);
     options.profileCpu?.('prepare', performance.now() - started);
-    const triangles = this.#renderer.drawFrame(
-      draws,
-      options.depthTest ?? true,
-      {
-        ...(options.profileCpu ? { profileCpu: options.profileCpu } : {}),
-        ...(options.target ? { target: options.target } : {}),
-        ...(options.clearColor ? { clearColor: options.clearColor } : {}),
-        ...(background ? { background } : {}),
-        ...(this.#logDepth ? { logarithmicDepthFar: camera.far } : {}),
-        lights: options.lights ?? [],
-        enabled: options.lightingEnabled ?? true,
-        cameraPosition: { x: camera.x, y: camera.y, z: camera.z },
-        materialResponseEnabled: options.materialResponseEnabled ?? true,
-        materialDebug: options.materialDebug ?? 'none',
-        normalMappingEnabled: options.normalMappingEnabled ?? true,
-        normalDebug: options.normalDebug ?? false,
-        ...(options.environment ? { environment: options.environment } : {}),
-        ...(options.shadow ? { shadow: options.shadow } : {}),
-        shadowDebug: options.shadowDebug ?? false,
-        ...(options.pointShadows ? { pointShadows: options.pointShadows } : {}),
-        ...(options.pointShadowsEnabled !== undefined
-          ? { pointShadowsEnabled: options.pointShadowsEnabled }
-          : {}),
-        ...(options.exposure !== undefined
-          ? { exposure: options.exposure }
-          : {}),
-        ...(options.toneMapping !== undefined
-          ? { toneMapping: options.toneMapping }
-          : {}),
-      },
-    );
+    const defaults = { ...options };
+    const cameraPosition = { x: camera.x, y: camera.y, z: camera.z };
+    const far = camera.far;
+    let globalLightDraws: ColorDraw[] | undefined;
     return {
-      drawCalls:
-        draws.filter((d) => d.colorVisible !== false).length +
-        Number(!!background),
-      triangles,
-      cachedMeshes: this.#cache.size,
-      uploadedBytes: [...this.#cache.values()].reduce(
-        (sum, m) =>
-          sum +
-          m.vertexCount *
-            ((this.#textures ? 56 : this.#lighting ? 48 : 24) +
-              (this.#materialResponse ? 8 : 0) +
-              (this.#normalMapping ? 16 : 0)),
-        0,
-      ),
+      render: (pass: MeshRenderPassOptions = {}): MeshRenderStats => {
+        if (this.#disposed) throw new Error('WebGL mesh renderer is disposed');
+        if (generation !== this.#generation)
+          throw new Error('Prepared mesh frame is no longer valid');
+        const options = { ...defaults, ...pass };
+        this.#validateTarget(width, height, options);
+        const passDraws =
+          pass.useNodeLights === false
+            ? (globalLightDraws ??= draws.map(
+                ({ lights: _lights, ...draw }) => draw,
+              ))
+            : draws;
+        const triangles = this.#renderer.drawFrame(
+          passDraws,
+          options.depthTest ?? true,
+          {
+            ...(options.profileCpu ? { profileCpu: options.profileCpu } : {}),
+            ...(options.target ? { target: options.target } : {}),
+            ...(options.clearColor ? { clearColor: options.clearColor } : {}),
+            ...(background ? { background } : {}),
+            ...(this.#logDepth ? { logarithmicDepthFar: far } : {}),
+            lights: options.lights ?? [],
+            enabled: options.lightingEnabled ?? true,
+            cameraPosition,
+            materialResponseEnabled: options.materialResponseEnabled ?? true,
+            materialDebug: options.materialDebug ?? 'none',
+            normalMappingEnabled: options.normalMappingEnabled ?? true,
+            normalDebug: options.normalDebug ?? false,
+            ...(options.environment
+              ? { environment: options.environment }
+              : {}),
+            ...(options.shadow ? { shadow: options.shadow } : {}),
+            shadowDebug: options.shadowDebug ?? false,
+            ...(options.pointShadows
+              ? { pointShadows: options.pointShadows }
+              : {}),
+            ...(options.pointShadowsEnabled !== undefined
+              ? { pointShadowsEnabled: options.pointShadowsEnabled }
+              : {}),
+            ...(options.exposure !== undefined
+              ? { exposure: options.exposure }
+              : {}),
+            ...(options.toneMapping !== undefined
+              ? { toneMapping: options.toneMapping }
+              : {}),
+          },
+        );
+        return {
+          drawCalls:
+            draws.filter((d) => d.colorVisible !== false).length +
+            Number(!!background),
+          triangles,
+          cachedMeshes: this.#cache.size,
+          uploadedBytes: [...this.#cache.values()].reduce(
+            (sum, m) =>
+              sum +
+              m.vertexCount *
+                ((this.#textures ? 56 : this.#lighting ? 48 : 24) +
+                  (this.#materialResponse ? 8 : 0) +
+                  (this.#normalMapping ? 16 : 0)),
+            0,
+          ),
+        };
+      },
     };
+  }
+
+  #validateTarget(
+    width: number,
+    height: number,
+    options: MeshRenderOptions,
+  ): void {
+    options.target?.assertContext(this.#renderer.gl);
+    if (
+      options.target &&
+      (width !== options.target.width || height !== options.target.height)
+    )
+      throw new Error('Camera viewport must match render target dimensions');
+    if (
+      options.target &&
+      (options.depthTest ?? true) &&
+      !options.target.hasDepth
+    )
+      throw new Error('Depth testing requires a depth render target');
   }
 
   get backgroundStats() {
