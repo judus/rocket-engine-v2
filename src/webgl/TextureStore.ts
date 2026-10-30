@@ -21,6 +21,8 @@ export class WebGLTextureStore {
   #samplers = new Map<string, WebGLSampler>();
   #usedImages = new Set<TextureSource3D>();
   #usedSamplers = new Set<string>();
+  #residentImages = new Set<TextureSource3D>();
+  #residentSamplers = new Set<string>();
   #disposed = false;
   #allocations = 0;
   #updates = 0;
@@ -30,6 +32,27 @@ export class WebGLTextureStore {
   readonly #maximum: number;
   constructor(readonly gl: WebGL2RenderingContext) {
     this.#maximum = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+  }
+  /** Replace the owner's complete residency set atomically. Does not upload:
+   * unseen images stay lazy, retained dynamic images update on their next bind.
+   * Unowned and unused allocations retire at the end of the next pass. */
+  setResidency(sources: Iterable<TextureBinding3D>): void {
+    if (this.#disposed || this.gl.isContextLost())
+      throw new Error('Texture store is unavailable');
+    const images = new Set<TextureSource3D>();
+    const samplers = new Set<string>();
+    for (const source of sources) {
+      const binding = textureBinding(source);
+      if (
+        binding.image.width > this.#maximum ||
+        binding.image.height > this.#maximum
+      )
+        throw new Error('Texture exceeds MAX_TEXTURE_SIZE');
+      images.add(binding.image);
+      samplers.add(`${binding.wrapS}/${binding.wrapT}/${binding.filter}`);
+    }
+    this.#residentImages = images;
+    this.#residentSamplers = samplers;
   }
   begin(): void {
     if (this.#disposed || this.gl.isContextLost())
@@ -197,12 +220,12 @@ export class WebGLTextureStore {
   }
   end(): void {
     for (const [image, entry] of this.#images)
-      if (!this.#usedImages.has(image)) {
+      if (!this.#usedImages.has(image) && !this.#residentImages.has(image)) {
         this.gl.deleteTexture(entry.texture);
         this.#images.delete(image);
       }
     for (const [key, sampler] of this.#samplers)
-      if (!this.#usedSamplers.has(key)) {
+      if (!this.#usedSamplers.has(key) && !this.#residentSamplers.has(key)) {
         this.gl.deleteSampler(sampler);
         this.#samplers.delete(key);
       }
@@ -239,5 +262,10 @@ export class WebGLTextureStore {
     for (const s of this.#samplers.values()) this.gl.deleteSampler(s);
     this.#images.clear();
     this.#samplers.clear();
+    this.#residentImages.clear();
+    this.#residentSamplers.clear();
+    this.#usedImages.clear();
+    this.#usedSamplers.clear();
+    this.#units.clear();
   }
 }

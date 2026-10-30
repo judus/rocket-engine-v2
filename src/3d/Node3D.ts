@@ -134,6 +134,12 @@ export class Node3D {
   worldMatrix(): Matrix4 {
     return this.#resolveWorld(this.#parent?.worldMatrix() ?? identityMatrix);
   }
+  /** Visit owned nodes, including invisible subtrees, without resolving transforms.
+   * Suitable for resource ownership; render visibility is a separate concern. */
+  traverseNodes(visitor: (node: Node3D) => void): void {
+    visitor(this);
+    for (const child of this.#children) child.traverseNodes(visitor);
+  }
   /** Reads current transforms lazily; unchanged matrices are reused without an update-order contract. */
   traverse(visitor: (node: Node3D, world: Matrix4) => void): void {
     this.#visit(visitor, this.#parent?.worldMatrix() ?? identityMatrix);

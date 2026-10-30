@@ -3297,3 +3297,114 @@ void test('prepared opaque and translucent passes preserve conventional GPU subm
   assert.deepEqual(submission(), expected);
   renderer.dispose();
 });
+
+void test('scene texture residency survives culling and hidden subtrees, updates lazily and releases detached owners', () => {
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    textures: true,
+  });
+  const image = new DynamicTextureImage(
+    1,
+    1,
+    new Uint8Array([255, 255, 255, 255]),
+  );
+  const geometry = new MeshGeometry(
+    vertices.map((v) => ({ ...v.position, z: 3 })),
+    [{ id: 'triangle', indices: [0, 1, 2], material: 0 }],
+    [],
+    {
+      texCoords: [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+    },
+  );
+  const root = new Node3D(),
+    group = new Node3D(),
+    a = new Node3D(),
+    b = new Node3D();
+  a.mesh = b.mesh = new Mesh3D(geometry, [
+    { color: '#ffffff', baseColorTexture: { image } },
+  ]);
+  group.add(a).add(b);
+  root.add(group);
+  const camera = new PerspectiveCamera();
+  renderer.render(root, camera, 640, 360, { colorVisible: () => false });
+  assert.equal(
+    renderer.textureUploadStats!.allocations,
+    0,
+    'residency does not preload',
+  );
+  renderer.render(root, camera, 640, 360);
+  assert.equal(
+    renderer.textureUploadStats!.allocations,
+    1,
+    'shared source uploads once',
+  );
+  renderer.render(root, camera, 640, 360, { colorVisible: () => false });
+  group.visible = false;
+  renderer.render(root, camera, 640, 360);
+  assert.equal(renderer.textureStats!.textures, 1);
+  assert.equal(renderer.textureStats!.samplers, 1);
+  image.update(new Uint8Array([100, 100, 100, 255]));
+  renderer.render(root, camera, 640, 360);
+  assert.equal(
+    renderer.textureUploadStats!.updates,
+    0,
+    'hidden dynamic revisions stay lazy',
+  );
+  group.visible = true;
+  renderer.render(root, camera, 640, 360);
+  assert.equal(renderer.textureUploadStats!.allocations, 1);
+  assert.equal(renderer.textureUploadStats!.updates, 1);
+  group.remove(a);
+  renderer.render(root, camera, 640, 360);
+  assert.equal(
+    renderer.textureStats!.textures,
+    1,
+    'remaining shared owner retains source',
+  );
+  root.remove(group);
+  renderer.render(root, camera, 640, 360);
+  assert.equal(renderer.textureStats!.textures, 0);
+  assert.equal(renderer.textureStats!.samplers, 0);
+  renderer.dispose();
+});
+
+void test('texture residency replacement is atomic and context-local', async () => {
+  const { WebGLTextureStore } = await import('../src/webgl/TextureStore.js');
+  const f = fixture();
+  const store = new WebGLTextureStore(f.gl);
+  const binding = {
+    image: new TextureImage(1, 1, new Uint8Array([255, 255, 255, 255])),
+  };
+  store.setResidency([binding]);
+  store.begin();
+  store.bind(binding);
+  store.end();
+  assert.throws(
+    () => store.setResidency([{ ...binding, filter: 'invalid' as 'linear' }]),
+    /Invalid texture binding/,
+  );
+  store.begin();
+  store.end();
+  assert.equal(store.stats.textures, 1);
+  f.lose();
+  assert.throws(() => store.setResidency([]), /unavailable/);
+  store.dispose();
+  assert.equal(store.stats.textures, 0);
+  assert.throws(() => store.setResidency([binding]), /unavailable/);
+  const restored = new WebGLTextureStore(fixture().gl);
+  restored.setResidency([binding]);
+  restored.begin();
+  restored.bind(binding);
+  restored.end();
+  assert.equal(restored.uploadStats.allocations, 1);
+  restored.setResidency([]);
+  restored.begin();
+  restored.end();
+  assert.equal(restored.stats.textures, 0);
+  restored.dispose();
+});

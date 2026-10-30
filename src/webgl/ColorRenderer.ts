@@ -1222,6 +1222,12 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
   get environmentStats() {
     return this.#environmentStore?.stats;
   }
+  /** Complete owner set, independent of which draws a pass submits. */
+  setTextureResidency(bindings: Iterable<TextureBinding3D>): void {
+    this.#live();
+    if (!this.#textureStore) throw new Error('Texture pipeline is not enabled');
+    this.#textureStore.setResidency(bindings);
+  }
   get textureUploadStats() {
     return this.#textureStore?.uploadStats;
   }

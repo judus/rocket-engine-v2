@@ -1,3 +1,4 @@
+import type { TextureBinding3D } from '../3d/TextureImage.js';
 import type { PointShadows3D } from '../3d/PointShadow.js';
 import type { ToneMapping3D } from './LightingDisplay.js';
 import { meshIntersectsClip } from '../3d/MeshClipBounds.js';
@@ -190,6 +191,8 @@ export class WebGLMeshRenderer3D {
   #opacities = new WeakMap<Mesh3D, number>();
   #disposed = false;
   #generation = 0;
+  #residentMeshes = new Set<Mesh3D>();
+  #textureBindings = new WeakMap<Mesh3D, readonly TextureBinding3D[]>();
   readonly #lighting: boolean;
   readonly #textures: boolean;
   readonly #materialResponse: boolean;
@@ -521,6 +524,40 @@ export class WebGLMeshRenderer3D {
         );
       }
     });
+    if (this.#textures) {
+      const owners = new Set<Mesh3D>();
+      root.traverseNodes((node) => {
+        if (node.mesh) owners.add(node.mesh);
+      });
+      if (
+        owners.size !== this.#residentMeshes.size ||
+        [...owners].some((mesh) => !this.#residentMeshes.has(mesh))
+      ) {
+        const resident = new Set<TextureBinding3D>();
+        for (const mesh of owners) {
+          let bindings = this.#textureBindings.get(mesh);
+          if (!bindings) {
+            bindings = mesh.materials.flatMap((material) =>
+              [
+                material.baseColorTexture,
+                material.metallicRoughnessTexture,
+                material.occlusionTexture,
+                material.emissiveTexture,
+                material.normalTexture,
+                material.detailSurface?.colorTexture,
+                material.detailSurface?.normalTexture,
+              ].filter(
+                (binding): binding is TextureBinding3D => binding !== undefined,
+              ),
+            );
+            this.#textureBindings.set(mesh, bindings);
+          }
+          for (const binding of bindings) resident.add(binding);
+        }
+        this.#renderer.setTextureResidency(resident);
+        this.#residentMeshes = owners;
+      }
+    }
     for (const [source, mesh] of this.#cache) {
       if (used.has(source)) continue;
       mesh.dispose();
@@ -658,6 +695,7 @@ export class WebGLMeshRenderer3D {
     if (this.#disposed) return;
     this.#disposed = true;
     this.#cache.clear();
+    this.#residentMeshes.clear();
     this.#renderer.dispose();
   }
 }
