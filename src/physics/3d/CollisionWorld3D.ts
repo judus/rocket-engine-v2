@@ -135,6 +135,7 @@ function tree(triangles: readonly Triangle[]): Branch | null {
 export class CollisionWorld3D {
   #colliders = new Map<string, readonly Triangle[]>();
   #root: Branch | null = null;
+  #triangleBounds = new WeakMap<Triangle, Bounds>();
   #dirty = false;
   #disposed = false;
   #tested = 0;
@@ -195,7 +196,20 @@ export class CollisionWorld3D {
       },
     };
   }
-  private candidates(query: Bounds, excludeColliderId?: string): Triangle[] {
+  // Static snapshots and each new platform pose own immutable triangles.
+  // Weak keys release cached bounds with the collider/old platform pose.
+  private triangleBounds(triangle: Triangle): Bounds {
+    let result = this.#triangleBounds.get(triangle);
+    if (!result) {
+      result = bounds([triangle.a, triangle.b, triangle.c]);
+      this.#triangleBounds.set(triangle, result);
+    }
+    return result;
+  }
+  private *candidates(
+    query: Bounds,
+    excludeColliderId?: string,
+  ): Generator<Triangle> {
     this.live();
     this.#tested = 0;
     if (this.#dirty) {
@@ -203,18 +217,19 @@ export class CollisionWorld3D {
       this.#dirty = false;
       this.#staticBuilds++;
     }
-    const result: Triangle[] = [];
-    const visit = (branch: Branch) => {
+    const triangleBounds = (triangle: Triangle) =>
+      this.triangleBounds(triangle);
+    function* visit(branch: Branch): Generator<Triangle> {
       if (!intersects(query, branch)) return;
       for (const triangle of branch.triangles)
         if (
           triangle.colliderId !== excludeColliderId &&
-          intersects(query, bounds([triangle.a, triangle.b, triangle.c]))
+          intersects(query, triangleBounds(triangle))
         )
-          result.push(triangle);
-      branch.children.forEach(visit);
-    };
-    if (this.#root) visit(this.#root);
+          yield triangle;
+      for (const child of branch.children) yield* visit(child);
+    }
+    if (this.#root) yield* visit(this.#root);
     for (const platform of this.#platforms.values())
       if (
         platform.id !== excludeColliderId &&
@@ -223,8 +238,7 @@ export class CollisionWorld3D {
           platformBounds(platform.position, platform.half, platform.yaw),
         )
       )
-        result.push(...platform.triangles);
-    return result;
+        yield* platform.triangles;
   }
   overlaps(feet: Readonly<Vec3>, capsule: Capsule3D): boolean {
     vector(feet);
@@ -280,13 +294,16 @@ export class CollisionWorld3D {
     capsule: Capsule3D,
     delta: Vec3,
     skin: number,
-    triangles: readonly Triangle[],
+    triangles: Iterable<Triangle>,
   ): SweepHit3D | null {
     let nearest: SweepHit3D | null = null;
     const swept = capsuleBounds(feet, capsule, delta, skin);
     for (const triangle of triangles) {
+      // No candidate can beat an immediate blocking contact. Lazy BVH
+      // traversal stops here too, including for dense imported collision meshes.
+      if (nearest?.fraction === 0) break;
       this.#tested++;
-      const box = bounds([triangle.a, triangle.b, triangle.c]);
+      const box = this.triangleBounds(triangle);
       // Tangency over the entire swept volume cannot block travel. In particular,
       // lower box edges must not create near-contact normals that wedge a capsule
       // between a ceiling and floor. Entering either surface still overlaps here.
@@ -365,7 +382,7 @@ export class CollisionWorld3D {
     vector(add(position, half));
     vector(sub(position, half));
     if (
-      this.candidates(platformBounds(position, half, yaw)).some((t) =>
+      [...this.candidates(platformBounds(position, half, yaw))].some((t) =>
         platformOverlaps(position, half, t, yaw),
       )
     )

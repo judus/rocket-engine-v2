@@ -143,6 +143,39 @@ for (const version of ['v85', 'v86'] as const)
         }
       }
     }
+    if (version === 'v86') {
+      // Captured cockpit position: idle support probes previously scanned thousands
+      // of detailed shell triangles every tick despite an immediate floor contact.
+      const position = { x: 0.636, y: 1.812, z: 1.013 };
+      const standing = new KinematicCharacter3D(ship.world, position);
+      try {
+        for (let tick = 0; tick < 60; tick++) {
+          ship.world.step(1 / 60);
+          standing.step(1 / 60, {
+            forward: 0,
+            right: 0,
+            yaw: 0,
+            sprint: false,
+            jump: false,
+          });
+          // The rounded capture position needs one tick to settle onto the floor.
+          if (tick > 0) {
+            assert.equal(standing.telemetry.grounded, true);
+            assert.ok(ship.world.stats.testedTriangles < 200);
+          }
+        }
+        const feet = standing.telemetry.feet;
+        assert.ok(
+          Math.hypot(
+            feet.x - position.x,
+            feet.y - position.y,
+            feet.z - position.z,
+          ) < 1e-5,
+        );
+      } finally {
+        standing.dispose();
+      }
+    }
     const camera = seatCameraGeometry(instance);
     const anchors = readSeatAnchors(
       JSON.parse(await readFile(new URL('pilot-seat.json', base), 'utf8')),

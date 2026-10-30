@@ -152,6 +152,11 @@ export async function createWalkingView(
     toolbar.append(culling);
     for (const location of [
       { id: 'pilot exit', feet: anchors.exit.feet, yaw: anchors.exit.yaw },
+      {
+        id: 'cockpit side',
+        feet: { x: 0.636, y: 1.812, z: 1.013 },
+        yaw: -2.24,
+      },
       ...ship.spawns,
     ]) {
       const button = document.createElement('button');
@@ -174,10 +179,13 @@ export async function createWalkingView(
     }
   }
   host.append(toolbar);
+  let physicsMs = 0,
+    physicsSteps = 0;
   const scene = new Stage2D({
     fixed: true,
     fixedUpdate(dt): undefined {
       if (document.visibilityState === 'hidden') return;
+      const physicsStarted = profile ? performance.now() : 0;
       ship.world.step(dt);
       actor.step(dt, {
         forward: seat.walking ? controls.value('forward') : 0,
@@ -186,6 +194,10 @@ export async function createWalkingView(
         sprint: controls.value('sprint') !== 0,
         jump: seat.walking && jump,
       });
+      if (profile) {
+        physicsMs += performance.now() - physicsStarted;
+        physicsSteps++;
+      }
       jump = false;
       if (actor.telemetry.feet.y < -12)
         throw new Error(
@@ -324,6 +336,7 @@ export async function createWalkingView(
             surface.canvas.height,
           )
         : null;
+      const visibilityMs = profile ? performance.now() - started : 0;
       const stats = gpu.current.glow.render(
         gpu.current.renderer,
         renderShip.root,
@@ -357,6 +370,8 @@ export async function createWalkingView(
         samples++;
         if (started - reportAt >= 1000) {
           metrics.textContent = `${view ? `${view.cells.size}/${visibility.graph.cells.length} cells${view.conservative ? ' (conservative)' : ''}` : 'Room culling OFF'} · ${renderShip.sourceMeshes} → ${renderShip.renderMeshes} meshes · ${stats.drawCalls} draws · ${stats.triangles} triangles · CPU submit ${(submitMs / samples).toFixed(2)} ms · ${surface.canvas.width}×${surface.canvas.height}`;
+          metrics.textContent += ` · eye ${camera.x.toFixed(3)},${camera.y.toFixed(3)},${camera.z.toFixed(3)} yaw ${camera.yaw.toFixed(3)} pitch ${camera.pitch.toFixed(3)} · visibility ${visibilityMs.toFixed(2)} ms / ${view?.traversed ?? 0} paths · physics ${(physicsMs / Math.max(1, physicsSteps)).toFixed(2)} ms/step (${physicsSteps}) · uploads ${gpu.current.renderer.textureUploadStats?.allocations ?? 0} · shadow builds ${gpu.current.renderer.pointShadowStats?.builds ?? 0}`;
+          physicsMs = physicsSteps = 0;
           metrics.textContent +=
             ' · CPU stages ' +
             [...gpu.current.glow.cpu]
