@@ -25,7 +25,7 @@ void test('Cockpit follows delivered motion while keeping every attached surface
   response.update(0.1);
   assert.ok(response.root.transform.position.z > 0);
   assert.equal(ship.telemetry, before);
-  assert.ok(response.root.transform.position.z <= 0.075);
+  assert.ok(response.root.transform.position.z <= 0.01875);
   const positions = [frame, pane, display].map((n) =>
     matrixPoint(n.worldMatrix(), { x: 0, y: 0, z: 0 }),
   );
@@ -53,7 +53,7 @@ void test('Turning produces bounded seat response with zero-thrust engines and s
     response.root.transform.position.y,
     response.root.transform.position.z,
   ]) {
-    assert.ok(Number.isFinite(value) && Math.abs(value) <= 0.075);
+    assert.ok(Number.isFinite(value) && Math.abs(value) <= 0.01875);
   }
   ship.control.clear();
   ship.dampers.requestEnabled(true);

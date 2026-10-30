@@ -2,6 +2,9 @@ import { Node3D } from '../../../src/3d/index.js';
 import { CockpitMotion } from '../visuals/CockpitMotion.js';
 import type { Ship } from '../ship/Ship.js';
 
+// Keep acceleration, braking and turning displacement below 1.875 cm per axis.
+const motionScale = 0.125;
+
 /** Visual seat response only; the shared child keeps frame, panes and instruments aligned. */
 export class CockpitResponse {
   readonly root = new Node3D('cosmetic cockpit motion');
@@ -27,9 +30,9 @@ export class CockpitResponse {
     this.root.transform = {
       ...this.root.transform,
       position: {
-        x: this.motion.x * 0.5,
-        y: this.motion.y * 0.5,
-        z: this.motion.z * 0.5,
+        x: this.motion.x * motionScale,
+        y: this.motion.y * motionScale,
+        z: this.motion.z * motionScale,
       },
     };
   }
