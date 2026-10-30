@@ -56,7 +56,8 @@ const asset = (async () => {
     version.id === 'v48' ||
     version.id === 'v49' ||
     version.id === 'v85' ||
-    version.id === 'v86'
+    version.id === 'v86' ||
+    version.id === 'v94'
   ) {
     const response = await fetch(
       new URL(
@@ -70,7 +71,7 @@ const asset = (async () => {
   return {
     model: await decodeTexturedGlb(bytes, {
       maxImages:
-        version.id === 'v85' || version.id === 'v86'
+        version.id === 'v85' || version.id === 'v86' || version.id === 'v94'
           ? 128
           : version.id === 'v45' ||
               version.id === 'v46' ||
@@ -120,7 +121,9 @@ runWalkingDemo(async () => {
     for (const child of node.children) classifyCaster(child, policy);
   }
   if (version.lighting !== 'spot') classifyCaster(instance.root, undefined);
-  const mood = ['v46', 'v47', 'v48', 'v49', 'v85', 'v86'].includes(version.id);
+  const mood = ['v46', 'v47', 'v48', 'v49', 'v85', 'v86', 'v94'].includes(
+    version.id,
+  );
   const lightingInstance = mood
     ? shipMood(instance, version.id !== 'v46')
     : instance;
@@ -135,7 +138,8 @@ runWalkingDemo(async () => {
             version.id === 'v48' ||
             version.id === 'v49' ||
             version.id === 'v85' ||
-            version.id === 'v86'
+            version.id === 'v86' ||
+            version.id === 'v94'
             ? 0.08
             : 0.25,
         )

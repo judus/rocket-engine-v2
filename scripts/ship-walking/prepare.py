@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 version = sys.argv[1]
-assert version in {'v85', 'v86'}, 'Unsupported delivery'
+assert version in {'v85', 'v86', 'v94'}, 'Unsupported delivery'
 DEST = ROOT / f'examples/walking/assets/ship-{version}'
 manifest = json.loads((DEST / 'classification.json').read_text())
 source = Path(sys.argv[2]).read_bytes()
@@ -21,12 +21,28 @@ assert hashlib.sha256(source).hexdigest() == manifest['sourceSha256'], 'Unexpect
 size = struct.unpack_from('<I', source, 12)[0]
 doc = json.loads(source[20:20 + size])
 binary = source[28 + size:]
+# Reject broken authored UV contracts before writing any runtime derivative.
+def texture_refs(value):
+    for key, child in value.items():
+        if key.endswith('Texture') and isinstance(child, dict):
+            yield child
+        elif isinstance(child, dict):
+            yield from texture_refs(child)
+for mesh in doc['meshes']:
+    for primitive in mesh['primitives']:
+        material = doc['materials'][primitive['material']]
+        for ref in texture_refs(material):
+            uv = ref.get('texCoord', 0)
+            assert isinstance(uv, int) and uv >= 0, f"Invalid texCoord {uv}: {material.get('name')}"
+            assert f'TEXCOORD_{uv}' in primitive['attributes'], f"Missing UV{uv}: {mesh.get('name')}"
 rows = {r['node']: r for r in manifest['meshes']}
 assert set(rows) == {i for i, n in enumerate(doc['nodes']) if 'mesh' in n}
 for i, row in rows.items():
     node = doc['nodes'][i]
     assert node['name'] == row['name']
     node.setdefault('extras', {}).update(collision=row['collision'], walkingRole=row['role'])
+    if 'shadowCaster' in row:
+        node['extras']['shadowCaster'] = row['shadowCaster']
 # Reuse only the unchanged two-deck route, not the obsolete cockpit anchors.
 old = (ROOT / 'examples/walking/assets/ship-v49/ship-walking.glb').read_bytes()
 old_doc = json.loads(old[20:20 + struct.unpack_from('<I', old, 12)[0]])

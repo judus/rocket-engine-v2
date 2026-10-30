@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 version = sys.argv[1]
-assert version == 'v86'
+assert version in {'v86', 'v94'}
 source_dir = ROOT / f'examples/walking/assets/ship-{version}'
 receipt = json.loads((source_dir / 'receipt.json').read_text())
 source = (source_dir / 'ship-walking.glb').read_bytes()

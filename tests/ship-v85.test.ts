@@ -21,7 +21,7 @@ import { shipVersions } from '../examples/walking/ShipVersions.js';
 import { shipShadowCasters } from '../games/farwake/interior/ShipShadows.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 
-for (const version of ['v85', 'v86'] as const)
+for (const version of ['v85', 'v86', 'v94'] as const)
   void test(`${version} pinned delivery loads all materials, has complete collisions and supports the new pilot sit/stand path`, async () => {
     const base = new URL(
       `../../examples/walking/assets/ship-${version}/`,
@@ -38,7 +38,7 @@ for (const version of ['v85', 'v86'] as const)
       bytes.byteOffset + bytes.byteLength,
     );
     const images = embeddedGlbImages(buffer);
-    assert.equal(images.length, 120);
+    assert.equal(images.length, version === 'v94' ? 124 : 120);
     let pixels = 0;
     for (const image of images) {
       const png = new DataView(
@@ -58,7 +58,7 @@ for (const version of ['v85', 'v86'] as const)
           colorSpace,
         }),
     }).instantiate();
-    assert.equal(shipShadowCasters(instance), 1397);
+    assert.equal(shipShadowCasters(instance), version === 'v94' ? 1377 : 1397);
     assert.equal(instance.lights.length, 30);
     for (const name of [
       'DisplayMainLeft',
@@ -82,7 +82,7 @@ for (const version of ['v85', 'v86'] as const)
     });
     assert.ok(emissive > 0);
     const visibility =
-      version === 'v86'
+      version !== 'v85'
         ? shipVisibility(
             JSON.parse(
               await readFile(new URL('visibility.json', base), 'utf8'),
@@ -143,7 +143,7 @@ for (const version of ['v85', 'v86'] as const)
         }
       }
     }
-    if (version === 'v86') {
+    if (version !== 'v85') {
       // Captured cockpit position: idle support probes previously scanned thousands
       // of detailed shell triangles every tick despite an immediate floor contact.
       const position = { x: 0.636, y: 1.812, z: 1.013 };

@@ -98,9 +98,16 @@ export const shipVersions = {
     label: 'V86 · clean export & white accents',
     sha256: '84acc82bf76c2108fe10cd27074063155ddb693e75a9666e5a14a38a7dda9e0e',
   },
+  v94: {
+    id: 'v94',
+    lighting: 'spot',
+    indirectFill: true,
+    label: 'V94 · cleaned structure & standby displays',
+    sha256: 'c6a432ebdafcf10be47d2f4e5dd193eac085c208e1b40de48ab73b6adf55b813',
+  },
 } as const;
 export function resolveShipVersion(value: string | null) {
-  const id = value ?? 'v86';
+  const id = value ?? 'v94';
   if (
     id !== 'v32' &&
     id !== 'v34' &&
@@ -115,7 +122,8 @@ export function resolveShipVersion(value: string | null) {
     id !== 'v48' &&
     id !== 'v49' &&
     id !== 'v85' &&
-    id !== 'v86'
+    id !== 'v86' &&
+    id !== 'v94'
   )
     throw new Error(`Unknown ship layout: ${id}`);
   return shipVersions[id];

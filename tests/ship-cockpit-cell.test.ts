@@ -8,7 +8,7 @@ import { cockpitAlerts } from '../games/farwake/presentation/CockpitAlerts.js';
 import { bindAuthoredCockpitDisplays } from '../games/farwake/presentation/AuthoredCockpitDisplays.js';
 
 void test('Cockpit render cell retains authored pilot placement and binds five live displays without relocating geometry', async () => {
-  const base = new URL('../../games/farwake/assets/ship-v86/', import.meta.url);
+  const base = new URL('../../games/farwake/assets/ship-v94/', import.meta.url);
   const bytes = await readFile(new URL('cockpit.glb', base));
   const receipt = JSON.parse(
     await readFile(new URL('receipt.json', base), 'utf8'),

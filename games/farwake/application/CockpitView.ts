@@ -94,7 +94,7 @@ export async function createCockpitView(
     });
     const [model, sky] = await Promise.all([
       assets.acquireModel(
-        new URL('games/farwake/assets/ship-v86/cockpit.glb', base).href,
+        new URL('games/farwake/assets/ship-v94/cockpit.glb', base).href,
         { signal: assetSignal },
       ),
       assets.acquireTexture(

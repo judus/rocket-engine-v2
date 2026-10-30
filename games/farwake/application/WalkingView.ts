@@ -27,7 +27,7 @@ import { shipPresentation } from '../interior/ShipPresentation.js';
 import { ShipGlow } from '../interior/ShipGlow.js';
 
 const walkingHash =
-  '84acc82bf76c2108fe10cd27074063155ddb693e75a9666e5a14a38a7dda9e0e';
+  'c6a432ebdafcf10be47d2f4e5dd193eac085c208e1b40de48ab73b6adf55b813';
 /** Aboard presentation uses the game's existing runtime and fixed interval. It never steps the session. */
 export async function createWalkingView(
   runtime: Rocket,
@@ -41,7 +41,7 @@ export async function createWalkingView(
   video: () => VideoSettings,
 ) {
   const base = new URL(
-    '../../../../examples/walking/assets/ship-v86/',
+    '../../../../examples/walking/assets/ship-v94/',
     import.meta.url,
   );
   const [asset, anchorResponse, visibilityResponse] = await Promise.all([
