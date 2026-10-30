@@ -21,7 +21,7 @@ import { shipVersions } from '../examples/walking/ShipVersions.js';
 import { shipShadowCasters } from '../games/farwake/interior/ShipShadows.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 
-for (const version of ['v85', 'v86', 'v94'] as const)
+for (const version of ['v85', 'v86', 'v94', 'v95'] as const)
   void test(`${version} pinned delivery loads all materials, has complete collisions and supports the new pilot sit/stand path`, async () => {
     const base = new URL(
       `../../examples/walking/assets/ship-${version}/`,
@@ -38,7 +38,10 @@ for (const version of ['v85', 'v86', 'v94'] as const)
       bytes.byteOffset + bytes.byteLength,
     );
     const images = embeddedGlbImages(buffer);
-    assert.equal(images.length, version === 'v94' ? 124 : 120);
+    assert.equal(
+      images.length,
+      version === 'v95' ? 121 : version === 'v94' ? 124 : 120,
+    );
     let pixels = 0;
     for (const image of images) {
       const png = new DataView(
@@ -58,7 +61,10 @@ for (const version of ['v85', 'v86', 'v94'] as const)
           colorSpace,
         }),
     }).instantiate();
-    assert.equal(shipShadowCasters(instance), version === 'v94' ? 1377 : 1397);
+    assert.equal(
+      shipShadowCasters(instance),
+      version === 'v95' ? 1328 : version === 'v94' ? 1377 : 1397,
+    );
     assert.equal(instance.lights.length, 30);
     for (const name of [
       'DisplayMainLeft',
@@ -107,7 +113,14 @@ for (const version of ['v85', 'v86', 'v94'] as const)
         cullable > 800,
         'delivery classifies structure and cockpit as well as furnishings',
       );
-      for (const point of [...ship.spawns, ...ship.route]) {
+      for (const point of [
+        ...ship.spawns,
+        ...ship.route,
+        ...[2.16, 2.3, 3.8].map((y) => ({
+          id: 'stair seam',
+          feet: { x: 4.673, y: y - 1.62, z: -13.831 },
+        })),
+      ]) {
         const eye = new PerspectiveCamera();
         Object.assign(eye, { ...point.feet, y: point.feet.y + 1.62 });
         for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {

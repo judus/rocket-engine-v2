@@ -19,15 +19,16 @@ Capability and ownership contracts:
   if unsupported. There is no silent quality downgrade.
 - The scene renderer requires lighting and rejects scene-level exposure/tone mapping
   for HDR targets. These belong to the final composite.
-- HDR sky backgrounds and post antialiasing are not supported in this initial slice;
-  requests fail explicitly. Existing RGBA8 functionality remains available.
+- Sky panoramas decode to linear radiance in HDR targets. Edge smoothing detects
+  contrast after the display transform, then blends linear scene samples before
+  bloom and final tone mapping. No additional fullscreen pass is required.
 - Separate bloom sources must match context, dimensions and format.
 - Scene and bloom storage persist until resize, format change or disposal.
   RGBA16F uses 8 bytes per color pixel versus 4 for RGBA8. One full-resolution
   scene plus two half-resolution blur targets uses about 12 bytes per viewport
   pixel, excluding depth and driver overhead.
 - This adds no light bouncing, reflection probes, area lights or shadow algorithm.
-  Farwake has not opted into HDR yet.
+  Farwake cockpit and walking views opt in; older walking studies remain RGBA8.
 
 Open [/demos/lighting-hdr.html](/demos/lighting-hdr.html) for the engine fixture:
 a generic room, doorway, rough/polished blocks, switchable light, exposure,

@@ -36,11 +36,13 @@ export class ShipGlow {
   constructor(
     readonly gl: WebGL2RenderingContext,
     readonly profile = false,
+    format: 'rgba8' | 'rgba16f' = 'rgba8',
   ) {
-    this.pipeline = new WebGLBloomPipeline(gl);
+    this.pipeline = new WebGLBloomPipeline(gl, { format });
     try {
       this.emission = new WebGLRenderTarget(gl, 1, 1, true, {
         depthTexture: true,
+        format,
       });
     } catch (error) {
       this.pipeline.dispose();

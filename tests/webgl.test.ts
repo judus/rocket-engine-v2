@@ -3528,9 +3528,21 @@ void test('HDR requires float attachments and retains linear storage through blo
     () => pipeline.bloom.render(ldr, { exposure: 1 }),
     /linear HDR/,
   );
-  assert.throws(
-    () => pipeline.bloom.render(pipeline.target, { antialias: true }),
-    /antialias/,
+  pipeline.bloom.render(pipeline.target, { antialias: true });
+  const sky = new TextureImage(1, 1, new Uint8Array([128, 128, 128, 255]), {
+    colorSpace: 'srgb',
+  });
+  renderer.render(root, camera, 64, 32, {
+    target: pipeline.target,
+    background: { image: sky },
+  });
+  assert.ok(
+    f.calls.some(
+      (call) =>
+        call.name === 'uniform1i' &&
+        (call.args[0] as { name?: string })?.name === 'linearOutput' &&
+        call.args[1] === 1,
+    ),
   );
   assert.throws(
     () => pipeline.bloom.render(pipeline.target, { glowSource: ldr }),

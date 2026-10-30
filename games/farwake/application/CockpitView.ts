@@ -94,7 +94,7 @@ export async function createCockpitView(
     });
     const [model, sky] = await Promise.all([
       assets.acquireModel(
-        new URL('games/farwake/assets/ship-v94/cockpit.glb', base).href,
+        new URL('games/farwake/assets/ship-v95/cockpit.glb', base).href,
         { signal: assetSignal },
       ),
       assets.acquireTexture(
@@ -152,7 +152,7 @@ export async function createCockpitView(
       let bloom: WebGLBloomPipeline;
       try {
         selectMaterials(detail);
-        bloom = new WebGLBloomPipeline(gl);
+        bloom = new WebGLBloomPipeline(gl, { format: 'rgba16f' });
       } catch (error) {
         renderer.dispose();
         throw error;
@@ -213,7 +213,9 @@ export async function createCockpitView(
               target,
             ),
           {
-            threshold: 0.7,
+            threshold: 1,
+            exposure: 1,
+            toneMapping: 'aces',
             strength: 0.18,
             radius: 1,
             midtoneLift: 0.35,

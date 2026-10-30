@@ -9,6 +9,7 @@ const fragment = `#version 300 es
 precision highp float;
 in vec2 ndc;
 uniform sampler2D panorama;
+uniform bool linearOutput;
 uniform vec3 forwardRay;
 uniform vec3 rightRay;
 uniform vec3 upRay;
@@ -20,6 +21,7 @@ void main(){
   vec2 dx=dFdx(uv),dy=dFdy(uv);
   dx.x-=round(dx.x);dy.x-=round(dy.x);
   vec3 c=textureGrad(panorama,uv,dx,dy).rgb;
+  if(linearOutput){pixel=vec4(c,1.0);return;}
   pixel=vec4(mix(1.055*pow(c,vec3(1.0/2.4))-0.055,12.92*c,lessThanEqual(c,vec3(0.0031308))),1.0);
 }`;
 
@@ -58,7 +60,13 @@ export class WebGLSkyBackgroundPass {
         throw new Error(
           `Sky program link: ${gl.getProgramInfoLog(this.#program)}`,
         );
-      for (const name of ['panorama', 'forwardRay', 'rightRay', 'upRay']) {
+      for (const name of [
+        'panorama',
+        'forwardRay',
+        'rightRay',
+        'upRay',
+        'linearOutput',
+      ]) {
         const location = gl.getUniformLocation(this.#program, name);
         if (location === null) throw new Error(`Missing sky uniform: ${name}`);
         this.#uniforms[name] = location;
@@ -75,7 +83,7 @@ export class WebGLSkyBackgroundPass {
       }
     }
   }
-  render(view: SkyBackgroundView): void {
+  render(view: SkyBackgroundView, linearOutput = false): void {
     if (this.#disposed || this.gl.isContextLost())
       throw new Error('Sky pass is unavailable');
     const gl = this.gl;
@@ -90,6 +98,7 @@ export class WebGLSkyBackgroundPass {
         0,
       );
       gl.uniform1i(this.#uniforms.panorama!, 0);
+      gl.uniform1i(this.#uniforms.linearOutput!, linearOutput ? 1 : 0);
       for (const [name, v] of [
         ['forwardRay', view.forward],
         ['rightRay', view.right],

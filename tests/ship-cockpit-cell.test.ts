@@ -8,7 +8,7 @@ import { cockpitAlerts } from '../games/farwake/presentation/CockpitAlerts.js';
 import { bindAuthoredCockpitDisplays } from '../games/farwake/presentation/AuthoredCockpitDisplays.js';
 
 void test('Cockpit render cell retains authored pilot placement and binds five live displays without relocating geometry', async () => {
-  const base = new URL('../../games/farwake/assets/ship-v94/', import.meta.url);
+  const base = new URL('../../games/farwake/assets/ship-v95/', import.meta.url);
   const bytes = await readFile(new URL('cockpit.glb', base));
   const receipt = JSON.parse(
     await readFile(new URL('receipt.json', base), 'utf8'),
@@ -32,7 +32,7 @@ void test('Cockpit render cell retains authored pilot placement and binds five l
         }),
     },
   ).instantiate();
-  assert.equal(model.nodes.filter((node) => node.mesh).length, 379);
+  assert.equal(model.nodes.filter((node) => node.mesh).length, 377);
   assert.ok(!model.nodes.some((node) => node.name.includes('Galley')));
   const eye = matrixPoint(
     model.nodes.find((node) => node.name === 'PilotEye')!.worldMatrix(),

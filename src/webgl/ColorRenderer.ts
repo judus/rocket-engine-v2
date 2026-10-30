@@ -650,12 +650,11 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     if (
       linearOutput &&
       (!this.#lighting ||
-        lighting.background ||
         lighting.exposure !== undefined ||
         lighting.toneMapping !== undefined)
     )
       throw new Error(
-        'Linear HDR requires lighting and final-pass display settings; sky backgrounds are not supported',
+        'Linear HDR requires lighting and final-pass display settings',
       );
     if (lighting.background) {
       this.#skyPass ??= new WebGLSkyBackgroundPass(this.gl);
@@ -886,7 +885,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     gl.clearColor(clearColor[0]!, clearColor[1]!, clearColor[2]!, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (lighting.background) {
-      this.#skyPass!.render(lighting.background);
+      this.#skyPass!.render(lighting.background, linearOutput);
       if (depthTest) gl.enable(gl.DEPTH_TEST);
     }
     gl.useProgram(this.#program);

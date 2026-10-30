@@ -24,7 +24,7 @@ export interface BloomOptions {
   readonly toneMapping?: ToneMapping3D;
   /** Optional non-nesting instrumentation around individual GPU draw passes. */
   readonly profilePass?: (name: string, draw: () => void) => void;
-  /** Edge-adaptive post AA in display space; no temporal history. */
+  /** Edge-adaptive AA with display-space contrast detection; HDR taps blend linear radiance. No temporal history. */
   readonly antialias?: boolean;
   /** Short-range screen-space contact approximation, with emissive protection. */
   readonly contact?: ContactShading;
@@ -81,14 +81,14 @@ vec3 displayColor(vec3 c){
   }
   return encode(c);
 }
+float aaLuma(vec3 c){return dot(linearInput?displayColor(c):c,vec3(.299,.587,.114));}
 vec3 sceneColor(vec2 at){
   vec3 m=texture(sceneMap,at).rgb;
   if(!antialiasEnabled)return m;
   vec2 t=1.0/vec2(textureSize(sceneMap,0));
   vec3 nw=texture(sceneMap,at+vec2(-1,1)*t).rgb,ne=texture(sceneMap,at+vec2(1,1)*t).rgb;
   vec3 sw=texture(sceneMap,at+vec2(-1,-1)*t).rgb,se=texture(sceneMap,at+vec2(1,-1)*t).rgb;
-  vec3 luma=vec3(.299,.587,.114);
-  float a=dot(nw,luma),b=dot(ne,luma),c=dot(sw,luma),d=dot(se,luma),e=dot(m,luma);
+  float a=aaLuma(nw),b=aaLuma(ne),c=aaLuma(sw),d=aaLuma(se),e=aaLuma(m);
   float lo=min(e,min(min(a,b),min(c,d))),hi=max(e,max(max(a,b),max(c,d)));
   if(hi-lo<max(.0312,hi*.125))return m;
   vec2 direction=vec2(-((a+b)-(c+d)),(b+d)-(a+c));
@@ -96,7 +96,7 @@ vec3 sceneColor(vec2 at){
   direction=clamp(direction/(min(abs(direction.x),abs(direction.y))+reduce),vec2(-8),vec2(8))*t;
   vec3 aa=.5*(texture(sceneMap,at+direction*(-1.0/6.0)).rgb+texture(sceneMap,at+direction*(1.0/6.0)).rgb);
   vec3 bb=aa*.5+.25*(texture(sceneMap,at-direction*.5).rgb+texture(sceneMap,at+direction*.5).rgb);
-  float lb=dot(bb,luma);return lb<lo||lb>hi?aa:bb;
+  float lb=aaLuma(bb);return lb<lo||lb>hi?aa:bb;
 }
 vec3 contactPosition(vec2 at){
   float depth=texture(contactDepth,at).r;
@@ -252,8 +252,6 @@ export class WebGLBloomPass {
       throw new Error(
         'Final exposure/tone mapping requires a linear HDR scene',
       );
-    if (hdr && options.antialias)
-      throw new Error('HDR post antialias is not supported');
     const display = displaySettings(
       options.exposure,
       options.toneMapping ?? (hdr ? 'aces' : 'none'),

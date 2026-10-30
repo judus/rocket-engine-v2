@@ -27,7 +27,7 @@ import { shipPresentation } from '../interior/ShipPresentation.js';
 import { ShipGlow } from '../interior/ShipGlow.js';
 
 const walkingHash =
-  'c6a432ebdafcf10be47d2f4e5dd193eac085c208e1b40de48ab73b6adf55b813';
+  '61aac630028386730a162d91fc6e7290fb86e70ac0941210f33e99163cc63bb0';
 /** Aboard presentation uses the game's existing runtime and fixed interval. It never steps the session. */
 export async function createWalkingView(
   runtime: Rocket,
@@ -41,7 +41,7 @@ export async function createWalkingView(
   video: () => VideoSettings,
 ) {
   const base = new URL(
-    '../../../../examples/walking/assets/ship-v94/',
+    '../../../../examples/walking/assets/ship-v95/',
     import.meta.url,
   );
   const [asset, anchorResponse, visibilityResponse] = await Promise.all([
@@ -158,6 +158,9 @@ export async function createWalkingView(
         yaw: -2.24,
       },
       ...ship.spawns,
+      ...ship.route
+        .filter((point) => point.id.startsWith('stair-'))
+        .map((point) => ({ ...point, yaw: Math.PI })),
     ]) {
       const button = document.createElement('button');
       button.textContent = `Profile: ${location.id}`;
@@ -311,7 +314,7 @@ export async function createWalkingView(
       pointShadows: true,
       environment: true,
     });
-    const glow = new ShipGlow(gl, profile);
+    const glow = new ShipGlow(gl, profile, 'rgba16f');
     return {
       value: { renderer, glow },
       dispose() {
@@ -359,10 +362,14 @@ export async function createWalkingView(
           ...(presentation.environment
             ? { environment: presentation.environment }
             : {}),
+        },
+        {
+          ...presentation.bloom,
+          threshold: 1,
           toneMapping: presentation.toneMapping,
           exposure: 1,
+          antialias: true,
         },
-        { ...presentation.bloom, antialias: true },
         true,
       );
       if (profile) {
