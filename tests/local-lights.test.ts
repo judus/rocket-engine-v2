@@ -97,3 +97,30 @@ void test('shadow tracking ignores non-casters but invalidates moved, removed, h
     /unique lamps/,
   );
 });
+
+void test('shadow coverage cache follows immutable mesh replacement and independent node state', () => {
+  const root = new Node3D(),
+    a = new Node3D(),
+    b = new Node3D();
+  a.mesh = b.mesh = mesh;
+  root.add(a).add(b);
+  const tracker = new PointShadowTracker3D();
+  const source = { lights: [lamp(0)], revision: 0 };
+  const initial = tracker.update(root, source);
+  const transparent = new Mesh3D(mesh.geometry, [
+    { color: '#fff', opacity: 0.5 },
+  ]);
+  a.mesh = transparent;
+  const changed = tracker.update(root, source);
+  assert.notEqual(changed, initial);
+  assert.equal(tracker.update(root, source), changed);
+  a.mesh = mesh;
+  const restored = tracker.update(root, source);
+  assert.notEqual(restored, changed);
+  b.castsShadow = false;
+  const disabled = tracker.update(root, source);
+  assert.notEqual(disabled, restored);
+  assert.equal(tracker.update(root, source), disabled);
+  b.castsShadow = true;
+  assert.notEqual(tracker.update(root, source), disabled);
+});

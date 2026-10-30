@@ -69,3 +69,25 @@ corridor. Before/after scene pixels were identical in the 1902 x 1534 screenshot
 excluding UI overlays (x 0..1902, y 150..1434). No browser warnings/errors were
 reported. This change establishes reusable ownership and invalidation; it does
 not claim an FPS gain or replace the static batching contract.
+
+## Shadow-tracking regression correction
+
+The initial tracker scanned every caster face's material coverage every frame,
+even when the immutable mesh was unchanged. On the V94 asset, 100 warmed tracker
+updates measured a median 16.28 ms (p95 17.21 ms). A weak cache keyed by immutable
+Mesh3D reduces this to 0.10 ms (p95 0.21 ms) in the same isolated Node benchmark.
+These are tracker timings, not total frame or GPU timings.
+
+The cache stores opaque eligibility, including negative results, and checks only
+materials actually referenced by faces. Mesh replacement recomputes eligibility;
+per-node transforms, world opacity, visibility and castsShadow remain checked on
+every update. Lamp/source invalidation and full-atlas rebuild semantics are
+unchanged. No model, light, shader, shadow-resolution or image-quality settings
+change. Weak keys do not retain detached meshes.
+
+Matched V94 browser cockpit-side captures at 2290 x 1953 retained 504 draws,
+617478 triangles and one shadow build. CPU prepare fell from 17.82 to 1.73 ms;
+CPU submission from 22.60 to 9.34 ms in these rolling snapshots. Tests were
+running concurrently, so these are not an isolated FPS benchmark. Scene pixels
+were identical in the 1902 x 1623 captures excluding top/bottom UI strips
+(x 0..1902, y 100..1523). Browser warnings/errors were empty.
