@@ -38,3 +38,8 @@ The fixture first runs a real GPU numerical check: radiance 4 at exposure 1/8
 must become approximately sRGB 188/255. Adding bloom 4 before exposure 1/16
 must produce the same result within two byte values. This detects premature
 clipping and bloom after tone mapping, which mocked GL tests cannot prove.
+It also blurs a narrow bright strip at radii 0, 1, 1.8, 3.6 and 8 and checks
+the actual GPU pixels for symmetric, monotonic falloff. The Gaussian kernel
+samples adjacent texels using paired bilinear lookups; radius expands its
+support rather than spacing sparse taps farther apart. Wider radii increase
+sample count, but retain the same four blur draws and two scratch buffers.

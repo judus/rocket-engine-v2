@@ -135,11 +135,26 @@ void main(){
     pixel=vec4(result,1.0);return;
   }
   if(mode==1){
-    // Separable nine-tap Gaussian; alternating targets avoid texture feedback.
-    vec3 c=texture(sourceMap,uv).rgb*0.2270270270;
-    float weights[4]=float[](0.1945945946,0.1216216216,0.0540540541,0.0162162162);
-    for(int i=1;i<=4;i++)c+=(texture(sourceMap,uv+direction*float(i)).rgb+texture(sourceMap,uv-direction*float(i)).rgb)*weights[i-1];
-    pixel=vec4(c,1.0);return;
+    // Widen the kernel, not the gaps between samples. Bilinear filtering pairs
+    // adjacent texels into one lookup without leaving holes around small lights.
+    float radius=length(direction*vec2(textureSize(sourceMap,0)));
+    vec3 c=texture(sourceMap,uv).rgb;float total=1.0;
+    if(radius>0.0){
+      vec2 stepUV=direction/radius;
+      float sigma=max(radius*1.65,0.01),extent=ceil(radius*4.0);
+      for(int i=1;i<=32;i+=2){
+        if(float(i)>extent)break;
+        float a=float(i),b=a+1.0;
+        float wa=exp(-0.5*a*a/(sigma*sigma));
+        float wb=b<=extent?exp(-0.5*b*b/(sigma*sigma)):0.0;
+        float weight=wa+wb;
+        if(weight==0.0)break;
+        vec2 offset=stepUV*((a*wa+b*wb)/weight);
+        c+=(texture(sourceMap,uv+offset).rgb+texture(sourceMap,uv-offset).rgb)*weight;
+        total+=2.0*weight;
+      }
+    }
+    pixel=vec4(c/total,1.0);return;
   }
   vec3 scene=view==0?sceneColor(uv):texture(sceneMap,uv).rgb;
   if(!linearInput && (view==1 || (view==0 && strength==0.0 && midtoneLift==0.0 && gradeStrength==0.0 && !antialiasEnabled && !contactEnabled))){pixel=vec4(scene,1.0);return;}

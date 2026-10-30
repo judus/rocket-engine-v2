@@ -6,7 +6,7 @@ import { mountCockpitModel } from '../../games/farwake/presentation/CockpitModel
 export async function cockpitModel() {
   const bytes = await readFile(
     new URL(
-      '../../../games/farwake/assets/ship-v95/cockpit.glb',
+      '../../../games/farwake/assets/ship-v97/cockpit.glb',
       import.meta.url,
     ),
   );

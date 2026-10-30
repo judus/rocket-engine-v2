@@ -1,0 +1,12 @@
+{
+  "sourceSha256": "e4afe8003c465fcb17f50b9ef9cc4b3a4147323fbc557b1b2406b005792c12fc",
+  "walkingSha256": "37957cbff2cb84f2f952e7a8455824c31476b252de176dc86fab46033b289eab",
+  "sourceBytes": 128043948,
+  "runtimeBytes": 49982900,
+  "images": 121,
+  "decodedPixels": 31179776,
+  "maxTextureEdge": 512,
+  "geometry": "Positions, transforms, UV0 and KHR lights unchanged; zero-area faces removed; tangents regenerated; unused UV1 omitted",
+  "canopy": "Six named panes use explicit preview glass; collision remains static",
+  "knownDefect": null
+}

@@ -1,8 +1,8 @@
-// Measured frame-safe V95 projection metadata from Bart; source hash checked by the asset test.
+// Measured frame-safe V97 projection metadata from Bart; source hash checked by the asset test.
 export const cockpitProjectionData = {
   schema: 'farwake.ship-ui-projection/1',
   sourceSha256:
-    '2d4d6efc85727ba7242ad0919503c8da4adf7779e8af7a58d315bc9842eec568',
+    'e4afe8003c465fcb17f50b9ef9cc4b3a4147323fbc557b1b2406b005792c12fc',
   pilotEye: [0, 3.01, -1.35],
   panes: [
     {

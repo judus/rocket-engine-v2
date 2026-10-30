@@ -49,7 +49,44 @@ try {
     const combined = pixel[0]!;
     if (Math.abs(scene - 188) > 2 || Math.abs(combined - 188) > 2)
       throw new Error(`HDR GPU proof failed: ${scene}/${combined}`);
-    proof.value = `GPU proof passed: radiance 4 × exposure ⅛ → ${scene}/255; (4 + bloom 4) × exposure ¹⁄₁₆ → ${combined}/255.`;
+    // A narrow bright strip exposes sparse-kernel ringing that a uniform image
+    // cannot. Read the actual composite at matching dimensions, before resizing
+    // the fixture to its display size in draw().
+    canvas.width = 256;
+    canvas.height = 128;
+    probe.resize(256, 128);
+    const row = new Uint8Array(256 * 4);
+    for (const radius of [0, 1, 1.8, 3.6, 8]) {
+      probe.bind(gl);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(126, 0, 4, 128);
+      gl.clearColor(4, 4, 4, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.disable(gl.SCISSOR_TEST);
+      compositor.render(probe, {
+        radius,
+        threshold: 1,
+        strength: 1,
+        view: 'bloom',
+        toneMapping: 'none',
+        exposure: 0.125,
+      });
+      gl.readPixels(0, 64, 256, 1, gl.RGBA, gl.UNSIGNED_BYTE, row);
+      for (let x = 129; x < 255; x++)
+        if (row[(x + 1) * 4]! > row[x * 4]! + 1)
+          throw new Error(
+            `Bloom GPU proof: halo ripple at radius ${radius}, x=${x}`,
+          );
+      for (let x = 0; x < 128; x++)
+        if (Math.abs(row[x * 4]! - row[(255 - x) * 4]!) > 2)
+          throw new Error(
+            `Bloom GPU proof: asymmetric halo at radius ${radius}`,
+          );
+    }
+    proof.value = `GPU proof passed: radiance 4 × exposure ⅛ → ${scene}/255; (4 + bloom 4) × exposure ¹⁄₁₆ → ${combined}/255. Bloom radii 0–8: smooth, symmetric falloff.`;
   } finally {
     compositor.dispose();
     probe.dispose();

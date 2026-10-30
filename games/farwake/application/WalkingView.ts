@@ -27,7 +27,7 @@ import { shipPresentation } from '../interior/ShipPresentation.js';
 import { ShipGlow } from '../interior/ShipGlow.js';
 
 const walkingHash =
-  '61aac630028386730a162d91fc6e7290fb86e70ac0941210f33e99163cc63bb0';
+  '37957cbff2cb84f2f952e7a8455824c31476b252de176dc86fab46033b289eab';
 /** Aboard presentation uses the game's existing runtime and fixed interval. It never steps the session. */
 export async function createWalkingView(
   runtime: Rocket,
@@ -41,7 +41,7 @@ export async function createWalkingView(
   video: () => VideoSettings,
 ) {
   const base = new URL(
-    '../../../../examples/walking/assets/ship-v95/',
+    '../../../../examples/walking/assets/ship-v97/',
     import.meta.url,
   );
   const [asset, anchorResponse, visibilityResponse] = await Promise.all([
@@ -156,6 +156,11 @@ export async function createWalkingView(
         id: 'cockpit side',
         feet: { x: 0.636, y: 1.812, z: 1.013 },
         yaw: -2.24,
+      },
+      {
+        id: 'galley stair join',
+        feet: { x: 4.415, y: 1.177, z: -13.644 },
+        yaw: -7.002,
       },
       ...ship.spawns,
       ...ship.route

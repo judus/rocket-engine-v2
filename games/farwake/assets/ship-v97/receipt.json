@@ -1,0 +1,10 @@
+{
+  "version": "v97",
+  "sourceSha256": "e4afe8003c465fcb17f50b9ef9cc4b3a4147323fbc557b1b2406b005792c12fc",
+  "walkingSha256": "37957cbff2cb84f2f952e7a8455824c31476b252de176dc86fab46033b289eab",
+  "cockpitSha256": "2561fdfd6e3a9ca8bbe132aa29866f9704e1ed05f8e6ccd75086ee98364a2ba6",
+  "bytes": 28716556,
+  "meshOwners": 382,
+  "images": 64,
+  "scope": "Authored CockpitRoot hierarchy only; original ship-world transform retained"
+}

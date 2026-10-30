@@ -21,7 +21,7 @@ import { shipVersions } from '../examples/walking/ShipVersions.js';
 import { shipShadowCasters } from '../games/farwake/interior/ShipShadows.js';
 import { KinematicCharacter3D } from '../src/physics/3d/index.js';
 
-for (const version of ['v85', 'v86', 'v94', 'v95'] as const)
+for (const version of ['v85', 'v86', 'v94', 'v95', 'v97'] as const)
   void test(`${version} pinned delivery loads all materials, has complete collisions and supports the new pilot sit/stand path`, async () => {
     const base = new URL(
       `../../examples/walking/assets/ship-${version}/`,
@@ -40,7 +40,11 @@ for (const version of ['v85', 'v86', 'v94', 'v95'] as const)
     const images = embeddedGlbImages(buffer);
     assert.equal(
       images.length,
-      version === 'v95' ? 121 : version === 'v94' ? 124 : 120,
+      version === 'v95' || version === 'v97'
+        ? 121
+        : version === 'v94'
+          ? 124
+          : 120,
     );
     let pixels = 0;
     for (const image of images) {
@@ -63,7 +67,11 @@ for (const version of ['v85', 'v86', 'v94', 'v95'] as const)
     }).instantiate();
     assert.equal(
       shipShadowCasters(instance),
-      version === 'v95' ? 1328 : version === 'v94' ? 1377 : 1397,
+      version === 'v95' || version === 'v97'
+        ? 1328
+        : version === 'v94'
+          ? 1377
+          : 1397,
     );
     assert.equal(instance.lights.length, 30);
     for (const name of [

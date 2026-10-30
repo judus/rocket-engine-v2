@@ -58,7 +58,8 @@ const asset = (async () => {
     version.id === 'v85' ||
     version.id === 'v86' ||
     version.id === 'v94' ||
-    version.id === 'v95'
+    version.id === 'v95' ||
+    version.id === 'v97'
   ) {
     const response = await fetch(
       new URL(
@@ -75,7 +76,8 @@ const asset = (async () => {
         version.id === 'v85' ||
         version.id === 'v86' ||
         version.id === 'v94' ||
-        version.id === 'v95'
+        version.id === 'v95' ||
+        version.id === 'v97'
           ? 128
           : version.id === 'v45' ||
               version.id === 'v46' ||
@@ -134,6 +136,7 @@ runWalkingDemo(async () => {
     'v86',
     'v94',
     'v95',
+    'v97',
   ].includes(version.id);
   const lightingInstance = mood
     ? shipMood(instance, version.id !== 'v46')
@@ -151,7 +154,8 @@ runWalkingDemo(async () => {
             version.id === 'v85' ||
             version.id === 'v86' ||
             version.id === 'v94' ||
-            version.id === 'v95'
+            version.id === 'v95' ||
+            version.id === 'v97'
             ? 0.08
             : 0.25,
         )

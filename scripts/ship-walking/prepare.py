@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 version = sys.argv[1]
-assert version in {'v85', 'v86', 'v94', 'v95'}, 'Unsupported delivery'
+assert version in {'v85', 'v86', 'v94', 'v95', 'v97'}, 'Unsupported delivery'
 DEST = ROOT / f'examples/walking/assets/ship-{version}'
 manifest = json.loads((DEST / 'classification.json').read_text())
 source = Path(sys.argv[2]).read_bytes()
