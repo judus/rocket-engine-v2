@@ -65,7 +65,10 @@ export class WebGLShadowPass {
   #disposed = false;
   #draws = 0;
   #triangles = 0;
-  constructor(readonly gl: WebGL2RenderingContext) {
+  constructor(
+    readonly gl: WebGL2RenderingContext,
+    readonly textureUnit = 7,
+  ) {
     const resource = createShadowProgram(gl);
     this.#program = resource.program;
     this.#transform = resource.transform;
@@ -83,8 +86,8 @@ export class WebGLShadowPass {
       throw new Error('Shadow allocation failed');
     }
     try {
-      gl.activeTexture(gl.TEXTURE0 + 7);
-      gl.bindSampler(7, null);
+      gl.activeTexture(gl.TEXTURE0 + this.textureUnit);
+      gl.bindSampler(this.textureUnit, null);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.texImage2D(
         gl.TEXTURE_2D,
@@ -188,14 +191,14 @@ export class WebGLShadowPass {
   }
   bind(): void {
     const gl = this.gl;
-    gl.activeTexture(gl.TEXTURE0 + 7);
-    gl.bindSampler(7, null);
+    gl.activeTexture(gl.TEXTURE0 + this.textureUnit);
+    gl.bindSampler(this.textureUnit, null);
     gl.bindTexture(gl.TEXTURE_2D, this.#texture);
   }
   unbind(): void {
     const gl = this.gl;
-    gl.activeTexture(gl.TEXTURE0 + 7);
-    gl.bindSampler(7, null);
+    gl.activeTexture(gl.TEXTURE0 + this.textureUnit);
+    gl.bindSampler(this.textureUnit, null);
     gl.bindTexture(gl.TEXTURE_2D, null);
     gl.activeTexture(gl.TEXTURE0);
   }

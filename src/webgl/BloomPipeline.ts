@@ -7,7 +7,10 @@ export class WebGLBloomPipeline {
   readonly bloom: WebGLBloomPass;
   constructor(
     gl: WebGL2RenderingContext,
-    options: { readonly format?: 'rgba8' | 'rgba16f' } = {},
+    options: {
+      readonly format?: 'rgba8' | 'rgba16f';
+      readonly samples?: number;
+    } = {},
   ) {
     this.target = new WebGLRenderTarget(gl, 1, 1, true, options);
     try {
@@ -25,6 +28,7 @@ export class WebGLBloomPipeline {
   ): T {
     this.target.resize(width, height);
     const result = draw(this.target);
+    this.target.resolve();
     this.bloom.render(this.target, options);
     return result;
   }

@@ -14,7 +14,7 @@ import { WebGLSkyBackgroundPass } from './SkyBackgroundPass.js';
 import type { SkyBackgroundView } from '../3d/SkyBackground.js';
 import type { WebGLRenderTarget } from './RenderTarget.js';
 import { WebGLShadowPass } from './ShadowPass.js';
-import { shadowFragmentSource } from './ShadowShader.js';
+import { shadowFragmentSource, shadowVertexSource } from './ShadowShader.js';
 import { validateDirectionalShadow } from '../3d/DirectionalShadow.js';
 import type { DirectionalShadow3D } from '../3d/DirectionalShadow.js';
 import { WebGLEnvironmentStore, blackEnvironment } from './EnvironmentStore.js';
@@ -35,7 +35,7 @@ import type { Light3D } from '../3d/Lighting3D.js';
 import { lightUniforms, maxGpuLights } from './LightUniforms.js';
 import { litVertexSource, litFragmentSource } from './LightingShader.js';
 import type { Matrix4, Vec3, LinearColor } from '../3d/index.js';
-import { identityMatrix } from '../3d/Matrix4.js';
+import { multiplyMatrices, identityMatrix } from '../3d/Matrix4.js';
 
 export interface ColorVertex {
   readonly position: Vec3;
@@ -91,6 +91,8 @@ export interface ColorDraw {
   readonly receivesShadow?: boolean;
   /** Camera-rejected draws can remain in the independent shadow pass. */
   readonly colorVisible?: boolean;
+  readonly shadowVisible?: boolean;
+  readonly detailShadowVisible?: boolean;
 }
 interface Allocation {
   readonly vao: WebGLVertexArrayObject;
@@ -121,6 +123,7 @@ export class WebGLColorRenderer {
   #pointShadowPass?: WebGLPointShadowPass;
   readonly #shadows: boolean;
   #shadowPass?: WebGLShadowPass;
+  #detailShadowPass?: WebGLShadowPass;
   readonly #environment: boolean;
   #environmentStore?: WebGLEnvironmentStore;
   #textureUniform?: WebGLUniformLocation;
@@ -210,7 +213,9 @@ export class WebGLColorRenderer {
         let code =
           kind === gl.FRAGMENT_SHADER && this.#shadows
             ? shadowFragmentSource(source, this.#materialResponse)
-            : source;
+            : kind === gl.VERTEX_SHADER && this.#shadows
+              ? shadowVertexSource(source)
+              : source;
         if (kind === gl.FRAGMENT_SHADER) {
           if (this.#pointShadows)
             code = pointShadowFragmentSource(code, this.#materialResponse);
@@ -393,6 +398,10 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         for (const name of [
           'shadowDepth',
           'shadowMatrix',
+          'detailShadowDepth',
+          'detailShadowMatrix',
+          'detailShadowSettings',
+          'detailShadowEnabled',
           'shadowLightIndex',
           'shadowBias',
           'shadowSlopeBias',
@@ -414,6 +423,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       this.#textureStore?.dispose();
       this.#environmentStore?.dispose();
       this.#shadowPass?.dispose();
+      this.#detailShadowPass?.dispose();
       this.#pointShadowPass?.dispose();
       if (program) {
         shaders.forEach((s) => gl.detachShader(program!, s));
@@ -850,6 +860,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       );
     this.#shadowPass?.render(
       draws
+        .filter((d) => d.shadowVisible !== false)
         .filter(
           (d) => (d.opacity ?? 1) === 1 && !d.screenDoor && !d.textureAlpha,
         )
@@ -863,6 +874,28 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
         })),
       shadow,
     );
+    if (shadow?.detail && (shadow.enabled ?? true)) {
+      this.#detailShadowPass ??= new WebGLShadowPass(this.gl, 12);
+      this.#detailShadowPass.render(
+        draws
+          .filter(
+            (d) =>
+              d.detailShadowVisible !== false &&
+              (d.opacity ?? 1) === 1 &&
+              !d.screenDoor &&
+              !d.textureAlpha,
+          )
+          .map((d) => ({
+            vao: this.#meshes.get(d.mesh)!.vao,
+            vertexCount: d.mesh.vertexCount,
+            ...(d.world ? { world: d.world } : {}),
+            ...(d.castsShadow !== undefined
+              ? { castsShadow: d.castsShadow }
+              : {}),
+          })),
+        { ...shadow.detail, lightIndex: shadow.lightIndex },
+      );
+    } else this.#detailShadowPass?.render([], undefined);
     report('shadows');
     draws = draws.filter((d) => d.colorVisible !== false);
     if (lighting.target) lighting.target.bind(gl);
@@ -947,12 +980,27 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
 
       if (this.#shadowPass) {
         this.#shadowPass.bind();
-        gl.uniform1i(this.#litUniforms.shadowDepth!, 7);
-        gl.uniformMatrix4fv(
-          this.#litUniforms.shadowMatrix!,
-          false,
-          new Float32Array(shadow?.matrix ?? identityMatrix),
+        const detail = shadow?.detail;
+        // Bind a complete depth texture even when the optional region is disabled.
+        if (this.#detailShadowPass) this.#detailShadowPass.bind();
+        gl.uniform1i(
+          this.#litUniforms.detailShadowDepth!,
+          this.#detailShadowPass ? 12 : 7,
         );
+        gl.uniform1i(
+          this.#litUniforms.detailShadowEnabled!,
+          detail && (shadow?.enabled ?? true) ? 1 : 0,
+        );
+
+        gl.uniform4fv(this.#litUniforms.detailShadowSettings!, [
+          detail?.bias ?? 0.001,
+          detail?.slopeBias ?? 0.002,
+          1 / (detail?.resolution ?? 512),
+          (detail?.filter ?? 'pcf') === 'pcf' ? 1 : 0,
+        ]);
+
+        gl.uniform1i(this.#litUniforms.shadowDepth!, 7);
+
         gl.uniform1i(
           this.#litUniforms.shadowLightIndex!,
           shadow && (shadow.enabled ?? true) ? shadow.lightIndex : -1,
@@ -1124,6 +1172,28 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
           false,
           new Float32Array(transform),
         );
+        if (this.#shadows) {
+          gl.uniformMatrix4fv(
+            this.#litUniforms.shadowMatrix!,
+            false,
+            new Float32Array(
+              multiplyMatrices(
+                shadow?.matrix ?? identityMatrix,
+                world ?? identityMatrix,
+              ),
+            ),
+          );
+          gl.uniformMatrix4fv(
+            this.#litUniforms.detailShadowMatrix!,
+            false,
+            new Float32Array(
+              multiplyMatrices(
+                shadow?.detail?.matrix ?? identityMatrix,
+                world ?? identityMatrix,
+              ),
+            ),
+          );
+        }
         if (this.#lighting) {
           gl.uniformMatrix4fv(
             this.#litUniforms.world!,
@@ -1196,6 +1266,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
       this.#textureStore?.end();
       this.#environmentStore?.end();
       this.#shadowPass?.unbind();
+      this.#detailShadowPass?.unbind();
       this.#pointShadowPass?.unbind();
       gl.bindVertexArray(null);
       gl.useProgram(null);
@@ -1232,7 +1303,16 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     return this.#pointShadowPass?.stats;
   }
   get shadowStats() {
-    return this.#shadowPass?.stats;
+    const base = this.#shadowPass?.stats;
+    return base && this.#detailShadowPass
+      ? {
+          ...base,
+          depthBytes: base.depthBytes + this.#detailShadowPass.stats.depthBytes,
+          drawCalls: base.drawCalls + this.#detailShadowPass.stats.drawCalls,
+          triangles: base.triangles + this.#detailShadowPass.stats.triangles,
+          detail: this.#detailShadowPass.stats,
+        }
+      : base;
   }
   get environmentStats() {
     return this.#environmentStore?.stats;
@@ -1256,6 +1336,7 @@ void main(){surfaceMain();desaturate();pixel.a*=drawOpacity*(drawTextureAlpha?te
     this.#textureStore?.dispose();
     this.#environmentStore?.dispose();
     this.#shadowPass?.dispose();
+    this.#detailShadowPass?.dispose();
     this.#pointShadowPass?.dispose();
     this.#skyPass?.dispose();
     this.gl.deleteProgram(this.#program);

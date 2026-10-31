@@ -8,6 +8,7 @@ import {
   WebGLBloomPipeline,
 } from '../../../src/webgl/index.js';
 import { Assets } from '../../../src/index.js';
+import { matrixPoint } from '../../../src/3d/index.js';
 import type { ImageLease } from '../../../src/Assets.js';
 import type { WindshieldActions } from '../presentation/WindshieldApp.js';
 import { WindshieldApp } from '../presentation/WindshieldApp.js';
@@ -135,6 +136,8 @@ export async function createCockpitView(
       },
       { signal: assetSignal },
     );
+    let msaa = false,
+      bloomEnabled = true;
     const diagnostics = document.createElement('div');
     if (new URLSearchParams(location.search).has('profile')) {
       diagnostics.style.cssText =
@@ -167,6 +170,61 @@ export async function createCockpitView(
         for (const glass of cockpit.windshield.glazing) glass.visible = enabled;
       });
       toggle('Sun shadows', true, cockpit.setSunlightShadows);
+      surface.gl.getExtension('EXT_color_buffer_float');
+      const supports4x = [
+        surface.gl.RGBA16F,
+        surface.gl.DEPTH_COMPONENT24,
+      ].every((format) =>
+        Array.from(
+          surface.gl.getInternalformatParameter(
+            surface.gl.RENDERBUFFER,
+            format,
+            surface.gl.SAMPLES,
+          ) as Int32Array,
+        ).includes(4),
+      );
+      if (supports4x)
+        toggle('4x MSAA', false, (enabled) => {
+          msaa = enabled;
+        });
+      toggle('Bloom', true, (enabled) => {
+        bloomEnabled = enabled;
+      });
+      const facePort = document.createElement('button');
+      facePort.textContent = 'Face port';
+      facePort.addEventListener(
+        'click',
+        (event) => {
+          event.stopPropagation();
+          const position = ship.telemetry.body.positionM;
+          const port = matrixPoint(
+            station.root.worldMatrix(),
+            station.lift.port,
+          );
+          const dx = port.x - position.x,
+            dy = port.y - position.y,
+            dz = port.z - position.z;
+          const distance = Math.hypot(dx, dy, dz);
+          if (distance < 1) return;
+          const w = 1 + dz / distance;
+          const length = Math.hypot(-dy / distance, dx / distance, w);
+          ship.control.clear();
+          ship.simulation.relocate({
+            positionM: position,
+            orientation:
+              length < 1e-6
+                ? { x: 0, y: 1, z: 0, w: 0 }
+                : {
+                    x: -dy / distance / length,
+                    y: dx / distance / length,
+                    z: 0,
+                    w: w / length,
+                  },
+          });
+        },
+        { signal: assetSignal },
+      );
+      diagnostics.append(facePort);
       host.append(diagnostics);
       assetSignal.addEventListener('abort', () => diagnostics.remove(), {
         once: true,
@@ -176,6 +234,7 @@ export async function createCockpitView(
     // One managed resource across all quality switches, including context restoration.
     const gpu = surface.manage((gl) => {
       let detail = video().surfaceDetail;
+      let samples = 1;
       const createRenderer = (selected: SurfaceDetail) =>
         new WebGLMeshRenderer3D(gl, {
           logarithmicDepth: true,
@@ -196,8 +255,20 @@ export async function createCockpitView(
       }
       return {
         value: {
-          bloom,
+          get bloom() {
+            return bloom;
+          },
           select(selected: SurfaceDetail) {
+            const requestedSamples = msaa ? 4 : 1;
+            if (requestedSamples !== samples) {
+              const next = new WebGLBloomPipeline(gl, {
+                format: 'rgba16f',
+                samples: requestedSamples,
+              });
+              bloom.dispose();
+              bloom = next;
+              samples = requestedSamples;
+            }
             if (selected !== detail) {
               const next = createRenderer(selected);
               try {
@@ -254,7 +325,7 @@ export async function createCockpitView(
             threshold: 1,
             exposure: 1,
             toneMapping: 'aces',
-            strength: 0.18,
+            strength: bloomEnabled ? 0.18 : 0,
             radius: 1,
             midtoneLift: 0.35,
             colorGrade: {

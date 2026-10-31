@@ -1,4 +1,18 @@
-/** Optional direct-light visibility only. Manual nearest comparison, or nine comparison taps (PCF). */
+/** Transform local positions directly, matching depth capture without world-space rounding. */
+export function shadowVertexSource(source: string): string {
+  return source.replace(
+    'void main(){',
+    `uniform mat4 shadowMatrix;
+uniform mat4 detailShadowMatrix;
+out vec3 shadowPosition;
+out vec3 detailShadowPosition;
+void main(){
+  shadowPosition=(shadowMatrix*vec4(position,1.0)).xyz;
+  detailShadowPosition=(detailShadowMatrix*vec4(position,1.0)).xyz;`,
+  );
+}
+
+/** Optional direct-light visibility. Nearest comparison or bilinearly weighted PCF. */
 export function shadowFragmentSource(
   source: string,
   material: boolean,
@@ -6,7 +20,7 @@ export function shadowFragmentSource(
   source = source.replace(
     'out vec4 pixel;',
     `uniform highp sampler2D shadowDepth;
-uniform mat4 shadowMatrix;
+in vec3 shadowPosition;
 uniform int shadowLightIndex;
 uniform float shadowBias;
 uniform float shadowSlopeBias;
@@ -15,29 +29,48 @@ uniform bool shadowPcf;
 uniform bool receiveShadow;
 uniform bool shadowDebug;
 out vec4 pixel;
-float shadowTap(vec2 uv,vec3 receiver,vec2 depthGradient,float bias){
+uniform highp sampler2D detailShadowDepth;
+in vec3 detailShadowPosition;
+uniform vec4 detailShadowSettings;
+uniform bool detailShadowEnabled;
+float shadowTap(highp sampler2D depthMap, float texel, vec2 uv,vec3 receiver,vec2 depthGradient,float bias){
   if(any(lessThan(uv,vec2(0.0)))||any(greaterThan(uv,vec2(1.0))))return 1.0;
-  // Compare at the actual nearest texel centre, on the receiver triangle's plane.
-  // Reusing the centre fragment depth for neighbouring taps causes striped acne.
-  vec2 centre=(floor(uv/shadowTexel)+0.5)*shadowTexel;
+  vec2 centre=(floor(uv/texel)+0.5)*texel;
   float reference=receiver.z+dot(depthGradient,centre-receiver.xy)-bias;
-  return reference<=texture(shadowDepth,uv).r ? 1.0 : 0.0;
+  return reference<=texture(depthMap,uv).r ? 1.0 : 0.0;
 }
-float shadowVisibility(vec3 n,vec3 l){
-  if(shadowLightIndex<0 || !receiveShadow) return 1.0;
-  vec4 clip=shadowMatrix*vec4(worldPosition,1.0);
-  vec3 p=clip.xyz/clip.w*0.5+0.5;
+float regionVisibility(highp sampler2D depthMap, vec3 p, vec2 depthGradient, vec4 settings, vec3 n, vec3 l){
+  float bias=settings.x+settings.y*(1.0-max(dot(n,l),0.0));
+  if(settings.w<0.5)return shadowTap(depthMap,settings.z,p.xy,p,depthGradient,bias);
+  vec2 grid=p.xy/settings.z-0.5;
+  vec2 weight=fract(grid), origin=(floor(grid)+0.5)*settings.z;
+  float a=shadowTap(depthMap,settings.z,origin,p,depthGradient,bias);
+  float b=shadowTap(depthMap,settings.z,origin+vec2(settings.z,0.0),p,depthGradient,bias);
+  float c=shadowTap(depthMap,settings.z,origin+vec2(0.0,settings.z),p,depthGradient,bias);
+  float d=shadowTap(depthMap,settings.z,origin+vec2(settings.z),p,depthGradient,bias);
+  return mix(mix(a,b,weight.x),mix(c,d,weight.x),weight.y);
+}
+vec2 receiverGradient(vec3 p){
   vec3 dx=dFdx(p),dy=dFdy(p);
   float determinant=dx.x*dy.y-dx.y*dy.x;
-  vec2 depthGradient=abs(determinant)>1e-20
+  return abs(determinant)>1e-20
     ? vec2(dy.y*dx.z-dx.y*dy.z,dx.x*dy.z-dy.x*dx.z)/determinant
     : vec2(0.0);
+}
+float shadowVisibility(vec3 n,vec3 l){
+  // Derivatives must be evaluated before per-fragment region selection.
+  vec3 projected=shadowPosition;
+  vec3 detailProjected=detailShadowPosition;
+  // Differentiate before adding 0.5: that offset destroys small depth differences
+  // in long capture volumes and creates false receiver-plane slopes.
+  vec2 gradient=receiverGradient(projected),detailGradient=receiverGradient(detailProjected);
+  vec3 p=projected*0.5+0.5,detail=detailProjected*0.5+0.5;
+  if(shadowLightIndex<0 || !receiveShadow) return 1.0;
+  float margin=detailShadowSettings.z*2.0;
+  if(detailShadowEnabled && all(greaterThanEqual(detail,vec3(margin))) && all(lessThanEqual(detail,vec3(1.0-margin))))
+    return regionVisibility(detailShadowDepth,detail,detailGradient,detailShadowSettings,n,l);
   if(any(lessThan(p,vec3(0.0)))||any(greaterThan(p,vec3(1.0))))return 1.0;
-  float bias=shadowBias+shadowSlopeBias*(1.0-max(dot(n,l),0.0));
-  if(!shadowPcf)return shadowTap(p.xy,p,depthGradient,bias);
-  float visibility=0.0;
-  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)visibility+=shadowTap(p.xy+vec2(float(x),float(y))*shadowTexel,p,depthGradient,bias);
-  return visibility/9.0;
+  return regionVisibility(shadowDepth,p,gradient,vec4(shadowBias,shadowSlopeBias,shadowTexel,shadowPcf?1.0:0.0),n,l);
 }`,
   );
   source = source.replace(

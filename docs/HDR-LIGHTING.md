@@ -43,3 +43,40 @@ the actual GPU pixels for symmetric, monotonic falloff. The Gaussian kernel
 samples adjacent texels using paired bilinear lookups; radius expands its
 support rather than spacing sparse taps farther apart. Wider radii increase
 sample count, but retain the same four blur draws and two scratch buffers.
+
+## Directional detail region and HDR multisampling
+
+`DirectionalShadow3D.detail` is an optional independently fitted orthographic
+volume for the same directional light. Receivers inside it use its depth map;
+other receivers use the main map. Both maps retain off-camera casters and cull
+against their own volume. Keep the detail boundary outside the important viewing
+area: this is explicit spatial selection, not automatically fitted or blended
+camera cascades. Each volume owns its resolution and normalized depth bias. Use
+`directionalShadowMatrix(..., resolution)` for texel snapping and keep extents
+stable. Its depth must include relevant sunward occluders, not only receivers.
+
+Farwake uses a 2048 detail map around the cockpit, with a long capture depth for
+external occluders, alongside the existing 4096 exterior map. Detail shadow
+storage adds 16 MiB. The combined renderer shadow statistics include both maps.
+
+`WebGLRenderTarget` and `WebGLBloomPipeline` accept `samples` (default 1).
+Multisampled color/depth use renderbuffers and resolve to a single-sample color
+texture before bloom. Direct target users must call `resolve()` after drawing
+and before sampling. Sample counts must be supported by both color and depth
+formats; unsupported counts throw before allocation. Readable depth textures
+cannot currently be combined with multisampling. Context restoration remains the
+host's responsibility. Resolution and HDR encoding remain unchanged.
+
+Farwake's `?profile` cockpit exposes 4x MSAA when supported, and a separate Bloom
+switch for coverage comparisons. MSAA is opt-in here, pending visual/performance
+acceptance; it cannot recover all texture/shader aliasing or fix intersecting
+geometry.
+
+Directional PCF interpolates four neighboring depth comparisons with bilinear
+weights rather than averaging nine discrete taps. This removes fixed brightness
+steps as shadow edges cross texels. Shadow receiver positions use the same combined
+local-to-shadow Float32 transform as depth capture, avoiding a large-world-position
+round trip. Receiver-plane derivatives are evaluated before the depth offset.
+
+The profile-only **Face port** button stops motion and points the ship toward the
+station's transformed world port position, giving repeatable MSAA/bloom comparisons.

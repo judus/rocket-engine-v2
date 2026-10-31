@@ -55,6 +55,9 @@ function fixture(failure = '') {
       'STATIC_DRAW',
       'FLOAT',
       'FRAMEBUFFER',
+      'READ_FRAMEBUFFER',
+      'DRAW_FRAMEBUFFER',
+      'SAMPLES',
       'FRAMEBUFFER_COMPLETE',
       'DEPTH_ATTACHMENT',
       'DEPTH_COMPONENT24',
@@ -112,6 +115,7 @@ function fixture(failure = '') {
   const methods: Record<string, (...args: unknown[]) => unknown> = {
     getExtension: () => (failure === 'hdr' ? {} : null),
     getParameter: () => 4096,
+    getInternalformatParameter: () => new Int32Array([4, 2]),
     createTexture: () => ({}),
     createRenderbuffer: () => ({}),
     createFramebuffer: () => (failure === 'framebuffer' ? null : {}),
@@ -3580,4 +3584,171 @@ void test('HDR requires float attachments and retains linear storage through blo
   ldr.dispose();
   pipeline.dispose();
   assert.equal(f.programs.size, 0);
+});
+
+void test('directional detail region retains off-camera casters, culls each volume and releases both maps', () => {
+  const f = fixture();
+  const renderer = new WebGLMeshRenderer3D(f.gl, {
+    lighting: true,
+    shadows: true,
+  });
+  const root = new Node3D();
+  root.mesh = new Mesh3D(
+    new MeshGeometry(
+      vertices.map((v) => v.position),
+      [{ id: 'face', indices: [0, 1, 2], material: 0 }],
+    ),
+    [{ color: '#ffffff' }],
+  );
+  root.transform = { ...root.transform, position: { x: 20000, y: 0, z: 0 } };
+  const remote = new Node3D();
+  remote.mesh = root.mesh;
+  remote.transform = { ...remote.transform, position: { x: 100, y: 0, z: 0 } };
+  root.add(remote);
+  const camera = new PerspectiveCamera();
+  camera.z = -5;
+  camera.x = 20000;
+  const direction = { x: 0, y: 0, z: 1 };
+  const lights = [
+    { kind: 'directional', direction, color: [1, 1, 1], intensity: 1 },
+  ] as const;
+  const detail = {
+    matrix: directionalShadowMatrix(
+      direction,
+      { x: 20100, y: 0, z: 0 },
+      4,
+      20,
+      128,
+    ),
+    resolution: 128,
+  };
+  const shadow = {
+    lightIndex: 0,
+    matrix: directionalShadowMatrix(
+      direction,
+      { x: 20000, y: 0, z: 0 },
+      4,
+      20,
+      64,
+    ),
+    resolution: 64,
+    detail,
+  };
+  renderer.render(root, camera, 640, 360, {
+    lights,
+    shadow,
+    frustumCulling: true,
+  });
+  assert.equal(renderer.shadowStats!.drawCalls, 2);
+  const matrices = f.calls.filter((c) => c.name === 'uniformMatrix4fv');
+  const depthMatrix = matrices.find(
+    (c) => (c.args[0] as { name: string }).name === 'transform',
+  )!;
+  const receiverMatrix = matrices.find(
+    (c) => (c.args[0] as { name: string }).name === 'shadowMatrix',
+  )!;
+  assert.deepEqual(
+    receiverMatrix.args[2],
+    depthMatrix.args[2],
+    'capture and receiver use the same combined Float32 transform at large world coordinates',
+  );
+  assert.ok(f.calls.some((c) => c.name === 'bindSampler' && c.args[0] === 12));
+
+  const stats = renderer.shadowStats!;
+  assert.ok('detail' in stats);
+  assert.equal(stats.detail.drawCalls, 1);
+  assert.equal(renderer.shadowStats!.depthBytes, (64 * 64 + 128 * 128) * 4);
+  const allocations = f.calls.filter(
+    (c) => c.name === 'createFramebuffer',
+  ).length;
+  renderer.render(root, camera, 640, 360, {
+    lights,
+    shadow,
+    frustumCulling: true,
+  });
+  assert.equal(
+    f.calls.filter((c) => c.name === 'createFramebuffer').length,
+    allocations,
+  );
+  renderer.render(root, camera, 640, 360, {
+    lights,
+    shadow: { ...shadow, enabled: false },
+  });
+  assert.equal(renderer.shadowStats!.drawCalls, 0);
+  assert.throws(
+    () =>
+      renderer.render(root, camera, 640, 360, {
+        lights,
+        shadow: { ...shadow, detail: { ...detail, resolution: 3 } },
+      }),
+    /resolution/,
+  );
+  renderer.dispose();
+  assert.equal(
+    f.calls.filter((c) => c.name === 'deleteFramebuffer').length,
+    allocations,
+  );
+  assert.equal(f.programs.size, 0);
+});
+
+void test('multisample targets resolve into a single-sample texture and reject unsupported formats before allocation', async () => {
+  const { WebGLRenderTarget } = await import('../src/webgl/RenderTarget.js');
+  const f = fixture('hdr');
+  const target = new WebGLRenderTarget(f.gl, 32, 16, true, {
+    format: 'rgba16f',
+    samples: 4,
+  });
+  assert.equal(target.estimatedBytes, 32 * 16 * (8 * 5 + 4 * 4));
+  assert.equal(
+    f.calls.filter((c) => c.name === 'renderbufferStorageMultisample').length,
+    2,
+  );
+  target.bind(f.gl);
+  target.resolve();
+  assert.equal(f.calls.filter((c) => c.name === 'blitFramebuffer').length, 1);
+  const before = f.calls.filter((c) => c.name === 'createFramebuffer').length;
+  assert.throws(
+    () => new WebGLRenderTarget(f.gl, 32, 16, true, { samples: 3 }),
+    /unsupported/,
+  );
+  assert.throws(
+    () =>
+      new WebGLRenderTarget(f.gl, 32, 16, true, {
+        samples: 4,
+        depthTexture: true,
+      }),
+    /readable depth/,
+  );
+  assert.equal(
+    f.calls.filter((c) => c.name === 'createFramebuffer').length,
+    before,
+  );
+  target.resize(64, 32);
+  target.dispose();
+  target.dispose();
+  assert.equal(f.calls.filter((c) => c.name === 'deleteFramebuffer').length, 4);
+  assert.equal(
+    f.calls.filter((c) => c.name === 'deleteRenderbuffer').length,
+    4,
+  );
+});
+
+void test('multisample allocation failures roll back all resources', async () => {
+  const { WebGLRenderTarget } = await import('../src/webgl/RenderTarget.js');
+  for (const failure of ['framebuffer', 'incomplete']) {
+    const f = fixture(failure);
+    assert.throws(
+      () => new WebGLRenderTarget(f.gl, 32, 16, true, { samples: 4 }),
+      /allocation|incomplete/,
+    );
+    assert.equal(
+      f.calls.filter((c) => c.name === 'deleteRenderbuffer').length,
+      2,
+    );
+    assert.equal(f.calls.filter((c) => c.name === 'deleteTexture').length, 1);
+  }
+  assert.throws(
+    () => new WebGLRenderTarget(fixture().gl, 32, 16, true, { samples: 0 }),
+    /sample count/,
+  );
 });

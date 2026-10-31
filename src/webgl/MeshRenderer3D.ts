@@ -355,6 +355,18 @@ export class WebGLMeshRenderer3D {
         (!options.frustumCulling ||
           meshIntersectsClip(node.mesh.geometry, transform));
       const shadow = options.shadow;
+      const shadowVisible =
+        !!shadow &&
+        meshIntersectsClip(
+          node.mesh.geometry,
+          multiplyMatrices(shadow.matrix, world),
+        );
+      const detailShadowVisible =
+        !!shadow?.detail &&
+        meshIntersectsClip(
+          node.mesh.geometry,
+          multiplyMatrices(shadow.detail.matrix, world),
+        );
       if (
         !colorVisible &&
         !(
@@ -371,10 +383,7 @@ export class WebGLMeshRenderer3D {
           opacity === 1 &&
           !material.screenDoor &&
           !material.textureAlpha &&
-          meshIntersectsClip(
-            node.mesh.geometry,
-            multiplyMatrices(shadow.matrix, world),
-          )
+          (shadowVisible || detailShadowVisible)
         )
       )
         return;
@@ -540,6 +549,8 @@ export class WebGLMeshRenderer3D {
         receivesShadow: node.receivesShadow,
         transform,
         colorVisible,
+        shadowVisible,
+        detailShadowVisible,
         world,
         ...(texture ? { texture } : {}),
         ...(normalTexture ? { normalTexture } : {}),

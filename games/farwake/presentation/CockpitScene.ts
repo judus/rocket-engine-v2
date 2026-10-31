@@ -246,6 +246,23 @@ export function createCockpitScene(
                   Math.ceil((shadowFit.radius * 2.2) / 128) * 128,
                   4096,
                 ),
+                detail: {
+                  matrix: directionalShadowMatrix(
+                    sunDirection,
+                    matrixPoint(
+                      response.root.worldMatrix(),
+                      cabinShadowFit.center,
+                    ),
+                    Math.ceil(cabinShadowFit.radius + 1),
+                    16384,
+                    2048,
+                  ),
+                  resolution: 2048,
+                  // Millimetre-scale receiver bias despite the long sunward capture.
+                  bias: 0.01 / 16384,
+                  slopeBias: 0.02 / 16384,
+                  filter: 'pcf' as const,
+                },
                 resolution: 4096,
                 bias: 0.0003,
                 slopeBias: 0.001,

@@ -4,33 +4,42 @@ import type { Vec3 } from './PerspectiveCamera.js';
 import type { Light3D } from './Lighting3D.js';
 
 /** One directional light and one explicitly fitted, world-space orthographic shadow volume. */
-export interface DirectionalShadow3D {
-  readonly lightIndex: number;
+export interface DirectionalShadowRegion3D {
   readonly matrix: Matrix4;
   readonly resolution?: number;
   /** Positive receiver depth offset in normalized shadow-depth units. */
   readonly bias?: number;
   readonly slopeBias?: number;
   readonly filter?: 'hard' | 'pcf';
+}
+export interface DirectionalShadow3D extends DirectionalShadowRegion3D {
+  readonly lightIndex: number;
   readonly enabled?: boolean;
+  /** Higher-density world-space receiver region, sampled inside its volume. */
+  readonly detail?: DirectionalShadowRegion3D;
 }
 export function validateDirectionalShadow(
   shadow: DirectionalShadow3D,
   lights: readonly Light3D[],
 ): void {
+  if (
+    !Number.isInteger(shadow.lightIndex) ||
+    lights[shadow.lightIndex]?.kind !== 'directional'
+  )
+    throw new Error('Shadow lightIndex must select a directional light');
+  validateDirectionalShadowRegion(shadow);
+  if (shadow.detail) validateDirectionalShadowRegion(shadow.detail);
+}
+function validateDirectionalShadowRegion(
+  shadow: DirectionalShadowRegion3D,
+): void {
   const {
     matrix,
-    lightIndex,
     resolution = 512,
     bias = 0.001,
     slopeBias = 0.002,
     filter = 'pcf',
   } = shadow;
-  if (
-    !Number.isInteger(lightIndex) ||
-    lights[lightIndex]?.kind !== 'directional'
-  )
-    throw new Error('Shadow lightIndex must select a directional light');
   if (
     matrix.length !== 16 ||
     !Array.from(matrix).every(
