@@ -135,6 +135,43 @@ export async function createCockpitView(
       },
       { signal: assetSignal },
     );
+    const diagnostics = document.createElement('div');
+    if (new URLSearchParams(location.search).has('profile')) {
+      diagnostics.style.cssText =
+        'position:absolute;bottom:32px;left:8px;z-index:20;display:flex;gap:8px';
+      const toggle = (
+        label: string,
+        initial: boolean,
+        apply: (enabled: boolean) => void,
+      ) => {
+        let enabled = initial;
+        const button = document.createElement('button');
+        const update = () => {
+          button.textContent = `${label}: ${enabled ? 'on' : 'off'}`;
+          button.setAttribute('aria-pressed', String(enabled));
+          apply(enabled);
+        };
+        button.addEventListener(
+          'click',
+          (event) => {
+            event.stopPropagation();
+            enabled = !enabled;
+            update();
+          },
+          { signal: assetSignal },
+        );
+        diagnostics.append(button);
+        update();
+      };
+      toggle('Canopy glass', false, (enabled) => {
+        for (const glass of cockpit.windshield.glazing) glass.visible = enabled;
+      });
+      toggle('Sun shadows', true, cockpit.setSunlightShadows);
+      host.append(diagnostics);
+      assetSignal.addEventListener('abort', () => diagnostics.remove(), {
+        once: true,
+      });
+    }
     const selectMaterials = surfaceVariantSwitcher(cockpit.root);
     // One managed resource across all quality switches, including context restoration.
     const gpu = surface.manage((gl) => {
@@ -191,6 +228,7 @@ export async function createCockpitView(
             cockpit.windshield.mode === 'display' &&
             document.visibilityState !== 'hidden',
         );
+        diagnostics.style.display = navigator.scene === scene ? 'flex' : 'none';
         if (navigator.scene !== scene && navigator.current !== 'docking')
           return;
         const resource = gpu.current;

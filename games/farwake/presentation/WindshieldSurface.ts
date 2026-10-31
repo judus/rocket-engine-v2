@@ -24,6 +24,7 @@ const transitionSeconds = 0.55;
 
 /** UI projection is separate from the authored physical glazing. */
 export class WindshieldSurface {
+  readonly glazing: Node3D[] = [];
   readonly panes: readonly Node3D[];
   readonly pane: Node3D;
   readonly screen = new Node3D('windshield mesh screen');
@@ -51,6 +52,7 @@ export class WindshieldSurface {
             `Cockpit requires one glass mesh: ${record.physicalPane}`,
           );
         const glass = physical[0]!;
+        this.glazing.push(glass);
         glass.mesh = new Mesh3D(
           glass.mesh!.geometry,
           glass.mesh!.materials.map((material) => ({

@@ -115,7 +115,11 @@ export function createCockpitScene(
   ];
   const cabinShadowFit = cockpitShadowFit(assembly);
   const fieldShadowFit = cockpitShadowFit(field);
+  let sunlightShadows = true;
   return {
+    setSunlightShadows(enabled: boolean) {
+      sunlightShadows = enabled;
+    },
     root,
     instruments,
     hud,
@@ -231,20 +235,24 @@ export function createCockpitScene(
       return renderer.render(root, camera, width, height, {
         frustumCulling: true,
         ...(target ? { target } : {}),
-        shadow: {
-          lightIndex: 1,
-          matrix: directionalShadowMatrix(
-            sunDirection,
-            shadowFit.center,
-            Math.ceil((shadowFit.radius * 1.05) / 128) * 128,
-            Math.ceil((shadowFit.radius * 2.2) / 128) * 128,
-            4096,
-          ),
-          resolution: 4096,
-          bias: 0.0003,
-          slopeBias: 0.001,
-          filter: 'pcf',
-        },
+        ...(sunlightShadows
+          ? {
+              shadow: {
+                lightIndex: 1,
+                matrix: directionalShadowMatrix(
+                  sunDirection,
+                  shadowFit.center,
+                  Math.ceil((shadowFit.radius * 1.05) / 128) * 128,
+                  Math.ceil((shadowFit.radius * 2.2) / 128) * 128,
+                  4096,
+                ),
+                resolution: 4096,
+                bias: 0.0003,
+                slopeBias: 0.001,
+                filter: 'pcf' as const,
+              },
+            }
+          : {}),
         clearColor: [0, 0, 0],
         background: { image: sky, yaw: Math.PI / 2 },
         ...(localLights
