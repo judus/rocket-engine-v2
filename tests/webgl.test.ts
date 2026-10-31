@@ -2369,7 +2369,7 @@ void test('point shadow contracts validate budgets and all six cube views share 
   );
   assert.ok(
     sourceCode.indexOf('if(contribution<=0.0)') <
-      sourceCode.indexOf('for(int y=-1'),
+      sourceCode.indexOf('if(!pointShadowPcf)return pointTap('),
   );
   assert.match(sourceCode, /diffuse\*attenuation\);/);
   assert.deepEqual(displaySettings(), { exposure: 1, mode: 0 });

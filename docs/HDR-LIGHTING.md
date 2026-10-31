@@ -55,9 +55,9 @@ camera cascades. Each volume owns its resolution and normalized depth bias. Use
 `directionalShadowMatrix(..., resolution)` for texel snapping and keep extents
 stable. Its depth must include relevant sunward occluders, not only receivers.
 
-Farwake uses a 2048 detail map around the cockpit, with a long capture depth for
+Farwake uses a 4096 detail map around the cockpit, with a long capture depth for
 external occluders, alongside the existing 4096 exterior map. Detail shadow
-storage adds 16 MiB. The combined renderer shadow statistics include both maps.
+storage adds 64 MiB. The combined renderer shadow statistics include both maps.
 
 `WebGLRenderTarget` and `WebGLBloomPipeline` accept `samples` (default 1).
 Multisampled color/depth use renderbuffers and resolve to a single-sample color
@@ -80,3 +80,9 @@ round trip. Receiver-plane derivatives are evaluated before the depth offset.
 
 The profile-only **Face port** button stops motion and points the ship toward the
 station's transformed world port position, giving repeatable MSAA/bloom comparisons.
+
+Point/spot shadows use the same continuous four-comparison bilinear weighting.
+Their cube-face resolution remains unchanged; the filter no longer quantizes a
+moving edge to nine equal brightness increments. Cockpit detail-map bias is
+3 mm plus up to 4 mm slope bias, above the approximately 1 mm depth quantization
+of its long capture volume, while retaining small switch/contact shadows.

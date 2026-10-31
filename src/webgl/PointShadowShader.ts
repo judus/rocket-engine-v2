@@ -42,16 +42,18 @@ float pointVisibility(int index,vec3 normal,vec3 towardLight,float contribution)
   vec2 gradient=abs(determinant)>1e-20?vec2(dy.y*dx.z-dx.y*dy.z,dx.x*dy.z-dy.x*dx.z)/determinant:vec2(0.0);
   // Derivatives above must execute before any per-fragment contribution branch.
   // A light outside its cone/range or behind the shaded normal adds exactly zero.
-  // Avoid all nine depth taps in that case without changing receiver gradients.
+  // Skip filtering when this light contributes no radiance.
   if(contribution<=0.0)return 1.0;
   vec3 receiverPlane=vec3(uv,reference);
-  float layer=float(slot*6+face), visibility=0.0;
+  float layer=float(slot*6+face);
   if(!pointShadowPcf)return pointTap(uv,receiverPlane,gradient,layer);
-  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
-    vec2 sampleUv=clamp(uv+vec2(float(x),float(y))*pointShadowTexel,vec2(pointShadowTexel*.5),vec2(1.0-pointShadowTexel*.5));
-    visibility+=pointTap(sampleUv,receiverPlane,gradient,layer);
-  }
-  return visibility/9.0;
+  vec2 grid=uv/pointShadowTexel-0.5;
+  vec2 weight=fract(grid), origin=(floor(grid)+0.5)*pointShadowTexel;
+  float tap00=pointTap(origin,receiverPlane,gradient,layer);
+  float tap10=pointTap(origin+vec2(pointShadowTexel,0.0),receiverPlane,gradient,layer);
+  float tap01=pointTap(origin+vec2(0.0,pointShadowTexel),receiverPlane,gradient,layer);
+  float tap11=pointTap(origin+vec2(pointShadowTexel),receiverPlane,gradient,layer);
+  return mix(mix(tap00,tap10,weight.x),mix(tap01,tap11,weight.x),weight.y);
 }`,
   );
   return material
