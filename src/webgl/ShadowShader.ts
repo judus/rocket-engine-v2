@@ -12,7 +12,7 @@ void main(){
   );
 }
 
-/** Optional direct-light visibility. Nearest comparison or bilinearly weighted PCF. */
+/** Optional direct-light visibility. Nearest comparison or a continuous four-texel-wide tent PCF. */
 export function shadowFragmentSource(
   source: string,
   material: boolean,
@@ -43,12 +43,16 @@ float regionVisibility(highp sampler2D depthMap, vec3 p, vec2 depthGradient, vec
   float bias=settings.x+settings.y*(1.0-max(dot(n,l),0.0));
   if(settings.w<0.5)return shadowTap(depthMap,settings.z,p.xy,p,depthGradient,bias);
   vec2 grid=p.xy/settings.z-0.5;
-  vec2 weight=fract(grid), origin=(floor(grid)+0.5)*settings.z;
-  float a=shadowTap(depthMap,settings.z,origin,p,depthGradient,bias);
-  float b=shadowTap(depthMap,settings.z,origin+vec2(settings.z,0.0),p,depthGradient,bias);
-  float c=shadowTap(depthMap,settings.z,origin+vec2(0.0,settings.z),p,depthGradient,bias);
-  float d=shadowTap(depthMap,settings.z,origin+vec2(settings.z),p,depthGradient,bias);
-  return mix(mix(a,b,weight.x),mix(c,d,weight.x),weight.y);
+  vec2 phase=fract(grid), origin=(floor(grid)+0.5)*settings.z;
+  float visibility=0.0;
+  // A separable tent spans four texels. Its weights sum to four per axis
+  // at every subtexel phase, so translating the edge cannot change brightness.
+  for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++){
+    vec2 offset=vec2(float(x),float(y));
+    vec2 weight=max(vec2(0.0),vec2(2.0)-abs(offset-phase));
+    visibility+=weight.x*weight.y*shadowTap(depthMap,settings.z,origin+offset*settings.z,p,depthGradient,bias);
+  }
+  return visibility/16.0;
 }
 vec2 receiverGradient(vec3 p){
   vec3 dx=dFdx(p),dy=dFdy(p);

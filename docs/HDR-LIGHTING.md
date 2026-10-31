@@ -72,16 +72,18 @@ switch for coverage comparisons. MSAA is opt-in here, pending visual/performance
 acceptance; it cannot recover all texture/shader aliasing or fix intersecting
 geometry.
 
-Directional PCF interpolates four neighboring depth comparisons with bilinear
-weights rather than averaging nine discrete taps. This removes fixed brightness
-steps as shadow edges cross texels. Shadow receiver positions use the same combined
+Directional PCF uses a separable four-texel-wide tent with 16 depth comparisons.
+Weights vary continuously with subtexel position and retain unit total weight,
+softening the shadow-map grid without blurring surface textures. This costs four
+times the comparisons of the previous bilinear filter, with no extra attachments
+or shadow-map memory. Hard filtering remains a single comparison. Shadow receiver positions use the same combined
 local-to-shadow Float32 transform as depth capture, avoiding a large-world-position
 round trip. Receiver-plane derivatives are evaluated before the depth offset.
 
 The profile-only **Face port** button stops motion and points the ship toward the
 station's transformed world port position, giving repeatable MSAA/bloom comparisons.
 
-Point/spot shadows use the same continuous four-comparison bilinear weighting.
+Point/spot shadows retain continuous four-comparison bilinear weighting.
 Their cube-face resolution remains unchanged; the filter no longer quantizes a
 moving edge to nine equal brightness increments. Cockpit detail-map bias is
 3 mm plus up to 4 mm slope bias, above the approximately 1 mm depth quantization
