@@ -363,3 +363,26 @@ void test('streamed layer caches publication and edits, evicts stale art on revi
     host.restore();
   }
 });
+
+void test('missing raster context releases the failed surface and permits a clean retry', () => {
+  const host = fixture();
+  const create = document.createElement.bind(document);
+  const cache = new TileRegionCache(tileRasterSource(new TileBoard()));
+  try {
+    document.createElement = ((tag: string) => {
+      const canvas = create(tag) as HTMLCanvasElement;
+      canvas.getContext = (() => null) as typeof canvas.getContext;
+      return canvas;
+    }) as typeof document.createElement;
+    assert.throws(() => cache.draw(host.view(0, 0)), /Canvas 2D unavailable/);
+    assert.equal(host.canvases[0]!.width, 0);
+    assert.equal(cache.stats.regions, 0);
+    assert.equal(cache.stats.pixelBytes, 0);
+    document.createElement = create;
+    cache.draw(host.view(0, 0));
+    assert.ok(cache.stats.builds > 0);
+  } finally {
+    cache.dispose();
+    host.restore();
+  }
+});

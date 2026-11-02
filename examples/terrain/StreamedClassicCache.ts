@@ -2,6 +2,8 @@ import { SpatialIndex } from '../../src/SpatialIndex.js';
 import type { Point } from '../../src/types.js';
 import {
   chunkSize,
+  RegionCache,
+  type RegionBuildResources,
   type ChunkStream,
   type TileBounds,
 } from '../../src/tiles/index.js';
@@ -39,18 +41,11 @@ interface Entry {
   readonly y: number;
   readonly canvas: HTMLCanvasElement;
   readonly objects: readonly Decoration[];
-  revision: number;
-  signature: string;
 }
 /** View-owned artwork and decoration records; loaded one-cell halos are mandatory. */
 export class StreamedClassicCache {
-  #entries = new Map<string, Entry>();
-  #disposed = false;
+  #cache: RegionCache<Entry>;
   #objectIndex = new SpatialIndex<Decoration>(chunkSize * classicPixels);
-  #builds = 0;
-  #invalidations = 0;
-  #lastMs = 0;
-  #peakMs = 0;
   #drawStats: Readonly<{
     queriedRegions: number;
     scannedRecords: number;
@@ -75,27 +70,40 @@ export class StreamedClassicCache {
         Math.min(11, Math.floor(generator.sample(x, y).height * 16) - 3),
       ),
     );
+    this.#cache = new RegionCache({
+      capacity: stream.capacity,
+      bytesPerRegion: (chunkSize * classicPixels) ** 2 * 4,
+      maxBytes: stream.capacity * (chunkSize * classicPixels) ** 2 * 4,
+      revision: () => stream.edits.stats.revision,
+      ready: ({ x, y }) => this.#ready(x, y),
+      signature: ({ x, y }) => this.#signature(x, y),
+      build: ({ x, y }, resources) => this.#build(x, y, resources),
+    });
   }
   get disposed() {
-    return this.#disposed;
+    return this.#cache.disposed;
   }
   get drawStats() {
     return this.#drawStats;
   }
   get stats() {
     let records = 0;
-    for (const entry of this.#entries.values()) records += entry.objects.length;
+    if (!this.disposed)
+      for (const [, entry] of this.#cache.entries())
+        records += entry.objects.length;
+    const stats = this.#cache.stats;
     return {
-      regions: this.#entries.size,
+      regions: stats.regions,
       records,
       pickableObjects: this.#objectIndex.size,
-      builds: this.#builds,
-      invalidations: this.#invalidations,
-      lastMs: this.#lastMs,
-      peakMs: this.#peakMs,
-      pixelBytes: this.#entries.size * (chunkSize * classicPixels) ** 2 * 4,
+      builds: stats.builds,
+      invalidations: stats.invalidations,
+      lastMs: stats.lastMs,
+      peakMs: stats.peakMs,
+      pixelBytes: stats.pixelBytes,
     };
   }
+
   #ready(x: number, y: number): boolean {
     for (let dy = -1; dy <= 1; dy++)
       for (let dx = -1; dx <= 1; dx++)
@@ -119,71 +127,24 @@ export class StreamedClassicCache {
     return result;
   }
   prepare(bounds: TileBounds, budget = 2, maxBuildMs = Infinity): void {
-    if (this.#disposed) throw new Error('Classic cache disposed');
+    if (this.#cache.disposed) throw new Error('Classic cache disposed');
     if (!Number.isInteger(budget) || budget < 0 || budget > 16)
       throw new RangeError('Invalid artwork budget');
     if (!(maxBuildMs > 0)) throw new RangeError('Invalid artwork time budget');
-    const started = performance.now();
-    const expanded = classicDemand(bounds),
-      wanted = new Set<string>();
-    for (
-      let y = Math.floor(expanded.minY / chunkSize);
-      y < Math.ceil(expanded.maxY / chunkSize);
-      y++
-    )
-      for (
-        let x = Math.floor(expanded.minX / chunkSize);
-        x < Math.ceil(expanded.maxX / chunkSize);
-        x++
-      )
-        wanted.add(`${x},${y}`);
-    for (const [key, entry] of this.#entries)
-      if (!wanted.has(key) || !this.#ready(entry.x, entry.y)) {
-        this.#removeObjects(entry);
-        entry.canvas.width = 0;
-        this.#entries.delete(key);
-        this.#invalidations++;
-      }
-    const revision = this.stream.edits.stats.revision;
-    for (
-      let y = Math.floor(expanded.minY / chunkSize);
-      y < Math.ceil(expanded.maxY / chunkSize);
-      y++
-    )
-      for (
-        let x = Math.floor(expanded.minX / chunkSize);
-        x < Math.ceil(expanded.maxX / chunkSize);
-        x++
-      ) {
-        const key = `${x},${y}`;
-        if (!this.#ready(x, y)) continue;
-        let entry = this.#entries.get(key);
-        if (entry && entry.revision === revision) continue;
-        const signature = this.#signature(x, y);
-        if (entry && entry.signature === signature) {
-          entry.revision = revision;
-          continue;
-        }
-        if (entry) {
-          this.#removeObjects(entry);
-          entry.canvas.width = 0;
-          this.#entries.delete(key);
-          this.#invalidations++;
-          entry = undefined;
-        }
-        if (
-          budget > 0 &&
-          performance.now() - started < maxBuildMs &&
-          this.#entries.size < this.stream.capacity
-        ) {
-          this.#entries.set(key, this.#build(x, y, signature, revision));
-          budget--;
-        }
-      }
+    const expanded = classicDemand(bounds);
+    this.#cache.prepare(
+      {
+        minX: Math.floor(expanded.minX / chunkSize),
+        minY: Math.floor(expanded.minY / chunkSize),
+        maxX: Math.ceil(expanded.maxX / chunkSize),
+        maxY: Math.ceil(expanded.maxY / chunkSize),
+      },
+      budget,
+      maxBuildMs,
+    );
   }
-  #build(x: number, y: number, signature: string, revision: number): Entry {
-    const started = performance.now(),
-      width = chunkSize + 2;
+  #build(x: number, y: number, resources: RegionBuildResources): Entry {
+    const width = chunkSize + 2;
     const tiers = new Uint8Array(width * width),
       heights = new Float64Array(width * width);
     for (let cy = -1; cy <= chunkSize; cy++)
@@ -199,8 +160,10 @@ export class StreamedClassicCache {
       }
     const read = (cx: number, cy: number) =>
       tiers[(cy + 1) * width + cx + 1] ?? 0;
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = chunkSize * classicPixels;
+    const canvas = resources.canvas(
+      chunkSize * classicPixels,
+      chunkSize * classicPixels,
+    );
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas unavailable');
     const objects: Decoration[] = [];
@@ -237,6 +200,9 @@ export class StreamedClassicCache {
       }
     for (const object of objects) {
       const rect = object.sprite.rect;
+      resources.own(() => {
+        this.#objectIndex.remove(object.id);
+      });
       this.#objectIndex.insert(
         object.id,
         {
@@ -248,31 +214,19 @@ export class StreamedClassicCache {
         object,
       );
     }
-    this.#builds++;
-    this.#lastMs = performance.now() - started;
-    this.#peakMs = Math.max(this.#peakMs, this.#lastMs);
-    return {
-      x,
-      y,
-      canvas,
-      objects: Object.freeze(objects),
-      revision,
-      signature,
-    };
-  }
-  #removeObjects(entry: Entry) {
-    for (const object of entry.objects) this.#objectIndex.remove(object.id);
+    return { x, y, canvas, objects: Object.freeze(objects) };
   }
   candidates(point: Point) {
-    if (this.#disposed) throw new Error('Classic cache disposed');
+    if (this.#cache.disposed) throw new Error('Classic cache disposed');
     return this.#objectIndex.at(point);
   }
   ready(cell: { x: number; y: number }): boolean {
     return (
-      !this.#disposed &&
-      this.#entries.has(
-        `${Math.floor(cell.x / chunkSize)},${Math.floor(cell.y / chunkSize)}`,
-      )
+      !this.#cache.disposed &&
+      this.#cache.peek({
+        x: Math.floor(cell.x / chunkSize),
+        y: Math.floor(cell.y / chunkSize),
+      }) !== undefined
     );
   }
   /** Exact displayed tier, available only after this cell's artwork is ready. */
@@ -288,7 +242,7 @@ export class StreamedClassicCache {
     bounds: TileBounds,
     extras: readonly ClassicObject[] = [],
   ): void {
-    if (this.#disposed) throw new Error('Classic cache disposed');
+    if (this.#cache.disposed) throw new Error('Classic cache disposed');
     ctx.imageSmoothingEnabled = false;
     const pixels = chunkSize * classicPixels;
     for (
@@ -301,7 +255,7 @@ export class StreamedClassicCache {
         x < Math.ceil(bounds.maxX / chunkSize);
         x++
       ) {
-        const entry = this.#entries.get(`${x},${y}`);
+        const entry = this.#cache.peek({ x, y });
         if (entry) ctx.drawImage(entry.canvas, x * pixels, y * pixels);
         else {
           ctx.fillStyle =
@@ -332,7 +286,7 @@ export class StreamedClassicCache {
         x < Math.ceil(expanded.maxX / chunkSize);
         x++
       ) {
-        const entry = this.#entries.get(`${x},${y}`);
+        const entry = this.#cache.peek({ x, y });
         if (!entry) continue;
         queriedRegions++;
         scannedRecords += entry.objects.length;
@@ -387,17 +341,18 @@ export class StreamedClassicCache {
   }
 
   dispose(): undefined {
-    if (this.#disposed) return;
-    this.#disposed = true;
-    for (const entry of this.#entries.values()) entry.canvas.width = 0;
-    this.#entries.clear();
-    this.#objectIndex.dispose();
+    if (this.#cache.disposed) return;
+    try {
+      this.#cache.dispose();
+    } finally {
+      this.#objectIndex.dispose();
+      this.#shaped.dispose();
+    }
     this.#drawStats = Object.freeze({
       queriedRegions: 0,
       scannedRecords: 0,
       objects: 0,
       extras: 0,
     });
-    this.#shaped.dispose();
   }
 }

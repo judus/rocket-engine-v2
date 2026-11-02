@@ -1,5 +1,9 @@
-import { chunkSize } from '../../src/tiles/index.js';
-import type { ChunkStream, TileBounds } from '../../src/tiles/index.js';
+import {
+  chunkSize,
+  RegionCache,
+  type RegionBuildResources,
+} from '../../src/tiles/index.js';
+import type { ChunkStream, TileBounds, Cell } from '../../src/tiles/index.js';
 import type { TerrainGenerator } from './TerrainGenerator.js';
 export const terrainPixels = 5;
 const colors = [
@@ -10,51 +14,49 @@ const colors = [
   '#92969b',
   '#e9f0f4',
 ] as const;
-type Entry = {
-  x: number;
-  y: number;
-  biome: HTMLCanvasElement;
-  height: HTMLCanvasElement;
-  signature: string;
-  revision: number;
-};
-function surface() {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = chunkSize * terrainPixels;
-  if (!canvas.getContext('2d')) throw new Error('Canvas 2D unavailable');
-  return canvas;
-}
-/** Two shared raster presentations per visible ready chunk; no demand or generation jobs. */
+/** Demo palette/elevation painters; Rocket owns cache retention, revisions and surfaces. */
 export class TerrainRasterCache {
-  #entries = new Map<string, Entry>();
-  #builds = 0;
-  #disposed = false;
+  #biome: RegionCache<HTMLCanvasElement>;
+  #height: RegionCache<HTMLCanvasElement>;
   constructor(
     private stream: ChunkStream,
-    private generator: TerrainGenerator,
-  ) {}
-  get stats() {
-    return {
-      regions: this.#entries.size,
-      builds: this.#builds,
-      pixelBytes: this.#entries.size * 2 * (chunkSize * terrainPixels) ** 2 * 4,
+    generator: TerrainGenerator,
+  ) {
+    const options = {
+      capacity: stream.capacity,
+      bytesPerRegion: (chunkSize * terrainPixels) ** 2 * 4,
+      maxBytes: stream.capacity * (chunkSize * terrainPixels) ** 2 * 4,
+      revision: () => stream.revision + stream.edits.stats.revision,
+      ready: ({ x, y }: Cell) =>
+        stream.read({ x: x * chunkSize, y: y * chunkSize }).state === 'ready',
     };
+    this.#biome = new RegionCache({
+      ...options,
+      signature: (cell) => this.#values(cell).join(','),
+      build: (cell, resources) =>
+        this.#paint(
+          resources,
+          this.#values(cell).map((value) => {
+            const color = colors[value];
+            if (!color) throw new Error('Unknown biome palette index');
+            return color;
+          }),
+        ),
+    });
+    this.#height = new RegionCache({
+      ...options,
+      signature: () => generator.identity,
+      build: ({ x, y }, resources) =>
+        this.#paint(
+          resources,
+          Array.from(generator.chunk(x, y, chunkSize).heights, (height) => {
+            const shade = Math.round(height * 255);
+            return `rgb(${shade},${shade},${shade})`;
+          }),
+        ),
+    });
   }
-  prune(): undefined {
-    for (const [key, entry] of this.#entries)
-      if (
-        this.stream.read({ x: entry.x * chunkSize, y: entry.y * chunkSize })
-          .state !== 'ready'
-      ) {
-        entry.biome.width = entry.height.width = 0;
-        this.#entries.delete(key);
-      }
-  }
-  #get(x: number, y: number) {
-    const key = `${x},${y}`,
-      revision = this.stream.edits.stats.revision;
-    let entry = this.#entries.get(key);
-    if (entry?.revision === revision) return entry;
+  #values({ x, y }: Cell): number[] {
     const values: number[] = [];
     for (let cy = 0; cy < chunkSize; cy++)
       for (let cx = 0; cx < chunkSize; cx++) {
@@ -66,88 +68,77 @@ export class TerrainRasterCache {
           throw new Error('Artwork requires a ready chunk');
         values.push(tile.value);
       }
-    const signature = values.join('');
-    if (!entry) {
-      if (this.#entries.size >= this.stream.capacity) {
-        const oldest = this.#entries.entries().next().value;
-        if (oldest) {
-          oldest[1].biome.width = oldest[1].height.width = 0;
-          this.#entries.delete(oldest[0]);
-        }
-      }
-      entry = {
-        x,
-        y,
-        biome: surface(),
-        height: surface(),
-        revision: -1,
-        signature: '',
-      };
-      const data = this.generator.chunk(x, y, chunkSize),
-        ctx = entry.height.getContext('2d');
-      if (!ctx) throw new Error('Canvas 2D unavailable');
-      for (let index = 0; index < values.length; index++) {
-        const shade = Math.round((data.heights[index] ?? 0) * 255);
-        ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
-        ctx.fillRect(
-          (index % chunkSize) * terrainPixels,
-          Math.floor(index / chunkSize) * terrainPixels,
-          terrainPixels,
-          terrainPixels,
-        );
-      }
-      this.#entries.set(key, entry);
+    return values;
+  }
+  #paint(
+    resources: RegionBuildResources,
+    colors: readonly string[],
+  ): HTMLCanvasElement {
+    const canvas = resources.canvas(
+      chunkSize * terrainPixels,
+      chunkSize * terrainPixels,
+    );
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas 2D unavailable');
+    for (const [i, color] of colors.entries()) {
+      ctx.fillStyle = color;
+      ctx.fillRect(
+        (i % chunkSize) * terrainPixels,
+        Math.floor(i / chunkSize) * terrainPixels,
+        terrainPixels,
+        terrainPixels,
+      );
     }
-    if (entry.signature !== signature) {
-      const ctx = entry.biome.getContext('2d');
-      if (!ctx) throw new Error('Canvas 2D unavailable');
-      for (const [index, value] of values.entries()) {
-        ctx.fillStyle = colors[value] ?? colors[0];
-        ctx.fillRect(
-          (index % chunkSize) * terrainPixels,
-          Math.floor(index / chunkSize) * terrainPixels,
-          terrainPixels,
-          terrainPixels,
-        );
-      }
-      entry.signature = signature;
-      this.#builds++;
-    }
-    entry.revision = revision;
-    return entry;
+    return canvas;
+  }
+  get stats() {
+    const keys = new Set<string>();
+    for (const cache of [this.#biome, this.#height])
+      if (!cache.disposed)
+        for (const [cell] of cache.entries()) keys.add(`${cell.x},${cell.y}`);
+    return {
+      regions: keys.size,
+      builds: this.#biome.stats.builds,
+      pixelBytes: this.#biome.stats.pixelBytes + this.#height.stats.pixelBytes,
+    };
+  }
+  prune(): undefined {
+    this.#biome.prune();
+    this.#height.prune();
   }
   draw(
     ctx: CanvasRenderingContext2D,
     bounds: TileBounds,
     mode: 'biome' | 'height',
   ): undefined {
-    if (this.#disposed) throw new Error('Terrain artwork is disposed');
+    const cache = mode === 'biome' ? this.#biome : this.#height;
+    if (cache.disposed) throw new Error('Terrain artwork is disposed');
     const size = chunkSize * terrainPixels;
     ctx.imageSmoothingEnabled = false;
     for (
       let y = Math.floor(bounds.minY / chunkSize);
-      y <= Math.floor((bounds.maxY - 1) / chunkSize);
+      y < Math.ceil(bounds.maxY / chunkSize);
       y++
     )
       for (
         let x = Math.floor(bounds.minX / chunkSize);
-        x <= Math.floor((bounds.maxX - 1) / chunkSize);
+        x < Math.ceil(bounds.maxX / chunkSize);
         x++
       ) {
-        const tile = this.stream.read({ x: x * chunkSize, y: y * chunkSize });
-        if (tile.state === 'ready')
-          ctx.drawImage(this.#get(x, y)[mode], x * size, y * size);
+        const canvas = cache.acquire({ x, y });
+        if (canvas) ctx.drawImage(canvas, x * size, y * size);
         else {
+          const tile = this.stream.read({ x: x * chunkSize, y: y * chunkSize });
           ctx.fillStyle = tile.state === 'failed' ? '#6c2f45' : '#192534';
           ctx.fillRect(x * size, y * size, size, size);
         }
       }
   }
   dispose(): undefined {
-    if (this.#disposed) return;
-    this.#disposed = true;
-    for (const entry of this.#entries.values())
-      entry.biome.width = entry.height.width = 0;
-    this.#entries.clear();
+    try {
+      this.#biome.dispose();
+    } finally {
+      this.#height.dispose();
+    }
   }
 }

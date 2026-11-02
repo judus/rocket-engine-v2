@@ -1,4 +1,5 @@
 import { canvasViewport } from '../CanvasViewport.js';
+import { RegionCache } from './RegionCache.js';
 export interface TileRasterSource {
   readonly minX: number;
   readonly minY: number;
@@ -17,20 +18,9 @@ export interface TileRasterSource {
   ): void;
 }
 
-interface Region {
-  canvas: HTMLCanvasElement;
-  ctx: CanvasRenderingContext2D;
-  revision: number;
-  checkedAt: number;
-}
-
 /** Bounded terrain artwork cache with automatic viewport culling and regional invalidation. */
 export class TileRegionCache {
-  #regions = new Map<string, Region>();
-  #disposed = false;
-  #builds = 0;
-  #hits = 0;
-  #evictions = 0;
+  #cache: RegionCache<HTMLCanvasElement>;
   readonly regionTiles: number;
   readonly maxRegions: number;
   constructor(
@@ -64,21 +54,56 @@ export class TileRegionCache {
     const regionBytes = (regionTiles * board.tileSize) ** 2 * 4;
     if (!Number.isSafeInteger(maxBytes) || maxBytes < regionBytes)
       throw new RangeError('Cache budget must fit at least one region');
-    this.maxRegions = Math.min(maxRegions, Math.floor(maxBytes / regionBytes));
+    this.#cache = new RegionCache({
+      capacity: maxRegions,
+      maxBytes,
+      bytesPerRegion: regionBytes,
+      revision: () => board.revision,
+      ready: () => true,
+      signature: ({ x, y }) => {
+        const revision = board.revisionIn(
+          x * regionTiles,
+          y * regionTiles,
+          regionTiles,
+          regionTiles,
+        );
+        if (!Number.isSafeInteger(revision) || revision < 0)
+          throw new RangeError('Invalid region revision');
+        return String(revision);
+      },
+      build: ({ x, y }, resources) => {
+        const canvas = resources.canvas(
+          regionTiles * board.tileSize,
+          regionTiles * board.tileSize,
+        );
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas 2D unavailable for tile cache');
+        board.paint(
+          ctx,
+          x * regionTiles,
+          y * regionTiles,
+          regionTiles,
+          regionTiles,
+        );
+        return canvas;
+      },
+    });
+    this.maxRegions = this.#cache.capacity;
   }
+
   get stats() {
-    const size = this.regionTiles * this.board.tileSize;
+    const stats = this.#cache.stats;
     return {
-      regions: this.#regions.size,
+      regions: stats.regions,
       maxRegions: this.maxRegions,
-      builds: this.#builds,
-      hits: this.#hits,
-      evictions: this.#evictions,
-      pixelBytes: this.#regions.size * size * size * 4,
+      builds: stats.builds,
+      hits: stats.hits,
+      evictions: stats.evictions,
+      pixelBytes: stats.pixelBytes,
     };
   }
   draw(ctx: CanvasRenderingContext2D): undefined {
-    if (this.#disposed) throw new Error('Tile cache is disposed');
+    if (this.#cache.disposed) throw new Error('Tile cache is disposed');
     if (!Number.isSafeInteger(this.board.revision) || this.board.revision < 0)
       throw new RangeError('Invalid source revision');
     const viewport = canvasViewport(ctx);
@@ -115,7 +140,7 @@ export class TileRegionCache {
           (this.board.minY + this.board.height) * this.board.tileSize,
         );
         ctx.drawImage(
-          this.#get(x, y).canvas,
+          this.#cache.acquire({ x, y })!,
           left - x * pixels,
           top - y * pixels,
           right - left,
@@ -127,65 +152,7 @@ export class TileRegionCache {
         );
       }
   }
-  #get(x: number, y: number): Region {
-    const key = `${x},${y}`;
-    let region = this.#regions.get(key);
-    if (!region) {
-      // Evict before allocation so even transient pixel storage obeys the budget.
-      if (this.#regions.size === this.maxRegions) {
-        const oldest = this.#regions.entries().next().value;
-        if (oldest) {
-          this.#regions.delete(oldest[0]);
-          this.#release(oldest[1]);
-          this.#evictions++;
-        }
-      }
-      const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = this.regionTiles * this.board.tileSize;
-      const context = canvas.getContext('2d');
-      if (!context) {
-        canvas.width = canvas.height = 0;
-        throw new Error('Canvas 2D unavailable for tile cache');
-      }
-      region = { canvas, ctx: context, revision: -1, checkedAt: -1 };
-      this.#regions.set(key, region);
-    }
-    // Map insertion order is the small cache's least-recently-used list.
-    this.#regions.delete(key);
-    this.#regions.set(key, region);
-    if (region.checkedAt !== this.board.revision) {
-      const revision = this.board.revisionIn(
-        x * this.regionTiles,
-        y * this.regionTiles,
-        this.regionTiles,
-        this.regionTiles,
-      );
-      if (!Number.isSafeInteger(revision) || revision < 0)
-        throw new RangeError('Invalid region revision');
-      if (region.revision !== revision) {
-        // Reset bitmap/state before repainting, including after a failed paint.
-        region.canvas.width = region.canvas.width;
-        this.board.paint(
-          region.ctx,
-          x * this.regionTiles,
-          y * this.regionTiles,
-          this.regionTiles,
-          this.regionTiles,
-        );
-        region.revision = revision;
-        this.#builds++;
-      } else this.#hits++;
-      region.checkedAt = this.board.revision;
-    } else this.#hits++;
-    return region;
-  }
-  #release(region: Region) {
-    region.canvas.width = region.canvas.height = 0;
-  }
   dispose(): undefined {
-    if (this.#disposed) return;
-    this.#disposed = true;
-    for (const region of this.#regions.values()) this.#release(region);
-    this.#regions.clear();
+    this.#cache.dispose();
   }
 }
