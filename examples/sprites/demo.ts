@@ -1,7 +1,7 @@
 import { Rocket, Scene2D, Node2D, Assets, Input } from '../../src/index.js';
 import type { View } from '../../src/View.js';
 import { atlas } from './atlas.js';
-import { createAtlas } from 'sprite-animation';
+import { createAtlas } from '../../src/sprites/index.js';
 import {
   Sprite2D,
   loadSprite,

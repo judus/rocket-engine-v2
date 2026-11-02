@@ -1,11 +1,12 @@
-import { AnimationPlayer } from 'sprite-animation';
-import type { Atlas, Completion } from 'sprite-animation';
+import { AnimationPlayer } from './AnimationPlayer.js';
+import type { Atlas } from './atlas.js';
+import type { Completion } from './AnimationPlayer.js';
 import {
   drawSprite,
   getSpriteBounds,
   validateSpriteImage,
-} from 'sprite-animation/canvas2d';
-import type { SpriteImage } from 'sprite-animation/canvas2d';
+} from './canvas2d.js';
+import type { SpriteImage } from './canvas2d.js';
 import { Node2D } from '../Node2D.js';
 import type { Assets, ImageLease } from '../Assets.js';
 import type { Point } from '../types.js';

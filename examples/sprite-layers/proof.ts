@@ -1,5 +1,5 @@
-import { AnimationPlayer, sampleLayers } from 'sprite-animation';
-import { drawSprite, validateSpriteImage } from 'sprite-animation/canvas2d';
+import { AnimationPlayer, sampleLayers } from '../../src/sprites/index.js';
+import { drawSprite, validateSpriteImage } from '../../src/sprites/index.js';
 import { appearance, timeline, weaponAtlas } from './fixture.js';
 /** Deterministic native Canvas pixel checks, including caller-owned bitmap cleanup. */
 export function runProof(): {

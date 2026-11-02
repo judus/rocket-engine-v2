@@ -3,8 +3,8 @@ import {
   AnimationPlayer,
   createLayerSet,
   sampleLayers,
-} from 'sprite-animation';
-import { drawSprite } from 'sprite-animation/canvas2d';
+} from '../../src/sprites/index.js';
+import { drawSprite } from '../../src/sprites/index.js';
 import { appearance, timeline, weaponAtlas } from './fixture.js';
 import { runProof } from './proof.js';
 function element(id: string): HTMLElement {

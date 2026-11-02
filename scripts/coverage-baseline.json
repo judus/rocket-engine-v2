@@ -639,6 +639,26 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 99.5,
       "coveredFunctionPercent": 99.5
+    },
+    "sprites/AnimationPlayer.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 96.51492537313433,
+      "coveredFunctionPercent": 99.5
+    },
+    "sprites/atlas.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 97.41666666666667,
+      "coveredFunctionPercent": 99.5
+    },
+    "sprites/canvas2d.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 97.71428571428571,
+      "coveredFunctionPercent": 99.5
+    },
+    "sprites/layers.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 95.8302752293578,
+      "coveredFunctionPercent": 99.5
     }
   }
 }

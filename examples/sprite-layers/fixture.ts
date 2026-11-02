@@ -1,5 +1,5 @@
-import { createAtlas, createLayerSet } from 'sprite-animation';
-import type { LayerSet } from 'sprite-animation';
+import { createAtlas, createLayerSet } from '../../src/sprites/index.js';
+import type { LayerSet } from '../../src/sprites/index.js';
 
 export const timeline = createAtlas({
   width: 64,

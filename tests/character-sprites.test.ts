@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { Scene2D } from '../src/Scene2D.js';
 import {
@@ -7,7 +7,23 @@ import {
   setCharacterClip,
 } from '../examples/character-sprites/characters.js';
 
-void test('archived characters share leases but own playback, directional bounds and cleanup', async () => {
+class Bitmap {
+  width = 256;
+  height = 576;
+}
+function imageSources(t: TestContext) {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'ImageBitmap');
+  Object.defineProperty(globalThis, 'ImageBitmap', {
+    configurable: true,
+    value: Bitmap,
+  });
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'ImageBitmap', previous);
+    else Reflect.deleteProperty(globalThis, 'ImageBitmap');
+  });
+}
+void test('archived characters share leases but own playback, directional bounds and cleanup', async (t) => {
+  imageSources(t);
   const scene = new Scene2D();
   let acquired = 0,
     released = 0;
@@ -17,7 +33,7 @@ void test('archived characters share leases but own playback, directional bounds
       acquireImage: async () => {
         acquired++;
         return {
-          image: { width: 256, height: 576 } as ImageBitmap,
+          image: new Bitmap() as ImageBitmap,
           dispose() {
             released++;
             return;
@@ -54,7 +70,8 @@ void test('archived characters share leases but own playback, directional bounds
   assert.equal(a.contains({ x: 0, y: 0 }), false);
   assert.ok(characterAtlas);
 });
-void test('partial character preparation retires players before releasing acquired images', async () => {
+void test('partial character preparation retires players before releasing acquired images', async (t) => {
+  imageSources(t);
   const scene = new Scene2D();
   let acquired = 0,
     released = 0;
@@ -65,7 +82,7 @@ void test('partial character preparation retires players before releasing acquir
         acquireImage: async () => {
           if (++acquired === 6) throw new Error('load failure');
           return {
-            image: { width: 256, height: 576 } as ImageBitmap,
+            image: new Bitmap() as ImageBitmap,
             dispose() {
               assert.equal(scene.root.children.length, 0);
               released++;

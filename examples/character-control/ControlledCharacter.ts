@@ -1,6 +1,6 @@
-import { AnimationPlayer } from 'sprite-animation';
-import { drawSprite } from 'sprite-animation/canvas2d';
-import type { SpriteImage } from 'sprite-animation/canvas2d';
+import { AnimationPlayer } from '../../src/sprites/index.js';
+import { drawSprite } from '../../src/sprites/index.js';
+import type { SpriteImage } from '../../src/sprites/index.js';
 import { Node2D } from '../../src/Node2D.js';
 import { DirectMovement } from '../../src/navigation/index.js';
 import type { TraversalWorld } from '../../src/navigation/index.js';

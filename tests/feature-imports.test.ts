@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Simulation } from 'production-workshop';
-import { AnimationPlayer, sampleLayers } from 'sprite-animation';
+import { AnimationPlayer, sampleLayers } from '../src/sprites/index.js';
 import { timeline, appearance } from '../examples/sprite-layers/fixture.js';
 
 void test('imported Workshop owns attached equipment, exact swaps and contextual attributes', () => {

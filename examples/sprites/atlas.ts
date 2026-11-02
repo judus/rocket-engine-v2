@@ -1,4 +1,4 @@
-import { createAtlas } from 'sprite-animation';
+import { createAtlas } from '../../src/sprites/index.js';
 export const atlas = createAtlas({
   width: 96,
   height: 32,

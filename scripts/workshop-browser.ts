@@ -35,8 +35,6 @@ await cp(
 
 // Integration demos consume exact installed packages at native browser ESM URLs.
 for (const [name, directory, version] of [
-  ['sprite-animation', 'sprite-animation-0.3.0', '0.3.0'],
-  ['sprite-animation-baseline', 'sprite-animation-0.2.0', '0.2.0'],
   ['rocket-workers', 'rocket-workers-0.4.1', '0.4.1'],
 ] as const) {
   const pkg: unknown = JSON.parse(

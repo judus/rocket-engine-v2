@@ -99,13 +99,12 @@ off-thread.
 
 ## Package pins and checks
 
-- sprite-animation 0.2.0 archive SHA256:
-  `13b26e8ab2c8cbb98e9663143c4b64617e68be62f8a17cc15f6c04fda80b0ba6`
+- Sprite animation is maintained in Rocket `src/sprites`; demos use the engine implementation. See [Sprites](SPRITES.md).
 - rocket-workers 0.2.0 archive SHA256:
   `2ea111be07feed5c90ea0c1c2becac9fa52e1a66514ae1efa4dfca5488000599`
 
-Archives live under vendor; browser builds publish exact installed ESM. No copied
-player, worker protocol, clock, pathfinder, inventory or quest implementation.
+External archives live under vendor; browser builds publish their exact installed ESM.
+Sprite playback and layer sampling are engine-owned and compiled with Rocket.
 Focused integration tests cover independent playback, two draws/update-once,
 flip-aware nested picking, singular transforms, player-before-image cleanup,
 signed deterministic generation, foreign outputs, abort/disposal and edit-aware

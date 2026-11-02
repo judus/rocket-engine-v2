@@ -1,4 +1,4 @@
-import { createAtlas } from 'sprite-animation';
+import { createAtlas } from '../../src/sprites/index.js';
 import type { Assets, Scene2D } from '../../src/index.js';
 import { createSprite } from '../sprites/createSprite.js';
 import { metadata } from './metadata.js';

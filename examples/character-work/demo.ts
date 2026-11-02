@@ -1,6 +1,6 @@
 import { Rocket, Scene2D, Assets, Input, Node2D } from '../../src/index.js';
-import { AnimationPlayer } from 'sprite-animation';
-import { drawSprite } from 'sprite-animation/canvas2d';
+import { AnimationPlayer } from '../../src/sprites/index.js';
+import { drawSprite } from '../../src/sprites/index.js';
 import { characterAtlas } from '../character-sprites/characters.js';
 import { WorkDemo } from './WorkDemo.js';
 import type { WorkCheckpoint } from './WorkDemo.js';
