@@ -1,11 +1,9 @@
-import { Rocket } from '../../src/index.js';
+import { Rocket, Scene2D } from '../../src/index.js';
 import {
-  AnimationPlayer,
-  createLayerSet,
-  sampleLayers,
+  LayeredSprite2D,
+  type AnimationPlayer,
 } from '../../src/sprites/index.js';
-import { drawSprite } from '../../src/sprites/index.js';
-import { appearance, timeline, weaponAtlas } from './fixture.js';
+import { appearance, weaponAtlas } from './fixture.js';
 import { runProof } from './proof.js';
 function element(id: string): HTMLElement {
   const value = document.getElementById(id);
@@ -69,16 +67,14 @@ let app: Rocket | null = null,
 let creates = 0,
   destroys = 0;
 let scope: AbortController | null = null;
-const visibleSet = appearance(),
-  hiddenSet = createLayerSet({
-    timeline,
-    layers: visibleSet.layers.filter((layer) => layer.id !== 'weapon'),
-  });
+const visibleSet = appearance();
+let sprite: LayeredSprite2D | null = null;
+let spriteScene: Scene2D | null = null;
 function render(): void {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, 800, 320);
   const snapshot = player?.snapshot ?? null,
-    composition = sampleLayers(hidden ? hiddenSet : visibleSet, snapshot);
+    composition = sprite?.snapshot;
   if (composition && images) {
     for (let view = 0; view < 2; view++) {
       ctx.save();
@@ -91,11 +87,8 @@ function render(): void {
       ctx.fill();
       const mirror =
         (element('flip') as HTMLInputElement).checked !== (view === 1);
-      for (const layer of composition.layers) {
-        const image = images[layer.id];
-        if (!image) throw new Error('Missing image');
-        drawSprite(ctx, image, layer.frame, { flipX: mirror });
-      }
+      if (mirror) ctx.scale(-1, 1);
+      spriteScene!.draw(ctx, { dt: 0, time: 0 });
       ctx.restore();
     }
   }
@@ -108,10 +101,12 @@ function destroy(): void {
   scope?.abort();
   scope = null;
   if (player) {
-    player.dispose();
+    sprite!.dispose();
     destroys++;
   }
   player = null;
+  spriteScene = null;
+  sprite = null;
   if (images) {
     for (const image of Object.values(images)) {
       image.width = 0;
@@ -134,8 +129,14 @@ function create(): void {
     shirt: sheet('shirt', '#b55246'),
     weapon: sheet('weapon', ''),
   };
-  player = new AnimationPlayer(timeline);
-  player.play('walk');
+  sprite = new LayeredSprite2D(visibleSet, images, 'walk', {
+    onComplete: () => {
+      completions++;
+    },
+  });
+  player = sprite.player;
+  spriteScene = new Scene2D();
+  spriteScene.root.add(sprite.node);
   player.setRate(Number((element('rate') as HTMLSelectElement).value));
   scope = new AbortController();
   const signal = scope.signal;
@@ -170,7 +171,9 @@ function create(): void {
     green = !green;
     if (images) {
       const old = images.shirt;
-      images.shirt = sheet('shirt', green ? '#769450' : '#b55246');
+      const next = sheet('shirt', green ? '#769450' : '#b55246');
+      sprite!.setLayerImage('shirt', next);
+      images.shirt = next;
       if (old) {
         old.width = 0;
         old.height = 0;
@@ -179,17 +182,14 @@ function create(): void {
   });
   on('weapon-visible', 'change', () => {
     hidden = !(element('weapon-visible') as HTMLInputElement).checked;
+    sprite!.setLayerVisible('weapon', !hidden);
   });
   on('rate', 'change', () =>
     player?.setRate(Number((element('rate') as HTMLSelectElement).value)),
   );
   on('flip', 'change', () => {});
   app = new Rocket();
-  const scene = app.scene({
-    update(dt) {
-      if (player?.advance(dt)) completions++;
-    },
-  });
+  const scene = app.scene(spriteScene);
   app.presentation({
     scene,
     render() {

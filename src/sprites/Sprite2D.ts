@@ -1,6 +1,5 @@
-import { AnimationPlayer } from './AnimationPlayer.js';
+import type { AnimationPlayer } from './AnimationPlayer.js';
 import type { Atlas } from './atlas.js';
-import type { Completion } from './AnimationPlayer.js';
 import {
   drawSprite,
   getSpriteBounds,
@@ -11,53 +10,32 @@ import { Node2D } from '../Node2D.js';
 import type { Assets, ImageLease } from '../Assets.js';
 import type { Point } from '../types.js';
 import type { Bounds2D, SpatialIndex } from '../SpatialIndex.js';
-import { assertSynchronous, invokeSynchronous } from '../synchronous.js';
-export interface SpriteOptions {
-  /** scene = node update; manual = caller's fixed/update boundary. Never both. */
-  readonly clock?: 'scene' | 'manual';
-  readonly onComplete?: (completion: Completion) => undefined;
-  readonly debugBounds?: boolean;
-}
+import { SpriteClock, type SpriteOptions } from './SpriteClock.js';
+import {
+  spriteWorldBounds,
+  containsRect,
+  drawSpriteDebug,
+} from './spriteGeometry.js';
+export type { SpriteOptions } from './SpriteClock.js';
 /** Optional Canvas binding. Node owns player; a supplied ready image is borrowed. */
 export class Sprite2D {
   readonly node: Node2D;
   readonly player: AnimationPlayer;
   readonly flips = { flipX: false, flipY: false };
-  #updates = 0;
   #draws = 0;
   #image: SpriteImage | undefined;
-  #clock: 'scene' | 'manual';
-  #complete: SpriteOptions['onComplete'];
+  #clock: SpriteClock;
   constructor(
     atlas: Atlas,
     image: SpriteImage,
     clip: string,
     options: SpriteOptions = {},
   ) {
-    if (
-      options.clock !== undefined &&
-      options.clock !== 'scene' &&
-      options.clock !== 'manual'
-    )
-      throw new Error('Invalid sprite update owner');
-    if (
-      options.debugBounds !== undefined &&
-      typeof options.debugBounds !== 'boolean'
-    )
-      throw new TypeError('debugBounds must be boolean');
-    const debugBounds = options.debugBounds === true;
-    assertSynchronous(options.onComplete, 'sprite.onComplete');
     validateSpriteImage(atlas, image);
-    this.#clock = options.clock ?? 'scene';
-    this.#complete = options.onComplete;
+    this.#clock = new SpriteClock(atlas, clip, options);
+    this.player = this.#clock.player;
     this.#image = image;
-    this.player = new AnimationPlayer(atlas);
-    try {
-      this.player.play(clip);
-    } catch (error) {
-      this.player.dispose();
-      throw error;
-    }
+    const debugBounds = options.debugBounds === true;
     this.node = new Node2D({
       draw: (ctx) => {
         const frame = this.player.snapshot;
@@ -65,49 +43,29 @@ export class Sprite2D {
         this.#draws++;
         ctx.imageSmoothingEnabled = false;
         drawSprite(ctx, this.#image, frame, this.flips);
-        if (debugBounds) {
-          const b = getSpriteBounds(frame, this.flips);
-          ctx.strokeStyle = '#f3c66b';
-          ctx.lineWidth = 0.5;
-          ctx.strokeRect(b.x, b.y, b.width, b.height);
-          ctx.fillStyle = '#86e7cf';
-          ctx.fillRect(-1, -1, 2, 2);
-        }
+        if (debugBounds)
+          drawSpriteDebug(ctx, getSpriteBounds(frame, this.flips));
       },
     });
     this.node.attach({
       update: (dt) => {
-        if (this.#clock === 'scene') this.#tick(dt);
+        this.#clock.update(dt, this);
       },
       dispose: () => {
-        this.player.dispose();
+        this.#clock.dispose();
         this.#image = undefined;
-        this.#complete = undefined;
       },
     });
   }
   get updates() {
-    return this.#updates;
+    return this.#clock.updates;
   }
   get draws() {
     return this.#draws;
   }
   /** Only a manually clocked binding may be advanced explicitly. */
   advance(dt: number): undefined {
-    if (this.#clock !== 'manual')
-      throw new Error('Scene owns sprite advancement');
-    if (!this.node.disposed) this.#tick(dt);
-  }
-  #tick(dt: number): undefined {
-    this.#updates++;
-    const completion = this.player.advance(dt);
-    if (completion)
-      invokeSynchronous(
-        this.#complete,
-        this,
-        [completion],
-        'sprite.onComplete',
-      );
+    this.#clock.advance(dt, this);
   }
   get localBounds() {
     const frame = this.player.snapshot;
@@ -117,41 +75,14 @@ export class Sprite2D {
   }
   /** Axis-aligned visual envelope of all four transformed corners, not collision geometry. */
   get worldBounds(): Bounds2D | null {
-    const b = this.localBounds;
-    if (!b) return null;
-    try {
-      this.node.worldToLocal({ x: 0, y: 0 }); // Singular transforms must not remain pickable.
-      const points = [
-        { x: b.x, y: b.y },
-        { x: b.x + b.width, y: b.y },
-        { x: b.x, y: b.y + b.height },
-        { x: b.x + b.width, y: b.y + b.height },
-      ].map((p) => this.node.localToWorld(p));
-      const result = {
-        minX: Math.min(...points.map((p) => p.x)),
-        minY: Math.min(...points.map((p) => p.y)),
-        maxX: Math.max(...points.map((p) => p.x)),
-        maxY: Math.max(...points.map((p) => p.y)),
-      };
-      if (
-        !Object.values(result).every(Number.isFinite) ||
-        result.minX >= result.maxX ||
-        result.minY >= result.maxY
-      )
-        return null;
-      return Object.freeze(result);
-    } catch {
-      return null;
-    }
+    return spriteWorldBounds(this.node, this.localBounds);
   }
   contains(point: Point): boolean {
     const b = this.localBounds;
     if (!b) return false;
     try {
       const p = this.node.worldToLocal(point);
-      return (
-        p.x >= b.x && p.y >= b.y && p.x < b.x + b.width && p.y < b.y + b.height
-      );
+      return containsRect(b, p);
     } catch {
       return false;
     }
@@ -197,11 +128,9 @@ export interface SpriteMembership {
   dispose(): undefined;
 }
 /** Caller owns the index; sprite removal releases membership before image/player cleanup. */
-export function bindSpriteIndex(
-  sprite: Sprite2D,
-  index: SpatialIndex<Sprite2D>,
-  id: string,
-): SpriteMembership {
+export function bindSpriteIndex<
+  T extends { readonly node: Node2D; readonly worldBounds: Bounds2D | null },
+>(sprite: T, index: SpatialIndex<T>, id: string): SpriteMembership {
   if (sprite.node.disposed || !sprite.worldBounds)
     throw new Error('Sprite must have live invertible bounds before indexing');
   index.insert(id, sprite.worldBounds, sprite);

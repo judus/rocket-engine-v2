@@ -1,5 +1,6 @@
-import { AnimationPlayer, sampleLayers } from '../../src/sprites/index.js';
-import { drawSprite, validateSpriteImage } from '../../src/sprites/index.js';
+import { LayeredSprite2D } from '../../src/sprites/index.js';
+import { Scene2D } from '../../src/Scene2D.js';
+import { validateSpriteImage } from '../../src/sprites/index.js';
 import { appearance, timeline, weaponAtlas } from './fixture.js';
 /** Deterministic native Canvas pixel checks, including caller-owned bitmap cleanup. */
 export function runProof(): {
@@ -22,7 +23,8 @@ export function runProof(): {
     if (!found) throw new Error('Canvas missing');
     const ctx: CanvasRenderingContext2D = found;
     const images: Record<string, HTMLCanvasElement> = {};
-    const player = new AnimationPlayer(timeline);
+    let sprite: LayeredSprite2D | undefined;
+    const scene = new Scene2D();
     try {
       for (const [id, atlas, color] of [
         ['body', timeline, '#ff0000'],
@@ -39,18 +41,20 @@ export function runProof(): {
         validateSpriteImage(atlas, image);
         images[id] = image;
       }
+      sprite = new LayeredSprite2D(appearance(), images, 'walk', {
+        clock: 'manual',
+      });
+      scene.root.add(sprite.node);
+      const player = sprite.player;
       player.play('walk', { mode: 'once' });
       function draw(hidden = false, flipX = false): Uint8ClampedArray {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, 64, 64);
         ctx.translate(32, 40);
-        const before = player.snapshot,
-          composition = sampleLayers(appearance(hidden), before);
-        for (const layer of composition?.layers ?? []) {
-          const image = images[layer.id];
-          if (!image) throw new Error('Missing image');
-          drawSprite(ctx, image, layer.frame, { flipX });
-        }
+        const before = player.snapshot;
+        sprite!.setAppearance(appearance(hidden), images);
+        sprite!.flips.flipX = flipX;
+        scene.draw(ctx, { dt: 0, time: 0 });
         check(
           player.snapshot?.phase === before?.phase &&
             player.snapshot?.generation === before?.generation,
@@ -90,11 +94,8 @@ export function runProof(): {
       draw();
       check(player.advance(100) === null, 'Duplicate completion');
     } finally {
-      player.dispose();
-      check(
-        sampleLayers(appearance(), player.snapshot) === null,
-        'Disposed composition retained',
-      );
+      scene.dispose();
+      check(sprite?.snapshot === null, 'Disposed composition retained');
       for (const image of Object.values(images)) {
         image.width = 0;
         image.height = 0;

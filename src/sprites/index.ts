@@ -35,3 +35,5 @@ export {
 export type { DrawOptions, SpriteImage } from './canvas2d.js';
 export { Sprite2D, loadSprite, bindSpriteIndex } from './Sprite2D.js';
 export type { SpriteOptions, SpriteMembership } from './Sprite2D.js';
+export { LayeredSprite2D, loadLayeredAppearance } from './LayeredSprite2D.js';
+export type { LayerImages, LayeredAppearanceLease } from './LayeredSprite2D.js';
