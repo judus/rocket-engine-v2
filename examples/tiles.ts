@@ -1,6 +1,7 @@
+import { tileRasterSource } from './tileRasterSource.js';
 import { Rocket, Scene2D, Input } from '../src/index.js';
 import type { View } from '../src/View.js';
-import { TileRegionCache } from './TileRegionCache.js';
+import { TileRegionCache } from '../src/tiles/index.js';
 import { TileBoard } from './TileBoard.js';
 import { createTileSummary } from './createTileSummary.js';
 import { createTileBoard } from './createTileBoard.js';
@@ -25,7 +26,7 @@ async function startBoard() {
   app = application;
   const input = application.use(Input);
   const board = new TileBoard({ width: 128, height: 80 });
-  const cache = new TileRegionCache(board);
+  const cache = new TileRegionCache(tileRasterSource(board));
   const presentation = createTileBoard(
     board,
     () => {

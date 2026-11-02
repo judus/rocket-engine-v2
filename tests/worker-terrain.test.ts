@@ -13,11 +13,7 @@ import type {
 } from '../examples/workers/task.js';
 import { WorkerChunks } from '../examples/workers/WorkerChunks.js';
 import { TerrainGenerator } from '../examples/terrain/TerrainGenerator.js';
-import {
-  ChunkStream,
-  MemoryEdits,
-  chunkSize,
-} from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits, chunkSize } from '../src/tiles/index.js';
 const generator = new TerrainGenerator({ seed: 42, scale: 96 });
 const input = (x: number, y: number): TerrainInput => ({
   x,

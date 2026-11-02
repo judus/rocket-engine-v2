@@ -1,6 +1,6 @@
 # Bounded terrain artwork cache
 
-Implemented as a concrete example facility in `examples/TileRegionCache.ts`, not a generalized engine layer API. Both editor views share a single scene-owned cache. The third canvas reads tile counts directly and retains independent artwork.
+Promoted to the public `rocket-engine-v2/tiles` API: `TileRegionCache`, `CachedTileLayer` and `StreamedTileLayer`. Artwork and tile models remain caller-owned; `examples/tileRasterSource.ts` supplies the demo palette. Both editor views share a single scene-owned cache. The third canvas reads tile counts directly and retains independent artwork.
 
 ## Data, invalidation and ownership
 
@@ -28,4 +28,4 @@ All 61 emitted-JavaScript tests and strict TypeScript/lint/format checks pass. C
 
 Browser verification checks stationary rebuild counts, edits through both cameras rebuilding once, panning into new regions and bounded eviction, and reset restoring fresh counters and ownership. This demonstrates avoided tile painting; it is not a benchmark against uncached rendering, a cross-browser certification or a GPU memory measurement.
 
-No streaming, persistence, object spatial index, workers or core rendering backend abstraction is added. Before promoting this example into the engine, try a second cached-artwork consumer and settle resolution, mutation and demand-overload contracts.
+No streaming, persistence, object spatial index, workers or core rendering backend abstraction is added. The streaming demo is a second consumer through `StreamedTileLayer`. See [the public tiles API](TILES.md) for resolution, mutation, ownership and overload contracts.

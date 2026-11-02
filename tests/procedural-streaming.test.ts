@@ -2,11 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { IDBFactory } from 'fake-indexeddb';
 import { TerrainGenerator } from '../examples/terrain/TerrainGenerator.js';
-import {
-  ChunkStream,
-  MemoryEdits,
-  chunkSize,
-} from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits, chunkSize } from '../src/tiles/index.js';
 import { PersistentEdits } from '../examples/streaming/PersistentEdits.js';
 import { IndexedDbEdits } from '../examples/streaming/IndexedDbEdits.js';
 import { deferred } from './helpers/images.js';

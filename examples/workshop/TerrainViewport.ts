@@ -1,4 +1,4 @@
-import { chunkSize, type TileBounds } from '../streaming/ChunkStream.js';
+import { chunkSize, type TileBounds } from '../../src/tiles/index.js';
 import { classicPixels } from '../terrain/StreamedClassicCache.js';
 
 export const factoryCameraSpeed = 32 * classicPixels;

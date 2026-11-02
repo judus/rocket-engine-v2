@@ -1,7 +1,9 @@
-import type { Cell, Terrain } from '../TileBoard.js';
+export interface Cell {
+  readonly x: number;
+  readonly y: number;
+}
 
 export const chunkSize = 8;
-export const tileSize = 32;
 const coordinateLimit = 1_000_000;
 function validate(cell: Cell) {
   if (
@@ -22,14 +24,8 @@ export function addressOf(cell: Cell) {
     index: (cell.y - y * chunkSize) * chunkSize + cell.x - x * chunkSize,
   };
 }
-export function terrainAt(cell: Cell): Terrain {
-  validate(cell);
-  const noise =
-    (Math.imul(cell.x, 73856093) ^ Math.imul(cell.y, 19349663)) >>> 0;
-  return noise % 11 < 6 ? 0 : noise % 11 < 9 ? 1 : 2;
-}
-
-export type TileValue = Terrain | 3 | 4 | 5;
+/** Integer palette index in [0, 255]. */
+export type TileValue = number;
 export interface TileEdit extends Cell {
   readonly value: TileValue;
 }
@@ -46,8 +42,8 @@ export class MemoryEdits {
   get valueCount() {
     return this.#valueCount;
   }
-  constructor(base: (cell: Cell) => TileValue = terrainAt, valueCount = 3) {
-    if (!Number.isInteger(valueCount) || valueCount < 1 || valueCount > 6)
+  constructor(base: (cell: Cell) => TileValue, valueCount = 3) {
+    if (!Number.isInteger(valueCount) || valueCount < 1 || valueCount > 256)
       throw new RangeError('Invalid tile palette size');
     this.#base = base;
     this.#valueCount = valueCount;
@@ -101,8 +97,9 @@ export class MemoryEdits {
   set(cell: Cell, value: TileValue): undefined {
     const address = addressOf(cell);
     if (!this.accepts(value)) throw new RangeError('Invalid terrain');
-    const base = this.base(cell),
-      id = key(address);
+    const base = this.base(cell);
+    if (!this.accepts(base)) throw new RangeError('Invalid base tile value');
+    const id = key(address);
     if ((this.get(cell) ?? base) === value) return;
     const patch = this.#chunks.get(id) ?? new Map<number, TileValue>();
     if (value === base) patch.delete(address.index);
@@ -148,9 +145,37 @@ type Chunk =
   | { x: number; y: number; state: 'failed'; error: string }
   | { x: number; y: number; state: 'ready'; tiles: Uint8Array };
 
+export interface TileEdits {
+  readonly base: (cell: Cell) => TileValue;
+  readonly valueCount: number;
+  readonly ready: boolean;
+  readonly stats: {
+    readonly revision: number;
+    readonly cells: number;
+    readonly chunks: number;
+  };
+  snapshot(): readonly TileEdit[];
+  accepts(value: unknown): value is TileValue;
+  get(cell: Cell): TileValue | undefined;
+  set(cell: Cell, value: TileValue): undefined;
+}
+
 /** One controller publishes results and owns demand. Presentations remain read-only. */
 export class ChunkStream {
   #chunks = new Map<string, Chunk>();
+  #revision = 0;
+  #versions = new Map<string, number>();
+  get revision() {
+    return this.#revision;
+  }
+  /** Zero for absent chunks; changes on publication, edits, failure and re-entry. */
+  revisionAt(cell: Cell): number {
+    this.#live();
+    return this.#versions.get(key(addressOf(cell))) ?? 0;
+  }
+  #touch(id: string) {
+    this.#versions.set(id, ++this.#revision);
+  }
   #priority: string[] = [];
   #visible = new Set<string>();
   #owners = new Map<symbol, TileBounds | null>();
@@ -170,7 +195,7 @@ export class ChunkStream {
   #retries = 0;
   #lastResult = 'none';
   constructor(
-    readonly edits: MemoryEdits,
+    readonly edits: TileEdits,
     readonly capacity = 40,
     readonly margin = 1,
     options: AsyncChunks = {},
@@ -346,13 +371,17 @@ export class ChunkStream {
     for (const [id, chunk] of this.#chunks)
       if (!ids.has(id)) {
         this.#chunks.delete(id);
+        this.#versions.delete(id);
+        this.#revision++;
         if (chunk.state === 'pending' && chunk.job) cancelled.push(chunk.job);
         if (chunk.state === 'ready') this.#evictions++;
         else if (chunk.state === 'pending') this.#cancelled++;
       }
     for (const chunk of wanted)
-      if (!this.#chunks.has(key(chunk)))
+      if (!this.#chunks.has(key(chunk))) {
         this.#chunks.set(key(chunk), { ...chunk, state: 'pending' });
+        this.#touch(key(chunk));
+      }
     this.#visible = visible;
     this.#priority = wanted.map(key);
     // Publish the entire plan before synchronous abort listeners can re-enter.
@@ -376,11 +405,15 @@ export class ChunkStream {
       } else {
         const tiles = new Uint8Array(chunkSize * chunkSize);
         for (let y = 0; y < chunkSize; y++)
-          for (let x = 0; x < chunkSize; x++)
-            tiles[y * chunkSize + x] = this.edits.base({
+          for (let x = 0; x < chunkSize; x++) {
+            const value = this.edits.base({
               x: chunk.x * chunkSize + x,
               y: chunk.y * chunkSize + y,
             });
+            if (!this.edits.accepts(value))
+              throw new RangeError('Invalid base tile value');
+            tiles[y * chunkSize + x] = value;
+          }
         this.#publish(chunk, tiles);
       }
       if (--budget === 0) break;
@@ -401,6 +434,7 @@ export class ChunkStream {
       state: 'ready',
       tiles,
     });
+    this.#touch(key(chunk));
     this.#generations++;
   }
   #launch(chunk: Chunk) {
@@ -478,6 +512,7 @@ export class ChunkStream {
       this.#lastResult = `#${job.id} (${job.chunk.x},${job.chunk.y})`;
       if (job.error !== undefined) {
         this.#failures++;
+        this.#touch(key(job.chunk));
         this.#chunks.set(key(job.chunk), {
           x: job.chunk.x,
           y: job.chunk.y,
@@ -492,6 +527,7 @@ export class ChunkStream {
     for (const [id, chunk] of this.#chunks)
       if (chunk.state === 'failed') {
         this.#chunks.set(id, { x: chunk.x, y: chunk.y, state: 'pending' });
+        this.#touch(id);
         this.#retries++;
       }
   }
@@ -517,12 +553,16 @@ export class ChunkStream {
   /** Write a ready tile through the edit store before changing live terrain. */
   set(cell: Cell, value: TileValue): boolean {
     if (!this.edits.accepts(value)) throw new Error('Invalid tile value');
-    if (this.read(cell).state !== 'ready') return false;
+    const current = this.read(cell);
+    if (current.state !== 'ready') return false;
     // Write-through before touching live data: a failed save cannot acknowledge an edit.
     this.edits.set(cell, value);
     const address = addressOf(cell),
       chunk = this.#chunks.get(key(address));
-    if (chunk?.state === 'ready') chunk.tiles[address.index] = value;
+    if (chunk?.state === 'ready' && current.value !== value) {
+      chunk.tiles[address.index] = value;
+      this.#touch(key(address));
+    }
     return true;
   }
   #live() {
@@ -535,21 +575,9 @@ export class ChunkStream {
     this.#owners.clear();
     this.#loader = undefined;
     this.#chunks.clear();
+    this.#versions.clear();
+    this.#revision++;
     this.#priority = [];
     this.#visible.clear();
   }
-}
-
-/** Deterministic base generator shared by synchronous and delayed sources. */
-export function generateChunk(chunk: Cell): Uint8Array {
-  if (!Number.isInteger(chunk.x) || !Number.isInteger(chunk.y))
-    throw new RangeError('Chunk coordinates must be integers');
-  const tiles = new Uint8Array(chunkSize * chunkSize);
-  for (let y = 0; y < chunkSize; y++)
-    for (let x = 0; x < chunkSize; x++)
-      tiles[y * chunkSize + x] = terrainAt({
-        x: chunk.x * chunkSize + x,
-        y: chunk.y * chunkSize + y,
-      });
-  return tiles;
 }

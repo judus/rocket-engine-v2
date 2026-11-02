@@ -1,11 +1,9 @@
+import { terrainAt } from '../examples/streaming/terrain.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  ChunkStream,
-  MemoryEdits,
-  generateChunk,
-} from '../examples/streaming/ChunkStream.js';
-import type { ChunkLoader } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits } from '../src/tiles/index.js';
+import { generateChunk } from '../examples/streaming/terrain.js';
+import type { ChunkLoader } from '../src/tiles/index.js';
 import type { Cell } from '../examples/TileBoard.js';
 import { PersistentEdits } from '../examples/streaming/PersistentEdits.js';
 import { DelayedChunks } from '../examples/streaming/DelayedChunks.js';
@@ -39,7 +37,7 @@ const elsewhere = { minX: 800, minY: 800, maxX: 816, maxY: 808 };
 
 void test('out-of-order results publish only in controller phase and latest edits overlay copied base data', async () => {
   const source = loader(),
-    edits = new MemoryEdits();
+    edits = new MemoryEdits(terrainAt, 3);
   const stream = new ChunkStream(edits, 2, 0, {
     load: source.load,
     maxJobs: 2,
@@ -77,7 +75,7 @@ void test('out-of-order results publish only in controller phase and latest edit
 });
 void test('cancelled noncooperative jobs occupy bounded slots until settlement; re-demand rejects old identity', async () => {
   const source = loader(),
-    stream = new ChunkStream(new MemoryEdits(), 2, 0, {
+    stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 2, 0, {
       load: source.load,
       maxJobs: 2,
     });
@@ -113,7 +111,7 @@ void test('cancelled noncooperative jobs occupy bounded slots until settlement; 
 });
 void test('failure is readable, noneditable, retained without retry storms; retry starts a fresh job', async () => {
   const source = loader(),
-    stream = new ChunkStream(new MemoryEdits(), 2, 0, {
+    stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 2, 0, {
       load: source.load,
       maxJobs: 1,
     });
@@ -190,7 +188,7 @@ void test('malformed results and synchronous throws become retryable failures, n
       throw new Error('Synchronous failure');
     },
   ]) {
-    const stream = new ChunkStream(new MemoryEdits(), 1, 0, {
+    const stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 1, 0, {
       load,
       maxJobs: 1,
     });
@@ -206,7 +204,7 @@ void test('malformed results and synchronous throws become retryable failures, n
 });
 void test('disposal aborts owned jobs and discards late success/failure without restoring chunks', async () => {
   const source = loader(),
-    stream = new ChunkStream(new MemoryEdits(), 2, 0, {
+    stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 2, 0, {
       load: source.load,
       maxJobs: 2,
     });
@@ -252,7 +250,7 @@ void test('demo delayed source cancels timers and its armed failure is retryable
 
 void test('all owners visible chunks outrank prefetch; overlap never duplicates jobs or cancels shared work', async () => {
   const source = loader(),
-    stream = new ChunkStream(new MemoryEdits(), 18, 1, {
+    stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 18, 1, {
       load: source.load,
       maxJobs: 2,
     });
@@ -300,7 +298,7 @@ void test('all owners visible chunks outrank prefetch; overlap never duplicates 
 
 void test('closing one owner cancels exclusive jobs while preserving shared and other-owner jobs', async () => {
   const source = loader(),
-    stream = new ChunkStream(new MemoryEdits(), 3, 0, {
+    stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 3, 0, {
       load: source.load,
       maxJobs: 3,
     });
@@ -332,7 +330,7 @@ void test('synchronous abort reentry cannot restore disposed state or overwrite 
   for (const action of ['dispose', 'replace']) {
     let stream: ChunkStream;
     let resolve!: (tiles: Uint8Array) => void;
-    stream = new ChunkStream(new MemoryEdits(), 1, 0, {
+    stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 1, 0, {
       maxJobs: 1,
       load(_cell, signal) {
         signal.addEventListener(

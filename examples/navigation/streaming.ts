@@ -4,9 +4,9 @@ import {
   ChunkStream,
   MemoryEdits,
   chunkSize,
-  tileSize,
   type DemandHandle,
-} from '../streaming/ChunkStream.js';
+} from '../../src/tiles/index.js';
+import { tileSize } from '../streaming/terrain.js';
 import { DelayedChunks } from '../streaming/DelayedChunks.js';
 import { StreamedWalker } from './StreamedWalker.js';
 const base = (cell: { x: number; y: number }): 0 | 1 | 2 =>

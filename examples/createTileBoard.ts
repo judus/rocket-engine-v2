@@ -1,7 +1,7 @@
 import { Node2D } from '../src/index.js';
 import type { Point } from '../src/index.js';
 import { TileBoard } from './TileBoard.js';
-import type { TileRegionCache } from './TileRegionCache.js';
+import type { TileRegionCache } from '../src/tiles/index.js';
 import type { Cell } from './TileBoard.js';
 
 const colors = ['#253b50', '#80dbbd', '#f1b973'] as const;

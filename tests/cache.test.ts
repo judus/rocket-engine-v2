@@ -1,11 +1,16 @@
+import { tileRasterSource } from '../examples/tileRasterSource.js';
 import test from 'node:test';
 import { TerrainRasterCache } from '../examples/terrain/TerrainRasterCache.js';
 import { TerrainGenerator } from '../examples/terrain/TerrainGenerator.js';
-import { ChunkStream, MemoryEdits } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits } from '../src/tiles/index.js';
 import { Scene2D, Node2D } from '../src/index.js';
 import assert from 'node:assert/strict';
 import { TileBoard } from '../examples/TileBoard.js';
-import { TileRegionCache } from '../examples/TileRegionCache.js';
+import {
+  TileRegionCache,
+  CachedTileLayer,
+  StreamedTileLayer,
+} from '../src/tiles/index.js';
 
 function fixture() {
   const saved = Object.getOwnPropertyDescriptor(globalThis, 'document');
@@ -20,6 +25,9 @@ function fixture() {
           height: 0,
           getContext() {
             return {
+              save() {},
+              restore() {},
+              translate() {},
               fillStyle: '',
               fillRect() {
                 paints++;
@@ -60,7 +68,7 @@ function fixture() {
 void test('two cameras share artwork; stable frames and DPR changes reuse it; outside demand allocates nothing', () => {
   const host = fixture();
   const board = new TileBoard({ width: 128, height: 80 });
-  const cache = new TileRegionCache(board);
+  const cache = new TileRegionCache(tileRasterSource(board));
   try {
     cache.draw(host.view(-256, -256));
     assert.equal(cache.stats.builds, 1);
@@ -83,7 +91,7 @@ void test('two cameras share artwork; stable frames and DPR changes reuse it; ou
 void test('edits invalidate only their retained region; origin and region boundary edits are distinct', () => {
   const host = fixture();
   const board = new TileBoard({ width: 128, height: 80 });
-  const cache = new TileRegionCache(board);
+  const cache = new TileRegionCache(tileRasterSource(board));
   const view = host.view(-256, -256, 512, 512);
   try {
     cache.draw(view);
@@ -115,7 +123,7 @@ void test('edits invalidate only their retained region; origin and region bounda
 void test('LRU capacity releases pixels before replacement; revisiting rebuilds, disposing is final and idempotent', () => {
   const host = fixture();
   const board = new TileBoard({ width: 128, height: 80 });
-  const cache = new TileRegionCache(board, { maxRegions: 2 });
+  const cache = new TileRegionCache(tileRasterSource(board), { maxRegions: 2 });
   try {
     cache.draw(host.view(0, 0));
     cache.draw(host.view(256, 0));
@@ -148,7 +156,9 @@ void test('LRU capacity releases pixels before replacement; revisiting rebuilds,
 
 void test('rotated/scaled node transforms use conservative local bounds and singular transforms draw nothing', () => {
   const host = fixture();
-  const cache = new TileRegionCache(new TileBoard({ width: 128, height: 80 }));
+  const cache = new TileRegionCache(
+    tileRasterSource(new TileBoard({ width: 128, height: 80 })),
+  );
   try {
     const view = host.view(0, 0);
     Object.assign(view, {
@@ -170,7 +180,7 @@ void test('rotated/scaled node transforms use conservative local bounds and sing
 
 void test('scene cleanup releases cached canvases even when subtree cleanup fails', () => {
   const host = fixture();
-  const cache = new TileRegionCache(new TileBoard());
+  const cache = new TileRegionCache(tileRasterSource(new TileBoard()));
   const scene = new Scene2D();
   scene.own(cache);
   scene.root.add(new Node2D()).attach({
@@ -241,6 +251,115 @@ void test('procedural biome/elevation share bounded artwork; edits rebuild only 
   } finally {
     cache.dispose();
     stream.dispose();
+    host.restore();
+  }
+});
+
+void test('public cached nodes own pixels, clamp byte budgets and retry failed artwork without acknowledging it', () => {
+  const host = fixture();
+  try {
+    const board = new TileBoard({ width: 128, height: 80 });
+    const source = tileRasterSource(board);
+    let fail = true;
+    const paint = source.paint;
+    source.paint = (...args) => {
+      if (fail) throw new Error('art failed');
+      paint(...args);
+    };
+    const layer = new CachedTileLayer(
+      source,
+      {},
+      { maxRegions: 24, maxBytes: 256 * 256 * 4 },
+    );
+    const ctx = host.view(0, 0);
+    Object.assign(ctx, {
+      save() {},
+      restore() {},
+      transform() {},
+      beginPath() {},
+    });
+    assert.throws(() => layer.draw(ctx, { dt: 0, time: 0 }), /art failed/);
+    assert.equal(layer.cache.stats.builds, 0);
+    fail = false;
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.equal(layer.cache.stats.builds, 1);
+    layer.cache.draw(host.view(256, 0));
+    assert.equal(layer.cache.stats.regions, 1);
+    assert.equal(layer.cache.stats.evictions, 1);
+    layer.dispose();
+    assert.equal(layer.cache.stats.pixelBytes, 0);
+    assert.throws(() => new TileRegionCache(source, { maxBytes: 1 }), /budget/);
+    assert.throws(
+      () => new TileRegionCache({ ...source, tileSize: 0 }),
+      /bounds/,
+    );
+    assert.throws(
+      () => new TileRegionCache(source, { regionTiles: 0 }),
+      /region/,
+    );
+    assert.throws(
+      () => new TileRegionCache(source, { maxRegions: 0 }),
+      /region/,
+    );
+    const bad = new TileRegionCache({ ...source, revision: -1 });
+    assert.throws(() => bad.draw(host.view(0, 0)), /revision/);
+    bad.dispose();
+    const badRegion = new TileRegionCache({ ...source, revisionIn: () => -1 });
+    assert.throws(() => badRegion.draw(host.view(0, 0)), /revision/);
+    badRegion.dispose();
+  } finally {
+    host.restore();
+  }
+});
+
+void test('streamed layer caches publication and edits, evicts stale art on revisit, and never drives loading while drawing', () => {
+  const host = fixture();
+  try {
+    const edits = new MemoryEdits(() => 200, 256);
+    const stream = new ChunkStream(edits, 2, 0);
+    const painted: (number | string)[] = [];
+    const layer = new StreamedTileLayer(stream, {
+      tileSize: 32,
+      paint(_ctx, state) {
+        painted.push(state.state === 'ready' ? state.value : state.state);
+      },
+    });
+    const ctx = host.view(0, 0);
+    Object.assign(ctx, {
+      save() {},
+      restore() {},
+      transform() {},
+      beginPath() {},
+    });
+    stream.demand({ minX: 0, minY: 0, maxX: 8, maxY: 8 });
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.ok(painted.every((v) => v === 'pending'));
+    assert.equal(stream.stats.generations, 0);
+    stream.advance();
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.equal(painted.at(-1), 200);
+    assert.equal(layer.cache.stats.builds, 2);
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.equal(layer.cache.stats.builds, 2);
+    stream.set({ x: 0, y: 0 }, 255);
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.equal(painted.at(-64), 255);
+    assert.equal(layer.cache.stats.builds, 3);
+    stream.set({ x: 0, y: 0 }, 255);
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.equal(layer.cache.stats.builds, 3);
+    stream.demand({ minX: 16, minY: 0, maxX: 24, maxY: 8 });
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.equal(painted.at(-1), 'missing');
+    stream.demand({ minX: 0, minY: 0, maxX: 8, maxY: 8 });
+    stream.advance();
+    layer.draw(ctx, { dt: 0, time: 0 });
+    assert.equal(painted.at(-64), 255);
+    layer.dispose();
+    assert.equal(stream.read({ x: 0, y: 0 }).state, 'ready');
+    stream.dispose();
+    assert.throws(() => stream.revisionAt({ x: 0, y: 0 }), /disposed/);
+  } finally {
     host.restore();
   }
 });

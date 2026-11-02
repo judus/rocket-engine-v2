@@ -1,11 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  addressOf,
-  ChunkStream,
-  MemoryEdits,
-  terrainAt,
-} from '../examples/streaming/ChunkStream.js';
+import { addressOf, ChunkStream, MemoryEdits } from '../src/tiles/index.js';
+import { terrainAt } from '../examples/streaming/terrain.js';
 
 const origin = { minX: -8, minY: -8, maxX: 0, maxY: 0 };
 const far = { minX: 800, minY: -800, maxX: 808, maxY: -792 };
@@ -18,7 +14,7 @@ void test('signed chunk lookup floors negative coordinates without row aliasing'
     assert.throws(() => addressOf({ x, y: 0 }), RangeError);
 });
 void test('pending differs from ready empty terrain, budget prioritizes visible chunks and reads never advance', () => {
-  const stream = new ChunkStream(new MemoryEdits(), 9);
+  const stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 9);
   const cell = { x: -8, y: -8 };
   assert.equal(stream.read(cell).state, 'missing');
   stream.demand(origin);
@@ -40,7 +36,7 @@ void test('pending differs from ready empty terrain, budget prioritizes visible 
   stream.dispose();
 });
 void test('retention and queued generation remain bounded through signed boundary travel and invalid demand is atomic', () => {
-  const stream = new ChunkStream(new MemoryEdits(), 9);
+  const stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 9);
   stream.demand(origin);
   stream.advance(1);
   const before = stream.stats;
@@ -66,7 +62,7 @@ void test('retention and queued generation remain bounded through signed boundar
   stream.dispose();
 });
 void test('write-through edits survive eviction and stream recreation; returning to base removes sparse override', () => {
-  const edits = new MemoryEdits();
+  const edits = new MemoryEdits(terrainAt, 3);
   let stream = new ChunkStream(edits, 9);
   const cell = { x: -1, y: -1 },
     neighbor = { x: -2, y: -1 };
@@ -114,7 +110,7 @@ void test('save failure does not change the live tile or acknowledge an edit', (
       throw new Error('Save failed');
     }
   }
-  const stream = new ChunkStream(new FailingEdits(), 9);
+  const stream = new ChunkStream(new FailingEdits(terrainAt, 3), 9);
   stream.demand(origin);
   stream.advance(1);
   const cell = { x: -1, y: -1 },
@@ -126,7 +122,7 @@ void test('save failure does not change the live tile or acknowledge an edit', (
 });
 
 void test('demand owners deduplicate overlapping margins and release only their exclusive chunks', () => {
-  const edits = new MemoryEdits(),
+  const edits = new MemoryEdits(terrainAt, 3),
     stream = new ChunkStream(edits, 12, 1);
   const a = stream.createDemand(),
     b = stream.createDemand();
@@ -160,7 +156,7 @@ void test('demand owners deduplicate overlapping margins and release only their 
 });
 
 void test('combined over-capacity demand fails atomically; handles are invalidated by final stream cleanup', () => {
-  const stream = new ChunkStream(new MemoryEdits(), 9, 1);
+  const stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 9, 1);
   const a = stream.createDemand(),
     b = stream.createDemand();
   a.set(origin);
@@ -181,8 +177,8 @@ void test('combined over-capacity demand fails atomically; handles are invalidat
 });
 
 void test('batched linked-camera moves replace the union atomically without temporary over-capacity or swap churn', () => {
-  const stream = new ChunkStream(new MemoryEdits(), 9, 1),
-    foreign = new ChunkStream(new MemoryEdits(), 9, 1);
+  const stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 9, 1),
+    foreign = new ChunkStream(new MemoryEdits(terrainAt, 3), 9, 1);
   const a = stream.createDemand(),
     b = stream.createDemand(),
     wrong = foreign.createDemand();
@@ -220,7 +216,7 @@ void test('batched linked-camera moves replace the union atomically without temp
   assert.deepEqual(stream.stats, before);
   stream.dispose();
   foreign.dispose();
-  const two = new ChunkStream(new MemoryEdits(), 2, 0),
+  const two = new ChunkStream(new MemoryEdits(terrainAt, 3), 2, 0),
     x = two.createDemand(),
     y = two.createDemand();
   two.setDemands([
@@ -240,4 +236,16 @@ void test('batched linked-camera moves replace the union atomically without temp
     /live handles/,
   );
   two.dispose();
+});
+
+void test('public byte palette rejects invalid generators before publishing or persisting truncation', () => {
+  assert.throws(() => new MemoryEdits(() => 0, 257), /palette/);
+  const edits = new MemoryEdits(() => 256, 256);
+  assert.throws(() => edits.set({ x: 0, y: 0 }, 1), /base tile/);
+  assert.equal(edits.stats.cells, 0);
+  const stream = new ChunkStream(edits, 1, 0);
+  stream.demand({ minX: 0, minY: 0, maxX: 8, maxY: 8 });
+  assert.throws(() => stream.advance(), /base tile/);
+  assert.equal(stream.read({ x: 0, y: 0 }).state, 'pending');
+  stream.dispose();
 });

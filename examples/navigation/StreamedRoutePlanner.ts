@@ -14,11 +14,11 @@ import {
 } from '../../src/navigation/index.js';
 import {
   chunkSize,
-  tileSize,
   type ChunkStream,
   type DemandHandle,
   type TileBounds,
-} from '../streaming/ChunkStream.js';
+} from '../../src/tiles/index.js';
+import { tileSize } from '../streaming/terrain.js';
 export interface RouteBudget {
   readonly maxChunks: number;
   readonly maxExpansions: number;

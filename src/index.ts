@@ -79,3 +79,6 @@ export type {
 
 export { Component, World } from './ECS.js';
 export type { Entity } from './ECS.js';
+
+export { canvasViewport } from './CanvasViewport.js';
+export type { CanvasBounds } from './CanvasViewport.js';

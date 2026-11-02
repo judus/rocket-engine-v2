@@ -2,8 +2,13 @@ import { Rocket, Scene2D, Input } from '../../src/index.js';
 import type { InputScope, ViewInput } from '../../src/index.js';
 import type { View } from '../../src/View.js';
 import type { Cell } from '../TileBoard.js';
-import { ChunkStream, chunkSize, tileSize } from './ChunkStream.js';
-import type { DemandHandle, TileBounds } from './ChunkStream.js';
+import {
+  ChunkStream,
+  chunkSize,
+  StreamedTileLayer,
+} from '../../src/tiles/index.js';
+import { tileSize } from './terrain.js';
+import type { DemandHandle, TileBounds } from '../../src/tiles/index.js';
 import { PersistentEdits } from './PersistentEdits.js';
 import { DelayedChunks } from './DelayedChunks.js';
 import { IndexedDbEdits, generatorVersion } from './IndexedDbEdits.js';
@@ -87,6 +92,23 @@ async function start() {
     load: source.load,
     maxJobs: 4,
   });
+  const terrainLayer = new StreamedTileLayer(
+    stream,
+    {
+      tileSize,
+      paint(ctx, tile) {
+        ctx.fillStyle =
+          tile.state === 'ready'
+            ? ['#253b50', '#80dbbd', '#f1b973'][tile.value]!
+            : tile.state === 'failed'
+              ? '#6c2f45'
+              : '#192534';
+        ctx.fillRect(1, 1, tileSize - 2, tileSize - 2);
+      },
+    },
+    {},
+    { maxRegions: 64, maxBytes: 16 * 1024 * 1024 },
+  );
   previous = stream;
   const input = application.use(Input);
   const entries: TerrainView[] = [];
@@ -131,22 +153,7 @@ async function start() {
         );
         if (!entry) return;
         const area = bounds(entry.view);
-        for (let y = area.minY; y < area.maxY; y++)
-          for (let x = area.minX; x < area.maxX; x++) {
-            const tile = stream.read({ x, y });
-            ctx.fillStyle =
-              tile.state === 'ready'
-                ? (['#253b50', '#80dbbd', '#f1b973'][tile.value] ?? '#253b50')
-                : tile.state === 'failed'
-                  ? '#6c2f45'
-                  : '#192534';
-            ctx.fillRect(
-              x * tileSize + 1,
-              y * tileSize + 1,
-              tileSize - 2,
-              tileSize - 2,
-            );
-          }
+        terrainLayer.draw(ctx, { dt: 0, time: 0 });
         ctx.strokeStyle = '#74859d';
         ctx.lineWidth = 1;
         ctx.font = '12px monospace';
@@ -191,6 +198,7 @@ async function start() {
     }),
   );
   scene.own(stream);
+  scene.own(terrainLayer);
   for (const [target, label, x, y] of [
     ['#stream-world', 'A', -320, -180],
     ['#stream-second', 'B', 3072, -3072],
@@ -250,7 +258,8 @@ async function start() {
     failChunk.textContent = source.failureArmed
       ? 'Next chunk will fail'
       : 'Fail next chunk';
-    const loading = `${source.delayMs} ms base delay · ${source.varied ? 'varied completion order' : 'uniform delays'} · ${stats.running}/${stats.maxJobs} job slots · ${stats.queued} queued · ${stats.failed} failed${stats.error ? `: ${stats.error}` : ''}`;
+    const raster = terrainLayer.cache.stats;
+    const loading = `${source.delayMs} ms base delay · ${source.varied ? 'varied completion order' : 'uniform delays'} · ${stats.running}/${stats.maxJobs} job slots · ${stats.queued} queued · ${stats.failed} failed${stats.error ? `: ${stats.error}` : ''} · Engine artwork cache: ${raster.regions}/${raster.maxRegions} regions, ${raster.builds} builds, ${raster.evictions} evictions, ${(raster.pixelBytes / 1024 / 1024).toFixed(2)} MiB`;
     if (chunkStatus.textContent !== loading) chunkStatus.textContent = loading;
     const persistence = saved.loadError
       ? `Load failed: ${saved.loadError}. Retry storage; terrain remains pending.`

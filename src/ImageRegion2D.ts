@@ -1,3 +1,4 @@
+import { canvasViewport } from './CanvasViewport.js';
 import { Node2D, type NodeOptions } from './Node2D.js';
 
 export interface ImageRegionRect {
@@ -10,6 +11,8 @@ export interface ImageRegionOptions extends Omit<NodeOptions, 'draw'> {
   readonly image: ImageBitmap;
   readonly source: ImageRegionRect;
   readonly destination: ImageRegionRect;
+  /** Disable only when external effects draw beyond the destination rectangle. */
+  readonly cull?: boolean;
   readonly sampling?: 'nearest' | 'linear';
 }
 
@@ -31,6 +34,7 @@ export class ImageRegion2D extends Node2D {
     source,
     destination,
     sampling = 'nearest',
+    cull = true,
     ...node
   }: ImageRegionOptions) {
     validateRect(source, 'Source rectangle');
@@ -48,11 +52,23 @@ export class ImageRegion2D extends Node2D {
       throw new RangeError('Source rectangle must fit a live bitmap');
     if (sampling !== 'nearest' && sampling !== 'linear')
       throw new TypeError('sampling must be nearest or linear');
+    if (typeof cull !== 'boolean') throw new TypeError('cull must be boolean');
     const s = { ...source },
       d = { ...destination };
     super({
       ...node,
       draw(ctx) {
+        if (cull) {
+          const view = canvasViewport(ctx);
+          if (
+            !view ||
+            d.x + d.width <= view.minX ||
+            d.y + d.height <= view.minY ||
+            d.x >= view.maxX ||
+            d.y >= view.maxY
+          )
+            return;
+        }
         ctx.imageSmoothingEnabled = sampling === 'linear';
         ctx.drawImage(
           image,

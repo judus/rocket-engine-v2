@@ -1,7 +1,7 @@
 import { createWorkerPool } from 'rocket-workers';
 import type { WorkerPool } from 'rocket-workers';
 import type { TerrainGenerator } from '../terrain/TerrainGenerator.js';
-import type { ChunkLoader } from '../streaming/ChunkStream.js';
+import type { ChunkLoader } from '../../src/tiles/index.js';
 import { validInput, validOutput, terrainCost } from './task.js';
 import type { TerrainTasks } from './task.js';
 /** Scene owns pool. ChunkStream still owns demand, revisions, edits and publication. */

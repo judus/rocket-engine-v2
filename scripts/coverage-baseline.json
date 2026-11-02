@@ -604,6 +604,36 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 95,
       "coveredFunctionPercent": 99.5
+    },
+    "CanvasViewport.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
+    },
+    "tiles/ChunkStream.js": {
+      "coveredLinePercent": 98.9059405940594,
+      "coveredBranchPercent": 91.8469387755102,
+      "coveredFunctionPercent": 99.5
+    },
+    "tiles/TileRegionCache.js": {
+      "coveredLinePercent": 97.20992366412213,
+      "coveredBranchPercent": 97.41666666666666,
+      "coveredFunctionPercent": 99.5
+    },
+    "tiles/CachedTileLayer.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
+    },
+    "tiles/StreamedTileLayer.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
+    },
+    "tiles/index.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
     }
   }
 }

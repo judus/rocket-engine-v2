@@ -1,3 +1,4 @@
+import { terrainAt } from '../examples/streaming/terrain.js';
 import { StreamedWalker } from '../examples/navigation/StreamedWalker.js';
 import { WorkplaceOperator } from '../examples/workshop/WorkplaceOperator.js';
 import {
@@ -7,7 +8,7 @@ import {
 } from '../src/navigation/index.js';
 import { FactoryDemo } from '../examples/workshop/FactoryDemo.js';
 import test from 'node:test';
-import { ChunkStream, MemoryEdits } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits } from '../src/tiles/index.js';
 import { PhysicsWorld } from '../src/physics/matter.js';
 import { imageBrowser } from './helpers/images.js';
 import assert from 'node:assert/strict';
@@ -1392,7 +1393,7 @@ void test('one physics clock drives world and independent diagnostics; offscreen
 void test('stream controller generates once before two independent presentations; scene disposal preserves host edits', () =>
   withBrowser(async (host) => {
     const app = new Rocket();
-    const edits = new MemoryEdits();
+    const edits = new MemoryEdits(terrainAt, 3);
     const stream = new ChunkStream(edits, 9);
     const reads: number[] = [];
     const scene = app.scene(

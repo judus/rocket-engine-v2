@@ -1,5 +1,5 @@
-import { generateChunk } from './ChunkStream.js';
-import type { ChunkLoader } from './ChunkStream.js';
+import { generateChunk } from './terrain.js';
+import type { ChunkLoader } from '../../src/tiles/index.js';
 
 /** Demo source: cooperative timer cancellation, deterministic varying delays, fault injection. */
 export class DelayedChunks {

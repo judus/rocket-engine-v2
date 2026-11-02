@@ -1,5 +1,5 @@
-import { chunkSize } from '../streaming/ChunkStream.js';
-import type { ChunkStream, TileBounds } from '../streaming/ChunkStream.js';
+import { chunkSize } from '../../src/tiles/index.js';
+import type { ChunkStream, TileBounds } from '../../src/tiles/index.js';
 import type { TerrainGenerator } from './TerrainGenerator.js';
 export const terrainPixels = 5;
 const colors = [

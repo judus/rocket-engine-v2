@@ -1,5 +1,5 @@
-import { chunkSize } from '../streaming/ChunkStream.js';
-import type { TileBounds, TileState } from '../streaming/ChunkStream.js';
+import { chunkSize } from '../../src/tiles/index.js';
+import type { TileBounds, TileState } from '../../src/tiles/index.js';
 /** Fixed camera stops in tile coordinates; wall time, not clamped simulation dt. */
 export const benchmarkStops = [
   { x: -64, y: -48 },

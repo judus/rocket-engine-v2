@@ -1,6 +1,6 @@
 import { SpatialIndex } from '../../src/SpatialIndex.js';
 import type { Point } from '../../src/types.js';
-import { chunkSize, type TileBounds } from '../streaming/ChunkStream.js';
+import { chunkSize, type TileBounds } from '../../src/tiles/index.js';
 import type { Cell } from '../TileBoard.js';
 import type { FactoryState } from './FactoryDemo.js';
 import type { ClassicObject } from '../terrain/StreamedClassicCache.js';

@@ -5,7 +5,7 @@ import {
   MemoryEdits,
   chunkSize,
   type ChunkLoader,
-} from '../examples/streaming/ChunkStream.js';
+} from '../src/tiles/index.js';
 import { StreamedWalker } from '../examples/navigation/StreamedWalker.js';
 const wall = (cell: { x: number; y: number }): 0 | 1 =>
   (cell.x === 12 || cell.x === 13) && cell.y >= -3 && cell.y < 8 ? 1 : 0;

@@ -1,8 +1,10 @@
+Current public API: [Tiles, caching and streaming](TILES.md). The historical design below describes the same tested lifecycle; engine implementations now live in `src/tiles`.
+
 # Initial chunk streaming slice
 
 The in-memory foundation described here is extended by [browser persistence](BROWSER-PERSISTENCE.md), [async loading](ASYNC-CHUNKS.md) and [multiple demand owners](MULTIPLE-DEMANDS.md) in the current demo.
 
-`examples/streaming/ChunkStream.ts` is demo-owned world data, independent of Rocket, Canvas and input. No new core API is needed yet. `/demos/streaming.html` supplies one update controller and two different presentations: terrain and a read-only diagnostic canvas.
+`ChunkStream` and `MemoryEdits` now live in the public `rocket-engine-v2/tiles` entry point, independent of Canvas and input. The demo supplies generation and persistence adapters. `/demos/streaming.html` supplies one update controller and two different presentations: terrain and a read-only diagnostic canvas.
 
 ## Addressing and demand
 
@@ -39,7 +41,7 @@ The ready tile arrays occupy at most 40 × 64 = 2560 bytes in the demo. The disp
 ## Consumer flow
 
 ```ts
-const edits = new MemoryEdits(); // host/session lifetime
+const edits = new MemoryEdits(terrainAt, 3); // host/session lifetime
 const stream = scene.own(new ChunkStream(edits));
 // In one scene update, before drawing:
 stream.demand({ minX: -10, minY: -6, maxX: 10, maxY: 6 });

@@ -1,5 +1,6 @@
-import { MemoryEdits, terrainAt } from './ChunkStream.js';
-import type { TileEdit, TileValue } from './ChunkStream.js';
+import { MemoryEdits } from '../../src/tiles/index.js';
+import { terrainAt } from './terrain.js';
+import type { TileEdit, TileValue } from '../../src/tiles/index.js';
 import type { Cell } from '../TileBoard.js';
 
 export interface EditStorage {

@@ -1,5 +1,6 @@
+import { terrainAt } from '../examples/streaming/terrain.js';
 import test from 'node:test';
-import { ChunkStream, MemoryEdits } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits } from '../src/tiles/index.js';
 import { PhysicsWorld } from '../src/physics/matter.js';
 import { createBoxController } from '../examples/physics/createBoxController.js';
 import { TileBoard } from '../examples/TileBoard.js';
@@ -611,7 +612,7 @@ void test('two demand views pan independently; closing each releases its input s
   withHost(async (host) => {
     const app = new Rocket(),
       input = app.use(Input),
-      edits = new MemoryEdits();
+      edits = new MemoryEdits(terrainAt, 3);
     const stream = new ChunkStream(edits, 4, 0);
     let updates = 0;
     const scene = app.scene(

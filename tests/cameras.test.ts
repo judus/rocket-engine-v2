@@ -8,7 +8,7 @@ import { Camera2D } from '../src/Camera2D.js';
 import { Cameras } from '../src/Cameras.js';
 import { View } from '../src/View.js';
 import type { Matrix2D } from '../src/types.js';
-import { ChunkStream, MemoryEdits } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits } from '../src/tiles/index.js';
 
 class Canvas extends EventTarget {
   width = 0;

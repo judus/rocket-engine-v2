@@ -4,7 +4,7 @@ import {
   ChunkStream,
   MemoryEdits,
   type ChunkLoader,
-} from '../examples/streaming/ChunkStream.js';
+} from '../src/tiles/index.js';
 import { StreamedWalker } from '../examples/navigation/StreamedWalker.js';
 import { WorkplaceOperator } from '../examples/workshop/WorkplaceOperator.js';
 import { FactoryDemo } from '../examples/workshop/FactoryDemo.js';

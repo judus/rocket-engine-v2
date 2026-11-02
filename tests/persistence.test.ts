@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { IDBFactory } from 'fake-indexeddb';
-import { ChunkStream, terrainAt } from '../examples/streaming/ChunkStream.js';
-import type { TileEdit } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream } from '../src/tiles/index.js';
+import { terrainAt } from '../examples/streaming/terrain.js';
+import type { TileEdit } from '../src/tiles/index.js';
 import { PersistentEdits } from '../examples/streaming/PersistentEdits.js';
 import type { EditStorage } from '../examples/streaming/PersistentEdits.js';
 import {

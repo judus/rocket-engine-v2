@@ -22,7 +22,7 @@ import {
   MemoryEdits,
   chunkSize,
   type TileBounds,
-} from '../streaming/ChunkStream.js';
+} from '../../src/tiles/index.js';
 import { DelayedChunks } from '../streaming/DelayedChunks.js';
 import {
   factoryArtworkBounds,

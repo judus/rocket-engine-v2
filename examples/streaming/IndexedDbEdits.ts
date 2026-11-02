@@ -1,5 +1,5 @@
-import { addressOf } from './ChunkStream.js';
-import type { TileEdit } from './ChunkStream.js';
+import { addressOf } from '../../src/tiles/index.js';
+import type { TileEdit } from '../../src/tiles/index.js';
 import type { EditStorage } from './PersistentEdits.js';
 
 export const generatorVersion = 'signed-hash-v1';

@@ -13,10 +13,10 @@ import {
 import {
   ChunkStream,
   chunkSize,
-  tileSize,
   type DemandHandle,
   type TileBounds,
-} from '../streaming/ChunkStream.js';
+} from '../../src/tiles/index.js';
+import { tileSize } from '../streaming/terrain.js';
 import {
   StreamedRoutePlanner,
   defaultRouteBudget,

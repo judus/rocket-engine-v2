@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ChunkStream, MemoryEdits } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits } from '../src/tiles/index.js';
 import { StreamedWalker } from '../examples/navigation/StreamedWalker.js';
 void test('chunk readiness around the wall detour never pulls the walker back to a passed tile centre', () => {
   const base = (cell: { x: number; y: number }): 0 | 1 | 2 =>

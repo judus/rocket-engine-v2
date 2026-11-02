@@ -4,7 +4,7 @@ import {
   chunkSize,
   type ChunkStream,
   type TileBounds,
-} from '../streaming/ChunkStream.js';
+} from '../../src/tiles/index.js';
 import { TerrainGenerator } from './TerrainGenerator.js';
 import { TileFriendlyTerrain } from './TileFriendlyTerrain.js';
 import { higherMask, compareDepth, type DepthItem } from './Autotile.js';

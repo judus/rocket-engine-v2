@@ -6,7 +6,7 @@ import {
   MemoryEdits,
   chunkSize,
   type DemandHandle,
-} from '../streaming/ChunkStream.js';
+} from '../../src/tiles/index.js';
 import { DelayedChunks } from '../streaming/DelayedChunks.js';
 import { TerrainGenerator } from './TerrainGenerator.js';
 import { TerrainRasterCache, terrainPixels } from './TerrainRasterCache.js';

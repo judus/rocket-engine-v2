@@ -65,6 +65,10 @@
     "./physics/3d": {
       "types": "./dist/src/physics/3d/index.d.ts",
       "import": "./dist/src/physics/3d/index.js"
+    },
+    "./tiles": {
+      "types": "./dist/src/tiles/index.d.ts",
+      "import": "./dist/src/tiles/index.js"
     }
   },
   "scripts": {

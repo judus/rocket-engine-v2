@@ -3,7 +3,7 @@ import {
   MemoryEdits,
   type ChunkLoader,
   type TileEdit,
-} from '../streaming/ChunkStream.js';
+} from '../../src/tiles/index.js';
 import { StreamedWalker } from '../navigation/StreamedWalker.js';
 import { FactoryDemo, type FactorySave } from './FactoryDemo.js';
 import {

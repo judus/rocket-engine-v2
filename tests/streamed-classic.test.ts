@@ -1,10 +1,7 @@
+import { terrainAt } from '../examples/streaming/terrain.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  ChunkStream,
-  MemoryEdits,
-  chunkSize,
-} from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits, chunkSize } from '../src/tiles/index.js';
 import { TerrainGenerator } from '../examples/terrain/TerrainGenerator.js';
 import {
   StreamedClassicCache,
@@ -173,7 +170,11 @@ void test('factory artwork is ready before the camera crosses a northern chunk b
   }
 });
 void test('factory zoom, prefetch and dependency rings fit the chunk cap at every camera alignment', () => {
-  const stream = new ChunkStream(new MemoryEdits(), factoryChunkCapacity, 1);
+  const stream = new ChunkStream(
+    new MemoryEdits(terrainAt, 3),
+    factoryChunkCapacity,
+    1,
+  );
   try {
     for (const zoom of [0.75, 0.8, 0.99, 1, 1.001, 1.5, 2, 4])
       for (let y = -8; y < 0; y++)

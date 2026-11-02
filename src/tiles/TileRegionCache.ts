@@ -1,4 +1,21 @@
-import type { TileBoard } from './TileBoard.js';
+import { canvasViewport } from '../CanvasViewport.js';
+export interface TileRasterSource {
+  readonly minX: number;
+  readonly minY: number;
+  readonly width: number;
+  readonly height: number;
+  readonly tileSize: number;
+  readonly revision: number;
+  revisionIn(x: number, y: number, width: number, height: number): number;
+  /** Paint the complete region in canvas-local pixels; no simulation mutations. */
+  paint(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+  ): void;
+}
 
 interface Region {
   canvas: HTMLCanvasElement;
@@ -6,9 +23,8 @@ interface Region {
   revision: number;
   checkedAt: number;
 }
-const colors = ['#253b50', '#80dbbd', '#f1b973'] as const;
 
-/** Concrete terrain artwork cache, shared by cameras, owned by the editor scene. */
+/** Bounded terrain artwork cache with automatic viewport culling and regional invalidation. */
 export class TileRegionCache {
   #regions = new Map<string, Region>();
   #disposed = false;
@@ -18,8 +34,8 @@ export class TileRegionCache {
   readonly regionTiles: number;
   readonly maxRegions: number;
   constructor(
-    readonly board: TileBoard,
-    { regionTiles = 8, maxRegions = 24 } = {},
+    readonly board: TileRasterSource,
+    { regionTiles = 8, maxRegions = 24, maxBytes = 6 * 1024 * 1024 } = {},
   ) {
     if (
       !Number.isSafeInteger(regionTiles) ||
@@ -30,8 +46,25 @@ export class TileRegionCache {
       maxRegions > 256
     )
       throw new RangeError('Invalid cache region size or capacity');
+    if (
+      ![
+        board.minX,
+        board.minY,
+        board.width,
+        board.height,
+        board.tileSize,
+      ].every(Number.isSafeInteger) ||
+      board.width <= 0 ||
+      board.height <= 0 ||
+      board.tileSize <= 0 ||
+      board.tileSize * regionTiles > 4096
+    )
+      throw new RangeError('Invalid raster source bounds or tile size');
     this.regionTiles = regionTiles;
-    this.maxRegions = maxRegions;
+    const regionBytes = (regionTiles * board.tileSize) ** 2 * 4;
+    if (!Number.isSafeInteger(maxBytes) || maxBytes < regionBytes)
+      throw new RangeError('Cache budget must fit at least one region');
+    this.maxRegions = Math.min(maxRegions, Math.floor(maxBytes / regionBytes));
   }
   get stats() {
     const size = this.regionTiles * this.board.tileSize;
@@ -46,42 +79,53 @@ export class TileRegionCache {
   }
   draw(ctx: CanvasRenderingContext2D): undefined {
     if (this.#disposed) throw new Error('Tile cache is disposed');
-    // The current matrix includes node ancestors, camera and DPR. Invert the
-    // canvas corners to obtain a conservative local viewport, including rotation.
-    const { a, b, c, d, e, f } = ctx.getTransform();
-    const determinant = a * d - b * c;
-    if (!Number.isFinite(determinant) || determinant === 0) return;
-    const corners = [
-      [0, 0],
-      [ctx.canvas.width, 0],
-      [0, ctx.canvas.height],
-      [ctx.canvas.width, ctx.canvas.height],
-    ] as const;
-    const points = corners.map(([x, y]) => ({
-      x: (d * (x - e) - c * (y - f)) / determinant,
-      y: (-b * (x - e) + a * (y - f)) / determinant,
-    }));
+    if (!Number.isSafeInteger(this.board.revision) || this.board.revision < 0)
+      throw new RangeError('Invalid source revision');
+    const viewport = canvasViewport(ctx);
+    if (!viewport) return;
     const pixels = this.regionTiles * this.board.tileSize;
-    const minX = Math.max(
-      Math.min(...points.map((p) => p.x)),
-      this.board.minX * this.board.tileSize,
-    );
-    const minY = Math.max(
-      Math.min(...points.map((p) => p.y)),
-      this.board.minY * this.board.tileSize,
-    );
+    const minX = Math.max(viewport.minX, this.board.minX * this.board.tileSize);
+    const minY = Math.max(viewport.minY, this.board.minY * this.board.tileSize);
     const maxX = Math.min(
-      Math.max(...points.map((p) => p.x)),
+      viewport.maxX,
       (this.board.minX + this.board.width) * this.board.tileSize,
     );
     const maxY = Math.min(
-      Math.max(...points.map((p) => p.y)),
+      viewport.maxY,
       (this.board.minY + this.board.height) * this.board.tileSize,
     );
     if (maxX <= minX || maxY <= minY) return;
     for (let y = Math.floor(minY / pixels); y < Math.ceil(maxY / pixels); y++)
-      for (let x = Math.floor(minX / pixels); x < Math.ceil(maxX / pixels); x++)
-        ctx.drawImage(this.#get(x, y).canvas, x * pixels, y * pixels);
+      for (
+        let x = Math.floor(minX / pixels);
+        x < Math.ceil(maxX / pixels);
+        x++
+      ) {
+        const left = Math.max(
+          x * pixels,
+          this.board.minX * this.board.tileSize,
+        );
+        const top = Math.max(y * pixels, this.board.minY * this.board.tileSize);
+        const right = Math.min(
+          (x + 1) * pixels,
+          (this.board.minX + this.board.width) * this.board.tileSize,
+        );
+        const bottom = Math.min(
+          (y + 1) * pixels,
+          (this.board.minY + this.board.height) * this.board.tileSize,
+        );
+        ctx.drawImage(
+          this.#get(x, y).canvas,
+          left - x * pixels,
+          top - y * pixels,
+          right - left,
+          bottom - top,
+          left,
+          top,
+          right - left,
+          bottom - top,
+        );
+      }
   }
   #get(x: number, y: number): Region {
     const key = `${x},${y}`;
@@ -116,21 +160,18 @@ export class TileRegionCache {
         this.regionTiles,
         this.regionTiles,
       );
+      if (!Number.isSafeInteger(revision) || revision < 0)
+        throw new RangeError('Invalid region revision');
       if (region.revision !== revision) {
-        const size = this.board.tileSize;
-        const ctx = region.ctx;
-        ctx.fillStyle = '#101b2b';
-        ctx.fillRect(0, 0, region.canvas.width, region.canvas.height);
-        for (let dy = 0; dy < this.regionTiles; dy++)
-          for (let dx = 0; dx < this.regionTiles; dx++) {
-            const terrain = this.board.get({
-              x: x * this.regionTiles + dx,
-              y: y * this.regionTiles + dy,
-            });
-            if (terrain === null) continue;
-            ctx.fillStyle = colors[terrain];
-            ctx.fillRect(dx * size + 1, dy * size + 1, size - 2, size - 2);
-          }
+        // Reset bitmap/state before repainting, including after a failed paint.
+        region.canvas.width = region.canvas.width;
+        this.board.paint(
+          region.ctx,
+          x * this.regionTiles,
+          y * this.regionTiles,
+          this.regionTiles,
+          this.regionTiles,
+        );
         region.revision = revision;
         this.#builds++;
       } else this.#hits++;

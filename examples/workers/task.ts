@@ -2,7 +2,7 @@ import {
   TerrainGenerator,
   terrainVersion,
 } from '../terrain/TerrainGenerator.js';
-import { chunkSize } from '../streaming/ChunkStream.js';
+import { chunkSize } from '../../src/tiles/index.js';
 export interface TerrainInput {
   x: number;
   y: number;

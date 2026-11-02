@@ -1,5 +1,5 @@
 import type { Cell } from '../TileBoard.js';
-import type { TileBounds } from '../streaming/ChunkStream.js';
+import type { TileBounds } from '../../src/tiles/index.js';
 import type { Placement } from './FacilityVisuals.js';
 export type BuildingKind = 'mine' | 'smelter' | 'press';
 export type Ground = (cell: Readonly<Cell>) => 'unloaded' | 'water' | 'land';

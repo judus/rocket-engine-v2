@@ -1,3 +1,4 @@
+import { terrainAt } from '../examples/streaming/terrain.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FactoryDemo } from '../examples/workshop/FactoryDemo.js';
@@ -5,12 +6,12 @@ import {
   FacilityVisuals,
   type Placement,
 } from '../examples/workshop/FacilityVisuals.js';
-import { ChunkStream, MemoryEdits } from '../examples/streaming/ChunkStream.js';
+import { ChunkStream, MemoryEdits } from '../src/tiles/index.js';
 const home = { minX: 0, minY: 0, maxX: 24, maxY: 8 },
   far = { minX: 1000, minY: -1000, maxX: 1024, maxY: -992 };
 void test('factory chunk eviction destroys visuals only; production and stable placement IDs survive return and view recreation', () => {
   const factory = new FactoryDemo(),
-    stream = new ChunkStream(new MemoryEdits(), 32, 1);
+    stream = new ChunkStream(new MemoryEdits(terrainAt, 3), 32, 1);
   const placements: readonly Placement[] = factory.ids.map(
     (facilityId, index) => ({
       facilityId,

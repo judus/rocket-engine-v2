@@ -7,6 +7,10 @@ function context() {
   const draws: unknown[][] = [];
   const stack: boolean[] = [];
   const ctx = {
+    canvas: { width: 1024, height: 1024 },
+    getTransform() {
+      return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+    },
     imageSmoothingEnabled: true,
     save() {
       stack.push(this.imageSmoothingEnabled);
@@ -235,4 +239,47 @@ void test('image region boundaries reject invalid dimensions, bounds and samplin
     () => new ImageRegion2D({ ...base, sampling: 'bad' as 'nearest' }),
     /sampling/,
   );
+});
+
+void test('bitmap regions cull offscreen, respect camera/mirror/rotation and allow effects to opt out', () => {
+  const { ctx, draws } = context();
+  const region = new ImageRegion2D(regionOptions());
+  const matrix = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+  ctx.getTransform = () => matrix as DOMMatrix;
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 1);
+  matrix.e = 1100;
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 1);
+  matrix.e = 0;
+  matrix.f = 1100;
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 1);
+  matrix.f = 0;
+  matrix.e = -100;
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 1);
+  matrix.e = 0;
+  matrix.f = -100;
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 1);
+  Object.assign(matrix, { a: 0, b: 2, c: -2, d: 0, e: 20, f: 20 });
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 2);
+  Object.assign(matrix, { a: -1, b: 0, c: 0, d: 1, e: 20, f: 20 });
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 3);
+  matrix.a = 0;
+  region.draw(ctx, frame);
+  assert.equal(draws.length, 3);
+  const unculled = new ImageRegion2D({ ...regionOptions(), cull: false });
+  unculled.draw(ctx, frame);
+  assert.equal(draws.length, 4);
+  assert.throws(
+    () =>
+      new ImageRegion2D({ ...regionOptions(), cull: 1 as unknown as boolean }),
+    /boolean/,
+  );
+  region.dispose();
+  unculled.dispose();
 });

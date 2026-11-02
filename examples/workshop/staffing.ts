@@ -1,6 +1,6 @@
 import { Rocket, Scene2D } from '../../src/index.js';
 import type { View } from '../../src/View.js';
-import { chunkSize, type DemandHandle } from '../streaming/ChunkStream.js';
+import { chunkSize, type DemandHandle } from '../../src/tiles/index.js';
 import { DelayedChunks } from '../streaming/DelayedChunks.js';
 import {
   createStaffedWorkplace,
