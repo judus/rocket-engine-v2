@@ -9,7 +9,9 @@ export type {
   Scene,
   PerformanceStats,
 } from './types.js';
-export type { Behavior, NodeOptions } from './Node2D.js';
+export type { Behavior, NodeOptions, ChildDrawOrder } from './Node2D.js';
+export { ImageRegion2D } from './ImageRegion2D.js';
+export type { ImageRegionOptions, ImageRegionRect } from './ImageRegion2D.js';
 export type { Scene2DOptions } from './Scene2D.js';
 export type { RocketOptions, SceneOptions } from './Rocket.js';
 export type { ViewOptions } from './View.js';

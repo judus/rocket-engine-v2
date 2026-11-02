@@ -599,6 +599,11 @@
       "coveredLinePercent": 100,
       "coveredBranchPercent": 95,
       "coveredFunctionPercent": 100
+    },
+    "ImageRegion2D.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 95,
+      "coveredFunctionPercent": 99.5
     }
   }
 }

@@ -45,6 +45,8 @@ export interface Behavior {
   dispose?(node: Node2D): undefined;
 }
 export interface NodeOptions {
+  visible?: boolean;
+  childDrawOrder?: ChildDrawOrder;
   x?: number;
   y?: number;
   rotation?: number;
@@ -56,6 +58,7 @@ export interface NodeOptions {
     frame: Frame,
   ) => undefined;
 }
+export type ChildDrawOrder = 'insertion' | 'y';
 interface Entry {
   node: Node2D;
   revision: number;
@@ -70,6 +73,8 @@ export class Node2D {
   #disposed = false;
   #revision = 0;
   #draw: NodeOptions['draw'];
+  #visible = true;
+  #childDrawOrder: ChildDrawOrder = 'insertion';
   x: number;
   y: number;
   rotation: number;
@@ -83,6 +88,8 @@ export class Node2D {
     scaleX = 1,
     scaleY = 1,
     draw,
+    visible = true,
+    childDrawOrder = 'insertion',
   }: NodeOptions = {}) {
     this.x = x;
     this.y = y;
@@ -91,6 +98,27 @@ export class Node2D {
     this.scaleY = scaleY;
     assertSynchronous(draw, 'node.draw');
     this.#draw = draw;
+    this.visible = visible;
+    this.childDrawOrder = childDrawOrder;
+  }
+  /** Drawing only; hidden subtrees still update and own their resources. */
+  get visible() {
+    return this.#visible;
+  }
+  set visible(value: boolean) {
+    this.#assertMutable();
+    if (typeof value !== 'boolean')
+      throw new TypeError('visible must be boolean');
+    this.#visible = value;
+  }
+  get childDrawOrder(): ChildDrawOrder {
+    return this.#childDrawOrder;
+  }
+  set childDrawOrder(value: ChildDrawOrder) {
+    this.#assertMutable();
+    if (value !== 'insertion' && value !== 'y')
+      throw new TypeError('childDrawOrder must be insertion or y');
+    this.#childDrawOrder = value;
   }
   get parent(): Node2D | null {
     return this.#parent;
@@ -289,7 +317,15 @@ export class Node2D {
     };
   }
   draw(ctx: CanvasRenderingContext2D, frame: Frame): undefined {
-    if (this.#disposed) return;
+    if (this.#disposed || !this.#visible) return;
+    let children: Iterable<Node2D> = this.#children;
+    if (this.#childDrawOrder === 'y') {
+      const ordered = [...this.#children];
+      if (ordered.some((child) => !Number.isFinite(child.y)))
+        throw new RangeError('Child draw-order Y must be finite');
+      // Stable sort preserves insertion order for equal local Y values.
+      children = ordered.sort((a, b) => a.y - b.y);
+    }
     return withTreeDrawing(this, (): undefined => {
       ctx.save();
       try {
@@ -302,7 +338,7 @@ export class Node2D {
         } finally {
           ctx.restore();
         }
-        for (const child of this.#children) child.draw(ctx, frame);
+        for (const child of children) child.draw(ctx, frame);
       } finally {
         ctx.restore();
       }
