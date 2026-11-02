@@ -295,3 +295,16 @@ void test('validates structural timeline compatibility and rejects impossible pl
   assert.ok(next);
   assert.throws(() => sampleLayers(set, { ...next, phase: 0.1 }));
 });
+
+void test('seeking samples all layers including the exact endpoint without completing', () => {
+  const p = playing(),
+    set = appearance();
+  p.pause();
+  p.seek(0.25);
+  assert.equal(sampleLayers(set, p.snapshot)?.layers[2]?.frame.name, 'high');
+  p.seek(0.75);
+  assert.equal(p.status, 'paused');
+  assert.equal(sampleLayers(set, p.snapshot)?.layers[2]?.frame.name, 'high');
+  p.seek(0);
+  assert.equal(sampleLayers(set, p.snapshot)?.layers[0]?.frame.name, 'low');
+});

@@ -79,6 +79,17 @@ export class AnimationPlayer {
     this.#generation++;
     this.#status = 'paused';
   }
+  /** Set clip-local time without advancing or emitting completion. A completed player becomes paused. */
+  seek(seconds: number): void {
+    this.#live();
+    const clip = this.#clip;
+    if (!clip) throw new Error('Cannot seek without an active clip');
+    if (!Number.isFinite(seconds) || seconds < 0 || seconds > clip.duration)
+      throw new RangeError('Seek time must be within the active clip');
+    this.#phase = seconds;
+    this.#generation++;
+    if (this.#status === 'completed') this.#status = 'paused';
+  }
   setRate(rate: number): void {
     this.#live();
     if (!Number.isFinite(rate) || rate < 0)

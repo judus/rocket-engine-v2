@@ -197,7 +197,8 @@ export function sampleLayers(
       ? snapshot.mode !== 'once' ||
         index !== clip.steps.length - 1 ||
         snapshot.phase !== clip.duration
-      : snapshot.phase >= step.end)
+      : snapshot.phase > step.end ||
+        (snapshot.phase === step.end && index !== clip.steps.length - 1))
   )
     throw new RangeError('Snapshot is incompatible with layer timeline');
   // Copy caller-supplied structural snapshots as well as player-produced frozen ones.

@@ -459,3 +459,37 @@ void test('completion is committed before return; captured immutable snapshot is
   assert.notEqual(other, p);
   other.dispose();
 });
+
+void test('seek samples boundaries immediately and preserves pause, rate and mode', () => {
+  const p = player();
+  assert.throws(() => p.seek(0), /active clip/);
+  p.play('walk', { mode: 'once' });
+  p.setRate(2);
+  p.seek(0.25);
+  assert.equal(p.snapshot?.frameIndex, 1);
+  assert.equal(p.status, 'playing');
+  assert.equal(p.rate, 2);
+  p.pause();
+  p.seek(0.1);
+  assert.equal(p.snapshot?.frameIndex, 0);
+  assert.equal(p.status, 'paused');
+  const before = p.snapshot;
+  for (const value of [-1, NaN, Infinity, 0.751]) {
+    assert.throws(() => p.seek(value), /within/);
+    assert.deepEqual(p.snapshot, before);
+  }
+  p.seek(0.75);
+  assert.equal(p.snapshot?.frameIndex, 1);
+  assert.equal(p.status, 'paused');
+  p.resume();
+  assert.equal(p.advance(0.01)?.clip, 'walk');
+  p.seek(0);
+  assert.equal(p.status, 'paused');
+  assert.equal(p.snapshot?.frameIndex, 0);
+  p.play('walk');
+  p.seek(0.75);
+  p.advance(0.05);
+  assert.equal(p.snapshot?.frameIndex, 0);
+  p.dispose();
+  assert.throws(() => p.seek(0), /disposed/);
+});
