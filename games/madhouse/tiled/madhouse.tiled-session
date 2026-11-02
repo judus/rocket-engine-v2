@@ -1,0 +1,67 @@
+{
+    "Map/SizeTest": {
+        "height": 4300,
+        "width": 2
+    },
+    "activeFile": "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/32x32/OfficeProps.tsx",
+    "expandedProjectPaths": [
+        ".",
+        "madhouse"
+    ],
+    "fileStates": {
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_32x32.tsx": {
+            "scaleInDock": 1.5,
+            "scaleInEditor": 1
+        },
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow_32x32.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1.5,
+            "scaleInEditor": 1
+        },
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/32x32/OfficeProps.tsx": {
+            "dynamicWrapping": true,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/32x32/office.tmx": {
+            "expandedGroupLayers": [
+                98,
+                56,
+                99,
+                12,
+                13,
+                57
+            ],
+            "scale": 2,
+            "selectedLayer": 98,
+            "viewCenter": {
+                "x": 268.5,
+                "y": 291
+            }
+        },
+        "madhouse/Room_Builder_Office_48x48.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        }
+    },
+    "last.imagePath": "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow",
+    "map.lastUsedFormat": "tmx",
+    "openFiles": [
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/32x32/office.tmx",
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/32x32/OfficeProps.tsx"
+    ],
+    "project": "madhouse.tiled-project",
+    "recentFiles": [
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/32x32/office.tmx",
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/32x32/OfficeProps.tsx",
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow_32x32.tsx",
+        "/home/maduser/Documents/GameAssets/2d/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_32x32.tsx",
+        "madhouse/Room_Builder_Office_48x48.tsx"
+    ],
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.tileSize": {
+        "height": 32,
+        "width": 32
+    },
+    "tileset.type": 1
+}
