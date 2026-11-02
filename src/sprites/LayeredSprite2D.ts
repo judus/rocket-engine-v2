@@ -8,6 +8,7 @@ import {
   drawSprite,
   getSpriteBounds,
   validateSpriteImage,
+  type SpriteSources,
   type SpriteImage,
 } from './canvas2d.js';
 import { SpriteClock, type SpriteOptions } from './SpriteClock.js';
@@ -17,7 +18,7 @@ import {
   drawSpriteDebug,
 } from './spriteGeometry.js';
 
-export type LayerImages = Readonly<Record<string, SpriteImage>>;
+export type LayerImages = Readonly<Record<string, SpriteSources>>;
 function validateLayerKeys(
   set: LayerSet,
   values: Readonly<Record<string, unknown>>,
@@ -34,9 +35,9 @@ function validateLayerKeys(
 }
 function readyImages(set: LayerSet, images: LayerImages): LayerImages {
   validateLayerKeys(set, images);
-  const copy: Record<string, SpriteImage> = Object.create(null) as Record<
+  const copy: Record<string, SpriteSources> = Object.create(null) as Record<
     string,
-    SpriteImage
+    SpriteSources
   >;
   for (const layer of set.layers) {
     const image = images[layer.id]!;
@@ -120,7 +121,7 @@ export class LayeredSprite2D {
       if (!set.layers.some((layer) => layer.id === id)) this.#hidden.delete(id);
   }
   /** Same-layout equipment/recolor replacement. Image lifetime remains caller-owned. */
-  setLayerImage(id: string, image: SpriteImage): void {
+  setLayerImage(id: string, image: SpriteSources): void {
     this.#assertLayer(id);
     this.setAppearance(this.#set!, { ...this.#images, [id]: image });
   }
@@ -195,18 +196,37 @@ export interface LayeredAppearanceLease {
 export async function loadLayeredAppearance(
   assets: Pick<Assets, 'acquireImage'>,
   set: LayerSet,
-  urls: Readonly<Record<string, string | URL>>,
+  urls: Readonly<
+    Record<string, string | URL | Readonly<Record<string, string | URL>>>
+  >,
   options: { readonly signal?: AbortSignal } = {},
 ): Promise<LayeredAppearanceLease> {
   validateLayerKeys(set, urls);
-  for (const url of Object.values(urls))
-    if (!(url instanceof URL) && (typeof url !== 'string' || !url.trim()))
-      throw new Error('Layer image URL must be nonempty');
-  const sources = Object.freeze({ ...urls });
+  // Normalize URLs before acquiring anything; a scalar is the single-sheet convenience form.
+  const sources = Object.fromEntries(
+    set.layers.map((layer) => {
+      const value = urls[layer.id]!;
+      const sheets = Object.keys(layer.atlas.sheets);
+      const mapping =
+        typeof value === 'string' || value instanceof URL
+          ? { [sheets[0]!]: value }
+          : value;
+      if (
+        !mapping ||
+        Object.keys(mapping).length !== sheets.length ||
+        sheets.some((id) => !Object.hasOwn(mapping, id))
+      )
+        throw new Error('Supply one image URL for every sheet');
+      for (const url of Object.values(mapping))
+        if (!(url instanceof URL) && (typeof url !== 'string' || !url.trim()))
+          throw new Error('Layer image URL must be nonempty');
+      return [layer.id, Object.freeze({ ...mapping })];
+    }),
+  );
   const leases: ImageLease[] = [];
-  const images: Record<string, SpriteImage> = Object.create(null) as Record<
+  const images: Record<string, SpriteSources> = Object.create(null) as Record<
     string,
-    SpriteImage
+    SpriteSources
   >;
   let disposed = false;
   function dispose(): undefined {
@@ -226,11 +246,18 @@ export async function loadLayeredAppearance(
   try {
     for (const layer of set.layers) {
       options.signal?.throwIfAborted();
-      const lease = await assets.acquireImage(sources[layer.id]!, options);
-      leases.push(lease);
-      options.signal?.throwIfAborted();
-      validateSpriteImage(layer.atlas, lease.image);
-      images[layer.id] = lease.image;
+      const layerImages: Record<string, SpriteImage> = Object.create(
+        null,
+      ) as Record<string, SpriteImage>;
+      for (const [sheet, url] of Object.entries(sources[layer.id]!)) {
+        options.signal?.throwIfAborted();
+        const lease = await assets.acquireImage(url, options);
+        leases.push(lease);
+        options.signal?.throwIfAborted();
+        layerImages[sheet] = lease.image;
+      }
+      validateSpriteImage(layer.atlas, layerImages);
+      images[layer.id] = Object.freeze(layerImages);
     }
     return Object.freeze({ set, images: Object.freeze(images), dispose });
   } catch (error) {

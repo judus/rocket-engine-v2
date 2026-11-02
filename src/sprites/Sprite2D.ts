@@ -5,7 +5,7 @@ import {
   getSpriteBounds,
   validateSpriteImage,
 } from './canvas2d.js';
-import type { SpriteImage } from './canvas2d.js';
+import type { SpriteSources } from './canvas2d.js';
 import { Node2D } from '../Node2D.js';
 import type { Assets, ImageLease } from '../Assets.js';
 import type { Point } from '../types.js';
@@ -23,11 +23,11 @@ export class Sprite2D {
   readonly player: AnimationPlayer;
   readonly flips = { flipX: false, flipY: false };
   #draws = 0;
-  #image: SpriteImage | undefined;
+  #image: SpriteSources | undefined;
   #clock: SpriteClock;
   constructor(
     atlas: Atlas,
-    image: SpriteImage,
+    image: SpriteSources,
     clip: string,
     options: SpriteOptions = {},
   ) {

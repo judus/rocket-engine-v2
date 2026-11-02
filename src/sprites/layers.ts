@@ -1,10 +1,10 @@
 import type { FrameSnapshot } from './AnimationPlayer.js';
-import { assertAtlas } from './atlas.js';
-import type { Atlas } from './atlas.js';
+import { assertAtlas, assertFrames } from './atlas.js';
+import type { Atlas, FrameCatalogue } from './atlas.js';
 
 export interface LayerInput {
   readonly id: string;
-  readonly atlas: Atlas;
+  readonly atlas: FrameCatalogue;
   readonly frames?: Readonly<Record<string, readonly (string | null)[]>>;
 }
 export interface LayerSetInput {
@@ -27,7 +27,7 @@ export interface LayerSet {
 }
 interface DrawStep {
   readonly id: string;
-  readonly atlas: Atlas;
+  readonly atlas: FrameCatalogue;
   readonly name: string;
 }
 const compiled = new WeakMap<
@@ -68,7 +68,7 @@ export function createLayerSet(input: LayerSetInput): LayerSet {
     )
       throw new RangeError('Layer IDs must be unique nonblank strings');
     ids.add(layer.id);
-    assertAtlas(layer.atlas);
+    assertFrames(layer.atlas);
     if (layer.frames !== undefined) clipKeys(layer.frames, input.timeline);
     const frames: Record<string, readonly (string | null)[]> = Object.create(
       null,

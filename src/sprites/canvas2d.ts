@@ -1,8 +1,9 @@
 import type { FrameSnapshot } from './AnimationPlayer.js';
-import { assertAtlas } from './atlas.js';
-import type { Atlas, Rect } from './atlas.js';
+import { assertFrames } from './atlas.js';
+import type { FrameCatalogue, FramePart, Rect } from './atlas.js';
 /** Intentionally limited to ready same-realm raster sources. */
 export type SpriteImage = HTMLCanvasElement | HTMLImageElement | ImageBitmap;
+export type SpriteSources = SpriteImage | Readonly<Record<string, SpriteImage>>;
 export interface DrawOptions {
   readonly flipX?: boolean;
   readonly flipY?: boolean;
@@ -84,15 +85,78 @@ function validateDimensions(
     );
 }
 /** Point-in-time readiness check; consumer retains image acquisition/lifetime ownership. */
-export function validateSpriteImage(atlas: Atlas, image: SpriteImage): void {
-  assertAtlas(atlas);
-  validateDimensions(image, atlas.width, atlas.height);
+export function validateSpriteImage(
+  atlas: FrameCatalogue,
+  image: SpriteSources,
+): void {
+  assertFrames(atlas);
+  for (const [id, sheet] of Object.entries(atlas.sheets))
+    validateDimensions(
+      sourceImage(image, id, Object.keys(atlas.sheets).length === 1),
+      sheet.width,
+      sheet.height,
+    );
+}
+function raster(image: SpriteSources): image is SpriteImage {
+  return (
+    (typeof HTMLImageElement !== 'undefined' &&
+      image instanceof HTMLImageElement) ||
+    (typeof HTMLCanvasElement !== 'undefined' &&
+      image instanceof HTMLCanvasElement) ||
+    (typeof ImageBitmap !== 'undefined' && image instanceof ImageBitmap)
+  );
+}
+function sourceImage(
+  images: SpriteSources,
+  id: string,
+  single: boolean,
+): SpriteImage {
+  if (raster(images)) {
+    if (!single) throw new Error('Multiple sheets require a source image map');
+    return images;
+  }
+  const image = images[id];
+  if (!image)
+    throw new TypeError(
+      `Unsupported image source or missing sprite image: ${id}`,
+    );
+  return image;
+}
+function partSnapshot(frame: FrameSnapshot, part: FramePart): FrameSnapshot {
+  return {
+    ...frame,
+    parts: undefined,
+    source: part.source,
+    pivot: part.pivot,
+    bounds: {
+      x: -part.pivot.x,
+      y: -part.pivot.y,
+      width: part.source.width,
+      height: part.source.height,
+    },
+    atlasWidth: part.width,
+    atlasHeight: part.height,
+  };
 }
 /** Mirrors local visual geometry about the pivot/origin; never changes collision data. */
 export function getSpriteBounds(
   frame: FrameSnapshot,
   options: DrawOptions = {},
 ): Rect {
+  if (frame.parts) {
+    const boxes = frame.parts.map((part) =>
+      getSpriteBounds(partSnapshot(frame, part), options),
+    );
+    if (!boxes.length) throw new RangeError('Frame requires parts');
+    const x = Math.min(...boxes.map((b) => b.x)),
+      y = Math.min(...boxes.map((b) => b.y));
+    return Object.freeze({
+      x,
+      y,
+      width: Math.max(...boxes.map((b) => b.x + b.width)) - x,
+      height: Math.max(...boxes.map((b) => b.y + b.height)) - y,
+    });
+  }
   geometry(frame, options);
   return Object.freeze({
     x: options.flipX ? frame.pivot.x - frame.source.width : -frame.pivot.x,
@@ -104,18 +168,37 @@ export function getSpriteBounds(
 /** Composes with caller transforms/styles/clipping. Smoothing remains caller-owned. */
 export function drawSprite(
   ctx: CanvasRenderingContext2D,
-  image: SpriteImage,
+  image: SpriteSources,
   frame: FrameSnapshot,
   options: DrawOptions = {},
 ): void {
+  if (frame.parts) {
+    // Resolve and validate every part before drawing any of them.
+    const single = new Set(frame.parts.map((p) => p.sheet)).size === 1;
+    const parts = frame.parts.map((part) => ({
+      image: sourceImage(image, part.sheet, single),
+      frame: partSnapshot(frame, part),
+    }));
+    for (const part of parts) {
+      geometry(part.frame, options);
+      validateDimensions(
+        part.image,
+        part.frame.atlasWidth,
+        part.frame.atlasHeight,
+      );
+    }
+    for (const part of parts) drawSprite(ctx, part.image, part.frame, options);
+    return;
+  }
   geometry(frame, options);
-  validateDimensions(image, frame.atlasWidth, frame.atlasHeight);
+  const sourceImageValue = sourceImage(image, 'image', true);
+  validateDimensions(sourceImageValue, frame.atlasWidth, frame.atlasHeight);
   const { source, pivot } = frame;
   ctx.save();
   try {
     ctx.scale(options.flipX ? -1 : 1, options.flipY ? -1 : 1);
     ctx.drawImage(
-      image,
+      sourceImageValue,
       source.x,
       source.y,
       source.width,

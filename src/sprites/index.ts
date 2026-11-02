@@ -37,3 +37,12 @@ export { Sprite2D, loadSprite, bindSpriteIndex } from './Sprite2D.js';
 export type { SpriteOptions, SpriteMembership } from './Sprite2D.js';
 export { LayeredSprite2D, loadLayeredAppearance } from './LayeredSprite2D.js';
 export type { LayerImages, LayeredAppearanceLease } from './LayeredSprite2D.js';
+
+export { createFrames, framesFromGrid, createAnimations } from './atlas.js';
+export type {
+  FrameCatalogue,
+  CatalogueFrameInput,
+  FramePart,
+  AnimationClipsInput,
+} from './atlas.js';
+export type { SpriteSources } from './canvas2d.js';
