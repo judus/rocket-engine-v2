@@ -1,3 +1,10 @@
+import {
+  polygon,
+  overlapsPolygon,
+  sweepPolygon,
+  crossesPolygon,
+  type Polygon,
+} from './polygon.js';
 import { sweepPointAabb } from '../projectiles/index.js';
 import { position2DWriter } from '../Node2D.js';
 import type { Behavior, Node2D } from '../Node2D.js';
@@ -30,28 +37,35 @@ function rectangle(value: Rectangle): Readonly<Rectangle> {
 export class TopDownWorld {
   readonly bounds: Readonly<Rectangle>;
   readonly obstacles: readonly Readonly<Rectangle>[];
+  readonly polygons: readonly Polygon[];
   constructor({
     bounds,
     obstacles,
+    polygons = [],
   }: {
     bounds: Rectangle;
     obstacles: readonly Rectangle[];
+    polygons?: readonly Polygon[];
   }) {
     this.bounds = rectangle(bounds);
     this.obstacles = Object.freeze(obstacles.map(rectangle));
+    this.polygons = Object.freeze(polygons.map(polygon));
   }
   canReach(
     from: { x: number; y: number },
     to: { x: number; y: number },
   ): boolean {
-    return !this.obstacles.some(
-      (p) =>
-        sweepPointAabb(from, to, {
-          minX: p.x,
-          minY: p.y,
-          maxX: p.x + p.width,
-          maxY: p.y + p.height,
-        }) !== null,
+    return (
+      !this.polygons.some((p) => crossesPolygon(p, from, to)) &&
+      !this.obstacles.some(
+        (p) =>
+          sweepPointAabb(from, to, {
+            minX: p.x,
+            minY: p.y,
+            maxX: p.x + p.width,
+            maxY: p.y + p.height,
+          }) !== null,
+      )
     );
   }
   validateSpawn(
@@ -76,6 +90,7 @@ export class TopDownWorld {
     )
       throw new RangeError('Body spawn must fit world bounds');
     if (
+      this.polygons.some((p) => overlapsPolygon(p, node, width, height)) ||
       this.obstacles.some(
         (p) =>
           node.x + width / 2 > p.x &&
@@ -107,6 +122,11 @@ export class TopDownWorld {
       if (vx < 0 && oldX - hw >= p.x + p.width && x - hw < p.x + p.width)
         x = Math.max(x, p.x + p.width + hw);
     }
+    const dx = x - oldX;
+    let tx = 1;
+    for (const p of this.polygons)
+      tx = Math.min(tx, sweepPolygon(p, node, { x: dx, y: 0 }, width, height));
+    if (tx < 1) x = oldX + dx * tx;
     let y = Math.max(b.y + hh, Math.min(b.y + b.height - hh, oldY + vy * dt));
     for (const p of this.obstacles) {
       if (x + hw <= p.x || x - hw >= p.x + p.width) continue;
@@ -114,6 +134,14 @@ export class TopDownWorld {
       if (vy < 0 && oldY - hh >= p.y + p.height && y - hh < p.y + p.height)
         y = Math.max(y, p.y + p.height + hh);
     }
+    const dy = y - oldY;
+    let ty = 1;
+    for (const p of this.polygons)
+      ty = Math.min(
+        ty,
+        sweepPolygon(p, { x, y: oldY }, { x: 0, y: dy }, width, height),
+      );
+    if (ty < 1) y = oldY + dy * ty;
     node.x = x;
     node.y = y;
   }

@@ -689,6 +689,11 @@
       "coveredLinePercent": 100,
       "coveredBranchPercent": 100,
       "coveredFunctionPercent": 100
+    },
+    "top-down/polygon.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 95,
+      "coveredFunctionPercent": 100
     }
   }
 }

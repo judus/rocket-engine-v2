@@ -130,3 +130,9 @@ size to preserve its original centre-origin movement. Speeds and world bounds
 use world pixels. Axis-aligned scaling and mirroring are supported; rotated
 colliders are rejected. This module owns no input bindings or game animation
 policy, and runs on Rocket's existing fixed clock.
+
+### Top-down polygon obstacles
+
+`TopDownWorld({ bounds, obstacles, polygons })` accepts optional static polygon obstacles alongside existing rectangles. A polygon is `{ rings: Point[][] }`: the first ring is its outline and subsequent rings are holes. Concave outlines, either winding, collinear edge vertices and multiple holes are supported. Each ring has 3–512 finite vertices; self-crossing, folded/zero-length edges, zero-area outlines, intersecting rings and overlapping/nested/outside holes fail at construction. Input geometry is copied and frozen.
+
+The character remains an axis-aligned rectangle. Sweeping against polygon boundary segments preserves the actual outline and openings without a bounding-box approximation. Movement retains deterministic X-then-Y resolution; touching permits tangential movement, and `canReach` uses the same polygon obstacles. This is kinematic static-obstacle collision, not a rigid-body or slope-following solver. Recreate the world when obstacle geometry changes. `validatePolygon` and `ringContains` are available from `rocket-engine-v2/top-down` for authoring validation.
