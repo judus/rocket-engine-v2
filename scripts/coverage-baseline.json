@@ -220,6 +220,11 @@
       "coveredBranchPercent": 91.72222222222223,
       "coveredFunctionPercent": 99.5
     },
+    "NodeProperties.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 95.65,
+      "coveredFunctionPercent": 99.5
+    },
     "PerformanceMonitor.js": {
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 99.5,

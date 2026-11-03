@@ -1,3 +1,4 @@
+import { NodeProperties, type NodePropertyValue } from './NodeProperties.js';
 import type { Frame, FixedFrame, Point, Matrix2D } from './types.js';
 import { assertSynchronous, invokeSynchronous } from './synchronous.js';
 
@@ -50,6 +51,13 @@ export interface Behavior {
   dispose?(node: Node2D): undefined;
 }
 export interface NodeOptions {
+  /** Human-readable path segment; unnamed engine internals are omitted from named lookup. */
+  name?: string;
+  /** Explicit stable lookup name, resolved within the nearest lookupScope root. */
+  uniqueName?: string | undefined;
+  /** Starts an independent unique-name namespace, e.g. a composition instance. */
+  lookupScope?: boolean;
+  properties?: Readonly<Record<string, NodePropertyValue>> | undefined;
   visible?: boolean;
   childDrawOrder?: ChildDrawOrder;
   x?: number;
@@ -63,6 +71,7 @@ export interface NodeOptions {
     frame: Frame,
   ) => undefined;
 }
+export type NodeClass<T extends Node2D> = abstract new (...args: never[]) => T;
 export type ChildDrawOrder = 'insertion' | 'y';
 interface Entry {
   node: Node2D;
@@ -72,6 +81,10 @@ interface Entry {
 
 /** Local transforms, exclusive child ownership, and synchronous behaviors. */
 export class Node2D {
+  #name = '';
+  #uniqueName = '';
+  readonly lookupScope: boolean;
+  readonly properties: NodeProperties;
   #parent: Node2D | null = null;
   #children = new Set<Node2D>();
   #behaviors = new Map<Behavior, Attachment>();
@@ -87,6 +100,10 @@ export class Node2D {
   scaleY: number;
 
   constructor({
+    name = '',
+    uniqueName = '',
+    lookupScope = false,
+    properties,
     x = 0,
     y = 0,
     rotation = 0,
@@ -96,6 +113,10 @@ export class Node2D {
     visible = true,
     childDrawOrder = 'insertion',
   }: NodeOptions = {}) {
+    this.name = name;
+    this.uniqueName = uniqueName;
+    this.lookupScope = lookupScope;
+    this.properties = new NodeProperties(properties);
     this.x = x;
     this.y = y;
     this.rotation = rotation;
@@ -105,6 +126,121 @@ export class Node2D {
     this.#draw = draw;
     this.visible = visible;
     this.childDrawOrder = childDrawOrder;
+  }
+  get name(): string {
+    return this.#name;
+  }
+  set name(value: string) {
+    this.#assertMutable();
+    if (
+      typeof value !== 'string' ||
+      value.length > 160 ||
+      value === '.' ||
+      value === '..'
+    )
+      throw new Error('Invalid node name');
+    this.#name = value;
+  }
+  get uniqueName(): string {
+    return this.#uniqueName;
+  }
+  set uniqueName(value: string) {
+    this.#assertMutable();
+    if (
+      typeof value !== 'string' ||
+      (value !== '' && !/^[A-Za-z_][A-Za-z0-9_-]{0,159}$/.test(value))
+    )
+      throw new Error('Invalid unique node name');
+    this.#uniqueName = value;
+  }
+  /** Relative named path, with . and ..; encode path segments containing / with encodeURIComponent.
+   * Missing node returns undefined. Ambiguous names, malformed paths and wrong types throw.
+   */
+  getNode<T extends Node2D = Node2D>(
+    path: string,
+    type?: NodeClass<T>,
+  ): T | undefined {
+    if (
+      !path ||
+      path.startsWith('/') ||
+      path.endsWith('/') ||
+      path.includes('//')
+    )
+      throw new Error(`Invalid relative node path: ${path}`);
+    let node: Node2D | undefined = this;
+    for (const part of path.split('/')) {
+      const segment = decodeURIComponent(part);
+      if (!node) break;
+      if (segment === '.') continue;
+      if (segment === '..') {
+        node = node.parent ?? undefined;
+        continue;
+      }
+      const matches: Node2D[] = node.children.filter(
+        (child) => child.name === segment,
+      );
+      if (matches.length > 1) throw new Error(`Ambiguous node path: ${path}`);
+      node = matches[0];
+    }
+    return this.#typed(node, type, path);
+  }
+  /** Required relative lookup. Fails clearly instead of silently returning an absent node. */
+  requireNode<T extends Node2D = Node2D>(path: string, type?: NodeClass<T>): T {
+    const node = this.getNode(path, type);
+    if (!node) throw new Error(`Missing node at path: ${path}`);
+    return node;
+  }
+  /** Descendant snapshot in pre-order insertion/tree order, excluding this node.
+   * Optional class filtering uses instanceof. Use ordinary Array.filter for custom data.
+   */
+  descendants<T extends Node2D = Node2D>(type?: NodeClass<T>): T[] {
+    const result: T[] = [];
+    const visit = (node: Node2D) => {
+      for (const child of node.children) {
+        if (!type || child instanceof type) result.push(child as T);
+        visit(child);
+      }
+    };
+    visit(this);
+    return result;
+  }
+  /** Lookup by explicit uniqueName inside the nearest scope (or topmost ancestor).
+   * Includes the scope root; excludes nested scopes and their contents. Never global.
+   */
+  getUniqueNode<T extends Node2D = Node2D>(
+    name: string,
+    type?: NodeClass<T>,
+  ): T | undefined {
+    if (!/^[A-Za-z_][A-Za-z0-9_-]{0,159}$/.test(name))
+      throw new Error('Invalid unique node name');
+    let root: Node2D = this;
+    while (!root.lookupScope && root.parent) root = root.parent;
+    const matches: Node2D[] = [];
+    const visit = (node: Node2D) => {
+      if (node.uniqueName === name) matches.push(node);
+      for (const child of node.children) if (!child.lookupScope) visit(child);
+    };
+    visit(root);
+    if (matches.length > 1)
+      throw new Error(`Duplicate unique node name: ${name}`);
+    return this.#typed(matches[0], type, name);
+  }
+  requireUniqueNode<T extends Node2D = Node2D>(
+    name: string,
+    type?: NodeClass<T>,
+  ): T {
+    const node = this.getUniqueNode(name, type);
+    if (!node) throw new Error(`Missing unique node: ${name}`);
+    return node;
+  }
+  #typed<T extends Node2D>(
+    node: Node2D | undefined,
+    type: NodeClass<T> | undefined,
+    reference: string,
+  ): T | undefined {
+    if (node && type && !(node instanceof type))
+      throw new TypeError(`Node ${reference}: expected ${type.name}`);
+    return node as T | undefined;
   }
   /** Drawing only; hidden subtrees still update and own their resources. */
   get visible() {

@@ -82,3 +82,11 @@ export type { Entity } from './ECS.js';
 
 export { canvasViewport } from './CanvasViewport.js';
 export type { CanvasBounds } from './CanvasViewport.js';
+
+export { NodeProperties } from './NodeProperties.js';
+export type {
+  NodePropertyValue,
+  NodePropertyType,
+  NodePropertyTypes,
+} from './NodeProperties.js';
+export type { NodeClass } from './Node2D.js';
