@@ -42,7 +42,43 @@ export class Collider2D {
     this.#disposed = true;
   }
 }
+// Module-private publication keeps scripts from changing detection state.
+const areaOverlaps = new WeakMap<Area2D, ReadonlySet<Collider2D>>();
+const emptyOverlaps: ReadonlySet<Collider2D> = new Set();
+
+/** Nonblocking sensor. Detection is owned by OverlapWorld2D, not event listeners. */
 export class Area2D extends Collider2D {
+  /**
+   * Live read-only view of the last completed detection snapshot. Initially empty.
+   * All areas publish their new state before any entered/exited callback runs.
+   * Movement, enabled-state changes and target disposal are reflected on the next
+   * world update. Disposing this area clears its view immediately; disposing its
+   * owner makes the view empty too. Rendering visibility does not affect detection.
+   * The view has no add/delete/clear methods; retain it safely across updates.
+   */
+  readonly overlaps: ReadonlySet<Collider2D> = this.#overlapView();
+
+  #overlapView(): ReadonlySet<Collider2D> {
+    const current = () =>
+      this.disposed ? emptyOverlaps : (areaOverlaps.get(this) ?? emptyOverlaps);
+    const view: ReadonlySet<Collider2D> = {
+      get size() {
+        return current().size;
+      },
+      has: (other) => current().has(other),
+      entries: () => current().entries(),
+      keys: () => current().keys(),
+      values: () => current().values(),
+      [Symbol.iterator]: () => current()[Symbol.iterator](),
+      forEach: (callback, thisArg) => {
+        current().forEach((other) =>
+          callback.call(thisArg, other, other, view),
+        );
+      },
+    };
+    return Object.freeze(view);
+  }
+
   #entered = new Set<OverlapListener2D>();
   #exited = new Set<OverlapListener2D>();
   on(event: 'entered' | 'exited', listener: OverlapListener2D) {
@@ -67,6 +103,7 @@ export class Area2D extends Collider2D {
   }
   override dispose(): undefined {
     super.dispose();
+    areaOverlaps.delete(this);
     this.#entered.clear();
     this.#exited.clear();
   }
@@ -120,6 +157,9 @@ export class OverlapWorld2D {
       }
       const previous = this.#active;
       this.#active = next;
+      for (const [area, overlaps] of next) areaOverlaps.set(area, overlaps);
+      for (const area of previous.keys())
+        if (!next.has(area)) areaOverlaps.delete(area);
       // Publish all exits before entries. Changes in callbacks take effect next update.
       for (const [area, overlaps] of previous)
         if (!area.disposed)

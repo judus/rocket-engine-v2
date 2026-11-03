@@ -39,7 +39,12 @@ export interface Behavior {
   readonly fixedOrder?: number;
   readonly requires?: readonly Behavior[];
   readonly writes?: readonly symbol[];
+  /** Validate/acquire non-tree capabilities while structural mutation is locked. */
   onAttach?(node: Node2D): undefined;
+  /** Runs after registration and unlocking. May create child nodes or attach behaviors.
+   * If it throws, this attachment is removed and dispose is called to release resources.
+   */
+  onAttached?(node: Node2D): undefined;
   fixedUpdate?(dt: number, frame: FixedFrame, node: Node2D): undefined;
   update?(dt: number, frame: Frame, node: Node2D): undefined;
   dispose?(node: Node2D): undefined;
@@ -165,6 +170,7 @@ export class Node2D {
       throw new TypeError('behavior must be an object');
     for (const hook of [
       'onAttach',
+      'onAttached',
       'fixedUpdate',
       'update',
       'dispose',
@@ -213,6 +219,32 @@ export class Node2D {
       attaching.delete(this);
     }
     this.#behaviors.set(behavior, { order, requires, writes });
+    try {
+      invokeSynchronous(
+        behavior.onAttached,
+        behavior,
+        [this],
+        'capability.onAttached',
+      );
+    } catch (error) {
+      // It may already have removed itself (or disposed its owner) during startup.
+      if (this.#behaviors.delete(behavior)) {
+        try {
+          invokeSynchronous(
+            behavior.dispose,
+            behavior,
+            [this],
+            'capability.dispose',
+          );
+        } catch (cleanup) {
+          throw new AggregateError(
+            [error, cleanup],
+            'Capability startup and cleanup failed',
+          );
+        }
+      }
+      throw error;
+    }
     return behavior;
   }
   remove(behavior: Behavior) {
