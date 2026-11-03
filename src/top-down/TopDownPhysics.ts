@@ -1,4 +1,11 @@
 import {
+  TopDownShape,
+  shapeBounds,
+  shapesOverlap,
+  sweepShape,
+  type Convex,
+} from './TopDownShape.js';
+import {
   polygon,
   overlapsPolygon,
   sweepPolygon,
@@ -38,6 +45,7 @@ export class TopDownWorld {
   readonly bounds: Readonly<Rectangle>;
   readonly obstacles: readonly Readonly<Rectangle>[];
   readonly polygons: readonly Polygon[];
+  readonly #pieces: readonly Convex[];
   constructor({
     bounds,
     obstacles,
@@ -50,6 +58,52 @@ export class TopDownWorld {
     this.bounds = rectangle(bounds);
     this.obstacles = Object.freeze(obstacles.map(rectangle));
     this.polygons = Object.freeze(polygons.map(polygon));
+    this.#pieces = Object.freeze([
+      ...this.obstacles.map((r) =>
+        Object.freeze([
+          { x: r.x, y: r.y },
+          { x: r.x + r.width, y: r.y },
+          { x: r.x + r.width, y: r.y + r.height },
+          { x: r.x, y: r.y + r.height },
+        ]),
+      ),
+      ...this.polygons.flatMap((p) => new TopDownShape(p).pieces),
+    ]);
+  }
+  /** Engine-owned prepared geometry; TopDownBody supplies its transformed convex pieces. */
+  validateShape(pieces: readonly Convex[]): void {
+    const box = shapeBounds(pieces),
+      b = this.bounds;
+    if (
+      box.minX < b.x - 1e-8 ||
+      box.minY < b.y - 1e-8 ||
+      box.maxX > b.x + b.width + 1e-8 ||
+      box.maxY > b.y + b.height + 1e-8
+    )
+      throw new RangeError('Body spawn must fit world bounds');
+    if (shapesOverlap(pieces, this.#pieces))
+      throw new Error('Body spawn overlaps an obstacle');
+  }
+  /** Continuous polygon translation with the same X-then-Y sliding contract as rectangles. */
+  solveShape(
+    pieces: readonly Convex[],
+    vx: number,
+    vy: number,
+    dt: number,
+  ): { x: number; y: number } {
+    const box = shapeBounds(pieces),
+      b = this.bounds;
+    let x = Math.max(
+      b.x - box.minX,
+      Math.min(b.x + b.width - box.maxX, vx * dt),
+    );
+    x *= sweepShape(pieces, this.#pieces, { x: 0, y: 0 }, { x, y: 0 });
+    let y = Math.max(
+      b.y - box.minY,
+      Math.min(b.y + b.height - box.maxY, vy * dt),
+    );
+    y *= sweepShape(pieces, this.#pieces, { x, y: 0 }, { x: 0, y });
+    return { x, y };
   }
   canReach(
     from: { x: number; y: number },
@@ -149,17 +203,20 @@ export class TopDownWorld {
 
 /** Geometry belongs to the collider; the body only references it. */
 export interface TopDownCollider {
+  /** Local polygon outline and optional holes; absence retains the rectangle path. Ellipses use polygon rings. */
+  readonly rings?: Polygon['rings'] | undefined;
   readonly node: Node2D;
   readonly width: number;
   readonly height: number;
 }
 
-/** World-space, axis-aligned kinematic body. The collider must be a descendant of its owner. */
+/** World-space kinematic body (axis-aligned rectangle or transformed polygon). The collider must be a descendant of its owner. */
 export class TopDownBody implements Behavior {
   readonly writes = [position2DWriter];
   readonly fixedOrder = 0;
   readonly collider: TopDownCollider;
   readonly world: TopDownWorld;
+  readonly #shape: TopDownShape | null;
   #owner: Node2D | null = null;
   #retired = false;
   #vx = 0;
@@ -178,6 +235,9 @@ export class TopDownBody implements Behavior {
       )
     )
       throw new RangeError('Body dimensions must be positive and finite');
+    this.#shape = collider.rings
+      ? new TopDownShape({ rings: collider.rings })
+      : null;
     this.collider = collider;
     this.world = world;
   }
@@ -187,8 +247,13 @@ export class TopDownBody implements Behavior {
   onAttach(node: Node2D): undefined {
     if (this.#owner || this.#retired)
       throw new Error('Body already attached or retired');
-    const bounds = this.#bounds(node);
-    this.world.validateSpawn(bounds, bounds.width, bounds.height);
+    this.#validateCollider(node);
+    if (this.#shape)
+      this.world.validateShape(this.#shape.worldPieces(this.collider.node));
+    else {
+      const bounds = this.#bounds(node);
+      this.world.validateSpawn(bounds, bounds.width, bounds.height);
+    }
     this.#owner = node;
   }
   assertOwner(node: Node2D): void {
@@ -207,6 +272,19 @@ export class TopDownBody implements Behavior {
     if (!Number.isFinite(dt) || dt < 0)
       throw new RangeError('Body timestep must be finite and non-negative');
     const owner = this.#owner!;
+    this.#validateCollider(owner);
+    if (this.#shape) {
+      const pieces = this.#shape.worldPieces(this.collider.node);
+      this.world.validateShape(pieces);
+      const delta = this.world.solveShape(pieces, this.#vx, this.#vy, dt);
+      const position = owner.localToWorld({ x: 0, y: 0 });
+      const target = { x: position.x + delta.x, y: position.y + delta.y };
+      const local = owner.parent ? owner.parent.worldToLocal(target) : target;
+      owner.x = local.x;
+      owner.y = local.y;
+      this.#steps++;
+      return;
+    }
     const bounds = this.#bounds(owner);
     const oldX = bounds.x,
       oldY = bounds.y;
@@ -242,11 +320,7 @@ export class TopDownBody implements Behavior {
     height: number;
   } {
     const { node, width, height } = this.collider;
-    if (node.disposed) throw new Error('Collider is disposed');
-    let ancestor = node.parent;
-    while (ancestor && ancestor !== owner) ancestor = ancestor.parent;
-    if (!ancestor)
-      throw new Error('Collider must be a descendant of the body owner');
+    this.#validateCollider(owner);
     const a = node.localToWorld({ x: 0, y: 0 });
     const b = node.localToWorld({ x: width, y: 0 });
     const c = node.localToWorld({ x: 0, y: height });
@@ -257,6 +331,14 @@ export class TopDownBody implements Behavior {
     rectangle({ x: a.x, y: a.y, width: w, height: h });
     const center = node.localToWorld({ x: width / 2, y: height / 2 });
     return { ...center, width: w, height: h };
+  }
+  #validateCollider(owner: Node2D): void {
+    const { node } = this.collider;
+    if (node.disposed) throw new Error('Collider is disposed');
+    let ancestor = node.parent;
+    while (ancestor && ancestor !== owner) ancestor = ancestor.parent;
+    if (!ancestor)
+      throw new Error('Collider must be a descendant of the body owner');
   }
   #assertLive(): void {
     if (this.#retired || !this.#owner || this.#owner.disposed)

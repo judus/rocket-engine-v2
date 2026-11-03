@@ -136,3 +136,15 @@ policy, and runs on Rocket's existing fixed clock.
 `TopDownWorld({ bounds, obstacles, polygons })` accepts optional static polygon obstacles alongside existing rectangles. A polygon is `{ rings: Point[][] }`: the first ring is its outline and subsequent rings are holes. Concave outlines, either winding, collinear edge vertices and multiple holes are supported. Each ring has 3–512 finite vertices; self-crossing, folded/zero-length edges, zero-area outlines, intersecting rings and overlapping/nested/outside holes fail at construction. Input geometry is copied and frozen.
 
 The character remains an axis-aligned rectangle. Sweeping against polygon boundary segments preserves the actual outline and openings without a bounding-box approximation. Movement retains deterministic X-then-Y resolution; touching permits tangential movement, and `canReach` uses the same polygon obstacles. This is kinematic static-obstacle collision, not a rigid-body or slope-following solver. Recreate the world when obstacle geometry changes. `validatePolygon` and `ringContains` are available from `rocket-engine-v2/top-down` for authoring validation.
+
+Top-down moving colliders can now supply optional local `rings` (outer outline, then holes).
+Omitting rings preserves the existing axis-aligned rectangle solver unchanged. Polygon
+bodies use their actual outline for spawn checks, bounds, continuous translation and
+X-then-Y sliding against both rectangle and polygon obstacles. Ellipses are authored
+as polygon rings (Atlas uses 32 vertices). Concavity, holes and either winding are
+supported through cached convex slab decomposition, not bounding-box approximation.
+Collider geometry is validated and snapshotted when the body is created. Descendant
+collider transforms (including rotation, scale and mirroring) are sampled each fixed
+tick. Singular transforms, invalid shapes and overlapping spawns fail explicitly.
+Rotation/shape changes are not swept: an updated transform must still have a valid,
+non-overlapping starting pose. Moving-vs-moving collision is not part of this static-world controller.

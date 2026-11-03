@@ -694,6 +694,11 @@
       "coveredLinePercent": 100,
       "coveredBranchPercent": 95,
       "coveredFunctionPercent": 100
+    },
+    "top-down/TopDownShape.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 95,
+      "coveredFunctionPercent": 100
     }
   }
 }
