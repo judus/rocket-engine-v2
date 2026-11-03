@@ -1,7 +1,7 @@
 import { Node2D } from '../../src/index.js';
 import type { Behavior } from '../../src/index.js';
 import { Inventory, validateStack } from '../shared/Inventory.js';
-import type { TopDownBody } from './TopDownPhysics.js';
+import type { TopDownBody } from '../../src/top-down/index.js';
 
 export class SupplyPickup extends Node2D {
   readonly item: string;

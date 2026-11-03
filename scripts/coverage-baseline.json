@@ -674,6 +674,21 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 94,
       "coveredFunctionPercent": 99.5
+    },
+    "top-down/TopDownPhysics.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 94,
+      "coveredFunctionPercent": 100
+    },
+    "top-down/TopDownMovement.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 95,
+      "coveredFunctionPercent": 100
+    },
+    "top-down/index.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 100,
+      "coveredFunctionPercent": 100
     }
   }
 }

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { Node2D } from '../src/index.js';
 import { Stage2D } from '../src/experimental/index.js';
 import { Inventory } from '../games/shared/Inventory.js';
-import { TopDownWorld, TopDownBody } from '../games/top-down/TopDownPhysics.js';
-import { TopDownMovement } from '../games/top-down/TopDownMovement.js';
+import { TopDownWorld, TopDownBody } from '../src/top-down/index.js';
+import { TopDownMovement } from '../src/top-down/index.js';
 import { Explorer, SupplyPatrol } from '../games/top-down/Explorer.js';
 import { SupplyPickup } from '../games/top-down/Pickups.js';
 import { PlatformerSolver } from '../games/platformer/PlatformerPhysics.js';
@@ -132,8 +132,8 @@ void test('top-down movement preserves analog magnitude, caps diagonals and appl
     Math.abs(Math.hypot(diagonal.x - 100, diagonal.y - 100) - 180) < 1e-8,
   );
   assert.ok(Math.abs(analog.x - 150) < 1e-8);
-  assert.equal(diagonal.body.width, 34);
-  assert.equal(diagonal.body.height, 30);
+  assert.equal(diagonal.body.collider.width, 34);
+  assert.equal(diagonal.body.collider.height, 30);
   straight.movement.move(-1, 0, true);
   s.tick();
   assert.ok(Math.abs(straight.x - (280 - 280 / 60)) < 1e-8);
@@ -161,7 +161,14 @@ void test('swept collisions block all four obstacle faces and respect configured
     const s = setup([{ x: 150, y: 150, width: 100, height: 100 }]);
     const node = s.stage.add({ x: x!, y: y! });
     const body = node.attach(
-      new TopDownBody({ width: 20, height: 20, world: s.world }),
+      new TopDownBody({
+        collider: {
+          node: node.add(new Node2D({ x: -10, y: -10 })),
+          width: 20,
+          height: 20,
+        },
+        world: s.world,
+      }),
     );
     body.setVelocity(vx!, vy!);
     s.tick(1, 1);
@@ -195,7 +202,16 @@ void test('world geometry is copied and obstacle order cannot change nearest con
     obstacles[0]!.x = 800;
     const node = s.stage.add({ x: 100, y: 200 });
     node
-      .attach(new TopDownBody({ width: 20, height: 20, world: s.world }))
+      .attach(
+        new TopDownBody({
+          collider: {
+            node: node.add(new Node2D({ x: -10, y: -10 })),
+            width: 20,
+            height: 20,
+          },
+          world: s.world,
+        }),
+      )
       .setVelocity(1000, 0);
     s.tick(1, 1);
     assert.equal(node.x, 140);

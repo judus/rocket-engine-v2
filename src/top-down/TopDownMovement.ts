@@ -1,4 +1,4 @@
-import type { Behavior, Node2D } from '../../src/index.js';
+import type { Behavior, Node2D } from '../Node2D.js';
 import type { TopDownBody } from './TopDownPhysics.js';
 
 export class TopDownMovement implements Behavior {

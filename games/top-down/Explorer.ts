@@ -1,9 +1,9 @@
 import { Node2D } from '../../src/index.js';
 import type { Behavior, FixedFrame } from '../../src/index.js';
 import { Inventory } from '../shared/Inventory.js';
-import { TopDownBody } from './TopDownPhysics.js';
-import type { TopDownWorld } from './TopDownPhysics.js';
-import { TopDownMovement } from './TopDownMovement.js';
+import { TopDownBody } from '../../src/top-down/index.js';
+import type { TopDownWorld } from '../../src/top-down/index.js';
+import { TopDownMovement } from '../../src/top-down/index.js';
 import { PickupInteraction } from './Pickups.js';
 import type { SupplyPickup } from './Pickups.js';
 
@@ -51,7 +51,16 @@ export class Explorer extends Node2D {
       },
     });
     try {
-      this.body = this.attach(new TopDownBody({ world, width, height }));
+      this.body = this.attach(
+        new TopDownBody({
+          world,
+          collider: {
+            node: this.add(new Node2D({ x: -width / 2, y: -height / 2 })),
+            width,
+            height,
+          },
+        }),
+      );
       this.movement = this.attach(
         new TopDownMovement({ body: this.body, speed, runSpeed }),
       );

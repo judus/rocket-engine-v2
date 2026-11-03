@@ -107,7 +107,7 @@ player.inventory.count('cell');
 
 `Explorer` attaches four independently configured capabilities:
 
-- `TopDownBody({ world, width, height })` owns centre-origin position integration and collision dimensions. It uses the shared `TopDownWorld` calculation; there is no gravity, world registry or extra clock. The world contains copied, validated static rectangles and bounds. Swept X-then-Y resolution blocks walls and allows sliding.
+- `TopDownBody({ world, collider })` owns centre-origin position integration and collision dimensions. It uses the shared `TopDownWorld` calculation; there is no gravity, world registry or extra clock. The world contains copied, validated static rectangles and bounds. Swept X-then-Y resolution blocks walls and allows sliding.
 - `TopDownMovement({ body, speed, runSpeed })` translates directional intent to body velocity. It preserves analog magnitude and normalizes diagonal input to avoid extra speed. It depends on its body, not inventory or pickups. Removing movement stops drive without removing the body or bag.
 - `Inventory({ capacity })` holds item-unit counts. It depends only on the entity lifetime, has no fixed work, and knows nothing about movement, physics or item locations. Add/remove operations validate quantities and either complete the entire request or leave the bag unchanged. This small game-example capability lives in `games/shared/`; it is also tested on the platformer Runner. It is not a production, crafting or equipment system.
 - `PickupInteraction({ body, inventory, pickups, canReach, radius })` is the game rule combining spatial access and storage. A request is processed after movement and physics. It picks the nearest reachable supply in the same layer, checks capacity and disposes the collected entity. Rocket's existing `sweepPointAabb` helper checks that no wall blocks the reach. Two characters cannot collect the same entity.
@@ -119,3 +119,14 @@ Removing the scout disposes its capabilities; recreating it creates a new empty 
 This example uses untransformed coordinates in one common world layer, static axis-aligned obstacles and no character/character collisions. Its waypoint route is explicitly clear of obstacles; it is not a pathfinding implementation. The dashed circle shows interaction range, not a physical collider. Configuration is supplied at construction.
 
 What is actually shared so far: Rocket's entity/fixed-order/lifetime machinery, a tested inventory capability and the existing segment intersection helper. The two games retain different movement and collision semantics. This is evidence for a small capability catalogue, not a reason to introduce a universal body/controller hierarchy yet.
+
+### Shared top-down movement
+
+The demo imports `TopDownWorld`, `TopDownBody` and `TopDownMovement` from
+`rocket-engine-v2/top-down`. The body references
+`{ node, width, height }`: geometry belongs to a separate descendant collider,
+whose local origin is its top-left corner. The demo offsets that node by half its
+size to preserve its original centre-origin movement. Speeds and world bounds
+use world pixels. Axis-aligned scaling and mirroring are supported; rotated
+colliders are rejected. This module owns no input bindings or game animation
+policy, and runs on Rocket's existing fixed clock.

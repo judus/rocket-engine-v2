@@ -1,6 +1,6 @@
-import { sweepPointAabb } from '../../src/projectiles/index.js';
-import { position2DWriter } from '../../src/index.js';
-import type { Behavior, Node2D } from '../../src/index.js';
+import { sweepPointAabb } from '../projectiles/index.js';
+import { position2DWriter } from '../Node2D.js';
+import type { Behavior, Node2D } from '../Node2D.js';
 
 export interface Rectangle {
   readonly x: number;
@@ -54,10 +54,13 @@ export class TopDownWorld {
         }) !== null,
     );
   }
-  validateSpawn(node: Node2D, width: number, height: number): void {
+  validateSpawn(
+    node: { x: number; y: number },
+    width: number,
+    height: number,
+  ): void {
     const b = this.bounds;
     if (
-      node.disposed ||
       ![node.x, node.y, width, height].every(Number.isFinite) ||
       width <= 0 ||
       height <= 0
@@ -85,7 +88,7 @@ export class TopDownWorld {
   }
   /** Axis-separated swept AABB movement, with deterministic X-then-Y sliding. */
   solve(
-    node: Node2D,
+    node: { x: number; y: number },
     width: number,
     height: number,
     vx: number,
@@ -116,12 +119,18 @@ export class TopDownWorld {
   }
 }
 
-/** Centre-origin body, independent of player input, AI and inventory. */
+/** Geometry belongs to the collider; the body only references it. */
+export interface TopDownCollider {
+  readonly node: Node2D;
+  readonly width: number;
+  readonly height: number;
+}
+
+/** World-space, axis-aligned kinematic body. The collider must be a descendant of its owner. */
 export class TopDownBody implements Behavior {
   readonly writes = [position2DWriter];
   readonly fixedOrder = 0;
-  readonly width: number;
-  readonly height: number;
+  readonly collider: TopDownCollider;
   readonly world: TopDownWorld;
   #owner: Node2D | null = null;
   #retired = false;
@@ -129,18 +138,19 @@ export class TopDownBody implements Behavior {
   #vy = 0;
   #steps = 0;
   constructor({
-    width,
-    height,
+    collider,
     world,
   }: {
-    width: number;
-    height: number;
+    collider: TopDownCollider;
     world: TopDownWorld;
   }) {
-    if (![width, height].every((n) => Number.isFinite(n) && n > 0))
+    if (
+      ![collider.width, collider.height].every(
+        (n) => Number.isFinite(n) && n > 0,
+      )
+    )
       throw new RangeError('Body dimensions must be positive and finite');
-    this.width = width;
-    this.height = height;
+    this.collider = collider;
     this.world = world;
   }
   get steps() {
@@ -149,7 +159,8 @@ export class TopDownBody implements Behavior {
   onAttach(node: Node2D): undefined {
     if (this.#owner || this.#retired)
       throw new Error('Body already attached or retired');
-    this.world.validateSpawn(node, this.width, this.height);
+    const bounds = this.#bounds(node);
+    this.world.validateSpawn(bounds, bounds.width, bounds.height);
     this.#owner = node;
   }
   assertOwner(node: Node2D): void {
@@ -165,20 +176,57 @@ export class TopDownBody implements Behavior {
   }
   fixedUpdate(dt: number): undefined {
     this.#assertLive();
+    if (!Number.isFinite(dt) || dt < 0)
+      throw new RangeError('Body timestep must be finite and non-negative');
+    const owner = this.#owner!;
+    const bounds = this.#bounds(owner);
+    const oldX = bounds.x,
+      oldY = bounds.y;
+    this.world.validateSpawn(bounds, bounds.width, bounds.height);
     this.world.solve(
-      this.#owner!,
-      this.width,
-      this.height,
+      bounds,
+      bounds.width,
+      bounds.height,
       this.#vx,
       this.#vy,
       dt,
     );
+    const position = owner.localToWorld({ x: 0, y: 0 });
+    const target = {
+      x: position.x + bounds.x - oldX,
+      y: position.y + bounds.y - oldY,
+    };
+    const local = owner.parent ? owner.parent.worldToLocal(target) : target;
+    owner.x = local.x;
+    owner.y = local.y;
     this.#steps++;
   }
   dispose(): undefined {
     this.#retired = true;
     this.#owner = null;
     this.#vx = this.#vy = 0;
+  }
+  #bounds(owner: Node2D): {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } {
+    const { node, width, height } = this.collider;
+    if (node.disposed) throw new Error('Collider is disposed');
+    let ancestor = node.parent;
+    while (ancestor && ancestor !== owner) ancestor = ancestor.parent;
+    if (!ancestor)
+      throw new Error('Collider must be a descendant of the body owner');
+    const a = node.localToWorld({ x: 0, y: 0 });
+    const b = node.localToWorld({ x: width, y: 0 });
+    const c = node.localToWorld({ x: 0, y: height });
+    if (Math.abs(b.y - a.y) > 1e-8 || Math.abs(c.x - a.x) > 1e-8)
+      throw new Error('Top-down colliders must be axis-aligned');
+    const w = Math.abs(b.x - a.x),
+      h = Math.abs(c.y - a.y);
+    rectangle({ x: a.x, y: a.y, width: w, height: h });
+    return { x: (a.x + b.x) / 2, y: (a.y + c.y) / 2, width: w, height: h };
   }
   #assertLive(): void {
     if (this.#retired || !this.#owner || this.#owner.disposed)

@@ -1,5 +1,5 @@
 import { createApp } from '../../src/experimental/index.js';
-import { TopDownWorld } from './TopDownPhysics.js';
+import { TopDownWorld } from '../../src/top-down/index.js';
 import { Explorer, SupplyPatrol } from './Explorer.js';
 import { SupplyPickup } from './Pickups.js';
 import { courtyard, scoutRoute } from './level.js';
@@ -29,7 +29,7 @@ const app = createApp({
     if (controls.fixed.pressed('interact')) player.interaction.request();
   },
   update(): undefined {
-    bags.value = `YOU · ${player.inventory.count('cell')}/${player.inventory.capacity} cells · ${player.body.width}×${player.body.height} body | SCOUT · ${scout ? `${scout.inventory.count('cell')}/${scout.inventory.capacity} cells · ${scout.body.width}×${scout.body.height} body` : 'removed'} | Supplies remaining: ${pickups.filter((p) => !p.disposed).length}`;
+    bags.value = `YOU · ${player.inventory.count('cell')}/${player.inventory.capacity} cells · ${player.body.collider.width}×${player.body.collider.height} body | SCOUT · ${scout ? `${scout.inventory.count('cell')}/${scout.inventory.capacity} cells · ${scout.body.collider.width}×${scout.body.collider.height} body` : 'removed'} | Supplies remaining: ${pickups.filter((p) => !p.disposed).length}`;
     const message = messages[player.interaction.result];
     if (feedback.value !== message) feedback.value = message;
   },
@@ -67,10 +67,18 @@ const app = createApp({
     ctx.fillText('SALVAGE COURTYARD', 28, 40);
     ctx.font = '14px system-ui';
     ctx.fillStyle = '#8ce4cf';
-    ctx.fillText('YOU', player.x - 13, player.y - player.body.height / 2 - 12);
+    ctx.fillText(
+      'YOU',
+      player.x - 13,
+      player.y - player.body.collider.height / 2 - 12,
+    );
     if (scout) {
       ctx.fillStyle = '#efbe78';
-      ctx.fillText('SCOUT', scout.x - 22, scout.y - scout.body.height / 2 - 12);
+      ctx.fillText(
+        'SCOUT',
+        scout.x - 22,
+        scout.y - scout.body.collider.height / 2 - 12,
+      );
     }
     ctx.strokeStyle = '#8ce4cf44';
     ctx.setLineDash([3, 7]);
