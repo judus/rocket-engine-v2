@@ -1,17 +1,17 @@
 import {
-  TopDownShape,
+  Shape2D,
   shapeBounds,
   shapesOverlap,
   sweepShape,
   type Convex,
-} from './TopDownShape.js';
+} from '../physics/2d/Shape2D.js';
 import {
   polygon,
   overlapsPolygon,
   sweepPolygon,
   crossesPolygon,
   type Polygon,
-} from './polygon.js';
+} from '../physics/2d/polygon.js';
 import { sweepPointAabb } from '../projectiles/index.js';
 import { position2DWriter } from '../Node2D.js';
 import type { Behavior, Node2D } from '../Node2D.js';
@@ -67,7 +67,7 @@ export class TopDownWorld {
           { x: r.x, y: r.y + r.height },
         ]),
       ),
-      ...this.polygons.flatMap((p) => new TopDownShape(p).pieces),
+      ...this.polygons.flatMap((p) => new Shape2D(p).pieces),
     ]);
   }
   /** Engine-owned prepared geometry; TopDownBody supplies its transformed convex pieces. */
@@ -216,7 +216,7 @@ export class TopDownBody implements Behavior {
   readonly fixedOrder = 0;
   readonly collider: TopDownCollider;
   readonly world: TopDownWorld;
-  readonly #shape: TopDownShape | null;
+  readonly #shape: Shape2D | null;
   #owner: Node2D | null = null;
   #retired = false;
   #vx = 0;
@@ -236,7 +236,7 @@ export class TopDownBody implements Behavior {
     )
       throw new RangeError('Body dimensions must be positive and finite');
     this.#shape = collider.rings
-      ? new TopDownShape({ rings: collider.rings })
+      ? new Shape2D({ rings: collider.rings })
       : null;
     this.collider = collider;
     this.world = world;

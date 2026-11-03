@@ -73,6 +73,14 @@
     "./top-down": {
       "types": "./dist/src/top-down/index.d.ts",
       "import": "./dist/src/top-down/index.js"
+    },
+    "./physics/2d": {
+      "types": "./dist/src/physics/2d/index.d.ts",
+      "import": "./dist/src/physics/2d/index.js"
+    },
+    "./scripts": {
+      "types": "./dist/src/scripts/index.d.ts",
+      "import": "./dist/src/scripts/index.js"
     }
   },
   "scripts": {

@@ -36,6 +36,7 @@ export interface InputPreset {
 interface Action {
   kind: ActionKind;
   handler?: ActionHandler;
+  listeners: Set<ActionHandler>;
   value: number;
   mapping?: ActionMapping;
 }
@@ -83,6 +84,7 @@ export class ActionContext {
       throw new Error('Invalid or duplicate action');
     this.#actions.set(name, {
       kind,
+      listeners: new Set(),
       value: 0,
       ...(handler ? { handler } : {}),
     });
@@ -92,6 +94,21 @@ export class ActionContext {
     assertSynchronous(handler, 'action handler');
     this.#action(name).handler = handler;
     return this;
+  }
+  /** Additive, independently disposable subscription; on() retains its replacement semantics. */
+  subscribe(name: string, handler: ActionHandler): { dispose(): undefined } {
+    assertSynchronous(handler, 'action subscriber');
+    const listeners = this.#action(name).listeners;
+    // Each registration owns a distinct subscription even for the same callback.
+    const listener: ActionHandler = (event) => {
+      invokeSynchronous(handler, undefined, [event], 'input action subscriber');
+    };
+    listeners.add(listener);
+    return {
+      dispose: () => {
+        listeners.delete(listener);
+      },
+    };
   }
   map(name: string, mapping: ActionMapping): this {
     const action = this.#action(name);
@@ -215,6 +232,14 @@ export class ActionContext {
   }
   #emit(action: Action, event: ActionEvent): void {
     invokeSynchronous(action.handler, undefined, [event], 'input action');
+    for (const listener of [...action.listeners])
+      if (action.listeners.has(listener))
+        invokeSynchronous(
+          listener,
+          undefined,
+          [event],
+          'input action subscriber',
+        );
   }
   cancel(): void {
     this.#active = false;

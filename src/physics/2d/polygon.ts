@@ -1,4 +1,4 @@
-import type { Point } from '../types.js';
+import type { Point } from '../../types.js';
 export interface Polygon {
   readonly rings: readonly (readonly Point[])[];
 }

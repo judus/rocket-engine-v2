@@ -281,3 +281,38 @@ void test('focus-bound cursor mode keeps keyboard actions and excludes mouse fir
     assert.equal(controls.value('fire'), 0);
     await app.dispose();
   }));
+
+void test('disposable action subscribers coexist with the primary handler and clean up independently', () =>
+  withHost(async (host) => {
+    const app = new Rocket(),
+      scene = app.scene(new Scene2D());
+    const input = app.use(Input).actions(scene).use(topDownInput);
+    let primary = 0,
+      first = 0,
+      second = 0;
+    input.on('interact', () => {
+      primary++;
+    });
+    const a = input.subscribe('interact', () => {
+      first++;
+    });
+    const b = input.subscribe('interact', () => {
+      second++;
+    });
+    const view = app.view({ target: host.target, scene });
+    input.bind(view);
+    view.canvas.focus();
+    await app.start();
+    view.canvas.dispatchEvent(new Key('keydown', 'KeyF'));
+    host.frame(0);
+    assert.deepEqual([primary, first, second], [1, 1, 1]);
+    a.dispose();
+    a.dispose();
+    view.canvas.dispatchEvent(new Key('keyup', 'KeyF'));
+    host.frame(16);
+    view.canvas.dispatchEvent(new Key('keydown', 'KeyF'));
+    host.frame(32);
+    assert.deepEqual([primary, first, second], [2, 1, 2]);
+    b.dispose();
+    await app.dispose();
+  }));

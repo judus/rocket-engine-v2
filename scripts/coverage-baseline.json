@@ -690,20 +690,35 @@
       "coveredBranchPercent": 100,
       "coveredFunctionPercent": 100
     },
-    "top-down/polygon.js": {
-      "coveredLinePercent": 100,
-      "coveredBranchPercent": 95,
-      "coveredFunctionPercent": 100
-    },
-    "top-down/TopDownShape.js": {
-      "coveredLinePercent": 100,
-      "coveredBranchPercent": 95,
-      "coveredFunctionPercent": 100
-    },
     "top-down/TopDownInteractions.js": {
       "lines": 100,
       "branches": 97,
       "functions": 100
+    },
+    "physics/2d/Shape2D.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 95,
+      "coveredFunctionPercent": 100
+    },
+    "physics/2d/polygon.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 95,
+      "coveredFunctionPercent": 100
+    },
+    "physics/2d/index.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 100,
+      "coveredFunctionPercent": 100
+    },
+    "physics/2d/OverlapWorld2D.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 97,
+      "coveredFunctionPercent": 100
+    },
+    "scripts/index.js": {
+      "coveredLinePercent": 97,
+      "coveredBranchPercent": 97,
+      "coveredFunctionPercent": 100
     }
   }
 }

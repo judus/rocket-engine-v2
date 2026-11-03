@@ -1,5 +1,5 @@
-import type { Node2D } from '../Node2D.js';
-import type { Point } from '../types.js';
+import type { Node2D } from '../../Node2D.js';
+import type { Point } from '../../types.js';
 import { polygon, type Polygon } from './polygon.js';
 
 export type Convex = readonly Point[];
@@ -7,7 +7,7 @@ const EPS = 1e-8;
 /** Validated immutable polygon, decomposed once into convex vertical slabs.
  * Even-odd edge pairing preserves concavities and holes without a convex hull.
  */
-export class TopDownShape {
+export class Shape2D {
   readonly pieces: readonly Convex[];
   constructor(value: Polygon) {
     const rings = polygon(value).rings;
