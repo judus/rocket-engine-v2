@@ -699,6 +699,11 @@
       "coveredLinePercent": 100,
       "coveredBranchPercent": 95,
       "coveredFunctionPercent": 100
+    },
+    "top-down/TopDownInteractions.js": {
+      "lines": 100,
+      "branches": 97,
+      "functions": 100
     }
   }
 }

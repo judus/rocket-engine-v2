@@ -148,3 +148,5 @@ collider transforms (including rotation, scale and mirroring) are sampled each f
 tick. Singular transforms, invalid shapes and overlapping spawns fail explicitly.
 Rotation/shape changes are not swept: an updated transform must still have a valid,
 non-overlapping starting pose. Moving-vs-moving collision is not part of this static-world controller.
+
+`TopDownInteractions` provides proximity selection independently of collision. Register stable IDs, Node2D targets, world-pixel radii, labels and synchronous callbacks; retain/dispose each registration. `nearest(actor)` ignores hidden/disposed targets and the actor's subtree, choosing shortest distance then lexicographic ID. `activate(actor)` rechecks and invokes exactly that target. The session owns/disposes the registry. Bind a named Press action using ActionContext; presentation and gameplay responses remain consumer-owned. This is proximity-only, without facing or obstacle occlusion.
