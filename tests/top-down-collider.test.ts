@@ -51,3 +51,28 @@ void test('mirrored collider retains its footprint', () => {
   assert.equal(owner.localToWorld({ x: 0, y: 0 }).x, 90);
   parent.dispose();
 });
+
+void test('repeated fractional steps preserve exact wall contact and allow sliding', () => {
+  const owner = new Node2D({ x: 40, y: 48 });
+  const node = owner.add(new Node2D({ x: -8 }));
+  const world = new TopDownWorld({
+    bounds: { x: 0, y: 0, width: 256, height: 192 },
+    obstacles: [{ x: 96, y: 32, width: 96, height: 64 }],
+  });
+  const body = owner.attach(
+    new TopDownBody({
+      collider: { node, width: 16, height: 8 },
+      world,
+    }),
+  );
+  body.setVelocity(70, 0);
+  for (let i = 0; i < 300; i++) body.fixedUpdate(1 / 60);
+  assert.equal(owner.x, 88);
+  body.setVelocity(0, 70);
+  for (let i = 0; i < 60; i++) body.fixedUpdate(1 / 60);
+  assert.ok(owner.y > 96);
+  body.setVelocity(70, 0);
+  for (let i = 0; i < 60; i++) body.fixedUpdate(1 / 60);
+  assert.ok(owner.x > 96);
+  owner.dispose();
+});

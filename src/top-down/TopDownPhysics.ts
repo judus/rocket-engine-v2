@@ -192,9 +192,10 @@ export class TopDownBody implements Behavior {
       dt,
     );
     const position = owner.localToWorld({ x: 0, y: 0 });
+    // Preserve the collider offset without adding and subtracting the owner position.
     const target = {
-      x: position.x + bounds.x - oldX,
-      y: position.y + bounds.y - oldY,
+      x: bounds.x - (oldX - position.x),
+      y: bounds.y - (oldY - position.y),
     };
     const local = owner.parent ? owner.parent.worldToLocal(target) : target;
     owner.x = local.x;
@@ -226,7 +227,8 @@ export class TopDownBody implements Behavior {
     const w = Math.abs(b.x - a.x),
       h = Math.abs(c.y - a.y);
     rectangle({ x: a.x, y: a.y, width: w, height: h });
-    return { x: (a.x + b.x) / 2, y: (a.y + c.y) / 2, width: w, height: h };
+    const center = node.localToWorld({ x: width / 2, y: height / 2 });
+    return { ...center, width: w, height: h };
   }
   #assertLive(): void {
     if (this.#retired || !this.#owner || this.#owner.disposed)
