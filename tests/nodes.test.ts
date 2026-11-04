@@ -206,12 +206,12 @@ void test('exclusive ownership, cycle rejection and synchronous behavior contrac
   assert.throws(() => scene.root.add(b), /owned/);
   const behavior = a.attach({});
   assert.throws(() => b.attach(behavior), /owned/);
-  // @ts-expect-error Async behavior hooks also fail for untyped callers at runtime.
+  // eslint-disable-next-line @typescript-eslint/no-misused-promises -- exercise runtime rejection
   assert.throws(() => a.attach({ async update() {} }), /synchronous/);
-  // @ts-expect-error Async cleanup is unsupported for nodes.
+  // eslint-disable-next-line @typescript-eslint/no-misused-promises -- exercise runtime rejection
   assert.throws(() => a.attach({ async dispose() {} }), /synchronous/);
   a.attach({
-    // @ts-expect-error Ordinary Promise-returning hooks violate the same contract.
+    // eslint-disable-next-line @typescript-eslint/no-misused-promises -- exercise runtime rejection
     update() {
       return Promise.resolve();
     },

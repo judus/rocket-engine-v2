@@ -32,12 +32,6 @@ export function publicTypes(app: Rocket): void {
   node.x = 'left';
   // @ts-expect-error Draw hooks cannot suspend between views.
   app.scene({ async draw() {} });
-  node.attach({
-    // @ts-expect-error Ordinary Promise-returning hooks are rejected too.
-    update() {
-      return Promise.resolve();
-    },
-  });
   // @ts-expect-error Camera zoom has a numeric contract.
   app.view({ target: '#main', scene }).camera.zoom = 'close';
 }

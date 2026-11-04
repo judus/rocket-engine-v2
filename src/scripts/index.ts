@@ -22,6 +22,8 @@ export interface ScriptContext2D {
  * no constructor reflection or automatic service lookup is involved.
  *
  * Override start/update/fixedUpdate/stop for game logic. None requires super.
+ * Hooks return void: ordinary methods need no return annotation. Async hooks remain
+ * unsupported and are rejected at runtime; return values are ignored.
  * Constructors initialize local state; acquire resources in start or later hooks.
  * onAttach/onAttached/dispose are engine lifecycle plumbing: do not override them in scripts.
  * See docs/AREAS-SCRIPTS-2D.md for scheduling and error semantics.
@@ -44,17 +46,17 @@ export class NodeScript2D implements Behavior {
   /** Runs once after attachment completes and the tree is unlocked, before updates. Use own/onAction here to acquire resources.
    * A failed start still invokes stop and releases all resources already acquired.
    */
-  start(): undefined {}
+  start(): void {}
   /** Per-frame game logic; dt is seconds, frame carries the engine clock. No super call needed. */
-  update(_dt: number, _frame: Frame): undefined {}
+  update(_dt: number, _frame: Frame): void {}
   /** Fixed-clock game logic; dt is seconds. Overlap queries see the most recently
    * published world snapshot. The host schedules overlap detection after movement.
    */
-  fixedUpdate(_dt: number, _frame: FixedFrame): undefined {}
+  fixedUpdate(_dt: number, _frame: FixedFrame): void {}
   /** Runs once when a started script is disposed, before owned resources are released.
    * Do not acquire resources here. Cleanup continues even if this hook throws.
    */
-  stop(): undefined {}
+  stop(): void {}
   /** Register a cleanup function or disposable. Released in reverse acquisition order
    * after stop, including failed startup. Returns the same resource for convenient assignment.
    */
@@ -138,14 +140,14 @@ export class AreaScript2D extends NodeScript2D {
   }
   /** Called for a newly detected collider after all area snapshots are published.
    * other.node identifies its owner. Initial overlaps enter on the first world update.
-   * Must synchronously return undefined; exceptions propagate to the host.
+   * Must complete synchronously; return values are ignored and exceptions propagate to the host.
    */
-  entered(_other: Collider2D): undefined {}
+  entered(_other: Collider2D): void {}
   /** Called after a collider leaves the snapshot, including disable/disposal detected
    * on the next update. All exits precede entries. No exits are emitted to a disposed
    * area or during world teardown. Mutations in callbacks affect the next detection pass.
    */
-  exited(_other: Collider2D): undefined {}
+  exited(_other: Collider2D): void {}
   /** Engine attachment entry point. Override start/entered/exited instead. */
   override onAttached(node: Node2D): undefined {
     super.onAttached(node);

@@ -81,6 +81,18 @@
     "./scripts": {
       "types": "./dist/src/scripts/index.d.ts",
       "import": "./dist/src/scripts/index.js"
+    },
+    "./resources": {
+      "types": "./dist/src/resources/index.d.ts",
+      "import": "./dist/src/resources/index.js"
+    },
+    "./plugins": {
+      "types": "./dist/src/plugins/index.d.ts",
+      "import": "./dist/src/plugins/index.js"
+    },
+    "./plugins/production": {
+      "types": "./dist/src/plugins/production/index.d.ts",
+      "import": "./dist/src/plugins/production/index.js"
     }
   },
   "scripts": {
@@ -115,13 +127,17 @@
   },
   "peerDependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",
-    "matter-js": "0.20.0"
+    "matter-js": "0.20.0",
+    "production-workshop": "2.4.0-farwake.1"
   },
   "peerDependenciesMeta": {
     "matter-js": {
       "optional": true
     },
     "@modelcontextprotocol/sdk": {
+      "optional": true
+    },
+    "production-workshop": {
       "optional": true
     }
   }

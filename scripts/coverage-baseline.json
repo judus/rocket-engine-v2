@@ -724,6 +724,21 @@
       "coveredLinePercent": 97,
       "coveredBranchPercent": 97,
       "coveredFunctionPercent": 100
+    },
+    "resources/index.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
+    },
+    "plugins/index.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 90
+    },
+    "plugins/production/index.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
     }
   }
 }

@@ -111,17 +111,17 @@ void test('class scripts start after attachment, dispatch area hooks and clean r
   overlaps.register(new Collider2D({ id: 'other', node: new Node2D(), shape }));
   const calls: string[] = [];
   class Script extends AreaScript2D {
-    override start(): undefined {
+    override start() {
       this.own(() => {
         calls.push('cleanup');
       });
       calls.push('start');
     }
-    override entered(other: Collider2D): undefined {
+    override entered(other: Collider2D) {
       assert.equal(this.area.overlaps.has(other), true);
       calls.push(other.id);
     }
-    override stop(): undefined {
+    override stop() {
       calls.push('stop');
     }
   }
@@ -147,7 +147,7 @@ void test('class scripts start after attachment, dispatch area hooks and clean r
   plain.stop();
   plain.dispose();
   class Broken extends NodeScript2D {
-    override start(): undefined {
+    override start() {
       this.own(() => {
         throw Error('cleanup');
       });
@@ -181,10 +181,10 @@ void test('script lifecycle rejects wrong ownership and cleans failed stop plus 
     acquire() {
       this.own(() => {});
     }
-    override start(): undefined {
+    override start() {
       this.onAction('use', () => {});
     }
-    override stop(): undefined {
+    override stop() {
       throw Error('stop failed');
     }
   }
@@ -298,7 +298,7 @@ void test('script startup runs after attachment and cleans created child resourc
       updates = 0;
     let child: Node2D | undefined;
     class Script extends NodeScript2D {
-      override start(): undefined {
+      override start() {
         starts++;
         child = this.node.add(new Node2D());
         this.own(() => {
@@ -306,10 +306,10 @@ void test('script startup runs after attachment and cleans created child resourc
         });
         if (fail) throw new Error('startup failure');
       }
-      override stop(): undefined {
+      override stop() {
         stops++;
       }
-      override update(): undefined {
+      override update() {
         updates++;
       }
     }

@@ -41,14 +41,14 @@ export interface Behavior {
   readonly requires?: readonly Behavior[];
   readonly writes?: readonly symbol[];
   /** Validate/acquire non-tree capabilities while structural mutation is locked. */
-  onAttach?(node: Node2D): undefined;
+  onAttach?(node: Node2D): void;
   /** Runs after registration and unlocking. May create child nodes or attach behaviors.
    * If it throws, this attachment is removed and dispose is called to release resources.
    */
-  onAttached?(node: Node2D): undefined;
-  fixedUpdate?(dt: number, frame: FixedFrame, node: Node2D): undefined;
-  update?(dt: number, frame: Frame, node: Node2D): undefined;
-  dispose?(node: Node2D): undefined;
+  onAttached?(node: Node2D): void;
+  fixedUpdate?(dt: number, frame: FixedFrame, node: Node2D): void;
+  update?(dt: number, frame: Frame, node: Node2D): void;
+  dispose?(node: Node2D): void;
 }
 export interface NodeOptions {
   /** Human-readable path segment; unnamed engine internals are omitted from named lookup. */
