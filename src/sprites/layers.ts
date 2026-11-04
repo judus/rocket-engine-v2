@@ -189,14 +189,15 @@ export function sampleLayers(
     snapshot.phase < start ||
     (snapshot.mode !== 'loop' && snapshot.mode !== 'once') ||
     !Number.isFinite(snapshot.rate) ||
-    snapshot.rate < 0 ||
     typeof snapshot.generation !== 'bigint' ||
     snapshot.generation < 1n ||
     (status !== 'playing' && status !== 'paused' && status !== 'completed') ||
     (status === 'completed'
       ? snapshot.mode !== 'once' ||
-        index !== clip.steps.length - 1 ||
-        snapshot.phase !== clip.duration
+        !(
+          (index === 0 && snapshot.phase === 0) ||
+          (index === clip.steps.length - 1 && snapshot.phase === clip.duration)
+        )
       : snapshot.phase > step.end ||
         (snapshot.phase === step.end && index !== clip.steps.length - 1))
   )

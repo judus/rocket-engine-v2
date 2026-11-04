@@ -60,7 +60,7 @@ export class AnimationPlayer {
     if (!restart && clip === this.#clip && mode === this.#mode) return;
     this.#clip = clip;
     this.#mode = mode;
-    this.#phase = 0;
+    this.#phase = this.#rate < 0 ? clip.duration : 0;
     this.#generation++;
     this.#status = 'playing';
   }
@@ -75,7 +75,7 @@ export class AnimationPlayer {
   reset(): void {
     this.#live();
     if (!this.#clip) return;
-    this.#phase = 0;
+    this.#phase = this.#rate < 0 ? this.#clip.duration : 0;
     this.#generation++;
     this.#status = 'paused';
   }
@@ -90,10 +90,12 @@ export class AnimationPlayer {
     this.#generation++;
     if (this.#status === 'completed') this.#status = 'paused';
   }
+  /** Signed speed: negative runs backwards, zero freezes. Changing sign preserves phase.
+   * Set before play/reset to start at the corresponding endpoint. Completion is not resumed.
+   */
   setRate(rate: number): void {
     this.#live();
-    if (!Number.isFinite(rate) || rate < 0)
-      throw new RangeError('Rate must be finite and nonnegative');
+    if (!Number.isFinite(rate)) throw new RangeError('Rate must be finite');
     this.#rate = rate;
   }
   advance(dtSeconds: number): Completion | null {
@@ -106,6 +108,28 @@ export class AnimationPlayer {
     const clip = this.#clip;
     if (!clip || this.#status !== 'playing' || elapsed === 0) return null;
     const remaining = clip.duration - this.#phase;
+    if (elapsed < 0) {
+      const distance = -elapsed;
+      if (this.#mode === 'once') {
+        if (distance >= this.#phase) {
+          this.#phase = 0;
+          this.#status = 'completed';
+          return Object.freeze({
+            clip: clip.name,
+            generation: this.#generation,
+          });
+        }
+        this.#phase -= distance;
+      } else {
+        const step = distance % clip.duration;
+        this.#phase =
+          step > this.#phase
+            ? clip.duration - (step - this.#phase)
+            : this.#phase - step;
+        if (this.#phase >= clip.duration) this.#phase = 0;
+      }
+      return null;
+    }
     if (this.#mode === 'once') {
       if (elapsed >= remaining || this.#phase + elapsed >= clip.duration) {
         this.#phase = clip.duration;
@@ -127,7 +151,7 @@ export class AnimationPlayer {
       atlas = this.#atlas;
     if (!clip || !atlas) return null;
     let index: number;
-    if (this.#status === 'completed') index = clip.steps.length - 1;
+    if (this.#phase === clip.duration) index = clip.steps.length - 1;
     else {
       let low = 0,
         high = clip.steps.length - 1;

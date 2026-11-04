@@ -739,6 +739,21 @@
       "coveredLinePercent": 99.5,
       "coveredBranchPercent": 99.5,
       "coveredFunctionPercent": 99.5
+    },
+    "PlayerControls.js": {
+      "coveredLinePercent": 97,
+      "coveredBranchPercent": 97,
+      "coveredFunctionPercent": 99.5
+    },
+    "top-down/TopDownControl.js": {
+      "coveredLinePercent": 99.5,
+      "coveredBranchPercent": 99.5,
+      "coveredFunctionPercent": 99.5
+    },
+    "top-down/TopDownController.js": {
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 95,
+      "coveredFunctionPercent": 100
     }
   }
 }

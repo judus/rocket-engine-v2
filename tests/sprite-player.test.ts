@@ -193,7 +193,7 @@ void test('invalid commands and times do not mutate state, including paused and 
     const before = p.snapshot;
     for (const dt of [-1, NaN, Infinity, -Infinity])
       assert.throws(() => p.advance(dt), RangeError);
-    for (const rate of [-1, NaN, Infinity])
+    for (const rate of [NaN, Infinity, -Infinity])
       assert.throws(() => p.setRate(rate), RangeError);
     assert.throws(() => p.play('missing'), RangeError);
     assert.throws(
@@ -492,4 +492,57 @@ void test('seek samples boundaries immediately and preserves pause, rate and mod
   assert.equal(p.snapshot?.frameIndex, 0);
   p.dispose();
   assert.throws(() => p.seek(0), /disposed/);
+});
+
+void test('reverse playback preserves phase on direction changes and completes at the first frame', () => {
+  const p = player();
+  p.setRate(-1);
+  p.play('walk', { mode: 'once' });
+  assert.equal(p.snapshot?.phase, 0.75);
+  assert.equal(p.snapshot?.name, 'b');
+  p.advance(0.625);
+  assert.equal(p.snapshot?.name, 'a');
+  assert.deepEqual(p.advance(0.125), { clip: 'walk', generation: 1n });
+  assert.equal(p.snapshot?.phase, 0);
+  assert.equal(p.snapshot?.name, 'a');
+  assert.equal(p.advance(1), null);
+  p.setRate(1);
+  assert.equal(p.snapshot?.name, 'a');
+  p.resume();
+  assert.equal(p.status, 'completed');
+  p.seek(0.25);
+  p.resume();
+  p.setRate(-1);
+  p.advance(0.125);
+  assert.equal(p.snapshot?.phase, 0.125);
+  p.setRate(1);
+  p.advance(0.125);
+  assert.equal(p.snapshot?.phase, 0.25);
+  p.setRate(-1);
+  p.reset();
+  assert.equal(p.snapshot?.phase, 0.75);
+  assert.equal(p.status, 'paused');
+});
+void test('reverse looping handles wrap, multiple loops, zero rate and partitioned time', () => {
+  const p = player(),
+    split = player();
+  for (const item of [p, split]) {
+    item.setRate(-1);
+    item.play('walk');
+  }
+  p.advance(10.4375);
+  for (let i = 0; i < 167; i++) split.advance(0.0625);
+  assert.deepEqual(split.snapshot, p.snapshot);
+  p.seek(0);
+  p.advance(0.125);
+  assert.equal(p.snapshot?.phase, 0.625);
+  p.advance(0.75 * 1_000_000 + 0.625);
+  assert.equal(p.snapshot?.phase, 0);
+  p.setRate(0);
+  p.advance(100);
+  assert.equal(p.snapshot?.phase, 0);
+  p.setRate(-2);
+  const before = p.snapshot;
+  assert.throws(() => p.advance(Number.MAX_VALUE), /overflow/);
+  assert.deepEqual(p.snapshot, before);
 });

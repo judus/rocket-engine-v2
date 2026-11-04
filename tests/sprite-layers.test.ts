@@ -261,7 +261,7 @@ void test('validates structural timeline compatibility and rejects impossible pl
     { phase: 0.25 },
     { phase: NaN },
     { mode: 'bad' },
-    { rate: -1 },
+    { rate: Number.NaN },
     { generation: 0n },
     { status: 'disposed' },
     { status: 'completed' },
@@ -307,4 +307,19 @@ void test('seeking samples all layers including the exact endpoint without compl
   assert.equal(sampleLayers(set, p.snapshot)?.layers[2]?.frame.name, 'high');
   p.seek(0);
   assert.equal(sampleLayers(set, p.snapshot)?.layers[0]?.frame.name, 'low');
+});
+
+void test('layer snapshots support reverse motion and completion at zero', () => {
+  const p = playing(),
+    set = appearance();
+  p.setRate(-1);
+  p.play('walk', { mode: 'once' });
+  assert.ok(sampleLayers(set, p.snapshot));
+  p.advance(0.1);
+  assert.equal(p.snapshot?.rate, -1);
+  assert.ok(sampleLayers(set, p.snapshot));
+  p.advance(100);
+  assert.equal(p.status, 'completed');
+  assert.ok(sampleLayers(set, p.snapshot));
+  assert.equal(p.snapshot?.frameIndex, 0);
 });

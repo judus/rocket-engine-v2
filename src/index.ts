@@ -90,3 +90,5 @@ export type {
   NodePropertyTypes,
 } from './NodeProperties.js';
 export type { NodeClass } from './Node2D.js';
+export { PlayerControls } from './PlayerControls.js';
+export type { ControlBinding } from './PlayerControls.js';

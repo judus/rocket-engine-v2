@@ -40,21 +40,40 @@ function rectangle(value: Rectangle): Readonly<Rectangle> {
     );
   return Object.freeze({ ...value });
 }
-/** Shared static world calculation. Bodies call it on Rocket's fixed clock; it owns no clock or registry. */
+/** Shared kinematic world calculation. Bodies call it on Rocket's fixed clock; it owns no clock or registry. */
 export class TopDownWorld {
   readonly bounds: Readonly<Rectangle>;
   readonly obstacles: readonly Readonly<Rectangle>[];
   readonly polygons: readonly Polygon[];
   readonly #pieces: readonly Convex[];
+  readonly colliders: readonly TopDownCollider[];
+  readonly #shapes: readonly Shape2D[];
   constructor({
     bounds,
     obstacles,
     polygons = [],
+    colliders = [],
   }: {
     bounds: Rectangle;
     obstacles: readonly Rectangle[];
     polygons?: readonly Polygon[];
+    /** Live obstacle transforms; exclude the body being solved. Stable scene order gives deterministic kinematic priority. */
+    colliders?: readonly TopDownCollider[];
   }) {
+    this.colliders = Object.freeze([...colliders]);
+    this.#shapes = colliders.map(
+      (c) =>
+        new Shape2D({
+          rings: c.rings ?? [
+            [
+              { x: 0, y: 0 },
+              { x: c.width, y: 0 },
+              { x: c.width, y: c.height },
+              { x: 0, y: c.height },
+            ],
+          ],
+        }),
+    );
     this.bounds = rectangle(bounds);
     this.obstacles = Object.freeze(obstacles.map(rectangle));
     this.polygons = Object.freeze(polygons.map(polygon));
@@ -70,6 +89,14 @@ export class TopDownWorld {
       ...this.polygons.flatMap((p) => new Shape2D(p).pieces),
     ]);
   }
+  #obstaclePieces(): readonly Convex[] {
+    return [
+      ...this.#pieces,
+      ...this.colliders.flatMap((c, i) =>
+        c.node.disposed ? [] : this.#shapes[i]!.worldPieces(c.node),
+      ),
+    ];
+  }
   /** Engine-owned prepared geometry; TopDownBody supplies its transformed convex pieces. */
   validateShape(pieces: readonly Convex[]): void {
     const box = shapeBounds(pieces),
@@ -81,7 +108,7 @@ export class TopDownWorld {
       box.maxY > b.y + b.height + 1e-8
     )
       throw new RangeError('Body spawn must fit world bounds');
-    if (shapesOverlap(pieces, this.#pieces))
+    if (shapesOverlap(pieces, this.#obstaclePieces()))
       throw new Error('Body spawn overlaps an obstacle');
   }
   /** Continuous polygon translation with the same X-then-Y sliding contract as rectangles. */
@@ -92,17 +119,18 @@ export class TopDownWorld {
     dt: number,
   ): { x: number; y: number } {
     const box = shapeBounds(pieces),
-      b = this.bounds;
+      b = this.bounds,
+      obstacles = this.#obstaclePieces();
     let x = Math.max(
       b.x - box.minX,
       Math.min(b.x + b.width - box.maxX, vx * dt),
     );
-    x *= sweepShape(pieces, this.#pieces, { x: 0, y: 0 }, { x, y: 0 });
+    x *= sweepShape(pieces, obstacles, { x: 0, y: 0 }, { x, y: 0 });
     let y = Math.max(
       b.y - box.minY,
       Math.min(b.y + b.height - box.maxY, vy * dt),
     );
-    y *= sweepShape(pieces, this.#pieces, { x, y: 0 }, { x: 0, y });
+    y *= sweepShape(pieces, obstacles, { x, y: 0 }, { x: 0, y });
     return { x, y };
   }
   canReach(
@@ -110,6 +138,11 @@ export class TopDownWorld {
     to: { x: number; y: number },
   ): boolean {
     return (
+      !this.colliders
+        .flatMap((c, i) =>
+          c.node.disposed ? [] : this.#shapes[i]!.worldPieces(c.node),
+        )
+        .some((ring) => crossesPolygon({ rings: [ring] }, from, to)) &&
       !this.polygons.some((p) => crossesPolygon(p, from, to)) &&
       !this.obstacles.some(
         (p) =>
@@ -143,6 +176,17 @@ export class TopDownWorld {
       node.y + height / 2 > b.y + b.height
     )
       throw new RangeError('Body spawn must fit world bounds');
+    if (this.colliders.length) {
+      this.validateShape([
+        [
+          { x: node.x - width / 2, y: node.y - height / 2 },
+          { x: node.x + width / 2, y: node.y - height / 2 },
+          { x: node.x + width / 2, y: node.y + height / 2 },
+          { x: node.x - width / 2, y: node.y + height / 2 },
+        ],
+      ]);
+      return;
+    }
     if (
       this.polygons.some((p) => overlapsPolygon(p, node, width, height)) ||
       this.obstacles.some(
@@ -164,6 +208,24 @@ export class TopDownWorld {
     vy: number,
     dt: number,
   ): void {
+    if (this.colliders.length) {
+      const delta = this.solveShape(
+        [
+          [
+            { x: node.x - width / 2, y: node.y - height / 2 },
+            { x: node.x + width / 2, y: node.y - height / 2 },
+            { x: node.x + width / 2, y: node.y + height / 2 },
+            { x: node.x - width / 2, y: node.y + height / 2 },
+          ],
+        ],
+        vx,
+        vy,
+        dt,
+      );
+      node.x += delta.x;
+      node.y += delta.y;
+      return;
+    }
     const b = this.bounds,
       hw = width / 2,
       hh = height / 2;
@@ -235,9 +297,19 @@ export class TopDownBody implements Behavior {
       )
     )
       throw new RangeError('Body dimensions must be positive and finite');
-    this.#shape = collider.rings
-      ? new Shape2D({ rings: collider.rings })
-      : null;
+    this.#shape =
+      collider.rings || world.colliders.length
+        ? new Shape2D({
+            rings: collider.rings ?? [
+              [
+                { x: 0, y: 0 },
+                { x: collider.width, y: 0 },
+                { x: collider.width, y: collider.height },
+                { x: 0, y: collider.height },
+              ],
+            ],
+          })
+        : null;
     this.collider = collider;
     this.world = world;
   }
