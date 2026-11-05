@@ -754,6 +754,11 @@
       "coveredLinePercent": 100,
       "coveredBranchPercent": 95,
       "coveredFunctionPercent": 100
+    },
+    "PlayerInputs.js": {
+      "coveredLinePercent": 90,
+      "coveredBranchPercent": 75,
+      "coveredFunctionPercent": 100
     }
   }
 }

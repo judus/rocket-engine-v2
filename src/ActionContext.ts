@@ -167,6 +167,8 @@ export class ActionContext {
     options: {
       readonly capture?: 'focus' | 'pointer-lock';
       readonly mouseButtons?: boolean;
+      /** Disable duplicate activation UI when sharing a viewport with other contexts. */
+      readonly feedback?: boolean;
     } = {},
   ): ViewInput<T> {
     this.#live();
@@ -176,14 +178,16 @@ export class ActionContext {
       pointerLock: (options.capture ?? this.#capture) === 'pointer-lock',
       mouseButtons: options.mouseButtons ?? true,
     });
-    const feedback = view.own(
-      new InputActivation(
-        binding,
-        () => this.enabled,
-        () => this.#sources.size > 0,
-      ),
-    );
-    this.#feedback.add(feedback);
+    if (options.feedback !== false) {
+      const feedback = view.own(
+        new InputActivation(
+          binding,
+          () => this.enabled,
+          () => this.#sources.size > 0,
+        ),
+      );
+      this.#feedback.add(feedback);
+    }
     return binding;
   }
   kind(name: string): ActionKind {

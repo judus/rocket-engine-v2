@@ -92,3 +92,5 @@ export type {
 export type { NodeClass } from './Node2D.js';
 export { PlayerControls } from './PlayerControls.js';
 export type { ControlBinding } from './PlayerControls.js';
+
+export { PlayerInputs } from './PlayerInputs.js';
