@@ -1,0 +1,14 @@
+name: Dependency Security
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '19 5 * * *'
+permissions:
+  contents: read
+jobs:
+  security:
+    uses: ./.github/workflows/security-reusable.yml
+    with:
+      ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}

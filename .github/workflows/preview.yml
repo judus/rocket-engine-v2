@@ -11,7 +11,13 @@ permissions:
   contents: read
 
 jobs:
+  security:
+    if: github.event.action != 'closed' || github.event.pull_request.merged == true
+    uses: ./.github/workflows/security-reusable.yml
+    with:
+      ref: ${{ github.event.pull_request.merged && github.event.pull_request.merge_commit_sha || github.sha }}
   quality:
+    needs: security
     name: Quality gate
     if: github.event.action != 'closed' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest

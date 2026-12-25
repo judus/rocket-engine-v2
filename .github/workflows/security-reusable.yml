@@ -1,0 +1,36 @@
+name: Reusable Dependency Security
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  trivy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: aquasecurity/setup-trivy@a0e5e8d8f5936915ac0292775f38a64d6fabe7a7 # reviewed installer
+        with:
+          version: v0.77.0
+          cache: true
+      - name: Retain the full dependency report
+        run: trivy fs --scanners vuln --skip-dirs node_modules --skip-dirs vendor --skip-dirs storage --format json --output trivy-dependencies.json .
+      - name: Report configuration hardening
+        run: trivy config --format json --output trivy-configuration.json .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: security-${{ github.sha }}
+          path: trivy-*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Reject fixable high and critical dependency vulnerabilities
+        run: trivy fs --scanners vuln --skip-dirs node_modules --skip-dirs vendor --skip-dirs storage --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 .
